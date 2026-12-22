@@ -344,6 +344,13 @@ img{border:0}
 .cta-sub{margin:11px 0 0;font-size:13.5px;line-height:1.55;color:#1B1C1F}
 .cta-sub b{font-weight:800}
 .cta-sub a{color:var(--red);font-weight:900;text-decoration:none;border-bottom:2px solid var(--yellow)}
+.diag-fit{margin:2px 0 0;padding:9px 11px;background:#FFFDF0;border:2px solid var(--ink);border-left:5px solid var(--red);text-align:left;line-height:1.45;word-break:keep-all}
+.diag-fit .df-h{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.02em;color:var(--ink);margin-bottom:3px}
+.diag-fit .df-l{display:block;font-size:11.8px;font-weight:700;letter-spacing:-.01em;color:#1B1C1F}
+.diag-fit .df-l b{font-weight:900;color:var(--red)}
+.mt2{display:block;margin-top:6px;padding:6px 7px;background:#FFFFFF;border:1.5px solid var(--ink);text-align:left}
+.mt2 .mt2-h{display:block;font-size:11.5px;font-weight:900;letter-spacing:-.01em;color:var(--red);margin-bottom:2px}
+.mt2 .mt2-l{display:block;font-size:11.5px;font-weight:800;line-height:1.42;letter-spacing:-.01em;color:var(--ink)}
 
 .share-box{margin-top:18px;border:2px solid var(--ink);padding:12px 12px 13px}
 .share-h{margin:0;font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.04em}
@@ -647,6 +654,12 @@ img{border:0}
           <div class="cta-links">
             <a class="cta-btn yt" href="https://www.youtube.com/@8TonGolf" target="_blank" rel="noopener"><span>▶ 유튜브 멤버십 「나는 원플레인스윙어」</span><span class="arr">→</span></a>
             <a class="cta-btn ig" href="https://www.instagram.com/8tongolf/" target="_blank" rel="noopener"><span>◎ 인스타 구독</span><span class="arr">→</span></a>
+            <div class="diag-fit" id="diagFitCard">
+              <span class="df-h">1회 스윙 타입 진단 체험 안내</span>
+              <span class="df-l"><b>소요 시간</b>: 1:1 영상 분석 또는 스튜디오 대면</span>
+              <span class="df-l"><b>진행 방식</b>: 현재 스윙 타입·섞인 단계 구분 및 방향 제시</span>
+              <span class="df-l"><b>비용·예약</b>: 카카오톡 오픈채팅 문의 시 안내</span>
+            </div>
             <a class="cta-btn lesson" href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener"><span>💬 1:1 레슨 오픈채팅</span><span class="arr">→</span></a>
           </div>
         </div>
@@ -716,11 +729,11 @@ img{border:0}
       q: "정면에서 봤을 때, <b>척추는 어떤 각도로</b> 서 있고 <b>상체는 얼마나 숙였습니까?</b>",
       three: "정면 영상에서 척추 기울기와 상체 숙인 각도",
       one: {
-        metaphor: "물레방아", img: "assets/step1_op.jpg",
+        metaphor: "어깨회전 · 물레방아", img: "assets/step1_op.jpg",
         pts: ["상체를 더 숙임 35~45° · 허리·골반에서 깊게 숙이기", "정면에서 척추가 곧게 수직으로 섬", "공은 발에서 조금 멀리 · 양발은 비교적 넓게", "왼발 끝은 목표 쪽으로 35~45° 열기 (뒤꿈치 기준 발끝만)"]
       },
       two: {
-        metaphor: "회전목마", img: "assets/step1_tp.jpg",
+        metaphor: "어깨회전 · 회전목마", img: "assets/step1_tp.jpg",
         pts: ["상체를 더 세움 10~20° · 상체를 세우기", "척추를 우측으로 살짝 기울임", "공은 몸 가까이 · 양발은 나란히(왼발 열지 않음)", "출발할 때 체중은 오른발 쪽 약 60%"]
       },
       misses: { one: ["배치기", "뒤땅", "생크"], two: ["엎어치기", "푸시 · 훅"] },
@@ -1140,6 +1153,22 @@ img{border:0}
     /* 타입별 추천 카드 + 결과 카드 PNG 준비 */
     renderRec(d);
     prepResultCard(d);
+
+    /* 혼합형 전용: 자주 섞이는 조합 TOP 2 */
+    var mn = $("mixedNote");
+    if (mn) {
+      var mnBase = "지금 섞여 있는 단계만 정리해도 공의 방향성과 일관성이 크게 달라집니다.";
+      if (d.kind === "mixed") {
+        mn.innerHTML = mnBase
+          + '<span class="mt2"><span class="mt2-h">자주 섞이는 조합 TOP 2</span>'
+          + '<span class="mt2-l">① 낮게 감은 백스윙 + 수직 하강 → 헤드가 몸 뒤에 갇혀 뒤땅·왼쪽 훅 발생</span>'
+          + '<span class="mt2-l">② 높이 든 팔 + 먼저 도는 어깨 → 바깥에서 덮여 엎어치기·슬라이스 발생</span></span>';
+        mn.style.display = "block";
+      } else {
+        mn.innerHTML = mnBase;
+        mn.style.display = "none";
+      }
+    }
   }
 
   function showResult() {
@@ -1613,8 +1642,8 @@ img{border:0}
     var rt = document.getElementById('resTitle');
     var rb = document.getElementById('resBody');
     if(!mn) return;
-    var combined = ((rt && rt.textContent) || '') + ' ' + ((rb && rb.textContent) || '');
-    var isMixed = combined.indexOf('혼합') !== -1 || combined.indexOf('섞여') !== -1;
+    var titleNow = ((rt && rt.textContent) || '');
+    var isMixed = titleNow.indexOf('혼합') !== -1;
     mn.style.display = isMixed ? 'block' : 'none';
   }
   function getResultSummary(){
@@ -1652,7 +1681,7 @@ img{border:0}
         var rs = getResultSummary();
         var conf = Object.keys(picked).filter(function(k){ return picked[k]; });
         var label = [rs.title, rs.code ? '(' + rs.code + ')' : ''].filter(Boolean).join(' ');
-        var msg = '안녕하세요! 8초 자가진단 결과' + (label ? ' [' + label + ']' : '') + ' 확인했습니다.' +
+        var msg = '안녕하십니까! 8초 자가진단 결과' + (label ? ' [' + label + ']' : '') + ' 확인했습니다.' +
                   (conf.length ? ' 특히 헷갈리는 단계: ' + conf.join(', ') + '.' : '') +
                   ' 정확한 스윙 타입 구분 1:1 레슨 문의드립니다.';
         if(navigator.clipboard && navigator.clipboard.writeText){
