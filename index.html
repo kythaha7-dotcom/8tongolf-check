@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://kythaha7-dotcom.github.io/8tongolf-check/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="8TONGOLF">
-<meta property="og:title" content="내 스윙 타입 찾기표 — 원플레인 vs. 투플레인 5단계 자가 진단">
+<meta property="og:title" content="내 스윙 타입 찾기표 · 원플레인 vs. 투플레인 5단계 자가 진단">
 <meta property="og:description" content="5단계를 1번·2번 톡톡 누르면 8초 만에 내 스윙 타입이 나옵니다. 섞인 단계와 주의할 미스까지 콕 집어 드립니다.">
 <meta property="og:url" content="https://kythaha7-dotcom.github.io/8tongolf-check/">
 <meta property="og:image" content="https://kythaha7-dotcom.github.io/8tongolf-check/assets/og-cover.jpg">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&display=swap">
 <style>
-/* 8TONGOLF 공식 팔레트 (Golf Digest 2005 Editorial Palette) —
+/* 8TONGOLF 공식 팔레트 (Golf Digest 2005 Editorial Palette) ·
    #FFFFFF · #9E0B0F · #FFE600 · #74CEE0(원플레인) · #FFFCDF(투플레인) · #0A0B0D
    각은 직각, 그라데이션·라운딩·그림자 없음. 왼쪽=1번 원플레인(스카이), 오른쪽=2번 투플레인(크림). */
 :root{
@@ -434,19 +434,21 @@ img{border:0}
 <style id="equal-tap-height-fix">
 .cards > * { display: flex !important; flex-direction: column !important; height: 100% !important; }
 .cards .card-shot {
-  display: block !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   position: relative !important;
   width: 100% !important;
-  aspect-ratio: 3 / 4 !important;
-  height: auto !important;
+  height: 220px !important;
+  background: #F4F6F8 !important;
   overflow: hidden !important;
   flex-shrink: 0 !important;
 }
 .cards .card-shot img {
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover !important;
-  object-position: center top !important;
+  object-fit: contain !important;
+  object-position: center center !important;
   display: block !important;
 }
 .cards > * .cbody, .cards > * .body, .cards > * .pts { flex: 1 1 auto !important; padding-bottom: 10px !important; }
@@ -461,7 +463,8 @@ img{border:0}
   line-height: 1.44 !important;
 }
 .cards .pts, .cards ul {
-  padding: 12px 11px 14px 22px !important;
+  padding: 12px 11px 14px 18px !important;
+  list-style-position: outside !important;
   margin: 0 !important;
   display: flex !important;
   flex-direction: column !important;
@@ -490,7 +493,7 @@ img{border:0}
 
     <!-- ══════════ INTRO ══════════ -->
     <section class="screen" id="screen-intro" aria-labelledby="coverH1">
-      <button type="button" class="start-btn" id="startBtn" style="margin:0 0 12px;">▶ 눌러서 바로 시작 — 5단계 자가 진단 →</button>
+      <button type="button" class="start-btn" id="startBtn" style="margin:0 0 12px;">▶ 눌러서 바로 시작 · 5단계 자가 진단 →</button>
       <a class="pdf-btn top" id="pdfTop" data-loc="top" href="./assets/8tongolf-swing-guide-4p.pdf" download="8TONGOLF_내스윙타입찾기표.pdf" target="_blank" rel="noopener"><span class="pdf-tag" aria-hidden="true">PDF</span><span class="pdf-txt">4쪽 화보형 PDF 무료 저장 (1.9MB)<small>내 스윙 타입 찾기표 · 인쇄·저장용 4쪽</small></span><span class="pdf-arr" aria-hidden="true">↓</span></a>
       <div class="kicker"><span class="chip">ONE PLANE vs. TWO PLANE</span><span class="kline"></span><span class="kright">5단계 자가 진단</span></div>
       <h1 class="cover-h1" id="coverH1">원플레인 <em>vs.</em> 투플레인<br><span class="h1b">내 스윙 타입 찾기표</span></h1>
@@ -504,10 +507,10 @@ img{border:0}
           <span class="fig-tab two"><span><b>Two</b> plane</span><img class="mark" src="assets/mark_twoplane.png" alt="" width="22" height="22"></span>
         </div>
         <div class="fig-shot">
-          <img src="assets/compare_swing_original.jpg" alt="원플레인과 투플레인 실제 동작 비교 사진 — 왼쪽 원플레인, 오른쪽 투플레인" width="938" height="778">
+          <img src="assets/compare_swing_original.jpg" alt="원플레인과 투플레인 실제 동작 비교 사진 · 왼쪽 원플레인, 오른쪽 투플레인" width="938" height="778">
           <span class="lab">원플레인</span><span class="lab r">투플레인</span>
         </div>
-        <figcaption class="fig-cap"><b>같은 스윙, 정반대 조건.</b> 왼쪽 <b>1번 원플레인</b> · 오른쪽 <b>2번 투플레인</b> — 단계마다 같은 장면을 나란히 놓고 비교했습니다.</figcaption>
+        <figcaption class="fig-cap"><b>같은 스윙, 정반대 조건.</b> 왼쪽 <b>1번 원플레인</b> · 오른쪽 <b>2번 투플레인</b> · 단계마다 같은 장면을 나란히 놓고 비교했습니다.</figcaption>
       </figure>
 
       <ol class="how">
@@ -596,7 +599,7 @@ img{border:0}
 
       <div class="share-box">
         <h3 class="share-h">친구에게 결과 물어보기</h3>
-        <p class="share-sub">“너 원플 나왔어 투플 나왔어?” — 내 결과를 카톡·문자로 보내거나 링크를 복사하십시오.</p>
+        <p class="share-sub">“너 원플 나왔어 투플 나왔어?” · 내 결과를 카톡·문자로 보내거나 링크를 복사하십시오.</p>
         <button type="button" class="share-btn primary" id="shareBtn">📤 카톡·문자로 결과 공유</button>
         <button type="button" class="share-btn secondary" id="linkBtn">🔗 결과 링크 복사</button>
       </div>
@@ -638,7 +641,7 @@ img{border:0}
 (function () {
   "use strict";
 
-  /* 외부 공개용 정적 페이지 — 서버·개인정보 없음 */
+  /* 외부 공개용 정적 페이지 · 서버·개인정보 없음 */
   var SITE_URL = "https://kythaha7-dotcom.github.io/8tongolf-check/";
   var LINKS = {
     yt: "https://www.youtube.com/@8TonGolf",
@@ -650,7 +653,7 @@ img{border:0}
   var PLANE_KEY = { one: "1번", two: "2번" };
   var PLANE_EN = { one: "One", two: "Two" };
 
-  /* 5단계 — 실제 동작 사진(DAY 1~5, IMG_6256~6260 크롭 원본) + PDF 4쪽 혼합 미스/미스 사전 그대로 */
+  /* 5단계 · 실제 동작 사진(DAY 1~5, IMG_6256~6260 크롭 원본) + PDF 4쪽 혼합 미스/미스 사전 그대로 */
   var STEPS = [
     {
       n: 1, day: "실제 동작 사진 · DAY 1", name: "어드레스",
@@ -658,11 +661,11 @@ img{border:0}
       three: "정면 영상에서 가슴 위치와 상체 숙인 각도",
       one: {
         metaphor: "물레방아", img: "assets/step1_op.jpg",
-        pts: ["상체를 더 숙임 35~45° — 허리·골반에서 깊게 숙이기", "가슴은 양발 한가운데(중앙)", "공은 발에서 조금 멀리 · 양발은 비교적 넓게", "왼발 끝은 목표 쪽으로 35~45° 열기 (뒤꿈치 기준 발끝만)"]
+        pts: ["상체를 더 숙임 35~45° · 허리·골반에서 깊게 숙이기", "가슴은 양발 한가운데(중앙)", "공은 발에서 조금 멀리 · 양발은 비교적 넓게", "왼발 끝은 목표 쪽으로 35~45° 열기 (뒤꿈치 기준 발끝만)"]
       },
       two: {
         metaphor: "회전목마", img: "assets/step1_tp.jpg",
-        pts: ["상체를 더 세움 10~20° — 상체를 세우기", "가슴은 살짝 오른쪽", "공은 몸 가까이 · 양발은 나란히(왼발 열지 않음)", "출발할 때 체중은 오른발 쪽 약 60%"]
+        pts: ["상체를 더 세움 10~20° · 상체를 세우기", "가슴은 살짝 오른쪽", "공은 몸 가까이 · 양발은 나란히(왼발 열지 않음)", "출발할 때 체중은 오른발 쪽 약 60%"]
       },
       misses: { one: ["배치기", "뒤땅", "생크"], two: ["엎어치기", "푸시 · 훅"] },
       mix: {
@@ -691,10 +694,10 @@ img{border:0}
     {
       n: 3, day: "실제 동작 사진 · DAY 2", name: "다운스윙 전환",
       q: "백스윙을 마치고 <b>다운스윙 시작 시</b>, 엉덩이는 어디로 움직입니까?",
-      three: "다운스윙 시작 시의 골반 — 제자리 회전 vs 옆 이동",
+      three: "다운스윙 시작 시의 골반 · 제자리 회전 vs 옆 이동",
       one: {
         metaphor: "팽이 · 회전문", img: "assets/step3_op.jpg",
-        pts: ["제자리에서 몸통 회전이 풀림 — 엉덩이를 공 쪽으로 밀지 않음", "체중을 크게 옮기지 않고 중심 잡기", "낮고 깊은 탑 — 몸통이 먼저 돌고 팔이 따라 나옴", "힘은 몸통 회전에서 나옴"]
+        pts: ["제자리에서 몸통 회전이 풀림 · 엉덩이를 공 쪽으로 밀지 않음", "체중을 크게 옮기지 않고 중심 잡기", "낮고 깊은 탑 · 몸통이 먼저 돌고 팔이 따라 나옴", "힘은 몸통 회전에서 나옴"]
       },
       two: {
         metaphor: "엘리베이터 · 왼발 딛기", img: "assets/step3_tp.jpg",
@@ -716,7 +719,7 @@ img{border:0}
       },
       two: {
         metaphor: "팔을 크게 풀어 줌 · 오른팔 교차", img: "assets/step4_tp.jpg",
-        pts: ["내려온 팔이 몸 앞을 지나 뻗으며 클럽을 통과시킴", "오른팔이 왼팔 위로 회전하며 클럽을 던짐 — '1시 방향으로 던진다'", "몸은 팔의 움직임에 맞춰 함께 돎", "8TONGOLF 연습 조합: 비틀어 놓아주기(트위스트) + 드로우"]
+        pts: ["내려온 팔이 몸 앞을 지나 뻗으며 클럽을 통과시킴", "오른팔이 왼팔 위로 회전하며 클럽을 던짐 · '1시 방향으로 던진다'", "몸은 팔의 움직임에 맞춰 함께 돎", "8TONGOLF 연습 조합: 비틀어 놓아주기(트위스트) + 드로우"]
       },
       extra: { title: "DAY 4 · 백스윙 탑 → 임팩트 직전", one: "assets/step4b_op.jpg", two: "assets/step4b_tp.jpg" },
       misses: { one: ["갇힘", "엎어치기", "생크"], two: ["엎어치기", "뒤땅 · 탑볼"] },
@@ -814,7 +817,7 @@ img{border:0}
     var key = PLANE_KEY[plane], en = PLANE_EN[plane], ko = PLANE[plane];
     var pts = o.pts.map(function (p) { return '<span class="pt">' + esc(p) + '</span>'; }).join("");
     var markFile = plane === "one" ? "assets/mark_oneplane.png" : "assets/mark_twoplane.png";
-    return '<button type="button" class="card ' + plane + '" data-plane="' + plane + '" aria-label="' + key + ' ' + ko + ' — ' + esc(o.metaphor) + '">'
+    return '<button type="button" class="card ' + plane + '" data-plane="' + plane + '" aria-label="' + key + ' ' + ko + ' · ' + esc(o.metaphor) + '">'
       + '<span class="card-top"><span class="key">' + key + '</span><img class="mark" src="' + markFile + '" alt="" width="22" height="22"><span class="plane"><b>' + en + '</b> plane</span></span>'
       + '<span class="card-meta"><span class="ko">' + ko + '</span><span class="meta">' + esc(o.metaphor) + '</span></span>'
       + '<span class="card-shot"><img src="' + o.img + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 동작 사진" width="260" height="420"><span class="lab">' + ko + '</span><span class="tap-float">👆 터치</span></span>'
@@ -1043,7 +1046,7 @@ img{border:0}
         var si = d.minority[0], ss = STEPS[si], sv = state[si];
         summary = "지금 " + ss.n + "번 " + esc(ss.name) + " 단계만 " + PLANE[sv] + "이 섞여 있습니다.";
       } else {
-        summary = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + esc(STEPS[ix].name); }).join(" · ") + " — 두 단계가 " + PLANE[state[d.minority[0]]] + "으로 섞여 있습니다.";
+        summary = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + esc(STEPS[ix].name); }).join(" · ") + " · 두 단계가 " + PLANE[state[d.minority[0]]] + "으로 섞여 있습니다.";
       }
       body += '<div class="mix-wrap"><p class="mix-summary">' + summary + '</p><div class="mix-list">';
       d.minority.forEach(function (ix) { body += mixedCardHtml(ix, single); });
@@ -1071,7 +1074,7 @@ img{border:0}
     $("selList").innerHTML = sel;
 
     /* 미스 사전 */
-    var dict = '<details class="dict-box"><summary><span class="boxhd">MISS</span><span>미스 사전 — 이름을 알아 두면 영상에서 바로 찾을 수 있습니다</span><span class="more">펼치기 ▾</span></summary><dl class="dict-list">';
+    var dict = '<details class="dict-box"><summary><span class="boxhd">MISS</span><span>미스 사전 · 이름을 알아 두면 영상에서 바로 찾을 수 있습니다</span><span class="more">펼치기 ▾</span></summary><dl class="dict-list">';
     DICT.forEach(function (row) {
       dict += '<div class="dl-row"><dt><span>' + esc(row[0]) + '</span></dt><dd>' + esc(row[1]) + '</dd></div>';
     });
@@ -1155,7 +1158,7 @@ img{border:0}
     show("intro");
   });
 
-  /* ── 내 결과 카드 저장 — 1080×1080 PNG (외부 라이브러리 없이 canvas) ── */
+  /* ── 내 결과 카드 저장 · 1080×1080 PNG (외부 라이브러리 없이 canvas) ── */
   var cardDataUrl = "";
   var cardForCode = "";
   var cardShareFile = null;
@@ -1200,7 +1203,7 @@ img{border:0}
     c.fillStyle = WHITE; c.fillRect(0, 0, W, H);
     c.textBaseline = "alphabetic";
 
-    /* 상단 마스트 — 레드 바 + ONE PLANE vs. TWO PLANE */
+    /* 상단 마스트 · 레드 바 + ONE PLANE vs. TWO PLANE */
     c.fillStyle = RED; c.fillRect(0, 0, W, 92);
     c.fillStyle = WHITE; c.textAlign = "left"; c.font = "900 46px " + SANS;
     c.fillText("8TONGOLF", M, 62);
@@ -1268,7 +1271,7 @@ img{border:0}
       c.fillText(line, M + 84, y + 34);
     }
 
-    /* 하단 안내 바 — 8초 자가진단 URL + 4쪽 화보형 PDF 안내 */
+    /* 하단 안내 바 · 8초 자가진단 URL + 4쪽 화보형 PDF 안내 */
     c.fillStyle = INK; c.fillRect(0, 946, W, 134);
     c.textAlign = "left";
     var lead = "8초 자가진단 → ";
@@ -1436,7 +1439,7 @@ img{border:0}
   document.addEventListener("pointerup", clearPressing, { passive: true, capture: true });
   document.addEventListener("pointercancel", clearPressing, { passive: true, capture: true });
 
-  /* 결과 공개 축하 컨페티 — 약 1.5초 뒤 깔끔히 사라짐 */
+  /* 결과 공개 축하 컨페티 · 약 1.5초 뒤 깔끔히 사라짐 */
   window.__fxConfetti = function () {
     var W = window.innerWidth, H = window.innerHeight;
     var cv = document.createElement("canvas");
