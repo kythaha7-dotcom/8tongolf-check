@@ -451,6 +451,31 @@ img{border:0}
 }
 .cards > * .cbody, .cards > * .body, .cards > * .pts { flex: 1 1 auto !important; padding-bottom: 10px !important; }
 .cards > * .tap, .cards .tap { margin-top: auto !important; align-self: stretch !important; }
+
+/* === CLEAN KOREAN TYPOGRAPHY & SYMMETRIC ALIGNMENT === */
+.cards .card-head, .cards .chead { min-height: 60px !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; }
+.cards li, .cards p, .cards .pts li, .cards .cbody li {
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+  text-align: left !important;
+  line-height: 1.44 !important;
+}
+.cards .pts, .cards ul {
+  padding: 12px 11px 14px 22px !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+  flex: 1 1 auto !important;
+}
+.cards .tap {
+  margin: auto 10px 10px 10px !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+}
 </style>
 </head>
 <body>
