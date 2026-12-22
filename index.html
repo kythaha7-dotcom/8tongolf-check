@@ -1745,7 +1745,7 @@ img{border:0}
     var sb = e.target && e.target.closest && e.target.closest('#partnerShareBtn');
     if(sb){
       var shareUrl = 'https://kythaha7-dotcom.github.io/8tongolf-check/?utm_source=kakao_share&utm_medium=referral';
-      var shareTxt = '내 스윙이 원플레인인지 투플레인인지 8초 만에 나옵니다. 무료 4쪽 PDF까지 받으십시오 · 김윤택 프로 (8TONGOLF)\n' + shareUrl;
+      var shareTxt = '너는 원플 나왔어 투플 나왔어? 서로 스윙 체크해 봐! 8초 만에 나오고 무료 4쪽 PDF까지 받을 수 있어 · 김윤택 프로 (8TONGOLF)\n' + shareUrl;
       if(navigator.share){
         navigator.share({ title: '8TONGOLF 8초 스윙 타입 자가진단', text: shareTxt, url: shareUrl }).catch(function(){});
       } else if(navigator.clipboard && navigator.clipboard.writeText){
