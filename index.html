@@ -348,9 +348,10 @@ img{border:0}
 .diag-fit .df-h{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.02em;color:var(--ink);margin-bottom:3px}
 .diag-fit .df-l{display:block;font-size:11.8px;font-weight:700;letter-spacing:-.01em;color:#1B1C1F}
 .diag-fit .df-l b{font-weight:900;color:var(--red)}
-.mt2{display:block;margin-top:6px;padding:6px 7px;background:#FFFFFF;border:1.5px solid var(--ink);text-align:left}
-.mt2 .mt2-h{display:block;font-size:11.5px;font-weight:900;letter-spacing:-.01em;color:var(--red);margin-bottom:2px}
-.mt2 .mt2-l{display:block;font-size:11.5px;font-weight:800;line-height:1.42;letter-spacing:-.01em;color:var(--ink)}
+.mt2{display:block;margin-top:8px;padding:10px 11px;background:#FFFFFF;border:2px solid var(--ink);text-align:left}
+.mt2 .mt2-h{display:block;font-size:14px;font-weight:900;letter-spacing:-.01em;color:var(--red);margin-bottom:4px}
+.mt2 .mt2-l{display:block;font-size:14px;font-weight:800;line-height:1.48;letter-spacing:-.01em;color:var(--ink);margin-top:3px}
+.c-chip .mix-pill{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:4px;background:#9E0B0F;color:#FFE600;font-size:11px;font-weight:900;vertical-align:middle}
 
 .share-box{margin-top:18px;border:2px solid var(--ink);padding:12px 12px 13px}
 .share-h{margin:0;font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.04em}
@@ -564,7 +565,7 @@ img{border:0}
       <footer class="site-foot">
         <div class="ff-top"><b>8TONGOLF</b> · 원플·투플 내 스윙 타입 찾기표 · 5단계 자가 진단</div>
         <div class="ff-links">
-          <a href="https://www.youtube.com/@8TonGolf" target="_blank" rel="noopener">유튜브 멤버십</a>
+          <a href="https://www.youtube.com/@8TonGolf/join" target="_blank" rel="noopener">유튜브 멤버십</a>
           <a href="https://www.instagram.com/8tongolf/" target="_blank" rel="noopener">인스타그램</a>
 
       <a href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener">1:1 레슨 오픈채팅</a>
@@ -616,21 +617,23 @@ img{border:0}
       <a class="pdf-btn result" id="pdfResult" data-loc="result" href="./assets/8tongolf-swing-guide-4p.pdf" download="8TONGOLF_내스윙타입찾기표.pdf" target="_blank" rel="noopener"><span class="pdf-tag" aria-hidden="true">PDF</span><span class="pdf-txt">4쪽 화보형 PDF 무료 저장<small>내 스윙 타입 찾기표 · 4쪽 화보형 · 1.9MB</small></span><span class="pdf-arr" aria-hidden="true">↓</span></a>
 
       <button type="button" class="save-card-btn" id="saveCardBtn"><span class="scb-tag" aria-hidden="true">PNG</span><span class="scb-txt">내 결과 카드 저장 (카톡·스토리용)<small>1080×1080 결과 카드 이미지 · 탭하면 저장</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
-      <button type="button" id="partnerShareBtn" style="width:100%;margin:8px 0 6px;padding:12px 14px;border:2px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;font-size:13px;font-weight:900;cursor:pointer;text-align:center;">동반자에게 보내기 · 내 스윙 타입 맞혀 보기</button>
-      <div style="margin:14px 0 10px;padding:14px 15px;border:2px solid #0A0B0D;background:#FFFDF0;border-left:5px solid #9E0B0F;text-align:left;word-break:keep-all;line-height:1.52;">
-        <div style="font-size:11px;font-weight:900;letter-spacing:.04em;color:#9E0B0F;margin-bottom:4px;">1:1 레슨 안내</div>
-        <p style="margin:0;font-size:13.5px;font-weight:800;color:#0A0B0D;">탑이 낮다고 고민이셨습니까?</p>
-        <p id="mixedNote" style="display:none;margin:4px 0 6px;padding:6px 8px;background:#FEF08A;border:1px solid #0A0B0D;font-size:12px;font-weight:800;color:#0A0B0D;">지금 섞여 있는 단계만 정리해도 공의 방향성과 일관성이 크게 달라집니다.</p>
-        <p style="margin:4px 0 0;font-size:12.5px;font-weight:600;color:#374151;">단점이 아니라, 내 스윙이 원플레인일 수도 있다는 신호입니다.<br>혼자 판단이 어렵다면 <strong style="color:#0A0B0D;">1:1 레슨에서 정확히 구분하고, 내 스윙에 맞는 길을 찾으십시오.</strong></p>
-        <div style="margin-top:9px;padding-top:8px;border-top:1px dashed #D1D5DB;">
-          <div style="font-size:11px;font-weight:800;color:#4B5563;margin-bottom:5px;">특히 헷갈리는 단계가 있습니까? (선택 후 레슨 버튼 터치)</div>
-          <div id="confuseChips" style="display:flex;flex-wrap:wrap;gap:5px;">
-            <button type="button" class="c-chip" data-st="01 어드레스" style="padding:4px 8px;font-size:11px;font-weight:800;border:1.5px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">01 어드레스</button>
-            <button type="button" class="c-chip" data-st="02 테이크어웨이" style="padding:4px 8px;font-size:11px;font-weight:800;border:1.5px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">02 테이크어웨이</button>
-            <button type="button" class="c-chip" data-st="03 전환" style="padding:4px 8px;font-size:11px;font-weight:800;border:1.5px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">03 전환</button>
-            <button type="button" class="c-chip" data-st="04 임팩트" style="padding:4px 8px;font-size:11px;font-weight:800;border:1.5px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">04 임팩트</button>
-            <button type="button" class="c-chip" data-st="05 피니시" style="padding:4px 8px;font-size:11px;font-weight:800;border:1.5px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">05 피니시</button>
+      <button type="button" id="partnerShareBtn" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 6px;padding:14px 14px;border:2.5px solid #0A0B0D;border-radius:8px;background:#FFFFFF;color:#0A0B0D;font-size:15px;font-weight:900;cursor:pointer;text-align:center;"><span style="display:inline-block;padding:2px 7px;border-radius:5px;background:#FEE500;color:#0A0B0D;font-size:12px;font-weight:900;border:1.5px solid #0A0B0D;">카톡</span><span>동반자에게 보내기 · 내 스윙 타입 맞혀 보기</span></button>
+      <div style="margin:14px 0 12px;padding:18px 16px;border:2.5px solid #0A0B0D;background:#FFFDF0;border-left:6px solid #9E0B0F;text-align:left;word-break:keep-all;line-height:1.56;">
+        <div style="font-size:13px;font-weight:900;letter-spacing:.03em;color:#9E0B0F;margin-bottom:6px;">1:1 레슨 안내</div>
+        <p style="margin:0;font-size:17.5px;font-weight:900;color:#0A0B0D;line-height:1.35;">탑이 낮다고 고민이셨습니까?</p>
+        <p id="mixedNote" style="display:none;margin:10px 0 10px;padding:11px 12px;background:#FEF08A;border:1.5px solid #0A0B0D;font-size:14.5px;font-weight:800;color:#0A0B0D;line-height:1.5;">지금 섞여 있는 단계만 정리해도 공의 방향성과 일관성이 크게 달라집니다.</p>
+        <p style="margin:6px 0 0;font-size:14.5px;font-weight:600;color:#374151;line-height:1.55;">단점이 아니라, 내 스윙이 원플레인일 수도 있다는 신호입니다.<br>혼자 판단이 어렵다면 <strong style="color:#0A0B0D;">1:1 레슨에서 정확히 구분하고, 내 스윙에 맞는 길을 찾으십시오.</strong></p>
+        <div style="margin-top:13px;padding-top:12px;border-top:1.5px dashed #D1D5DB;">
+          <div style="font-size:13.5px;font-weight:800;color:#1F2937;margin-bottom:8px;">특히 헷갈리는 단계를 고르고 바로 문의하십시오</div>
+          <div id="confuseChips" style="display:flex;flex-wrap:wrap;gap:7px;">
+            <button type="button" class="c-chip" data-st="01 어드레스" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:2px solid #0A0B0D;border-radius:6px;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">01 어드레스</button>
+            <button type="button" class="c-chip" data-st="02 테이크어웨이" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:2px solid #0A0B0D;border-radius:6px;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">02 테이크어웨이</button>
+            <button type="button" class="c-chip" data-st="03 전환" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:2px solid #0A0B0D;border-radius:6px;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">03 전환</button>
+            <button type="button" class="c-chip" data-st="04 임팩트" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:2px solid #0A0B0D;border-radius:6px;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">04 임팩트</button>
+            <button type="button" class="c-chip" data-st="05 피니시" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:2px solid #0A0B0D;border-radius:6px;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">05 피니시</button>
           </div>
+          <a id="lessonQuickBtn" href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:14px 14px;border:2.5px solid #0A0B0D;border-radius:8px;background:#FFE600;color:#0A0B0D;font-size:15px;font-weight:900;text-decoration:none;text-align:center;">💬 1:1 레슨 오픈채팅 바로 문의 →</a>
+          <div id="lessonQuickHint" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#4B5563;text-align:center;">누르면 결과와 선택한 단계가 자동으로 복사됩니다</div>
         </div>
       </div>
 
@@ -652,7 +655,7 @@ img{border:0}
           <div class="cta-prem-head"><span aria-hidden="true">🔒</span><span>유료 멤버십(구독) 전용 탭</span></div>
           <p class="cta-prem-body">단계별 <b>핵심 교정 영상</b> + <b>실전 연습 방법</b> · <b>전용 첨부 자료</b>가 계속 업데이트됩니다.</p>
           <div class="cta-links">
-            <a class="cta-btn yt" href="https://www.youtube.com/@8TonGolf" target="_blank" rel="noopener"><span>▶ 유튜브 멤버십 「나는 원플레인스윙어」</span><span class="arr">→</span></a>
+            <a class="cta-btn yt" href="https://www.youtube.com/@8TonGolf/join" target="_blank" rel="noopener"><span>▶ 유튜브 멤버십 「나는 원플레인스윙어」</span><span class="arr">→</span></a>
             <a class="cta-btn ig" href="https://www.instagram.com/8tongolf/" target="_blank" rel="noopener"><span>◎ 인스타 구독</span><span class="arr">→</span></a>
             <div class="diag-fit" id="diagFitCard">
               <span class="df-h">1회 스윙 타입 진단 체험 안내</span>
@@ -680,7 +683,7 @@ img{border:0}
       <footer class="site-foot">
         <div class="ff-top"><b>8TONGOLF</b> · 원플·투플 내 스윙 타입 찾기표 · 5단계 자가 진단</div>
         <div class="ff-links">
-          <a href="https://www.youtube.com/@8TonGolf" target="_blank" rel="noopener">유튜브 멤버십</a>
+          <a href="https://www.youtube.com/@8TonGolf/join" target="_blank" rel="noopener">유튜브 멤버십</a>
           <a href="https://www.instagram.com/8tongolf/" target="_blank" rel="noopener">인스타그램</a>
           <a href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener">1:1 레슨 오픈채팅</a>
           <a href="https://kythaha7-dotcom.github.io/8tongolf-bio/" target="_blank" rel="noopener">8TONGOLF 허브</a>
@@ -713,7 +716,7 @@ img{border:0}
   /* 외부 공개용 정적 페이지 · 서버·개인정보 없음 */
   var SITE_URL = "https://kythaha7-dotcom.github.io/8tongolf-check/";
   var LINKS = {
-    yt: "https://www.youtube.com/@8TonGolf",
+    yt: "https://www.youtube.com/@8TonGolf/join",
     ig: "https://www.instagram.com/8tongolf/",
     kakao: "https://open.kakao.com/o/sTO6vx6e",
     linktree: "https://kythaha7-dotcom.github.io/8tongolf-bio/"
@@ -1168,6 +1171,30 @@ img{border:0}
         mn.innerHTML = mnBase;
         mn.style.display = "none";
       }
+    }
+
+    /* 헷갈리는 단계 칩에 실제 섞인 단계(d.minority) 빨간 배지 표시 */
+    var chips = document.querySelectorAll("#confuseChips .c-chip");
+    if (chips.length) {
+      var mixSet = {};
+      if (d.kind === "mixed") {
+        d.minority.forEach(function (ix) { mixSet[ix] = 1; });
+      }
+      chips.forEach(function (chip, idx) {
+        var baseLabel = chip.getAttribute("data-st") || "";
+        var isMix = !!mixSet[idx];
+        chip.innerHTML = isMix ? baseLabel + '<span class="mix-pill">섞임</span>' : baseLabel;
+        chip.setAttribute("data-is-mix", isMix ? "1" : "0");
+        if (isMix) {
+          chip.style.borderColor = "#9E0B0F";
+          chip.style.background = "#FFF1F2";
+          chip.style.color = "#0A0B0D";
+        } else {
+          chip.style.borderColor = "#0A0B0D";
+          chip.style.background = "#FFFFFF";
+          chip.style.color = "#0A0B0D";
+        }
+      });
     }
   }
 
@@ -1671,8 +1698,33 @@ img{border:0}
     if(b){
       var k = b.getAttribute('data-st');
       picked[k] = !picked[k];
-      b.style.background = picked[k] ? '#0A0B0D' : '#FFFFFF';
-      b.style.color = picked[k] ? '#FFE600' : '#0A0B0D';
+      var isMix = b.getAttribute('data-is-mix') === '1';
+      if(picked[k]){
+        b.style.background = '#0A0B0D';
+        b.style.color = '#FFE600';
+        b.style.borderColor = '#0A0B0D';
+      } else if(isMix){
+        b.style.background = '#FFF1F2';
+        b.style.color = '#0A0B0D';
+        b.style.borderColor = '#9E0B0F';
+      } else {
+        b.style.background = '#FFFFFF';
+        b.style.color = '#0A0B0D';
+        b.style.borderColor = '#0A0B0D';
+      }
+      var qb = document.getElementById('lessonQuickBtn');
+      var qh = document.getElementById('lessonQuickHint');
+      var sel = Object.keys(picked).filter(function(x){ return picked[x]; });
+      if(qb){
+        qb.textContent = sel.length
+          ? '💬 선택한 ' + sel.length + '개 단계로 1:1 레슨 바로 문의 →'
+          : '💬 1:1 레슨 오픈채팅 바로 문의 →';
+      }
+      if(qh){
+        qh.textContent = sel.length
+          ? '선택됨: ' + sel.join(', ') + ' (버튼을 누르면 자동 복사 후 이동)'
+          : '누르면 결과와 선택한 단계가 자동으로 복사됩니다';
+      }
       return;
     }
     var ka = e.target && e.target.closest && e.target.closest('#screen-result a[href*="open.kakao.com"]');
