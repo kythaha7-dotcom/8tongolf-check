@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#9E0B0F">
 <title>내 스윙 타입 찾기표 | 8TONGOLF 원플레인 vs. 투플레인 5단계 자가 진단</title>
-<meta name="description" content="5단계를 1번(원플레인)·2번(투플레인)으로 톡톡 누르면 1분 만에 내 스윙 타입이 나와요. 섞인 단계와 주의할 미스까지 콕 집어 드립니다. 8TONGOLF.">
+<meta name="description" content="5단계를 1번(원플레인)·2번(투플레인)으로 톡톡 누르면 8초 만에 내 스윙 타입이 나와요. 섞인 단계와 주의할 미스까지 콕 집어 드립니다. 8TONGOLF.">
 <link rel="canonical" href="https://kythaha7-dotcom.github.io/8tongolf-check/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="8TONGOLF">
 <meta property="og:title" content="내 스윙 타입 찾기표 — 원플레인 vs. 투플레인 5단계 자가 진단">
-<meta property="og:description" content="5단계를 1번·2번 톡톡 누르면 1분 만에 내 스윙 타입이 나와요. 섞인 단계와 주의할 미스까지 콕 집어 드립니다.">
+<meta property="og:description" content="5단계를 1번·2번 톡톡 누르면 8초 만에 내 스윙 타입이 나와요. 섞인 단계와 주의할 미스까지 콕 집어 드립니다.">
 <meta property="og:url" content="https://kythaha7-dotcom.github.io/8tongolf-check/">
 <meta property="og:image" content="https://kythaha7-dotcom.github.io/8tongolf-check/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -323,6 +323,14 @@ img{border:0}
   *{transition:none !important}
 }
 </style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W2BTEYMS4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6W2BTEYMS4');
+</script>
 </head>
 <body>
 <div class="app" id="app">
@@ -338,7 +346,7 @@ img{border:0}
     <section class="screen" id="screen-intro" aria-labelledby="coverH1">
       <div class="kicker"><span class="chip">ONE PLANE vs. TWO PLANE</span><span class="kline"></span><span class="kright">5단계 자가 진단</span></div>
       <h1 class="cover-h1" id="coverH1">원플레인 <em>vs.</em> 투플레인<br><span class="h1b">내 스윙 타입 찾기표</span></h1>
-      <p class="cover-deck">내가 배운 기본 동작이 어느 쪽인지, 다섯 단계를 <strong>1번(원플레인) · 2번(투플레인)</strong>으로 톡톡 눌러 <mark>1분 만에</mark> 찾아보세요. 어느 쪽이 옳다가 아니라, 단계마다 조건이 다르다는 것이 핵심입니다.</p>
+      <p class="cover-deck">내가 배운 기본 동작이 어느 쪽인지, 다섯 단계를 <strong>1번(원플레인) · 2번(투플레인)</strong>으로 톡톡 눌러 <mark>8초 만에</mark> 찾아보세요. 어느 쪽이 옳다가 아니라, 단계마다 조건이 다르다는 것이 핵심입니다.</p>
 
       <figure class="hero-fig">
         <div class="fig-tabs">
@@ -353,7 +361,7 @@ img{border:0}
       </figure>
 
       <button type="button" class="start-btn" id="startBtn">시작하기 — 5단계 톡톡 체크 →</button>
-      <p class="start-sub">가입 없이 바로 · 약 1분 · 5단계 완료 즉시 결과</p>
+      <p class="start-sub">가입 없이 바로 · 8초 자가진단 · 5단계 완료 즉시 결과</p>
 
       <ol class="how">
         <li><b>01</b><span>단계마다 <strong>1번 원플레인</strong> · <strong>2번 투플레인</strong> 중 내 스윙과 더 가까운 쪽을 톡 누르세요.</span></li>
@@ -935,6 +943,36 @@ img{border:0}
     show("intro");
   }
   boot();
+})();
+</script>
+<script>
+(function(){
+  function ev(name, params){
+    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch(e){}
+  }
+  document.addEventListener('click', function(e){
+    var el = e.target.closest('a,button');
+    if(!el) return;
+    if(el.id === 'startBtn'){ ev('check_start', { page: 'check' }); return; }
+    var href = el.getAttribute('href') || '';
+    if(!href) return;
+    if(href.indexOf('open.kakao.com') > -1) ev('lesson_kakao', { page: 'check' });
+    else if(href.indexOf('youtube.com') > -1) ev('youtube', { page: 'check' });
+    else if(href.indexOf('instagram.com') > -1) ev('social_instagram', { page: 'check' });
+  }, {passive:true});
+  var resEl = document.getElementById('screen-result');
+  if(resEl && window.MutationObserver){
+    var fired = false;
+    new MutationObserver(function(){
+      if(!resEl.hidden && !fired){
+        fired = true;
+        var titleEl = document.getElementById('resTitle');
+        ev('check_complete', { page: 'check', result_title: titleEl ? titleEl.textContent.trim().slice(0,60) : '' });
+      } else if(resEl.hidden){
+        fired = false;
+      }
+    }).observe(resEl, { attributes: true, attributeFilter: ['hidden'] });
+  }
 })();
 </script>
 </body>
