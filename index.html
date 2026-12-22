@@ -565,7 +565,19 @@ img{border:0}
         <p style="margin:0;font-size:13.5px;font-weight:800;color:#0A0B0D;">탑이 낮다고 고민이셨습니까?</p>
         <p id="mixedNote" style="display:none;margin:4px 0 6px;padding:6px 8px;background:#FEF08A;border:1px solid #0A0B0D;font-size:12px;font-weight:800;color:#0A0B0D;">지금 섞여 있는 단계만 정리해도 공의 방향성과 일관성이 크게 달라집니다.</p>
         <p style="margin:4px 0 0;font-size:12.5px;font-weight:600;color:#374151;">단점이 아니라, 내 스윙이 원플레인일 수도 있다는 신호입니다.<br>혼자 판단이 어렵다면 <strong style="color:#0A0B0D;">1:1 레슨에서 정확히 구분하고, 내 스윙에 맞는 길을 찾으십시오.</strong></p>
+        <div style="margin-top:9px;padding-top:8px;border-top:1px dashed #D1D5DB;">
+          <div style="font-size:11px;font-weight:800;color:#4B5563;margin-bottom:5px;">특히 헷갈리는 단계가 있습니까? (선택 후 레슨 버튼 터치)</div>
+          <div id="confuseChips" style="display:flex;flex-wrap:wrap;gap:5px;">
+            <button type="button" class="c-chip" data-st="01 어드레스" style="padding:4px 8px;font-size:11px;font-weight:800;border:1.5px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">01 어드레스</button>
+            <button type="button" class="c-chip" data-st="02 테이크어웨이" style="padding:4px 8px;font-size:11px;font-weight:800;border:1.5px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">02 테이크어웨이</button>
+            <button type="button" class="c-chip" data-st="03 전환" style="padding:4px 8px;font-size:11px;font-weight:800;border:1.5px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">03 전환</button>
+            <button type="button" class="c-chip" data-st="04 임팩트" style="padding:4px 8px;font-size:11px;font-weight:800;border:1.5px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">04 임팩트</button>
+            <button type="button" class="c-chip" data-st="05 피니시" style="padding:4px 8px;font-size:11px;font-weight:800;border:1.5px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;cursor:pointer;">05 피니시</button>
+          </div>
+        </div>
       </div>
+      <button type="button" id="partnerShareBtn" style="width:100%;margin:8px 0 6px;padding:12px 14px;border:2px solid #0A0B0D;background:#FFFFFF;color:#0A0B0D;font-size:13px;font-weight:900;cursor:pointer;text-align:center;">동반자에게 보내기 · 내 스윙 타입 맞혀 보기</button>
+
       <a href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener">1:1 레슨 오픈채팅</a>
           <a href="https://kythaha7-dotcom.github.io/8tongolf-bio/" target="_blank" rel="noopener">8TONGOLF 허브</a>
         </div>
@@ -1619,6 +1631,50 @@ img{border:0}
   }
   new MutationObserver(updateLessonEnhancements).observe(document.documentElement, {childList:true, subtree:true, attributes:true});
   document.addEventListener('DOMContentLoaded', updateLessonEnhancements);
+})();
+</script>
+
+<script>
+(function(){
+  var picked = {};
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest && e.target.closest('#confuseChips .c-chip');
+    if(b){
+      var k = b.getAttribute('data-st');
+      picked[k] = !picked[k];
+      b.style.background = picked[k] ? '#0A0B0D' : '#FFFFFF';
+      b.style.color = picked[k] ? '#FFE600' : '#0A0B0D';
+      return;
+    }
+    var ka = e.target && e.target.closest && e.target.closest('#screen-result a[href*="open.kakao.com"]');
+    if(ka){
+      try {
+        var codeEl = document.querySelector('.res-code, .code-chip, [data-code]');
+        var codeTxt = codeEl ? codeEl.textContent.trim() : '';
+        var conf = Object.keys(picked).filter(function(k){ return picked[k]; });
+        var msg = '안녕하세요! 8초 자가진단 결과' + (codeTxt ? ' (' + codeTxt + ')' : '') + ' 확인했습니다.' +
+                  (conf.length ? ' 특히 헷갈리는 단계: ' + conf.join(', ') + '.' : '') +
+                  ' 정확한 스윙 타입 구분 1:1 레슨 문의드립니다.';
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(msg).catch(function(){});
+        }
+      } catch(err){}
+      return;
+    }
+    var sb = e.target && e.target.closest && e.target.closest('#partnerShareBtn');
+    if(sb){
+      var shareUrl = 'https://kythaha7-dotcom.github.io/8tongolf-check/?utm_source=kakao_share&utm_medium=referral';
+      var shareTxt = '내 스윙이 원플레인인지 투플레인인지 8초 만에 나옵니다. 무료 4쪽 PDF까지 받으십시오 · 김윤택 프로 (8TONGOLF)\n' + shareUrl;
+      if(navigator.share){
+        navigator.share({ title: '8TONGOLF 8초 스윙 타입 자가진단', text: shareTxt, url: shareUrl }).catch(function(){});
+      } else if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(shareTxt).then(function(){
+          sb.textContent = '복사 완료! 카톡 단톡방에 붙여 넣으십시오';
+          setTimeout(function(){ sb.textContent = '동반자에게 보내기 · 내 스윙 타입 맞혀 보기'; }, 2400);
+        }).catch(function(){});
+      }
+    }
+  }, true);
 })();
 </script>
 </body>
