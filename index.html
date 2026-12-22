@@ -230,7 +230,8 @@ img{border:0}
 .res-desc b{font-weight:800}
 
 .mix-wrap{margin-top:16px}
-.mix-summary{margin:0 0 10px;font-size:17px;font-weight:800;line-height:1.45;letter-spacing:-.025em}
+.mix-summary{margin:0 0 12px;padding:15px 16px;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:10px;font-size:19px;font-weight:900;line-height:1.4;letter-spacing:-.025em;word-break:keep-all;box-shadow:0 4px 0 var(--ink)}
+.mix-summary .mix-alert-k{display:inline-block;margin-bottom:6px;padding:2px 8px;background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink);border-radius:5px;font-size:12px;font-weight:900;letter-spacing:.02em}
 .mix-list{display:flex;flex-direction:column;gap:12px}
 .mix-card{border:2px solid var(--ink);border-top:8px solid var(--red);padding:12px 12px 14px;background:#fff}
 .mix-head{display:flex;align-items:center;gap:10px}
@@ -1120,7 +1121,7 @@ img{border:0}
       } else {
         summary = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + esc(STEPS[ix].name); }).join(" · ") + " · 두 단계가 " + PLANE[state[d.minority[0]]] + "으로 섞여 있습니다.";
       }
-      body += '<div class="mix-wrap"><p class="mix-summary">' + summary + '</p><div class="mix-list">';
+      body += '<div class="mix-wrap"><div class="mix-summary"><span class="mix-alert-k">⚠️ 주의 · 혼합 감지</span><br>' + summary + '</div><div class="mix-list">';
       d.minority.forEach(function (ix) { body += mixedCardHtml(ix, single); });
       body += '</div></div>';
     } else {
