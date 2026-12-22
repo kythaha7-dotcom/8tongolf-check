@@ -481,6 +481,38 @@ img{border:0}
   justify-content: center !important;
   text-align: center !important;
 }
+
+/* === AMBIENT BLUR FILL FOR .card-shot (ZERO CROP + NO EMPTY BANDS) === */
+.cards .card-shot {
+  position: relative !important;
+  overflow: hidden !important;
+  background: #1A241E !important;
+}
+.cards .card-shot::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: -14px !important;
+  background-image: var(--shot-bg) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  filter: blur(16px) saturate(1.18) brightness(0.90) !important;
+  transform: scale(1.15) !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+}
+.cards .card-shot img {
+  position: relative !important;
+  z-index: 1 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+.cards .card-shot .lab,
+.cards .card-shot .tap-badge,
+.cards .card-shot > span {
+  z-index: 2 !important;
+}
 </style>
 </head>
 <body>
@@ -1531,6 +1563,25 @@ img{border:0}
       }
     }).observe(resEl, { attributes: true, attributeFilter: ['hidden'] });
   }
+})();
+</script>
+
+<script>
+(function(){
+  function applyBlurBg(){
+    document.querySelectorAll('.cards .card-shot').forEach(function(box){
+      var img = box.querySelector('img');
+      if(img && img.getAttribute('src')){
+        box.style.setProperty('--shot-bg', 'url("' + img.getAttribute('src') + '")');
+      }
+    });
+  }
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', applyBlurBg);
+  } else {
+    applyBlurBg();
+  }
+  new MutationObserver(applyBlurBg).observe(document.documentElement, {childList:true, subtree:true});
 })();
 </script>
 </body>
