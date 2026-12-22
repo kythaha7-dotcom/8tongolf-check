@@ -132,7 +132,9 @@ img{border:0}
 .step-of{font-weight:800;font-size:12.5px;color:var(--quiet);letter-spacing:.02em}
 .step-photo-day{margin-left:auto;font-size:11px;font-weight:700;color:var(--quiet);white-space:nowrap}
 .progress{display:flex;gap:4px;margin-top:9px}
-.pg{flex:1;height:8px;background:var(--line)}
+.pg{position:relative;overflow:hidden;flex:1;height:8px;background:var(--line)}
+.pg.done{transform-origin:left center;animation:pgFill .48s cubic-bezier(.2,.9,.3,1.15) both}
+.pg.done::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.9) 50%,transparent 100%);transform:translateX(-130%);animation:pgShine .65s ease-out .08s both}
 .pg.done.one{background:var(--sky);outline:1px solid var(--ink)}
 .pg.done.two{background:var(--cream);outline:1px solid var(--cream-line)}
 .pg.now{background:var(--ink)}
@@ -153,13 +155,18 @@ img{border:0}
   appearance:none;-webkit-appearance:none;position:relative;display:flex;flex-direction:column;
   width:100%;min-width:0;min-height:44px;padding:0 0 10px;text-align:left;
   background:var(--sky);border:2px solid var(--ink);border-radius:0;
-  cursor:pointer;transition:transform .1s ease-out,opacity .12s ease-out;
-  -webkit-user-select:none;user-select:none;
+  cursor:pointer;transition:transform .12s ease-out,opacity .12s ease-out;
+  -webkit-user-select:none;user-select:none;overflow:hidden;
 }
 .card.two{background:var(--cream)}
 .card:active{transform:scale(.975)}
+.card.pressing{transform:scale(.96) !important}
 .cards.has-choice .card:not(.chosen){opacity:.42}
-.card.chosen{border-color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.card.chosen{border-color:var(--red);box-shadow:inset 0 0 0 3px var(--red);z-index:2}
+.card.chosen::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 28%,rgba(255,230,0,.6) 46%,rgba(255,255,255,.85) 52%,transparent 72%);animation:chosenSweep .65s ease-out both}
+.cards.enter .card{animation:cardIn .34s cubic-bezier(.2,.8,.25,1) both}
+.cards.enter .card:nth-child(2){animation-delay:.06s}
+.cards .card.chosen,.cards.enter .card.chosen{animation:cardBounce .44s cubic-bezier(.3,1.55,.5,1) both}
 .card-top{display:flex;align-items:center;gap:6px;padding:9px 8px 0;min-width:0}
 .card .key{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 7px;background:var(--ink);color:var(--yellow);font-size:12.5px;font-weight:900;line-height:1;letter-spacing:0}
 .card .mark{flex:0 0 auto;display:block;width:22px;height:22px;border-radius:50%;object-fit:contain}
@@ -175,8 +182,14 @@ img{border:0}
 .pt{display:block;position:relative;padding-left:10px;font-size:12.5px;line-height:1.42;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
 .pt + .pt{margin-top:5px}
 .pt::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:var(--ink)}
+.card .tap{display:flex;align-items:center;justify-content:center;gap:4px;margin:10px 8px 0;padding:8px 4px;background:var(--ink);color:var(--yellow);font-weight:900;font-size:13px;line-height:1.2;letter-spacing:-.01em}
+.card.chosen .tap{display:none}
 .card .pick{display:none}
-.card.chosen .pick{display:flex;align-items:center;justify-content:center;margin:9px 8px 0;padding:7px 4px;background:var(--ink);color:var(--yellow);font-weight:900;font-size:13px;line-height:1.2;letter-spacing:-.01em}
+.card.chosen .pick{display:flex;align-items:center;justify-content:center;margin:9px 8px 0;padding:7px 4px;background:var(--red);color:#fff;font-weight:900;font-size:13px;line-height:1.2;letter-spacing:-.01em;animation:popIn .32s cubic-bezier(.3,1.5,.5,1) both}
+.card .check-badge{display:none;position:absolute;top:5px;right:5px;z-index:3;width:26px;height:26px;align-items:center;justify-content:center;background:var(--yellow);border:2px solid var(--ink);color:var(--ink);font-size:16px;font-weight:900;line-height:1}
+.card.chosen .check-badge{display:flex;animation:popIn .34s cubic-bezier(.3,1.6,.5,1) both}
+.card-shot .tap-float{position:absolute;right:6px;bottom:6px;z-index:2;padding:3px 6px;background:var(--yellow);border:1.5px solid var(--ink);color:var(--ink);font-size:11px;font-weight:900;line-height:1.15;letter-spacing:-.01em}
+.card.chosen .tap-float{display:none}
 
 .under{display:flex;align-items:center;gap:10px;margin-top:14px}
 .back-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;background:#fff;border:2px solid var(--ink);font-weight:800;font-size:14px;letter-spacing:-.01em;cursor:pointer;white-space:nowrap}
@@ -234,9 +247,48 @@ img{border:0}
 .miss-legend .dl-row{display:flex;gap:8px;padding:4px 0;font-size:12.5px;line-height:1.45}
 .miss-legend dt{flex:0 0 auto;min-width:62px;font-weight:900;color:var(--ink)}
 .miss-legend dd{margin:0;color:var(--quiet)}
-.mix-cta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:54px;margin-top:12px;padding:12px 14px;background:var(--red);color:#fff;text-decoration:none;font-weight:900;font-size:15.5px;line-height:1.35;letter-spacing:-.025em}
-.mix-cta .arr{flex:0 0 auto;font-size:21px;line-height:1}
-.mix-cta:active{background:var(--ink);color:var(--yellow)}
+/* ── 내 타입 맞춤 1편 추천 카드 ── */
+.rec-wrap{margin-top:14px}
+.rec-guide{margin:9px 0 0;padding:8px 10px;background:var(--yellow);border:1.5px solid var(--ink);font-size:13.5px;font-weight:800;line-height:1.4;letter-spacing:-.02em}
+.rec-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.rec-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:11px 12px 12px;background:#fff;border:2px solid var(--ink);border-top:8px solid var(--sky)}
+.rec-card.two{border-top-color:var(--cream-line)}
+.rec-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rec-who{display:inline-block;padding:3px 7px;border:1px solid var(--ink);font-size:11.5px;font-weight:900;line-height:1.25;letter-spacing:-.01em}
+.rec-card.one .rec-who{background:var(--sky)}
+.rec-card.two .rec-who{background:var(--cream)}
+.rec-mark{width:24px;height:24px;border-radius:50%;display:block;flex:0 0 auto}
+.rec-coach{margin-top:9px;font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.15;letter-spacing:-.04em}
+.rec-ttl{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-top:3px;font-size:14.5px;font-weight:900;line-height:1.4;letter-spacing:-.02em}
+.rec-badge{display:inline-block;padding:2px 7px;background:var(--ink);color:var(--yellow);font-size:11.5px;font-weight:900;line-height:1.3;white-space:nowrap}
+.rec-actions{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+.rec-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:8px 11px;border:2px solid var(--ink);text-decoration:none;font-weight:900;font-size:13.5px;line-height:1.3;letter-spacing:-.02em}
+.rec-btn .arr{flex:0 0 auto;font-size:17px;line-height:1}
+.rec-btn.yt{background:var(--red);border-color:var(--red);color:#fff}
+.rec-btn.ig{background:#fff;color:var(--ink)}
+.rec-btn:active{transform:scale(.985)}
+@media (min-width:440px){
+  .rec-grid.two{grid-template-columns:1fr 1fr}
+}
+
+/* ── 내 결과 카드 저장 (1080×1080 PNG · canvas) ── */
+.save-card-btn{display:flex;align-items:center;gap:9px;width:100%;margin-top:10px;padding:10px 12px;background:#fff;border:2px solid var(--ink);border-radius:0;color:var(--ink);font-weight:900;font-size:15px;line-height:1.3;letter-spacing:-.02em;text-align:left;cursor:pointer}
+.save-card-btn:active{transform:scale(.985);background:var(--ink);color:var(--yellow)}
+.save-card-btn .scb-tag{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 7px;background:var(--ink);color:var(--yellow);font-family:var(--disp);font-weight:900;font-size:12px;letter-spacing:.06em;line-height:1}
+.save-card-btn .scb-txt{flex:1 1 auto;min-width:0}
+.save-card-btn .scb-txt small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--quiet);letter-spacing:-.01em}
+.save-card-btn .scb-arr{flex:0 0 auto;font-size:19px;line-height:1;color:var(--red)}
+.save-card-btn:active .scb-arr{color:var(--yellow)}
+.card-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;padding:16px 14px calc(16px + env(safe-area-inset-bottom));background:rgba(10,11,13,.84);overflow-y:auto}
+.card-modal-in{width:100%;max-width:420px;background:#fff;border:2px solid var(--ink);padding:12px}
+.card-modal-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.card-modal-h{font-size:13px;font-weight:900;letter-spacing:-.01em}
+.card-modal-x{flex:0 0 auto;min-height:36px;padding:0 10px;background:#fff;border:1.5px solid var(--ink);font-weight:800;font-size:12.5px;cursor:pointer}
+.card-modal-img{display:block;width:100%;height:auto;border:1px solid var(--ink);background:#fff}
+.card-dl{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:10px;background:var(--yellow);border:2px solid var(--ink);text-decoration:none;font-weight:900;font-size:16px;letter-spacing:-.02em}
+.card-share{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:8px;background:var(--red);border:2px solid var(--red);color:#fff;font-weight:900;font-size:16px;letter-spacing:-.02em;cursor:pointer}
+.card-open{display:block;width:max-content;max-width:100%;margin:10px auto 0;font-size:13px;font-weight:800;color:var(--red);text-decoration:none;border-bottom:2px solid var(--yellow);padding-bottom:1px}
+.card-modal-hint{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--quiet)}
 
 .pure-card{margin-top:16px;border:2px solid var(--ink);border-left:8px solid var(--yellow);padding:12px 13px 13px;background:#fff}
 .pure-card.one{border-left-color:var(--sky)}
@@ -332,8 +384,42 @@ img{border:0}
   .pt{font-size:13px}
   .card .plane{font-size:16px}
 }
+/* ── 터치 안내 띠 + 터치 이펙트 (2026-12-23) ── */
+.touch-guide{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:10px 12px;background:var(--yellow);border:2px solid var(--ink);color:var(--ink);font-weight:900;font-size:16.5px;line-height:1.3;letter-spacing:-.025em;text-align:left}
+.touch-guide .tg-ico{flex:0 0 auto;font-size:20px;line-height:1;display:inline-block;animation:tgBob 1.05s ease-in-out infinite}
+.touch-guide .tg-txt{flex:1 1 auto;min-width:0}
+.touch-guide.step{position:sticky;top:0;z-index:40;margin:0 0 8px;border-width:2px 2px 4px 2px}
+
+/* 버튼 시머 */
+.pdf-btn,.save-card-btn,.start-btn,.cta-btn,.share-btn,.rec-btn,.card-dl,.card-share{position:relative;overflow:hidden}
+.pdf-btn::after,.save-card-btn::after,.start-btn::after,.cta-btn::after,.share-btn::after,.rec-btn::after,.card-dl::after,.card-share::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:24%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.6) 50%,transparent 100%);transform:translateX(-280%) skewX(-18deg);animation:shimmer 3.6s ease-in-out infinite}
+.cta-btn::after,.share-btn::after{animation-delay:.7s}
+.rec-btn::after,.card-share::after{animation-delay:1.1s}
+.save-card-btn::after,.card-dl::after{animation-delay:.35s}
+
+/* 터치 리플·스파크·컴페티 레이어 */
+#fxLayer{position:fixed;inset:0;z-index:110;pointer-events:none;overflow:hidden}
+.fx-ripple{position:fixed;border-radius:50%;pointer-events:none;border:2px solid rgba(255,230,0,.9);background:radial-gradient(circle,rgba(255,230,0,.55) 0%,rgba(255,230,0,.2) 45%,rgba(255,230,0,0) 70%);transform:translate(-50%,-50%) scale(.15);animation:rippleOut .64s cubic-bezier(.2,.7,.3,1) both}
+.fx-ripple.red{border-color:rgba(158,11,15,.85);background:radial-gradient(circle,rgba(158,11,15,.45) 0%,rgba(158,11,15,.16) 45%,rgba(158,11,15,0) 70%)}
+.fx-spark{position:fixed;pointer-events:none;transform:translate(-50%,-50%);animation:sparkOut .62s cubic-bezier(.15,.7,.3,1) both}
+#confettiCanvas{position:fixed;inset:0;z-index:115;pointer-events:none}
+
+@keyframes tgBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+@keyframes rippleOut{0%{transform:translate(-50%,-50%) scale(.15);opacity:.95}100%{transform:translate(-50%,-50%) scale(1.35);opacity:0}}
+@keyframes sparkOut{0%{transform:translate(-50%,-50%) translate(0,0) scale(1) rotate(0deg);opacity:1}100%{transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,-40px)) scale(.15) rotate(var(--rot,120deg));opacity:0}}
+@keyframes shimmer{0%{transform:translateX(-280%) skewX(-18deg)}42%,100%{transform:translateX(620%) skewX(-18deg)}}
+@keyframes popIn{0%{transform:scale(.2) rotate(-24deg);opacity:0}70%{transform:scale(1.25) rotate(4deg);opacity:1}100%{transform:scale(1) rotate(0deg);opacity:1}}
+@keyframes cardIn{0%{opacity:0;transform:translateY(16px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes cardBounce{0%{transform:scale(.96)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes chosenSweep{0%{transform:translateX(-130%) skewX(-16deg);opacity:0}18%{opacity:1}100%{transform:translateX(260%) skewX(-16deg);opacity:0}}
+@keyframes pgFill{0%{transform:scaleX(.28);opacity:.5}100%{transform:scaleX(1);opacity:1}}
+@keyframes pgShine{0%{transform:translateX(-130%)}100%{transform:translateX(230%)}}
+
 @media (prefers-reduced-motion:reduce){
-  *{transition:none !important}
+  *,*::before,*::after{transition:none !important;animation:none !important}
+}
+@supports (overflow-x:clip){
+  .app{overflow-x:clip}
 }
 </style>
 <!-- Google tag (gtag.js) -->
@@ -357,10 +443,14 @@ img{border:0}
 
     <!-- ══════════ INTRO ══════════ -->
     <section class="screen" id="screen-intro" aria-labelledby="coverH1">
+      <div class="touch-guide" id="introGuide"><span class="tg-ico" aria-hidden="true">👇</span><span class="tg-txt">아래 둘 중 내 모습에 가까운 쪽을 터치하세요</span></div>
       <a class="pdf-btn top" id="pdfTop" data-loc="top" href="./assets/8tongolf-swing-guide-4p.pdf" download="8TONGOLF_내스윙타입찾기표.pdf" target="_blank" rel="noopener"><span class="pdf-tag" aria-hidden="true">PDF</span><span class="pdf-txt">4쪽 화보형 PDF 무료 저장 (1.9MB)<small>내 스윙 타입 찾기표 · 인쇄·저장용 4쪽</small></span><span class="pdf-arr" aria-hidden="true">↓</span></a>
       <div class="kicker"><span class="chip">ONE PLANE vs. TWO PLANE</span><span class="kline"></span><span class="kright">5단계 자가 진단</span></div>
       <h1 class="cover-h1" id="coverH1">원플레인 <em>vs.</em> 투플레인<br><span class="h1b">내 스윙 타입 찾기표</span></h1>
       <p class="cover-deck">내가 배운 기본 동작이 어느 쪽인지, 다섯 단계를 <strong>1번(원플레인) · 2번(투플레인)</strong>으로 톡톡 눌러 <mark>8초 만에</mark> 찾아보세요. 어느 쪽이 옳다가 아니라, 단계마다 조건이 다르다는 것이 핵심입니다.</p>
+
+      <button type="button" class="start-btn" id="startBtn">👇 눌러서 바로 시작 — 5단계 자가 진단 →</button>
+      <p class="start-sub">가입 없이 바로 · 8초 자가진단 · 5단계 완료 즉시 결과</p>
 
       <figure class="hero-fig">
         <div class="fig-tabs">
@@ -373,9 +463,6 @@ img{border:0}
         </div>
         <figcaption class="fig-cap"><b>같은 스윙, 정반대 조건.</b> 왼쪽 <b>1번 원플레인</b> · 오른쪽 <b>2번 투플레인</b> — 단계마다 같은 장면을 나란히 놓고 비교했어요.</figcaption>
       </figure>
-
-      <button type="button" class="start-btn" id="startBtn">시작하기 — 5단계 톡톡 체크 →</button>
-      <p class="start-sub">가입 없이 바로 · 8초 자가진단 · 5단계 완료 즉시 결과</p>
 
       <ol class="how">
         <li><b>01</b><span>단계마다 <strong>1번 원플레인</strong> · <strong>2번 투플레인</strong> 중 내 스윙과 더 가까운 쪽을 톡 누르세요.</span></li>
@@ -391,13 +478,14 @@ img{border:0}
           <a href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener">1:1 레슨 오픈채팅</a>
           <a href="https://kythaha7-dotcom.github.io/8tongolf-bio/" target="_blank" rel="noopener">8TONGOLF 허브</a>
         </div>
-        <p class="fine">※ 전굴 수치는 Jim Hardy 원문(원플레인 35~45°·투플레인 20° 이내)을 바탕으로 8TONGOLF가 레슨에 채택한 범위예요. 절대 기준이 아니라 몸에 맞게 조정하는 제안값입니다. 원문 참고: Jim Hardy, The Plane Truth for Golfers / Golf Digest, MAY 2005.</p>
+        <p class="fine">※ 상체 숙임 각도는 Jim Hardy 원문(원플레인 35~45°·투플레인 20° 이내)을 바탕으로 8TONGOLF가 레슨에 채택한 범위예요. 절대 기준이 아니라 몸에 맞게 조정하는 제안값입니다. 원문 참고: Jim Hardy, The Plane Truth for Golfers / Golf Digest, MAY 2005.</p>
         <div class="ff-copy">© 2026 8TONGOLF · SWING TEXTBOOK VOL. 01</div>
       </footer>
     </section>
 
     <!-- ══════════ STEP ══════════ -->
     <section class="screen" id="screen-step" hidden aria-labelledby="stepName">
+      <div class="touch-guide step" id="stepGuide"><span class="tg-ico" aria-hidden="true">👇</span><span class="tg-txt">아래 둘 중 내 모습에 가까운 쪽을 터치하세요</span></div>
       <div class="step-top">
         <span class="sec-no">STEP <span id="stepNo">01</span></span>
         <span class="step-of">/ 05</span>
@@ -434,6 +522,10 @@ img{border:0}
 
       <a class="pdf-btn result" id="pdfResult" data-loc="result" href="./assets/8tongolf-swing-guide-4p.pdf" download="8TONGOLF_내스윙타입찾기표.pdf" target="_blank" rel="noopener"><span class="pdf-tag" aria-hidden="true">PDF</span><span class="pdf-txt">4쪽 화보형 PDF 무료 저장<small>내 스윙 타입 찾기표 · 4쪽 화보형 · 1.9MB</small></span><span class="pdf-arr" aria-hidden="true">↓</span></a>
 
+      <button type="button" class="save-card-btn" id="saveCardBtn"><span class="scb-tag" aria-hidden="true">PNG</span><span class="scb-txt">내 결과 카드 저장 (카톡·스토리용)<small>1080×1080 결과 카드 이미지 · 탭하면 저장</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
+
+      <div id="recWrap" class="rec-wrap" hidden></div>
+
       <div class="sec-h">
         <h3>내 5단계 선택</h3>
         <span class="hint">눌러서 그 단계만 다시 고르기</span>
@@ -446,14 +538,14 @@ img{border:0}
         <div class="cta-line"><i>8TONGOLF</i><span>내가 배운 기본 동작이 원플인지 투플인지 확인</span></div>
         <div class="cta-prem">
           <div class="cta-prem-head"><span aria-hidden="true">🔒</span><span>유료 멤버십(구독) 전용 탭</span></div>
-          <p class="cta-prem-body">단계별 <b>핵심 교정 영상</b> + <b>실전 연습 드릴</b> · <b>전용 첨부 자료</b>가 계속 업데이트됩니다.</p>
+          <p class="cta-prem-body">단계별 <b>핵심 교정 영상</b> + <b>실전 연습 방법</b> · <b>전용 첨부 자료</b>가 계속 업데이트됩니다.</p>
           <div class="cta-links">
             <a class="cta-btn yt" href="https://www.youtube.com/@8TonGolf" target="_blank" rel="noopener"><span>▶ 유튜브 멤버십 「나는 원플레인스윙어」</span><span class="arr">→</span></a>
             <a class="cta-btn ig" href="https://www.instagram.com/8tongolf/" target="_blank" rel="noopener"><span>◎ 인스타 구독</span><span class="arr">→</span></a>
             <a class="cta-btn lesson" href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener"><span>💬 1:1 레슨 오픈채팅</span><span class="arr">→</span></a>
           </div>
         </div>
-        <p class="cta-sub">내 몸에 맞는 개별 스윙 진단과 심화 릴리스는 <a href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener"><b>스튜디오 1:1 레슨 오픈채팅 →</b></a>에서 진행합니다.</p>
+        <p class="cta-sub">내 몸에 맞는 개별 스윙 진단과 심화 교정은 <a href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener"><b>스튜디오 1:1 레슨 오픈채팅 →</b></a>에서 진행합니다.</p>
       </div>
 
       <div class="share-box">
@@ -475,12 +567,23 @@ img{border:0}
           <a href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener">1:1 레슨 오픈채팅</a>
           <a href="https://kythaha7-dotcom.github.io/8tongolf-bio/" target="_blank" rel="noopener">8TONGOLF 허브</a>
         </div>
-        <p class="fine">※ 전굴 수치는 Jim Hardy 원문(원플레인 35~45°·투플레인 20° 이내)을 바탕으로 8TONGOLF가 레슨에 채택한 범위예요. 절대 기준이 아니라 몸에 맞게 조정하는 제안값입니다. '왼발을 연다'는 말은 발뒤꿈치를 기준으로 발끝을 돌린다는 뜻입니다. 원문 참고: Jim Hardy, The Plane Truth for Golfers / Golf Digest, MAY 2005.</p>
+        <p class="fine">※ 상체 숙임 각도는 Jim Hardy 원문(원플레인 35~45°·투플레인 20° 이내)을 바탕으로 8TONGOLF가 레슨에 채택한 범위예요. 절대 기준이 아니라 몸에 맞게 조정하는 제안값입니다. '왼발을 연다'는 말은 발뒤꿈치를 기준으로 발끝을 돌린다는 뜻입니다. 원문 참고: Jim Hardy, The Plane Truth for Golfers / Golf Digest, MAY 2005.</p>
         <div class="ff-copy">© 2026 8TONGOLF · SWING TEXTBOOK VOL. 01</div>
       </footer>
     </section>
 
   </main>
+</div>
+
+<div class="card-modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-label="내 결과 카드 저장">
+  <div class="card-modal-in">
+    <div class="card-modal-top"><span class="card-modal-h">내 결과 카드 · 1080×1080 PNG</span><button type="button" class="card-modal-x" id="cardCloseBtn">닫기 ✕</button></div>
+    <img class="card-modal-img" id="cardPreview" alt="내 스윙 타입 진단 결과 카드 이미지" width="1080" height="1080">
+    <a class="card-dl" id="cardDl" download="8TONGOLF_내스윙결과.png" href="#">⬇ PNG 저장 (8TONGOLF_내스윙결과.png)</a>
+    <button type="button" class="card-share" id="cardShareBtn" hidden>📤 공유 시트로 보내기</button>
+    <a class="card-open" id="cardOpen" target="_blank" rel="noopener" href="#">이미지 새 창에서 열기</a>
+    <p class="card-modal-hint">저장이 안 되면 이미지를 길게 눌러 사진에 저장하거나, ‘이미지 새 창에서 열기’로 저장해 주세요.</p>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -509,71 +612,71 @@ img{border:0}
       three: "정면 영상에서 가슴 위치와 상체 숙인 각도",
       one: {
         metaphor: "물레방아", img: "assets/step1_op.jpg",
-        pts: ["상체 전굴 35~45° — 고관절에서 깊게 접기", "가슴은 양발 한가운데(중앙)", "공은 발에서 조금 멀리 · 스탠스는 비교적 넓게", "왼발 끝은 목표 쪽으로 35~45° 오픈 (뒤꿈치 기준 발끝만)"]
+        pts: ["상체를 더 숙임 35~45° — 허리·골반에서 깊게 숙이기", "가슴은 양발 한가운데(중앙)", "공은 발에서 조금 멀리 · 양발은 비교적 넓게", "왼발 끝은 목표 쪽으로 35~45° 열기 (뒤꿈치 기준 발끝만)"]
       },
       two: {
         metaphor: "회전목마", img: "assets/step1_tp.jpg",
-        pts: ["상체 전굴 10~20° — 상체를 세우기", "가슴은 살짝 오른쪽", "공은 몸 가까이 · 양발은 스퀘어(왼발 열지 않음)", "체중 출발 감각은 오른발 쪽 약 60%"]
+        pts: ["상체를 더 세움 10~20° — 상체를 세우기", "가슴은 살짝 오른쪽", "공은 몸 가까이 · 양발은 나란히(왼발 열지 않음)", "출발할 때 체중은 오른발 쪽 약 60%"]
       },
       misses: { one: ["배치기", "뒤땅", "생크"], two: ["엎어치기", "푸시 · 훅"] },
       mix: {
-        one: "깊게 숙인 어드레스에 높은 팔 스윙을 얹으면 테이크어웨이부터 클럽이 몸 밖으로 빠져요. 어깨 회전면은 물레방아처럼 기울어 있는데 팔은 도끼처럼 위로 올라가니 방향이 정반대예요. 배치기 · 뒤땅 · 생크처럼 공과 클럽이 어긋나는 미스가 나기 쉬워요.",
-        two: "세운 어드레스에 낮고 깊은 안쪽 스윙을 강요하면 팔이 몸 뒤쪽에 갇히기 쉬워요. 회전목마처럼 납작한 어깨면 위에서 팔을 몸 뒤로 감아 넣으면 헤드가 몸 뒤에 갇혀 엎어치기나 푸시 · 훅이 번갈아 나오는 미스로 이어질 수 있어요."
+        one: "상체를 많이 숙인 어드레스에 팔을 높이 드는 스윙을 섞으면 테이크어웨이부터 클럽이 몸 밖으로 빠져요. 어깨가 도는 면은 물레방아처럼 비스듬히 기울어 도는데 팔은 도끼처럼 위로 올라가니 방향이 정반대예요. 배치기 · 뒤땅 · 생크처럼 공과 클럽이 어긋나는 미스가 나기 쉬워요.",
+        two: "세운 어드레스에 낮고 깊은 안쪽 스윙을 억지로 시키면 팔이 몸 뒤쪽에 갇히기 쉬워요. 회전목마처럼 어깨가 옆으로 납작하게 도는 면 위에서 팔을 몸 뒤로 감아 넣으면 클럽 헤드가 몸 뒤에 갇혀 엎어치기나 푸시 · 훅이 번갈아 나오는 미스로 이어질 수 있어요."
       }
     },
     {
       n: 2, day: "실제 동작 사진 · DAY 1", name: "테이크어웨이",
-      q: "클럽이 <b>지면과 평행해지는 순간</b>, 샤프트는 어디를 향하나요?",
-      three: "지면과 평행하는 순간의 샤프트 방향",
+      q: "클럽이 <b>지면과 평행해지는 순간</b>, 클럽 자루는 어디를 향하나요?",
+      three: "지면과 평행하는 순간의 클럽 자루 방향",
       one: {
         metaphor: "야구 배트", img: "assets/step2_op.jpg",
-        pts: ["왼팔 윗부분이 가슴을 가로질러 몸 안쪽으로 감김", "샤프트가 지면과 평행 → 목표선과 나란함", "오른팔꿈치는 몸 뒤쪽으로 접힘", "어깨는 비교적 가파르게 돌고 왼팔은 그 면에 가깝게"]
+        pts: ["왼팔 윗부분이 가슴을 가로질러 몸 안쪽으로 감김", "클럽 자루가 지면과 평행 → 목표선과 나란함", "오른팔꿈치는 몸 뒤쪽으로 접힘", "어깨는 비교적 위쪽으로 가파르게 돌고 왼팔은 그 면에 가깝게"]
       },
       two: {
         metaphor: "도끼", img: "assets/step2_tp.jpg",
-        pts: ["팔이 몸 앞에서 위로 올라감", "샤프트가 지면과 평행 → 신발 앞끝 위에 거의 수직", "머리 위로 도끼를 들어 올리듯 클럽이 섬", "어깨는 비교적 수평에 가깝게 돌고 왼팔은 그보다 가파르게"]
+        pts: ["팔이 몸 앞에서 위로 올라감", "클럽 자루가 지면과 평행 → 신발 앞끝 위에 거의 세로로 섬", "머리 위로 도끼를 들어 올리듯 클럽이 섬", "어깨는 비교적 옆으로 납작하게 돌고 왼팔은 그보다 위쪽으로 가파르게"]
       },
       misses: { one: ["갇힘", "엎어치기", "뒤땅", "왼쪽 훅"], two: ["슬라이스", "엎어치기"] },
       mix: {
-        one: "낮고 깊게 감은 테이크어웨이 위에 '팔을 먼저 내려라'는 투플 전환을 얹으면, 팔을 더 내려 헤드가 몸 뒤에 갇히기 쉬워요. 그러다 가슴이 멈추고 손으로 만회하면서 엎어치기 · 뒤땅 · 왼쪽 훅이 번갈아 나올 수 있어요.",
+        one: "낮고 깊게 감은 테이크어웨이에 '팔을 먼저 내려라'는 투플 방식을 얹으면, 팔을 더 내려 클럽 헤드가 몸 뒤에 갇히기 쉬워요. 그러다 가슴이 멈추고 손으로 만회하면서 엎어치기 · 뒤땅 · 왼쪽 훅이 번갈아 나올 수 있어요.",
         two: "높이 세운 팔 위에 원플의 '가슴을 계속 돌려라'를 얹으면, 팔이 내려오기 전에 어깨가 먼저 덮여요. 오른어깨가 공 쪽으로 튀어나와 왼쪽으로 출발해 오른쪽으로 크게 휘는 슬라이스나, 급히 손을 돌리는 엎어치기가 나기 쉬워요."
       }
     },
     {
       n: 3, day: "실제 동작 사진 · DAY 2", name: "다운스윙 전환",
       q: "백스윙을 마치고 <b>방향이 바뀌는 순간</b>, 엉덩이는 어디로 움직이나요?",
-      three: "전환 순간의 골반 — 제자리 회전 vs 옆 이동",
+      three: "방향이 바뀌는 순간의 골반 — 제자리 회전 vs 옆 이동",
       one: {
         metaphor: "팽이 · 회전문", img: "assets/step3_op.jpg",
-        pts: ["제자리에서 몸통 회전이 풀림 — 엉덩이를 공 쪽으로 밀지 않음", "체중을 크게 옮기지 않고 중심 잡기", "낮고 깊은 탑 — 몸통이 먼저 돌고 팔이 따라 나옴", "동력은 몸통 회전"]
+        pts: ["제자리에서 몸통 회전이 풀림 — 엉덩이를 공 쪽으로 밀지 않음", "체중을 크게 옮기지 않고 중심 잡기", "낮고 깊은 탑 — 몸통이 먼저 돌고 팔이 따라 나옴", "힘은 몸통 회전에서 나옴"]
       },
       two: {
-        metaphor: "엘리베이터 · 왼발 디딤", img: "assets/step3_tp.jpg",
-        pts: ["골반이 목표 방향으로 옆으로 이동", "왼발을 딛고, 팔이 엘리베이터처럼 먼저 내려온 뒤 몸이 함께 돎", "손이 높은 탑 · 골반 회전이 활발", "동력은 왼발 디딤과 팔의 하강"]
+        metaphor: "엘리베이터 · 왼발 딛기", img: "assets/step3_tp.jpg",
+        pts: ["골반이 목표 방향으로 옆으로 이동", "왼발을 딛고, 팔이 엘리베이터처럼 먼저 내려온 뒤 몸이 함께 돎", "손이 높은 탑 · 골반이 활발하게 돎", "힘은 왼발을 딛는 것과 팔이 내려오는 데서 나옴"]
       },
       misses: { one: ["슬라이스", "뒤땅 · 탑볼"], two: ["갇힘", "훅"] },
       mix: {
         one: "높은 투플의 탑에서 골반 이동 없이 제자리에서 몸통만 풀리면, 팔이 내려오기 전에 어깨가 먼저 덮여요. 공이 왼쪽으로 출발해 오른쪽으로 크게 휘거나(슬라이스), 팔이 지나갈 공간이 줄어 뒤땅 · 탑볼이 나기 쉬워요.",
-        two: "낮고 깊은 원플의 탑에서 '골반을 옆으로, 팔을 먼저'를 그대로 쓰면, 팔을 더 내려 헤드가 몸 뒤에 갇혀요. 공이 오른쪽으로 밀리다가, 그걸 피하려고 손을 급히 돌리면 왼쪽으로 감기는 훅으로 번지기 쉬워요."
+        two: "낮고 깊은 원플의 탑에서 '골반을 옆으로, 팔을 먼저'를 그대로 쓰면, 팔을 더 내려 클럽 헤드가 몸 뒤에 갇혀요. 공이 오른쪽으로 밀리다가, 그걸 피하려고 손을 급히 돌리면 왼쪽으로 감기는 훅으로 번지기 쉬워요."
       }
     },
     {
-      n: 4, day: "실제 동작 사진 · DAY 3 · 4", name: "임팩트·궤도·릴리스",
+      n: 4, day: "실제 동작 사진 · DAY 3 · 4", name: "임팩트·클럽 빠져나감",
       q: "임팩트 직후, <b>클럽과 손은 어디로</b> 빠져나가나요?",
       three: "임팩트 직후 클럽·손의 방향과 피니시의 어깨 회전",
       one: {
-        metaphor: "몸통 주도 · 안쪽 원호", img: "assets/step4_op.jpg",
-        pts: ["몸통 회전이 클럽을 공 왼쪽 원호로 이끎", "손과 클럽이 몸 왼쪽을 따라 안쪽으로 감겨 들어옴(인투인 원호)", "공을 맞힌 뒤에도 회전은 계속됨", "8TONGOLF 연습 조합: 스로(Throw) 릴리스 + 페이드"]
+        metaphor: "몸통이 이끄는 · 안쪽 둥근 길", img: "assets/step4_op.jpg",
+        pts: ["몸통 회전이 클럽을 공 왼쪽 둥근 길로 이끎", "손과 클럽이 몸 왼쪽을 따라 안쪽으로 감겨 들어옴(안쪽으로 감기는 둥근 길)", "공을 맞힌 뒤에도 회전은 계속됨", "8TONGOLF 연습 조합: 던지듯 놓아주기(스로) + 페이드"]
       },
       two: {
-        metaphor: "팔 적극 릴리스 · 오른팔 교차", img: "assets/step4_tp.jpg",
-        pts: ["내려온 팔이 몸 앞을 지나 뻗으며 클럽을 통과시킴", "오른팔이 왼팔 위로 회전하며 클럽을 던짐 — '1시 방향으로 던진다'", "몸은 팔의 움직임에 맞춰 함께 돎", "8TONGOLF 연습 조합: 트위스트(Twist) 릴리스 + 드로우"]
+        metaphor: "팔을 크게 풀어 줌 · 오른팔 교차", img: "assets/step4_tp.jpg",
+        pts: ["내려온 팔이 몸 앞을 지나 뻗으며 클럽을 통과시킴", "오른팔이 왼팔 위로 회전하며 클럽을 던짐 — '1시 방향으로 던진다'", "몸은 팔의 움직임에 맞춰 함께 돎", "8TONGOLF 연습 조합: 비틀어 놓아주기(트위스트) + 드로우"]
       },
-      extra: { title: "DAY 4 — 백스윙 톱 → 임팩트 직전", one: "assets/step4b_op.jpg", two: "assets/step4b_tp.jpg" },
+      extra: { title: "DAY 4 · 백스윙 탑 → 임팩트 직전", one: "assets/step4b_op.jpg", two: "assets/step4b_tp.jpg" },
       misses: { one: ["갇힘", "엎어치기", "생크"], two: ["엎어치기", "뒤땅 · 탑볼"] },
       mix: {
-        one: "높은 탑의 투플에서 몸통이 먼저 다 돌아 버리면 팔이 릴리스할 공간이 사라져요. 팔이 몸 뒤에 갇혀 공이 오른쪽으로 밀리거나, 공을 치기 전에 손이 먼저 뒤집혀 엎어치기 · 생크가 나기 쉬워요.",
-        two: "몸통이 이끄는 원플 임팩트에서 팔로 목표선 위를 길게 밀거나 오른팔을 급히 던지면, 인투인 원호가 끊기고 몸통과 팔의 연결이 풀려요. 왼손목을 먼저 꺾어 공을 퍼 올리는 엎어치기와 뒤땅 · 탑볼이 나기 쉬워요."
+        one: "높은 탑의 투플에서 몸통이 먼저 다 돌아 버리면 팔을 편하게 풀어 줄 공간이 사라져요. 팔이 몸 뒤에 갇혀 공이 오른쪽으로 밀리거나, 공을 치기 전에 손이 먼저 뒤집혀 엎어치기 · 생크가 나기 쉬워요.",
+        two: "몸통이 이끄는 원플 임팩트에서 팔로 목표선 위를 길게 밀거나 오른팔을 급히 던지면, 안쪽으로 감기는 둥근 길이 끊기고 몸통과 팔의 연결이 풀려요. 왼손목을 먼저 꺾어 공을 퍼 올리는 엎어치기와 뒤땅 · 탑볼이 나기 쉬워요."
       }
     },
     {
@@ -582,25 +685,25 @@ img{border:0}
       three: "피니시의 어깨 회전과 손 위치",
       one: {
         metaphor: "야구 타자 마무리", img: "assets/step5_op.jpg",
-        pts: ["골반이 목표 방향으로 충분히 돌고 척추가 곧게 섬", "체중 대부분이 왼발에 실림", "배꼽이 목표를 보고 어깨가 크게 돌아 목표선 왼쪽을 향함", "클럽이 비교적 일찍 안쪽으로 감겨 들어옴"]
+        pts: ["골반이 목표 방향으로 충분히 돌고 허리가 곧게 섬", "체중 대부분이 왼발에 실림", "배꼽이 목표를 보고 어깨가 크게 돌아 목표선 왼쪽을 향함", "클럽이 비교적 일찍 안쪽으로 감겨 들어옴"]
       },
       two: {
         metaphor: "투수 피니시", img: "assets/step5_tp.jpg",
-        pts: ["어깨 회전이 원플레인보다 상대적으로 적음", "손이 왼쪽 어깨 위로 올라오는 업라이트 마무리", "오른팔이 왼팔 위로 회전하며 마무리", "몸은 임팩트를 지나며 함께 돎"]
+        pts: ["어깨 회전이 원플레인보다 적음", "손이 왼쪽 어깨 위로 올라오는 높은 마무리", "오른팔이 왼팔 위로 회전하며 마무리", "몸은 임팩트를 지나며 함께 돎"]
       },
       misses: { one: ["치킨윙", "훅 · 뒤땅"], two: ["엎어치기", "뒤땅"] },
       mix: {
-        one: "몸통이 끝까지 이끄는 원플 피니시에 어깨 회전이 적은 업라이트 마무리가 얹히면, 가슴이 일찍 멈추고 손만 급히 뒤집혀요. 팔로스루에서 클럽을 목표선 위로 밀게 되어 인투인 원호가 끊기고, 치킨윙이나 훅 · 뒤땅이 나기 쉬워요.",
+        one: "몸통이 끝까지 이끄는 원플 피니시에 어깨 회전이 적고 손이 높이 올라오는 마무리가 얹히면, 가슴이 일찍 멈추고 손만 급히 뒤집혀요. 팔로스루에서 클럽을 목표선 위로 밀게 되어 안쪽으로 감기는 둥근 길이 끊기고, 치킨윙이나 훅 · 뒤땅이 나기 쉬워요.",
         two: "몸통 회전이 끝까지 이어지는 원플 피니시에 어깨 회전이 적은 투플 마무리를 얹으면, 팔이 지나갈 공간이 줄고 손이 뒤에 남아요. 훅이 두려워 회전을 막으면 팔이 갇히고, 드로우를 만들려 손을 급히 뒤집으면 타이밍이 흔들려 엎어치기 · 뒤땅이 나기 쉬워요."
       }
     }
   ];
 
   var DICT = [
-    ["갇힘", "헤드가 몸 뒤에 남아 팔이 지나갈 공간이 사라져요."],
-    ["엎어치기", "공을 퍼 올리려 손목을 먼저 꺾어 타점이 흔들려요."],
-    ["생크", "클럽 힐에 맞아 공이 오른쪽으로 곧게 튀어요."],
-    ["뒤땅 · 탑볼", "헤드가 바닥에 먼저 닿거나 공 위를 지나가요."],
+    ["갇힘", "클럽 헤드가 몸 뒤에 남아 팔이 지나갈 공간이 사라져요."],
+    ["엎어치기", "공을 퍼 올리려 손목을 먼저 꺾어 공 맞는 지점이 흔들려요."],
+    ["생크", "클럽의 굽은 부분(힐)에 맞아 공이 오른쪽으로 곧게 튀어요."],
+    ["뒤땅 · 탑볼", "클럽 헤드가 바닥에 먼저 닿거나 공 위를 지나가요."],
     ["푸시 · 훅", "공이 오른쪽으로 밀리다가 급한 손 회전으로 왼쪽에 감겨요."],
     ["슬라이스", "어깨가 먼저 열려 왼쪽으로 출발해 오른쪽으로 크게 휘어요."]
   ];
@@ -668,9 +771,11 @@ img{border:0}
     return '<button type="button" class="card ' + plane + '" data-plane="' + plane + '" aria-label="' + key + ' ' + ko + ' — ' + esc(o.metaphor) + '">'
       + '<span class="card-top"><span class="key">' + key + '</span><img class="mark" src="' + markFile + '" alt="" width="22" height="22"><span class="plane"><b>' + en + '</b> plane</span></span>'
       + '<span class="card-meta"><span class="ko">' + ko + '</span><span class="meta">' + esc(o.metaphor) + '</span></span>'
-      + '<span class="card-shot"><img src="' + o.img + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 동작 사진" width="260" height="420"><span class="lab">' + ko + '</span></span>'
+      + '<span class="card-shot"><img src="' + o.img + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 동작 사진" width="260" height="420"><span class="lab">' + ko + '</span><span class="tap-float">👆 터치</span></span>'
       + '<span class="pts">' + pts + '</span>'
-      + '<span class="pick">✓ 이쪽으로 선택</span>'
+      + '<span class="tap">👆 터치해서 선택 →</span>'
+      + '<span class="pick">✓ 이쪽 선택됨</span>'
+      + '<span class="check-badge" aria-hidden="true">✓</span>'
       + '</button>';
   }
 
@@ -679,8 +784,8 @@ img{border:0}
     var x = s.extra;
     return '<details class="extra-box"><summary><span class="boxhd">추가 컷</span><span>' + esc(x.title) + '</span><span class="more">보기 ▾</span></summary>'
       + '<div class="extra-grid">'
-      + '<figure><div class="t one"><img src="assets/mark_oneplane.png" alt="" width="18" height="18"><span>1번 원플레인</span><span class="lab2">DAY 4</span></div><img class="shot2" src="' + x.one + '" alt="1번 원플레인 DAY 4 백스윙 톱에서 임팩트 직전 동작 사진" loading="lazy"></figure>'
-      + '<figure><div class="t two"><img src="assets/mark_twoplane.png" alt="" width="18" height="18"><span>2번 투플레인</span><span class="lab2">DAY 4</span></div><img class="shot2" src="' + x.two + '" alt="2번 투플레인 DAY 4 백스윙 톱에서 임팩트 직전 동작 사진" loading="lazy"></figure>'
+      + '<figure><div class="t one"><img src="assets/mark_oneplane.png" alt="" width="18" height="18"><span>1번 원플레인</span><span class="lab2">DAY 4</span></div><img class="shot2" src="' + x.one + '" alt="1번 원플레인 DAY 4 백스윙 탑에서 임팩트 직전 동작 사진" loading="lazy"></figure>'
+      + '<figure><div class="t two"><img src="assets/mark_twoplane.png" alt="" width="18" height="18"><span>2번 투플레인</span><span class="lab2">DAY 4</span></div><img class="shot2" src="' + x.two + '" alt="2번 투플레인 DAY 4 백스윙 탑에서 임팩트 직전 동작 사진" loading="lazy"></figure>'
       + '</div></details>';
   }
 
@@ -705,6 +810,10 @@ img{border:0}
     var cards = $("stepCards");
     cards.classList.remove("has-choice");
     cards.innerHTML = cardHtml(s, "one") + cardHtml(s, "two");
+    /* 다음 카드 슬라이드·페이드 업 */
+    cards.classList.remove("enter");
+    void cards.offsetWidth;
+    cards.classList.add("enter");
     $("stepExtra").innerHTML = extraHtml(s);
     $("backBtn").textContent = fromResult ? "← 결과로 돌아가기" : (cur === 0 ? "← 처음 화면" : "← 이전 단계");
   }
@@ -729,7 +838,7 @@ img{border:0}
       cur = next;
       renderStep();
       show("step");
-    }, 210);
+    }, 300);
   });
 
   $("backBtn").addEventListener("click", function () {
@@ -803,8 +912,52 @@ img{border:0}
       + '<p class="mix-lead">당신은 지금 ' + phrase + ' <span class="mix-misses">' + chips + '</span> 같은 미스가 나오기 쉬운 상태입니다.</p>'
       + '<p class="mix-text"><b class="warn">주의:</b> ' + esc(s.mix[val]) + '</p>'
       + missLegendHtml(misses)
-      + '<a class="mix-cta" href="' + LINKS.yt + '" target="_blank" rel="noopener"><span>이 단계만 고치는 법은 유료 멤버십에서</span><span class="arr">→</span></a>'
       + '</article>';
+  }
+
+  /* ── 타입별 추천 카드 (결과 화면) ── */
+  function resultTypeKey(d) {
+    if (d.kind === "pure-one") return "oneplane";
+    if (d.kind === "pure-two") return "twoplane";
+    return "mixed";
+  }
+
+  function recCardHtml(d, type, coach) {
+    var isEric = coach === "eric";
+    var cls = isEric ? "one" : "two";
+    var who = d.kind === "mixed"
+      ? (isEric ? "원플레인 편" : "투플레인 편")
+      : (isEric ? "원플레인 우세" : "투플레인 우세");
+    var coachName = isEric ? "에릭 코고노" : "마이크 말라스카";
+    var title = isEric ? "업라이트 vs 플랫 백스윙" : "투플레인 1편";
+    var mark = isEric ? "assets/mark_oneplane.png" : "assets/mark_twoplane.png";
+    return '<article class="rec-card ' + cls + '" data-rec-card="' + coach + '">'
+      + '<div class="rec-top"><span class="rec-who">' + who + '</span><img class="rec-mark" src="' + mark + '" alt="" width="24" height="24"></div>'
+      + '<div class="rec-coach">' + coachName + '</div>'
+      + '<div class="rec-ttl"><span>' + title + '</span><span class="rec-badge">유료 1편</span></div>'
+      + '<div class="rec-actions">'
+      + '<a class="rec-btn yt" href="' + LINKS.yt + '" target="_blank" rel="noopener" data-rec-type="' + type + '" data-rec-coach="' + coach + '"><span>▶ 유튜브 멤버십에서 보기</span><span class="arr">→</span></a>'
+      + '<a class="rec-btn ig" href="' + LINKS.ig + '" target="_blank" rel="noopener" data-rec-type="' + type + '" data-rec-coach="' + coach + '"><span>◎ 인스타 구독</span><span class="arr">→</span></a>'
+      + '</div></article>';
+  }
+
+  function renderRec(d) {
+    var type = resultTypeKey(d);
+    var cards, guide = "";
+    if (type === "oneplane") {
+      cards = recCardHtml(d, type, "eric");
+    } else if (type === "twoplane") {
+      cards = recCardHtml(d, type, "malaska");
+    } else {
+      cards = recCardHtml(d, type, "eric") + recCardHtml(d, type, "malaska");
+      guide = '<p class="rec-guide">섞인 단계부터 먼저 맞춰 보세요</p>';
+    }
+    var gridCls = type === "mixed" ? "rec-grid two" : "rec-grid";
+    var wrap = $("recWrap");
+    wrap.innerHTML = '<div class="kicker"><span class="chip">내 타입 맞춤 1편 추천</span><span class="kline"></span><span class="kright">유료 멤버십 · 1편</span></div>'
+      + guide
+      + '<div class="' + gridCls + '">' + cards + '</div>';
+    wrap.hidden = false;
   }
 
   function renderResult(d) {
@@ -826,9 +979,9 @@ img{border:0}
 
     var desc = "";
     if (d.kind === "pure-one") {
-      desc = "동력은 몸통 회전. <b>‘몸통을 적극적으로 돌려라’</b>가 기준이고, 클럽은 몸 왼쪽 안쪽 원호로 감겨 들어갑니다. 5단계 모두 원플레인 조건으로 이어져 있어요.";
+      desc = "힘은 몸통 회전에서 나옵니다. <b>‘몸통을 적극적으로 돌려라’</b>가 기준이고, 클럽은 몸 왼쪽 안쪽 둥근 길로 감겨 들어갑니다. 5단계 모두 원플레인 조건으로 이어져 있어요.";
     } else if (d.kind === "pure-two") {
-      desc = "동력은 왼발 디딤과 팔의 하강. <b>‘팔을 위로 크게 들어라’</b>가 조건이고, 오른팔이 왼팔 위로 교차하며 클럽을 던집니다. 5단계 모두 투플레인 조건으로 이어져 있어요.";
+      desc = "힘은 왼발을 딛는 것과 팔이 내려오는 데서 나옵니다. <b>‘팔을 위로 크게 들어라’</b>가 조건이고, 오른팔이 왼팔 위로 교차하며 클럽을 던집니다. 5단계 모두 투플레인 조건으로 이어져 있어요.";
     } else {
       var maj = PLANE[d.majority], min = PLANE[d.majority === "one" ? "two" : "one"];
       var m = d.minority.length;
@@ -852,12 +1005,12 @@ img{border:0}
     } else {
       var pc = d.kind === "pure-one" ? "one" : "two";
       var lead = d.kind === "pure-one"
-        ? "5단계가 모두 <b>원플레인</b> 방향으로 이어져 있어요. 클럽은 몸 왼쪽 안쪽 원호로 감겨 들어오고, 어드레스부터 피니시까지 몸통 회전이 중심입니다."
-        : "5단계가 모두 <b>투플레인</b> 방향으로 이어져 있어요. 팔은 몸 앞에서 위로 올라가고, 왼발 디딤과 팔의 하강으로 오른팔이 왼팔 위를 지나면서 마무리합니다.";
+        ? "5단계가 모두 <b>원플레인</b> 방향으로 이어져 있어요. 클럽은 몸 왼쪽 안쪽 둥근 길로 감겨 들어오고, 어드레스부터 피니시까지 몸통 회전이 중심입니다."
+        : "5단계가 모두 <b>투플레인</b> 방향으로 이어져 있어요. 팔은 몸 앞에서 위로 올라가고, 왼발을 딛고 팔이 먼저 내려오면서 오른팔이 왼팔 위를 지나 마무리합니다.";
       body += '<div class="pure-card ' + pc + '"><div class="pure-head"><span class="boxhd">합격 포인트</span><span>한 방향으로 이어진 ' + (d.kind === "pure-one" ? "원플레인" : "투플레인") + ' 타입</span></div>'
         + '<p class="pure-lead">' + lead + '</p>'
         + '<p class="pure-hint">단, 한 단계만 정반대 조건이 섞여도 미스가 따라옵니다. 아래 ‘내 5단계 선택’을 눌러 헷갈렸던 단계가 없는지 한 번 더 확인해 보세요.</p>'
-        + '<a class="mix-cta" href="' + LINKS.yt + '" target="_blank" rel="noopener"><span>이 타입에 맞는 단계별 교정 영상은 유료 멤버십에서</span><span class="arr">→</span></a></div>';
+        + '</div>';
     }
     $("resBody").innerHTML = body;
 
@@ -878,6 +1031,10 @@ img{border:0}
     });
     dict += '</dl></details>';
     $("resDict").innerHTML = dict;
+
+    /* 타입별 추천 카드 + 결과 카드 PNG 준비 */
+    renderRec(d);
+    prepResultCard(d);
   }
 
   function showResult() {
@@ -888,6 +1045,10 @@ img{border:0}
     renderResult(d);
     fromResult = false;
     show("result");
+    try {
+      if (typeof window.__fxConfetti === "function") window.__fxConfetti();
+      else window.__wantConfetti = true;
+    } catch (e) {}
   }
 
   $("selList").addEventListener("click", function (ev) {
@@ -948,6 +1109,210 @@ img{border:0}
     show("intro");
   });
 
+  /* ── 내 결과 카드 저장 — 1080×1080 PNG (외부 라이브러리 없이 canvas) ── */
+  var cardDataUrl = "";
+  var cardForCode = "";
+  var cardShareFile = null;
+
+  function withCardFonts(cb) {
+    try {
+      if (document.fonts && document.fonts.load) {
+        Promise.all([
+          document.fonts.load('700 112px "Noto Serif KR"', '순수 원플레인 순수 투플레인 혼합형'),
+          document.fonts.load('900 46px "Pretendard Variable"', '8TONGOLF 내 스윙 타입 찾기표'),
+          document.fonts.load('italic 700 30px "Playfair Display"', 'ONE PLANE vs. TWO PLANE')
+        ]).then(cb, cb);
+        return;
+      }
+    } catch (e) {}
+    cb();
+  }
+
+  function fitFontSize(c, text, weight, size, family, maxW) {
+    var s = size;
+    while (s > 20) {
+      c.font = weight + " " + s + "px " + family;
+      if (c.measureText(text).width <= maxW) break;
+      s -= 4;
+    }
+    return s;
+  }
+
+  function drawResultCard(d) {
+    var W = 1080, H = 1080, M = 64;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var c = cv.getContext("2d");
+    if (!c) throw new Error("canvas 2d unavailable");
+    var INK = "#0A0B0D", RED = "#9E0B0F", YEL = "#FFE600", SKY = "#74CEE0", CRM = "#FFFCDF",
+        QUIET = "#55575B", WHITE = "#FFFFFF";
+    var SANS = "'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+    var SERIF = "'Noto Serif KR', 'Nanum Myeongjo', serif";
+    var DISP = "'Playfair Display', Georgia, serif";
+    var i;
+
+    c.fillStyle = WHITE; c.fillRect(0, 0, W, H);
+    c.textBaseline = "alphabetic";
+
+    /* 상단 마스트 — 레드 바 + ONE PLANE vs. TWO PLANE */
+    c.fillStyle = RED; c.fillRect(0, 0, W, 92);
+    c.fillStyle = WHITE; c.textAlign = "left"; c.font = "900 46px " + SANS;
+    c.fillText("8TONGOLF", M, 62);
+    c.textAlign = "right"; c.font = "italic 700 30px " + DISP;
+    c.fillText("ONE PLANE vs. TWO PLANE", W - M, 60);
+    c.fillStyle = INK; c.fillRect(0, 92, W, 6);
+
+    /* 서브 바 */
+    c.textAlign = "left"; c.fillStyle = INK; c.font = "800 26px " + SANS;
+    c.fillText("내 스윙 타입 찾기표 · 5단계 자가 진단", M, 136);
+    c.textAlign = "right"; c.fillStyle = RED; c.font = "italic 700 26px " + DISP;
+    c.fillText("VOL. 01", W - M, 136);
+    c.fillStyle = INK; c.fillRect(M, 150, W - M * 2, 2);
+
+    /* RESULT kicker */
+    var kick = "RESULT · 진단 결과";
+    c.font = "900 26px " + SANS; c.textAlign = "left";
+    var kw = c.measureText(kick).width + 28;
+    c.fillStyle = RED; c.fillRect(M, 172, kw, 46);
+    c.fillStyle = WHITE; c.fillText(kick, M + 14, 205);
+
+    /* 메인 결과 타이틀 + 점수 */
+    var titleText = d.kind === "pure-one" ? "순수 원플레인" : (d.kind === "pure-two" ? "순수 투플레인" : "혼합형");
+    var ts = fitFontSize(c, titleText, "700", 112, SERIF, W - M * 2);
+    c.fillStyle = INK; c.textAlign = "left"; c.font = "700 " + ts + "px " + SERIF;
+    c.fillText(titleText, M, 344);
+    var scoreText = "원플 " + d.o + " · 투플 " + d.t + (d.kind === "mixed" ? "" : "  ·  5/5");
+    c.fillStyle = QUIET; c.font = "800 40px " + SANS;
+    c.fillText(scoreText, M + 2, 404);
+
+    /* 점수 박스 2개 */
+    var by = 430, bh = 132, bw = (W - M * 2 - 20) / 2;
+    function scoreBox(x, bg, label, n) {
+      c.fillStyle = bg; c.fillRect(x, by, bw, bh);
+      c.strokeStyle = INK; c.lineWidth = 4; c.strokeRect(x + 2, by + 2, bw - 4, bh - 4);
+      c.fillStyle = INK; c.textAlign = "left"; c.font = "900 32px " + SANS;
+      c.fillText(label, x + 22, by + 50);
+      c.textAlign = "right"; c.font = "900 92px " + DISP;
+      c.fillText(String(n), x + bw - 24, by + 108);
+    }
+    scoreBox(M, SKY, "원플레인", d.o);
+    scoreBox(M + bw + 20, CRM, "투플레인", d.t);
+
+    /* 5단계 한 줄 요약 칩 */
+    c.fillStyle = INK; c.textAlign = "left"; c.font = "900 28px " + SANS;
+    c.fillText("내 5단계 선택", M, 612);
+    c.textAlign = "right"; c.fillStyle = QUIET; c.font = "700 22px " + SANS;
+    c.fillText("단계별 원플 · 투플", W - M, 612);
+    c.fillStyle = INK; c.fillRect(M, 624, W - M * 2, 4);
+
+    var cy = 642, ch = 50, cg = 9;
+    for (i = 0; i < 5; i++) {
+      var y = cy + i * (ch + cg);
+      var isOne = state[i] === "one";
+      var valKo = isOne ? "원플" : "투플";
+      c.fillStyle = isOne ? SKY : CRM; c.fillRect(M, y, W - M * 2, ch);
+      c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(M + 1.5, y + 1.5, W - M * 2 - 3, ch - 3);
+      c.fillStyle = INK; c.fillRect(M, y, 66, ch);
+      c.fillStyle = YEL; c.textAlign = "center"; c.font = "900 26px " + DISP;
+      c.fillText(pad2(i + 1), M + 33, y + 34);
+      c.textAlign = "left"; c.fillStyle = INK;
+      var line = STEPS[i].name + " : " + valKo;
+      var lfs = fitFontSize(c, line, "800", 29, SANS, W - M * 2 - 66 - 24);
+      c.font = "800 " + lfs + "px " + SANS;
+      c.fillText(line, M + 84, y + 34);
+    }
+
+    /* 하단 안내 바 — 8초 자가진단 URL + 4쪽 화보형 PDF 안내 */
+    c.fillStyle = INK; c.fillRect(0, 946, W, 134);
+    c.textAlign = "left";
+    var lead = "8초 자가진단 → ";
+    var url = "kythaha7-dotcom.github.io/8tongolf-check/";
+    var bfs = 28;
+    c.font = "900 " + bfs + "px " + SANS;
+    while (bfs > 18 && c.measureText(lead).width + c.measureText(url).width > W - M * 2 - 2) {
+      bfs -= 1; c.font = "900 " + bfs + "px " + SANS;
+    }
+    c.fillStyle = YEL; c.fillText(lead, M, 1008);
+    var lw = c.measureText(lead).width;
+    c.fillStyle = WHITE; c.fillText(url, M + lw, 1008);
+    c.fillStyle = "#B7BDC6"; c.font = "700 25px " + SANS;
+    c.fillText("4쪽 화보형 PDF 무료 저장 · 8TONGOLF", M, 1052);
+    return cv;
+  }
+
+  function prepResultCard(d) {
+    cardDataUrl = "";
+    cardForCode = codeOf();
+    var codeAt = cardForCode;
+    withCardFonts(function () {
+      try {
+        var cv = drawResultCard(d);
+        if (codeOf() === codeAt) cardDataUrl = cv.toDataURL("image/png");
+      } catch (e) { cardDataUrl = ""; }
+    });
+  }
+
+  function dataUrlToPngFile(dataUrl, name) {
+    var bin = atob(dataUrl.split(",")[1]);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new File([arr], name, { type: "image/png" });
+  }
+
+  function openCardSheet(dataUrl) {
+    var modal = $("cardModal");
+    $("cardPreview").src = dataUrl;
+    $("cardDl").href = dataUrl;
+    $("cardOpen").href = dataUrl;
+    $("cardShareBtn").hidden = true;
+    cardShareFile = null;
+    var canShare = false;
+    try {
+      if (navigator.canShare && window.File) {
+        var file = dataUrlToPngFile(dataUrl, "8TONGOLF_내스윙결과.png");
+        if (navigator.canShare({ files: [file] })) { cardShareFile = file; canShare = true; }
+      }
+    } catch (e) { canShare = false; }
+    if (canShare) $("cardShareBtn").hidden = false;
+    modal.hidden = false;
+    if (!canShare) {
+      try { $("cardDl").click(); } catch (e) {}
+      toast("결과 카드 PNG를 저장했어요 · 안 되면 길게 눌러 저장해 주세요.");
+    } else {
+      toast("공유 시트로 저장하거나 아래 ‘PNG 저장’을 눌러 주세요.");
+    }
+  }
+
+  $("saveCardBtn").addEventListener("click", function () {
+    if (!allAnswered()) return;
+    var d = diagnose();
+    var type = resultTypeKey(d);
+    try { if (typeof gtag === "function") gtag("event", "result_card_save", { page: "check", type: type }); } catch (e) {}
+    var code = codeOf();
+    if (cardDataUrl && cardForCode === code) { openCardSheet(cardDataUrl); return; }
+    cardForCode = code;
+    withCardFonts(function () {
+      try {
+        cardDataUrl = drawResultCard(d).toDataURL("image/png");
+        openCardSheet(cardDataUrl);
+      } catch (e) { toast("카드를 만들지 못했어요. 다시 눌러 주세요."); }
+    });
+  });
+
+  $("cardShareBtn").addEventListener("click", function () {
+    if (!cardShareFile || !navigator.share) return;
+    try {
+      var p = navigator.share({ files: [cardShareFile], title: "8TONGOLF 내 스윙 타입 결과", text: "내 스윙 타입 결과 카드" });
+      if (p && p.catch) p.catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        toast("공유가 안 되면 ‘PNG 저장’을 눌러 주세요.");
+      });
+    } catch (e) { toast("공유가 안 되면 ‘PNG 저장’을 눌러 주세요."); }
+  });
+
+  $("cardCloseBtn").addEventListener("click", function () { $("cardModal").hidden = true; });
+  $("cardModal").addEventListener("click", function (ev) { if (ev.target === $("cardModal")) $("cardModal").hidden = true; });
+
   /* ── boot: shared result deep-link (?r=12112) ── */
   function boot() {
     var m = /[?&]r=([12]{5})(?:&|$)/.exec(window.location.search || "");
@@ -962,6 +1327,127 @@ img{border:0}
 })();
 </script>
 <script>
+/* 터치 리플·스파크 + 결과 컨페티 (순수 CSS/JS · prefers-reduced-motion 존중) */
+(function () {
+  "use strict";
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var SPARK_COLORS = ["#FFE600", "#FFE600", "#FFE600", "#9E0B0F", "#0A0B0D", "#74CEE0"];
+  var layer = document.createElement("div");
+  layer.id = "fxLayer";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+
+  function ripple(x, y, el) {
+    var r = el.getBoundingClientRect();
+    var d = Math.max(120, Math.min(340, Math.max(r.width, r.height) * 0.95));
+    var e = document.createElement("span");
+    var cls = "fx-ripple";
+    if (el.className && String(el.className).indexOf("yt") > -1) cls += " red";
+    e.className = cls;
+    e.style.left = x + "px";
+    e.style.top = y + "px";
+    e.style.width = d + "px";
+    e.style.height = d + "px";
+    layer.appendChild(e);
+    setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 720);
+  }
+
+  function sparks(x, y, n) {
+    for (var i = 0; i < n; i++) {
+      var a = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.5;
+      var dist = 34 + Math.random() * 62;
+      var size = 6 + Math.round(Math.random() * 5);
+      var e = document.createElement("span");
+      e.className = "fx-spark";
+      e.style.left = x + "px";
+      e.style.top = y + "px";
+      e.style.width = size + "px";
+      e.style.height = size + "px";
+      e.style.background = SPARK_COLORS[i % SPARK_COLORS.length];
+      e.style.setProperty("--dx", (Math.cos(a) * dist).toFixed(1) + "px");
+      e.style.setProperty("--dy", (Math.sin(a) * dist - 14).toFixed(1) + "px");
+      e.style.setProperty("--rot", Math.round((Math.random() - 0.5) * 420) + "deg");
+      layer.appendChild(e);
+      setTimeout(function (el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; }(e), 720);
+    }
+  }
+
+  function clearPressing() {
+    var els = document.querySelectorAll(".card.pressing");
+    for (var i = 0; i < els.length; i++) els[i].classList.remove("pressing");
+  }
+
+  document.addEventListener("pointerdown", function (ev) {
+    if (ev.button !== undefined && ev.button !== 0) return;
+    var t = ev.target && ev.target.closest ? ev.target.closest("a,button,.card") : null;
+    if (!t || t.disabled) return;
+    var x = ev.clientX, y = ev.clientY;
+    if (!x && !y) { var r = t.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top + r.height / 2; }
+    ripple(x, y, t);
+    sparks(x, y, 7);
+    if (t.classList.contains("card")) t.classList.add("pressing");
+  }, { passive: true, capture: true });
+  document.addEventListener("pointerup", clearPressing, { passive: true, capture: true });
+  document.addEventListener("pointercancel", clearPressing, { passive: true, capture: true });
+
+  /* 결과 공개 축하 컨페티 — 약 1.5초 뒤 깔끔히 사라짐 */
+  window.__fxConfetti = function () {
+    var W = window.innerWidth, H = window.innerHeight;
+    var cv = document.createElement("canvas");
+    cv.id = "confettiCanvas";
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    cv.style.width = W + "px";
+    cv.style.height = H + "px";
+    document.body.appendChild(cv);
+    var ctx = cv.getContext("2d");
+    ctx.scale(dpr, dpr);
+    var colors = ["#FFE600", "#FFE600", "#9E0B0F", "#0A0B0D", "#74CEE0", "#FFFFFF"];
+    var parts = [];
+    var ox = W / 2, oy = H * 0.44;
+    for (var i = 0; i < 110; i++) {
+      var ang = Math.random() * Math.PI * 2;
+      var sp = 3 + Math.random() * 12;
+      parts.push({
+        x: ox + (Math.random() - 0.5) * 60, y: oy + (Math.random() - 0.5) * 40,
+        vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 4.5,
+        w: 5 + Math.random() * 7, h: 8 + Math.random() * 9,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.35,
+        col: colors[i % colors.length], life: 0.9 + Math.random() * 0.5
+      });
+    }
+    var t0 = performance.now();
+    var dur = 1500;
+    function frame(now) {
+      var t = (now - t0) / 1000;
+      var fade = Math.max(0, 1 - Math.max(0, (t - dur / 1000 + 0.45)) / 0.45);
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        p.vy += 0.32;
+        p.vx *= 0.985;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if (p.y > H + 20) continue;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, fade * p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.col;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (now - t0 < dur) { requestAnimationFrame(frame); }
+      else { ctx.clearRect(0, 0, W, H); if (cv.parentNode) cv.parentNode.removeChild(cv); }
+    }
+    requestAnimationFrame(frame);
+  };
+  if (window.__wantConfetti) { window.__wantConfetti = false; window.__fxConfetti(); }
+})();
+</script>
+<script>
 (function(){
   function ev(name, params){
     try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch(e){}
@@ -972,6 +1458,8 @@ img{border:0}
     if(el.id === 'startBtn'){ ev('check_start', { page: 'check' }); return; }
     var href = el.getAttribute('href') || '';
     if(!href) return;
+    var recCoach = el.getAttribute('data-rec-coach');
+    if(recCoach) ev('rec_video_click', { page: 'check', type: el.getAttribute('data-rec-type') || '', coach: recCoach });
     if(href.indexOf('8tongolf-swing-guide-4p.pdf') > -1) ev('pdf_download', { page: 'check', loc: el.getAttribute('data-loc') || 'top' });
     else if(href.indexOf('open.kakao.com') > -1) ev('lesson_kakao', { page: 'check' });
     else if(href.indexOf('youtube.com') > -1) ev('youtube', { page: 'check' });
