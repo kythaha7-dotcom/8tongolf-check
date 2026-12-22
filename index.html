@@ -430,6 +430,28 @@ img{border:0}
   gtag('js', new Date());
   gtag('config', 'G-6W2BTEYMS4');
 </script>
+
+<style id="equal-tap-height-fix">
+.cards > * { display: flex !important; flex-direction: column !important; height: 100% !important; }
+.cards .card-shot {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 3 / 4 !important;
+  height: auto !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+.cards .card-shot img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  display: block !important;
+}
+.cards > * .cbody, .cards > * .body, .cards > * .pts { flex: 1 1 auto !important; }
+.cards > * .tap, .cards .tap { margin-top: auto !important; align-self: stretch !important; }
+</style>
 </head>
 <body>
 <div class="app" id="app">
