@@ -745,11 +745,11 @@ img{border:0}
       q: "정면에서 봤을 때, <b>척추는 어떤 각도로</b> 서 있고 <b>상체는 얼마나 숙였습니까?</b>",
       three: "정면 영상에서 척추 기울기와 상체 숙인 각도",
       one: {
-        metaphor: "어깨회전 · 물레방아", img: "assets/step1_op.jpg",
+        metaphor: "어깨회전 · 물레방아", img: "assets/step1_op.jpg", altImg: "assets/step1_op_front.jpg",
         pts: ["상체를 더 숙임 35~45° · 허리·골반에서 깊게 숙이기", "정면에서 척추가 곧게 수직으로 섬", "공은 발에서 조금 멀리 · 양발은 비교적 넓게", "왼발 끝은 목표 쪽으로 35~45° 열기 (뒤꿈치 기준 발끝만)"]
       },
       two: {
-        metaphor: "어깨회전 · 회전목마", img: "assets/step1_tp.jpg",
+        metaphor: "어깨회전 · 회전목마", img: "assets/step1_tp.jpg", altImg: "assets/step1_tp_front.jpg",
         pts: ["상체를 더 세움 10~20° · 상체를 세우기", "척추를 우측으로 살짝 기울임", "공은 몸 가까이 · 양발은 나란히(왼발 열지 않음)", "출발할 때 체중은 오른발 쪽 약 60%"]
       },
       misses: { one: ["배치기", "뒤땅", "생크"], two: ["엎어치기", "푸시 · 훅"] },
@@ -902,10 +902,17 @@ img{border:0}
     var key = PLANE_KEY[plane], en = PLANE_EN[plane], ko = PLANE[plane];
     var pts = o.pts.map(function (p) { return '<span class="pt">' + esc(p) + '</span>'; }).join("");
     var markFile = plane === "one" ? "assets/mark_oneplane.png" : "assets/mark_twoplane.png";
+    var shotHtml = o.altImg
+      ? '<span class="card-shot has-alt" data-side-src="' + o.img + '" data-front-src="' + o.altImg + '">'
+        + '<img class="shot-side" src="' + o.img + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 측면 사진" width="260" height="420">'
+        + '<img class="shot-front" src="' + o.altImg + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 정면 사진" width="260" height="420">'
+        + '<span class="view-pill">측면</span>'
+        + '<span class="tap-float">👆 터치</span></span>'
+      : '<span class="card-shot"><img src="' + o.img + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 동작 사진" width="260" height="420"><span class="tap-float">👆 터치</span></span>';
     return '<button type="button" class="card ' + plane + '" data-plane="' + plane + '" aria-label="' + key + ' ' + ko + ' · ' + esc(o.metaphor) + '">'
       + '<span class="card-top"><span class="key">' + key + '</span><img class="mark" src="' + markFile + '" alt="" width="22" height="22"><span class="plane"><b>' + en + '</b> plane</span></span>'
       + '<span class="card-meta"><span class="ko">' + ko + '</span><span class="meta">' + esc(o.metaphor) + '</span></span>'
-      + '<span class="card-shot"><img src="' + o.img + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 동작 사진" width="260" height="420"><span class="tap-float">👆 터치</span></span>'
+      + shotHtml
       + '<span class="pts">' + pts + '</span>'
       + '<span class="tap">👆 터치해서 선택 →</span>'
       + '<span class="pick">✓ 이쪽 선택됨</span>'
@@ -1773,6 +1780,55 @@ img{border:0}
     document.addEventListener('DOMContentLoaded', syncMixedNote);
   } else { syncMixedNote(); }
   new MutationObserver(syncMixedNote).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+})();
+</script>
+<style id="step1-side-front-swap">
+.cards .card-shot.has-alt img.shot-side,
+.cards .card-shot.has-alt img.shot-front {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  transition: opacity .55s ease !important;
+  z-index: 1 !important;
+}
+.cards .card-shot.has-alt img.shot-front { opacity: 0; }
+.cards .card-shot.has-alt.show-front img.shot-side { opacity: 0; }
+.cards .card-shot.has-alt.show-front img.shot-front { opacity: 1; }
+.cards .card-shot .view-pill {
+  position: absolute !important;
+  left: 6px !important;
+  bottom: 6px !important;
+  z-index: 2 !important;
+  padding: 2.5px 6px !important;
+  border-radius: 3px !important;
+  background: rgba(20, 23, 26, .74) !important;
+  color: #FFFFFF !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em !important;
+  pointer-events: none !important;
+}
+</style>
+<script id="step1-side-front-script">
+(function(){
+  var showFront = false;
+  function tick(){
+    var boxes = document.querySelectorAll('.cards .card-shot.has-alt');
+    if(!boxes.length) return;
+    showFront = !showFront;
+    boxes.forEach(function(box){
+      box.classList.toggle('show-front', showFront);
+      var pill = box.querySelector('.view-pill');
+      if(pill) pill.textContent = showFront ? '정면' : '측면';
+      var src = showFront ? box.getAttribute('data-front-src') : box.getAttribute('data-side-src');
+      if(src) box.style.setProperty('--shot-bg', 'url("' + src + '")');
+    });
+  }
+  setInterval(tick, 2400);
 })();
 </script>
 </body>
