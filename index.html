@@ -586,6 +586,133 @@ img{border:0}
   z-index: 2 !important;
 }
 </style>
+<style id="upgrade-v2">
+/* ── 15 UPGRADES v2 (2026-12-23) · Phase 2~4 ── */
+/* 0) 결과 점수표 단계 라벨 + 핵심 확인 표시 */
+.score-strip .sc{position:relative;padding:5px 0 4px;gap:0}
+.score-strip .sc .sc-v{display:block;font-size:11px;font-weight:900;line-height:1.05}
+.score-strip .sc .sc-l{display:block;margin-top:2px;font-size:10px;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap;opacity:.9}
+.score-strip .sc.unsure{border-color:#8F1216;box-shadow:inset 0 0 0 1px #8F1216}
+.score-strip .sc .sc-u{position:absolute;top:-7px;right:-3px;padding:1px 4px;border-radius:2px;background:#8F1216;color:#FFFFFF;font-size:8.5px;font-weight:900;line-height:1.2;letter-spacing:-.02em}
+
+/* 1) 1.4초 서스펜스 분석 오버레이 */
+#suspenseOverlay{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:26px 22px;background:radial-gradient(ellipse 90% 60% at 50% 34%,#FFFDF2 0%,#FAF8F4 56%,#F1ECE0 100%);opacity:1;transition:opacity .2s ease-out}
+#suspenseOverlay.sp-out{opacity:0}
+.sp-in{width:100%;max-width:330px;text-align:center}
+.sp-kicker{display:inline-block;padding:4px 8px;border-radius:2px;background:#8F1216;color:#FFFFFF;font-size:10.5px;font-weight:900;letter-spacing:.1em;line-height:1.1}
+.sp-title{margin:12px 0 0;font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.25;letter-spacing:-.045em}
+.sp-sub{margin:7px 0 0;font-size:12.5px;font-weight:700;color:var(--quiet);letter-spacing:-.01em}
+.sp-gauge{position:relative;height:12px;margin-top:18px;border:1px solid var(--line);border-radius:999px;background:#ECE7DB;overflow:hidden}
+.sp-gauge i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:linear-gradient(90deg,#89CADC 0%,#D4A72C 52%,#8F1216 100%);animation:spFill 1.28s cubic-bezier(.3,.6,.2,1) both}
+.sp-steps{display:flex;justify-content:space-between;gap:4px;margin-top:9px}
+.sp-steps span{flex:1 1 0;padding:5px 0;border:1px solid var(--line);border-radius:3px;background:#FFFFFF;font-size:10.5px;font-weight:800;color:var(--quiet);letter-spacing:-.04em;line-height:1.1;animation:spFlip .5s ease both}
+.sp-steps span:nth-child(1){animation-delay:.03s}
+.sp-steps span:nth-child(2){animation-delay:.13s}
+.sp-steps span:nth-child(3){animation-delay:.23s}
+.sp-steps span:nth-child(4){animation-delay:.33s}
+.sp-steps span:nth-child(5){animation-delay:.43s}
+@keyframes spFill{0%{width:0}12%{width:14%}36%{width:46%}64%{width:74%}100%{width:100%}}
+@keyframes spFlip{0%{transform:translateY(6px) scale(.86);opacity:.15;background:#FFFFFF;color:var(--quiet)}60%{transform:translateY(0) scale(1.04);opacity:1;background:#FEFDE1;color:#14171A;border-color:#DDD8A8}100%{transform:none;opacity:1;background:#FEFDE1;color:#14171A;border-color:#DDD8A8}}
+
+/* 2) 단계 확신도 pill (선택 사항 · 넘어가는 것을 막지 않음) */
+.conf-row{display:flex;align-items:center;gap:7px;margin-top:10px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
+.conf-q{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;color:var(--quiet);line-height:1.3;letter-spacing:-.02em}
+.conf-q small{font-weight:700;font-size:10px;color:var(--mute)}
+.conf-btn{flex:0 0 auto;min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;font-size:12.5px;font-weight:900;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.conf-btn[aria-pressed="true"].conf-yes{background:#14171A;border-color:#14171A;color:#FEFDE1}
+.conf-btn[aria-pressed="true"].conf-unsure{background:#8F1216;border-color:#8F1216;color:#FFFFFF}
+
+/* 9) 촬영 각도 ? 버튼 + 공용 모달 */
+.angle-help{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-size:16px;font-weight:900;line-height:1;cursor:pointer;box-shadow:var(--soft)}
+.angle-help:active{background:#14171A;color:#FEFDE1}
+.g-modal{position:fixed;inset:0;z-index:145;display:flex;align-items:center;justify-content:center;padding:16px 14px;background:rgba(20,23,26,.72);overflow-y:auto}
+.g-modal-in{width:100%;max-width:410px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 12px rgba(20,23,26,.14);padding:13px 13px 15px}
+.g-modal-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.g-modal-h{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:-.04em}
+.g-modal-x{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-weight:800;font-size:12.5px;cursor:pointer}
+.g-tip{margin:10px 0 0;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#FAF8F4}
+.g-tip b{display:block;font-size:13px;font-weight:900;color:#8F1216;margin-bottom:3px}
+.g-tip span{display:block;font-size:12.5px;line-height:1.55;color:#2E3236;font-weight:600}
+.g-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--quiet);font-weight:600}
+
+/* 4) 혼합 전용 1:1 영상 진단 CTA */
+.mix-cta{margin:0 0 12px;padding:12px 12px 13px;border:1px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
+.mix-cta-h{display:flex;align-items:center;gap:7px;font-size:15.5px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
+.mix-cta-k{flex:0 0 auto;padding:3px 7px;border-radius:2px;background:var(--ink);color:var(--cream);font-size:11px;font-weight:900;line-height:1.1;letter-spacing:.02em}
+.mix-cta-p{margin:6px 0 0;font-size:12.5px;font-weight:600;line-height:1.5;color:#2E3236}
+.mix-cta-btns{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.mix-cta-btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:9px 12px;border-radius:6px;text-decoration:none;font-size:14.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3;text-align:center}
+.mix-cta-btn.kakao{background:#FEE500;border:1px solid #E5CE00;color:#191919}
+.mix-cta-btn.yt{background:#8F1216;border:1px solid #8F1216;color:#FFFFFF}
+.mix-cta-btn:active{transform:scale(.985)}
+
+/* 6·8·2 결과 상단 추가: 지난번 대비 배지 · 친구 비교 · 핵심 확인 구간 */
+.delta-badge{display:flex;align-items:center;gap:7px;margin-top:10px;padding:9px 11px;border:1px solid var(--cream-line);border-left:4px solid #D4A72C;border-radius:6px;background:var(--cream);font-size:13px;font-weight:800;line-height:1.45;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
+.delta-badge .db-k{flex:0 0 auto;padding:2px 6px;border-radius:2px;background:var(--ink);color:var(--cream);font-size:10.5px;font-weight:900;line-height:1.2}
+.friend-bar{margin-top:10px;padding:12px 12px 13px;border:1px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
+.friend-bar .fb-k{display:inline-block;padding:2px 7px;border-radius:2px;background:#8F1216;color:#FFFFFF;font-size:11px;font-weight:900;line-height:1.2}
+.friend-bar .fb-t{display:block;margin-top:7px;font-size:14px;font-weight:800;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
+.friend-bar .fb-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:10px;padding:10px 12px;border:1px solid #8F1216;border-radius:6px;background:#8F1216;color:#FFFFFF;font-size:15.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer}
+.friend-bar .fb-btn:active{background:#14171A}
+.cmp-card{margin-top:10px;padding:12px 12px 13px;border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
+.cmp-head{display:flex;align-items:center;gap:7px;font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.cmp-head .boxhd{flex:0 0 auto}
+.cmp-sub{margin:5px 0 0;font-size:12.5px;font-weight:700;color:var(--quiet);line-height:1.45}
+.cmp-grid{display:grid;grid-template-columns:52px 1fr 1fr 32px;gap:5px;margin-top:9px;align-items:center}
+.cmp-grid .ch{font-size:10.5px;font-weight:900;color:var(--quiet);text-align:center;line-height:1.2}
+.cmp-grid .cl{font-size:11px;font-weight:900;letter-spacing:-.05em;line-height:1.15;white-space:nowrap}
+.cmp-grid .cc{display:flex;align-items:center;justify-content:center;min-height:30px;border-radius:4px;border:1px solid transparent;font-size:11.5px;font-weight:900;line-height:1;white-space:nowrap}
+.cmp-grid .cc.one{background:#89CADC;border-color:#89CADC;color:#14171A}
+.cmp-grid .cc.two{background:#FEFDE1;border-color:#DDD8A8;color:#14171A}
+.cmp-grid .cc.diff{outline:2px solid #8F1216;outline-offset:-2px}
+.cmp-grid .cr{font-size:10px;font-weight:900;text-align:center;line-height:1.1}
+.cmp-grid .cr.same{color:var(--quiet)}
+.cmp-grid .cr.diff{color:#8F1216}
+.conf-hl{margin-top:10px;padding:10px 11px;border:1px solid #8F1216;border-left:4px solid #8F1216;border-radius:6px;background:var(--cream);font-size:13px;font-weight:800;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
+.conf-hl .chl-k{display:inline-block;margin-right:6px;padding:2px 6px;border-radius:2px;background:#8F1216;color:#FFFFFF;font-size:10.5px;font-weight:900;vertical-align:2px}
+.sel-row .rconf{flex:0 0 auto;padding:2px 5px;border-radius:2px;background:#8F1216;color:#FFFFFF;font-size:10px;font-weight:900;line-height:1.2;white-space:nowrap}
+.sel-row[disabled]{cursor:default;opacity:1}
+
+/* 7·12·14·15) 맞춤 드릴 · 7일 체크리스트 · 상담 코드 · 다음 추천 영상 */
+.tool-card{margin-top:14px;padding:12px 13px 13px;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
+.tool-head{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.tool-head .boxhd{flex:0 0 auto}
+.tool-title{margin:8px 0 0;font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.25;letter-spacing:-.04em}
+.tool-body{margin:6px 0 0;font-size:13.5px;line-height:1.6;font-weight:600;color:#2E3236;letter-spacing:-.012em}
+.tool-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;margin-top:10px;padding:8px 11px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:900;font-size:13.5px;line-height:1.3;letter-spacing:-.02em;background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
+.tool-btn.yt{background:#8F1216;border-color:#8F1216;color:#FFFFFF}
+.tool-btn:active{transform:scale(.985)}
+.chk-box{margin-top:14px;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
+.chk-box summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:10px 12px;font-size:13.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;list-style:none}
+.chk-box summary::-webkit-details-marker{display:none}
+.chk-box summary .chk-prog{margin-left:auto;flex:0 0 auto;padding:2px 6px;border-radius:2px;background:var(--ink);color:var(--cream);font-size:10.5px;font-weight:900;line-height:1.2}
+.chk-box summary .more{flex:0 0 auto;color:#8F1216;font-weight:800;font-size:12px;white-space:nowrap}
+.chk-box[open] summary{border-bottom:1px solid var(--line)}
+.chk-list{padding:4px 12px 10px}
+.chk-item{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk-item:last-child{border-bottom:0}
+.chk-item input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:#8F1216}
+.chk-item .ci-d{flex:0 0 auto;min-width:44px;font-family:var(--disp);font-weight:900;font-size:12px;letter-spacing:.01em;color:#8F1216;line-height:1.5}
+.chk-item .ci-t{flex:1 1 auto;font-size:12.5px;line-height:1.5;font-weight:700;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.chk-item.done .ci-t{color:var(--quiet);text-decoration:line-through}
+.code-card .code-big{display:inline-block;margin-top:7px;padding:7px 10px;border:1px dashed #8F1216;border-radius:6px;background:var(--cream);font-family:var(--disp);font-weight:900;font-size:22px;letter-spacing:.03em;line-height:1;color:var(--ink)}
+.code-line{margin:8px 0 0;font-size:12.5px;line-height:1.5;font-weight:700;color:#2E3236;letter-spacing:-.01em;word-break:keep-all}
+.nextvid{display:flex;align-items:center;gap:10px;margin-top:16px;padding:11px 12px;border:1px solid var(--line);border-top:4px solid #8F1216;border-radius:8px;background:var(--card);box-shadow:var(--soft);text-decoration:none;color:var(--ink)}
+.nextvid .nv-txt{flex:1 1 auto;min-width:0}
+.nextvid .nv-k{display:block;font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#8F1216;line-height:1.2}
+.nextvid .nv-t{display:block;margin-top:2px;font-size:14.5px;font-weight:900;letter-spacing:-.025em;line-height:1.3}
+.nextvid .nv-s{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.35}
+.nextvid .nv-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#8F1216;color:#FFFFFF;font-size:14px;font-weight:900;line-height:1}
+.nextvid:active{transform:scale(.985)}
+.local-hist{margin:8px 0 0;text-align:center;font-size:11.5px;font-weight:800;color:var(--quiet);letter-spacing:-.01em}
+.fx-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:11px;font-weight:900;color:var(--ink);cursor:pointer;white-space:nowrap}
+.fx-toggle[aria-pressed="true"]{background:#14171A;border-color:#14171A;color:#FEFDE1}
+.card-modal-img.tall{width:auto;max-width:100%;max-height:68vh;margin:0 auto}
+.card-save-guide{margin:2px 0 8px;padding:8px 10px;border:1px solid var(--cream-line);border-radius:6px;background:var(--cream);font-size:12px;font-weight:800;line-height:1.45;color:var(--ink);letter-spacing:-.01em;word-break:keep-all;text-align:center}
+.card-dl.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:13.5px;min-height:44px}
+.card-dl{font-size:15px;padding:0 10px;white-space:nowrap}
+.card-share.primary{background:#8F1216;border:1px solid #8F1216;color:#FFFFFF}
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -625,6 +752,7 @@ img{border:0}
       </div>
       <p class="mode-note" id="modeNote">원플·투플을 가린 블라인드 A/B 진단 · 5단계 후 정체 공개</p>
       <button type="button" class="start-btn" id="startBtn" style="margin:10px 0 14px;">▶ 눌러서 바로 시작 · 5단계 자가 진단 →</button>
+      <p class="local-hist" id="localHistory" hidden></p>
 
 
       <ol class="how">
@@ -655,6 +783,7 @@ img{border:0}
         <span class="sec-no">STEP <span id="stepNo">01</span></span>
         <span class="step-of">/ 05</span>
         <span class="step-photo-day" id="stepDay"></span>
+        <button type="button" class="angle-help" id="angleHelpBtn" aria-label="촬영 각도 안내" title="촬영 각도 안내">?</button>
       </div>
       <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -671,6 +800,8 @@ img{border:0}
 
       <div class="cards" id="stepCards" role="group" aria-labelledby="stepName"></div>
 
+      <div id="stepConf"></div>
+
       <div id="stepExtra"></div>
 
       <div class="under">
@@ -681,18 +812,22 @@ img{border:0}
 
     <!-- ══════════ RESULT ══════════ -->
     <section class="screen" id="screen-result" hidden aria-labelledby="resTitle">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px;">
         <button type="button" class="back-btn" id="resBackBtn" style="padding:8px 12px;font-size:13px;">← 5단계로 돌아가기</button>
         <button type="button" class="back-btn" id="resHomeBtn" style="padding:8px 12px;font-size:13px;">처음으로</button>
+        <button type="button" class="fx-toggle" id="fxToggle" aria-pressed="false">🔇 소리·진동 OFF</button>
       </div>
       <span class="res-kicker">RESULT · 진단 결과</span>
       <h2 class="res-title" id="resTitle">진단 결과</h2>
+      <div id="resTopExtra"></div>
       <div id="resBody"></div>
 
       <a class="pdf-btn result" id="pdfResult" data-loc="result" href="./assets/8tongolf-swing-guide-4p.pdf" download="8TONGOLF_내스윙타입찾기표.pdf" target="_blank" rel="noopener"><span class="pdf-tag" aria-hidden="true">PDF</span><span class="pdf-txt">4쪽 화보형 PDF 무료 저장<small>내 스윙 타입 찾기표 · 4쪽 화보형 · 1.9MB</small></span><span class="pdf-arr" aria-hidden="true">↓</span></a>
       <p style="margin:4px 0 8px;font-size:12.5px;font-weight:800;color:#8F1216;text-align:center;">※ 무료로 열려 있을 때 미리 저장해 두십시오 (추후 유료 전환 예정)</p>
 
       <button type="button" class="save-card-btn" id="saveCardBtn"><span class="scb-tag" aria-hidden="true">PNG</span><span class="scb-txt">내 결과 카드 저장 (카톡·스토리용)<small>1080×1080 결과 카드 이미지 · 탭하면 저장</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
+      <button type="button" class="save-card-btn" id="saveStoryBtn"><span class="scb-tag" aria-hidden="true">9:16</span><span class="scb-txt">스토리용 세로 PNG 저장<small>1080×1920 인스타 스토리 카드 · 탭하면 저장</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
+      <button type="button" class="save-card-btn" id="saveWallBtn"><span class="scb-tag" aria-hidden="true">1장</span><span class="scb-txt">연습장 1장 요약 저장<small>휴대폰 배경용 세로 PNG · 내 스윙 타입 1장 요약</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
       <button type="button" id="partnerShareBtn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:8px 0 6px;padding:13px 14px;border:1px solid #DCD6C8;border-radius:8px;background:#FFFFFF;color:#14171A;box-shadow:0 2px 12px rgba(20,23,26,.06);font-size:14.5px;font-weight:900;cursor:pointer;text-align:center;"><span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 4px;border-radius:999px;background:#FEE500;color:#191919;font-size:12px;font-weight:900;border:1px solid #E5CE00;flex-shrink:0;line-height:1;"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="display:block;"><circle cx="12" cy="12" r="12" fill="#FEE500"/><path d="M12 6C7.8 6 4.5 8.6 4.5 11.7c0 2 1.3 3.8 3.4 4.8l-.8 2.8c-.1.2.2.4.4.3l3.3-2.2c.4.1.8.1 1.2.1 4.2 0 7.5-2.6 7.5-5.8S16.2 6 12 6z" fill="#191919"/></svg>카톡</span><span id="partnerShareTxt" style="word-break:keep-all;line-height:1.35;text-align:left;">동반자 스윙도 확인<br><span style="font-size:13.5px;color:#555046;font-weight:800;">너는 원플 나왔어? 투플 나왔어?</span></span></button>
       <div style="margin:14px 0 12px;padding:18px 16px;border:1px solid #DCD6C8;background:#FFFFFF;border-left:4px solid #8F1216;border-radius:8px;box-shadow:0 2px 12px rgba(20,23,26,.06);text-align:left;word-break:keep-all;line-height:1.56;">
         <div style="font-size:13px;font-weight:900;letter-spacing:.03em;color:#8F1216;margin-bottom:6px;">1:1 레슨 안내</div>
@@ -716,6 +851,10 @@ img{border:0}
 
 
       <div id="recWrap" class="rec-wrap" hidden></div>
+
+      <div id="resDrill"></div>
+      <div id="resChecklist"></div>
+      <div id="resCode"></div>
 
       <div class="sec-h">
         <h3>내 5단계 선택</h3>
@@ -756,6 +895,8 @@ img{border:0}
         <button type="button" class="reset-btn" id="againBtn">↺ 처음부터 다시 진단</button>
       </div>
 
+      <div id="nextVideoWrap"></div>
+
       <footer class="site-foot">
         <div class="ff-top"><b>8TONGOLF</b> · 원플·투플 내 스윙 타입 찾기표 · 5단계 자가 진단</div>
         <div class="ff-links">
@@ -774,12 +915,22 @@ img{border:0}
 
 <div class="card-modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-label="내 결과 카드 저장">
   <div class="card-modal-in">
-    <div class="card-modal-top"><span class="card-modal-h">내 결과 카드 · 1080×1080 PNG</span><button type="button" class="card-modal-x" id="cardCloseBtn">닫기 ✕</button></div>
+    <div class="card-modal-top"><span class="card-modal-h" id="cardModalH">내 결과 카드 · 1080×1080 PNG</span><button type="button" class="card-modal-x" id="cardCloseBtn">닫기 ✕</button></div>
+    <p class="card-save-guide" id="cardSaveGuide">아래 이미지를 꾹 눌러 "사진에 저장" 하거나, 공유 시트로 저장하십시오.</p>
     <img class="card-modal-img" id="cardPreview" alt="내 스윙 타입 진단 결과 카드 이미지" width="1080" height="1080">
+    <button type="button" class="card-share primary" id="cardShareBtn" hidden>📤 공유 시트로 저장 · 사진에 저장</button>
     <a class="card-dl" id="cardDl" download="8TONGOLF_내스윙결과.png" href="#">⬇ PNG 저장 (8TONGOLF_내스윙결과.png)</a>
-    <button type="button" class="card-share" id="cardShareBtn" hidden>📤 공유 시트로 보내기</button>
     <a class="card-open" id="cardOpen" target="_blank" rel="noopener" href="#">이미지 새 창에서 열기</a>
-    <p class="card-modal-hint">저장이 안 되면 이미지를 길게 눌러 사진에 저장하거나, ‘이미지 새 창에서 열기’로 저장하십시오.</p>
+    <p class="card-modal-hint">저장이 안 되면 위 이미지를 길게 눌러 ‘사진에 저장’을 누르십시오. 인스타·카톡 앱 안에서는 우측 상단 ⋯ → ‘Safari에서 열기’로 저장하는 것이 가장 확실합니다.</p>
+  </div>
+</div>
+
+<div class="g-modal" id="angleModal" hidden role="dialog" aria-modal="true" aria-labelledby="angleModalH">
+  <div class="g-modal-in">
+    <div class="g-modal-top"><span class="g-modal-h" id="angleModalH">촬영 각도 안내</span><button type="button" class="g-modal-x" id="angleModalClose">닫기 ✕</button></div>
+    <div class="g-tip"><b>정면 촬영 — 어드레스 · 임팩트 · 피니시에 좋습니다</b><span>카메라를 목표선 정면에 놓고 머리부터 발끝까지 화면에 다 들어오게 찍습니다. 척추 기울기와 상체 숙임 각도, 어깨 회전을 보기 좋습니다.</span></div>
+    <div class="g-tip"><b>다운더라인 촬영 — 테이크어웨이 · 전환에 좋습니다</b><span>카메라를 공 뒤쪽 목표선 연장선에 놓고 양손과 클럽이 화면에 들어오게 찍습니다. 샤프트 방향과 팔이 오르는 길을 보기 좋습니다.</span></div>
+    <p class="g-note">휴대폰은 가슴 높이에 고정하고 한 걸음 뒤에서 1~2초 천천히 스윙을 찍으면 판독이 가장 쉽습니다. 두 각도를 함께 비교하면 5단계 진단이 더 정확해집니다.</p>
   </div>
 </div>
 
@@ -914,6 +1065,23 @@ img{border:0}
   var lastCode = "";
   var testMode = "blind"; /* blind | photo | study */
   var stepSwap = [false, false, false, false, false];
+  var confidence = [null, null, null, null, null]; /* sure | unsure | null (선택 사항) */
+  var friendCode = null;   /* ?f= 또는 친구 공유 링크에서 읽은 5자리 코드 */
+  var viewingFriend = false; /* ?r= 로 친구 결과를 보는 중 */
+  var sessionRecorded = false; /* 이번 진단 1회당 1번만 기록 */
+  var suspenseToken = 0;
+  var REDUCE_MOTION = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var SHORT_LABELS = ["어드레스", "테이크", "전환", "임팩트", "피니시"];
+
+  function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function paramOf(name) { var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(window.location.search || ""); return m ? decodeURIComponent(m[1]) : null; }
+  function gaEv(name, params) { try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {} }
+  function kindShort(kind, o, t) {
+    if (kind === "pure-one") return "순수 원플 5/5";
+    if (kind === "pure-two") return "순수 투플 5/5";
+    return "원플 " + o + " · 투플 " + t;
+  }
 
   var $ = function (id) { return document.getElementById(id); };
   var scrIntro = $("screen-intro"), scrStep = $("screen-step"), scrResult = $("screen-result");
@@ -944,8 +1112,9 @@ img{border:0}
   }
   function setUrlCode(code) {
     try {
-      if (code) { window.history.replaceState(null, "", window.location.pathname + "?r=" + code); }
-      else { window.history.replaceState(null, "", window.location.pathname); }
+      var q = code ? "?r=" + code : "";
+      if (friendCode && !viewingFriend) q += (q ? "&" : "?") + "f=" + friendCode;
+      window.history.replaceState(null, "", window.location.pathname + q);
     } catch (e) {}
   }
 
@@ -982,18 +1151,21 @@ img{border:0}
         ? "사진만 보고 A·B 선택 · 설명은 ‘설명 보기’로 펼침 · 5단계 후 정체 공개"
         : "1번 One plane · 2번 Two plane을 나란히 비교하며 학습");
   }
-  function setMode(m) {
+  function setMode(m, fromUser) {
     testMode = (m === "photo" || m === "study") ? m : "blind";
     updateModeUI();
-    try { localStorage.setItem("8tg_check_mode", testMode); } catch (e) {}
+    lsSet("8tg_check_mode", testMode);
+    if (fromUser) gaEv("check_mode_select", { mode: testMode });
   }
   (function initMode() {
-    try { var sv = localStorage.getItem("8tg_check_mode"); if (sv === "photo" || sv === "study") testMode = sv; } catch (e) {}
+    var qm = paramOf("mode");
+    if (qm === "blind" || qm === "photo" || qm === "study") testMode = qm;
+    else { var sv = lsGet("8tg_check_mode", ""); if (sv === "blind" || sv === "photo" || sv === "study") testMode = sv; }
     var tg = $("modeToggle");
     if (tg) tg.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest(".mode-opt") : null;
       if (!b) return;
-      setMode(b.getAttribute("data-mode"));
+      setMode(b.getAttribute("data-mode"), true);
     });
     updateModeUI();
   })();
@@ -1086,7 +1258,25 @@ img{border:0}
     var stepSec = $("screen-step");
     if (stepSec) stepSec.classList.toggle("blind", neutral);
     $("backBtn").textContent = fromResult ? "← 결과로 돌아가기" : (cur === 0 ? "← 처음 화면" : "← 이전 단계");
+    renderConf();
   }
+
+  /* 2) 단계 확신도 pill (선택 사항 · 탭해도 넘어가지 않음) */
+  function renderConf() {
+    var host = $("stepConf");
+    if (!host) return;
+    var c = confidence[cur];
+    host.innerHTML = '<div class="conf-row"><span class="conf-q">이 단계, 확실한가요? <small>선택 사항 · 안 눌러도 넘어갑니다</small></span>'
+      + '<button type="button" class="conf-btn conf-yes" data-conf="sure" aria-pressed="' + (c === "sure" ? "true" : "false") + '">확실</button>'
+      + '<button type="button" class="conf-btn conf-unsure" data-conf="unsure" aria-pressed="' + (c === "unsure" ? "true" : "false") + '">애매</button></div>';
+  }
+  if ($("stepConf")) $("stepConf").addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest(".conf-btn") : null;
+    if (!b) return;
+    var v = b.getAttribute("data-conf");
+    confidence[cur] = confidence[cur] === v ? null : v;
+    renderConf();
+  });
 
   $("stepCards").addEventListener("click", function (ev) {
     var tg = ev.target && ev.target.closest ? ev.target.closest(".pts-toggle") : null;
@@ -1112,11 +1302,11 @@ img{border:0}
     btn.parentNode.classList.add("has-choice");
     setTimeout(function () {
       lock = false;
-      if (allAnswered()) { showResult(); return; }
+      if (allAnswered()) { showResult({ suspense: !fromResult }); return; }
       var next = -1;
       for (var i = cur + 1; i < 5; i++) { if (!state[i]) { next = i; break; } }
       if (next === -1) { for (var j = 0; j < 5; j++) { if (!state[j]) { next = j; break; } } }
-      if (next === -1) { showResult(); return; }
+      if (next === -1) { showResult({ suspense: !fromResult }); return; }
       fromResult = false;
       cur = next;
       renderStep();
@@ -1124,10 +1314,20 @@ img{border:0}
     }, 300);
   });
 
+  /* 사진만 진단 모드 ‘설명 보기’ 토글 — Enter / Space 키보드 지원 (2026-12-23) */
+  $("stepCards").addEventListener("keydown", function (ev) {
+    if (ev.key !== "Enter" && ev.key !== " " && ev.key !== "Spacebar") return;
+    var tg = ev.target && ev.target.closest ? ev.target.closest(".pts-toggle") : null;
+    if (!tg) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    tg.click();
+  });
+
   $("backBtn").addEventListener("click", function () {
     if (lock) return;
     if (fromResult) { fromResult = false; showResult(); return; }
-    if (cur === 0) { setUrlCode(""); show("intro"); return; }
+    if (cur === 0) { setUrlCode(""); updateLocalHistory(); show("intro"); return; }
     cur -= 1;
     renderStep();
     show("step");
@@ -1135,7 +1335,7 @@ img{border:0}
 
   if ($("resBackBtn")) {
     $("resBackBtn").addEventListener("click", function () {
-      if (lock) return;
+      if (lock || viewingFriend) return;
       fromResult = false;
       cur = 4;
       renderStep();
@@ -1146,18 +1346,22 @@ img{border:0}
     $("resHomeBtn").addEventListener("click", function () {
       if (lock) return;
       fromResult = false;
+      viewingFriend = false;
+      friendCode = null;
       setUrlCode("");
       newShuffle();
+      updateLocalHistory();
       show("intro");
     });
   }
 
   $("startBtn").addEventListener("click", function () {
     state = [null, null, null, null, null];
-    cur = 0; fromResult = false; lock = false;
+    confidence = [null, null, null, null, null];
+    cur = 0; fromResult = false; lock = false; sessionRecorded = false;
+    viewingFriend = false;
     newShuffle();
     setUrlCode("");
-    show("intro");
     renderStep();
     show("step");
   });
@@ -1263,7 +1467,8 @@ img{border:0}
     wrap.hidden = false;
   }
 
-  function renderResult(d) {
+  function renderResult(d, ctx) {
+    ctx = ctx || {};
     $("resTitle").innerHTML = '';
     var titleText;
     if (d.kind === "pure-one") titleText = "순수 원플레인";
@@ -1274,7 +1479,8 @@ img{border:0}
 
     var strip = '<div class="score-strip" aria-hidden="true">';
     for (var i = 0; i < 5; i++) {
-      strip += '<span class="sc ' + state[i] + '"><b>' + (i + 1) + '</b>' + (state[i] === "one" ? "원" : "투") + '</span>';
+      var cfU = confidence[i] === "unsure";
+      strip += '<span class="sc ' + state[i] + (cfU ? " unsure" : "") + '"><b>' + (i + 1) + '</b><span class="sc-v">' + (state[i] === "one" ? "원" : "투") + '</span><span class="sc-l">' + SHORT_LABELS[i] + '</span>' + (cfU ? '<span class="sc-u">핵심</span>' : '') + '</span>';
     }
     strip += '</div>';
 
@@ -1302,7 +1508,7 @@ img{border:0}
       } else {
         summary = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + esc(STEPS[ix].name); }).join(" · ") + " · 두 단계가 " + PLANE[state[d.minority[0]]] + "으로 섞여 있습니다.";
       }
-      body += '<div class="mix-wrap"><div class="mix-summary"><span class="mix-alert-k">⚠️ 주의 · 혼합 감지</span><br>' + summary + '</div><div class="mix-list">';
+      body += '<div class="mix-wrap"><div class="mix-summary"><span class="mix-alert-k">⚠️ 주의 · 혼합 감지</span><br>' + summary + '</div>' + mixedCtaHtml() + '<div class="mix-list">';
       d.minority.forEach(function (ix) { body += mixedCardHtml(ix, single); });
       body += '</div></div>';
     } else {
@@ -1317,13 +1523,30 @@ img{border:0}
     }
     $("resBody").innerHTML = body;
 
+    /* 결과 상단 추가: 지난번 대비 배지 · 친구 결과 배너 · 나 vs 친구 비교 · 핵심 확인 구간 */
+    var topExtra = '';
+    if (ctx.prev) {
+      topExtra += '<div class="delta-badge" id="deltaBadge"><span class="db-k">지난번 대비</span><span>이전 ' + esc(kindShort(ctx.prev.kind, ctx.prev.o, ctx.prev.t)) + ' → 오늘 ' + esc(kindShort(d.kind, d.o, d.t)) + (d.kind !== "mixed" ? "!" : "") + '</span></div>';
+    }
+    if (ctx.friendView) {
+      topExtra += '<div class="friend-bar" id="friendBar"><span class="fb-k">친구가 보낸 결과</span><span class="fb-t">친구의 스윙 타입은 「' + esc(verdictLabel(d)) + '」입니다. 내 스윙도 진단하면 5단계를 나란히 비교해 드립니다.</span><button type="button" class="fb-btn" id="compareStartBtn">나도 진단하고 비교하기 →</button></div>';
+    }
+    if (friendCode && !ctx.friendView) topExtra += compareCardHtml(d);
+    var unsureIdx = [];
+    for (var ui = 0; ui < 5; ui++) { if (confidence[ui] === "unsure") unsureIdx.push(ui); }
+    if (unsureIdx.length) {
+      topExtra += '<div class="conf-hl" id="confHighlight"><span class="chl-k">핵심 확인 구간</span>' + unsureIdx.map(function (ix) { return STEPS[ix].n + '번 ' + esc(STEPS[ix].name); }).join(' · ') + ' — 애매하다고 표시하신 단계입니다. 아래 ‘내 5단계 선택’에서 다시 확인하거나 1:1 레슨에서 먼저 짚어 보십시오.</div>';
+    }
+    if ($("resTopExtra")) $("resTopExtra").innerHTML = topExtra;
+
     /* 내 5단계 선택 */
     var sel = "";
     STEPS.forEach(function (s, idx) {
-      sel += '<button type="button" class="sel-row" data-revisit="' + idx + '">'
+      sel += '<button type="button" class="sel-row" data-revisit="' + idx + '"' + (ctx.friendView ? ' disabled' : '') + '>'
         + '<span class="rn">' + pad2(s.n) + '</span><span class="rname">' + esc(s.name) + '</span>'
+        + (confidence[idx] === "unsure" ? '<span class="rconf">핵심</span>' : '')
         + '<span class="rchip ' + state[idx] + '">' + PLANE[state[idx]] + '</span>'
-        + '<span class="redit">바꾸기 ›</span></button>';
+        + '<span class="redit">' + (ctx.friendView ? '친구 선택' : '바꾸기 ›') + '</span></button>';
     });
     $("selList").innerHTML = sel;
 
@@ -1335,8 +1558,9 @@ img{border:0}
     dict += '</dl></details>';
     $("resDict").innerHTML = dict;
 
-    /* 타입별 추천 카드 + 결과 카드 PNG 준비 */
+    /* 타입별 추천 카드 + 결과 카드 PNG 준비 + 드릴·체크리스트·상담코드·다음영상 */
     renderRec(d);
+    renderTools(d);
     prepResultCard(d);
 
     /* 혼합형 전용: 자주 섞이는 조합 TOP 2 */
@@ -1380,21 +1604,258 @@ img{border:0}
     }
   }
 
-  function showResult() {
-    if (!allAnswered()) return;
+  /* ───────────── Phase 2~4 추가 UI (2026-12-23) ───────────── */
+
+  /* 4) 혼합형 전용 1:1 영상 진단 CTA */
+  function mixedCtaHtml() {
+    return '<div class="mix-cta" id="mixedCta">'
+      + '<div class="mix-cta-h"><span class="mix-cta-k">1:1 진단</span><span>섞인 구간 1:1 영상 진단 받기</span></div>'
+      + '<p class="mix-cta-p">섞인 단계를 영상으로 보내 주시면 어느 단계가 어느 기준인지 1:1로 구분해 드립니다.</p>'
+      + '<div class="mix-cta-btns">'
+      + '<a class="mix-cta-btn kakao" id="mixedKakaoCta" href="https://open.kakao.com/o/sTO6vx6e?utm_source=check_mixed&utm_medium=cta" target="_blank" rel="noopener">💬 카카오 오픈채팅으로 문의 →</a>'
+      + '<a class="mix-cta-btn yt" id="mixedYtCta" href="https://www.youtube.com/@8TonGolf/join?utm_source=check_mixed&utm_medium=cta" target="_blank" rel="noopener">▶ 유튜브 멤버십 1:1 영상 진단 →</a>'
+      + '</div></div>';
+  }
+
+  /* 6) 나 vs 친구 — 5단계 나란히 비교 */
+  function compareCardHtml(d) {
+    var fcode = friendCode || "";
+    if (!/^[12]{5}$/.test(fcode)) return "";
+    var same = 0, rows = "";
+    for (var i = 0; i < 5; i++) {
+      var mine = state[i];
+      var fr = fcode.charAt(i) === "1" ? "one" : "two";
+      var eq = mine === fr;
+      if (eq) same++;
+      rows += '<span class="cl">' + (i + 1) + '. ' + SHORT_LABELS[i] + '</span>'
+        + '<span class="cc ' + mine + (eq ? "" : " diff") + '">나 · ' + (mine === "one" ? "원플" : "투플") + '</span>'
+        + '<span class="cc ' + fr + (eq ? "" : " diff") + '">친구 · ' + (fr === "one" ? "원플" : "투플") + '</span>'
+        + '<span class="cr ' + (eq ? "same" : "diff") + '">' + (eq ? "같음" : "다름") + '</span>';
+    }
+    return '<div class="cmp-card" id="compareCard"><div class="cmp-head"><span class="boxhd">나 vs 친구</span><span>5단계 나란히 비교</span></div>'
+      + '<p class="cmp-sub">5단계 중 <b>' + same + '단계 일치</b> · ' + (5 - same) + '단계 다름 · 친구 코드 ' + fcode + '</p>'
+      + '<div class="cmp-grid"><span class="ch">단계</span><span class="ch">나</span><span class="ch">친구</span><span class="ch">결과</span>' + rows + '</div></div>';
+  }
+
+  /* 7) 타입 맞춤 1가지 드릴 */
+  function drillFor(d) {
+    if (d.kind === "pure-one") {
+      return { title: "원플레인 유지 드릴 — 제자리 몸통 회전",
+        body: "어드레스를 35~45°로 깊게 숙이고 클럽을 가슴 앞에 가로로 든 채, 엉덩이가 옆으로 밀리지 않게 제자리에서 몸통만 좌우로 10회 천천히 돌립니다. 3세트." };
+    }
+    if (d.kind === "pure-two") {
+      return { title: "투플레인 유지 드릴 — 왼발 딛기 스텝",
+        body: "어드레스에서 왼발을 반 보 앞으로 내디디며 팔이 몸 앞에서 수직으로 내려오는 스텝 스루 동작을 10회, 천천히 3세트 합니다." };
+    }
+    var names = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name; }).join(" · ");
+    return { title: names + " 집중 드릴",
+      body: "섞인 " + names + " 단계만 떼어 내고, 50% 속도로 10회씩 3세트 반복합니다. 나머지 단계는 그대로 두고 이 단계 하나만 바꿔 봅니다." };
+  }
+
+  /* 12) 7일 교정 체크리스트 */
+  function checklistItems(d) {
+    if (d.kind === "pure-one") return [
+      "어드레스: 상체를 35~45° 깊게 숙이고 정면에서 척추가 수직인지 확인 (영상 1회)",
+      "테이크어웨이: 왼팔 윗부분이 가슴을 가로질러 몸 안쪽으로 감기는지 확인",
+      "전환: 엉덩이가 공 쪽으로 밀리지 않고 제자리에서 몸통 회전이 풀리는지 확인",
+      "임팩트: 손과 클럽이 몸 왼쪽 in to in 방향으로 감겨 들어오는지 확인",
+      "피니시: 배꼽이 목표를 보고 왼어깨가 목표 쪽으로 충분히 돌았는지 확인",
+      "5단계 전체 스윙을 정면 영상으로 촬영해 1회 점검",
+      "DAY 1 영상과 오늘 영상을 나란히 놓고 어드레스~피니시 흐름 비교"
+    ];
+    if (d.kind === "pure-two") return [
+      "어드레스: 상체를 10~20°로 세우고 척추를 우측으로 살짝 기울여 선다 (영상 1회)",
+      "테이크어웨이: 팔이 몸 앞에서 위로 올라가고 샤프트가 신발 앞끝 위에 세로로 서는지 확인",
+      "전환: 골반이 목표 방향으로 옆으로 이동하며 왼골반에 벽을 세우는지 확인",
+      "임팩트: 오른팔이 왼팔 위로 회전하며 클럽을 in to out(1시 방향)으로 던지는지 확인",
+      "피니시: 피니시가 높고 손이 왼쪽 어깨 위로 올라오며 1시 방향으로 마무리하는지 확인",
+      "5단계 전체 스윙을 정면 영상으로 촬영해 1회 점검",
+      "DAY 1 영상과 오늘 영상을 나란히 놓고 어드레스~피니시 흐름 비교"
+    ];
+    var mixLines = d.minority.map(function (ix) { var s = STEPS[ix]; return "섞인 " + s.n + "번 " + s.name + " — 3초 구분: " + s.three; }).join(" / ");
+    return [
+      mixLines + " 확인",
+      "섞인 단계만 목표로 50% 속도로 10회 반복",
+      "섞인 단계를 정면 또는 다운더라인 한 각도로 촬영",
+      "나머지 단계는 그대로 두고 섞인 단계 1가지만 연습",
+      "5단계 전체 연결 스윙 20회 (천천히)",
+      "DAY 3과 같은 각도로 다시 촬영해 비교",
+      "5단계 자가진단을 다시 해서 오늘 결과와 비교"
+    ];
+  }
+  function checklistHtml(d) {
+    var items = checklistItems(d);
+    var keyBase = "8tg_chk_" + codeOf();
+    var doneN = 0;
+    var li = items.map(function (t, i) {
+      var k = keyBase + "_" + i;
+      var on = lsGet(k, "0") === "1";
+      if (on) doneN++;
+      return '<label class="chk-item' + (on ? " done" : "") + '"><input type="checkbox" data-chk="' + k + '"' + (on ? " checked" : "") + '><span class="ci-d">DAY ' + (i + 1) + '</span><span class="ci-t">' + esc(t) + '</span></label>';
+    }).join("");
+    return '<details class="chk-box" id="chkBox"><summary><span class="boxhd">7일 교정</span><span>내 타입 7일 교정 체크리스트</span><span class="chk-prog" id="chkProg">' + doneN + '/7</span><span class="more">펼치기 ▾</span></summary><div class="chk-list">' + li + '</div></details>';
+  }
+  function bindChecklist() {
+    var box = $("chkBox");
+    if (!box) return;
+    box.addEventListener("change", function (ev) {
+      var cb = ev.target && ev.target.closest ? ev.target.closest('input[data-chk]') : null;
+      if (!cb) return;
+      lsSet(cb.getAttribute("data-chk"), cb.checked ? "1" : "0");
+      var lab = cb.closest(".chk-item"); if (lab) lab.classList.toggle("done", cb.checked);
+      var cbs = box.querySelectorAll('input[data-chk]');
+      var n = 0; for (var i = 0; i < cbs.length; i++) if (cbs[i].checked) n++;
+      var pr = $("chkProg"); if (pr) pr.textContent = n + "/7";
+    });
+    box.addEventListener("toggle", function () { var m = box.querySelector("summary .more"); if (m) m.textContent = box.open ? "접기 ▴" : "펼치기 ▾"; });
+  }
+
+  /* 14) 1:1 레슨 상담 코드 + 한 줄 요약 */
+  function consultCode() { return "8TG-" + (lastCode || codeOf()); }
+  function consultSummary(d) {
+    var parts = [consultCode(), verdictLabel(d)];
+    if (d.kind === "mixed") {
+      parts.push("섞인 단계: " + d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name + "(" + PLANE[state[ix]] + ")"; }).join(", "));
+    }
+    parts.push("5단계 선택 " + (lastCode || codeOf()));
+    return parts.join(" · ");
+  }
+
+  /* 15) 다음 추천 영상 (채널 링크만 사용 · 영상 ID 생성 안 함) */
+  function nextVideoFor(d) {
+    var href = "https://www.youtube.com/@8TonGolf?utm_source=check_result&utm_medium=next_video";
+    if (d.kind === "pure-one") return { href: href, title: "@8TonGolf 원플레인 영상 이어서 보기", sub: "유튜브 채널 @8TonGolf · 다음 추천 영상" };
+    if (d.kind === "pure-two") return { href: href, title: "@8TonGolf 투플레인 영상 이어서 보기", sub: "유튜브 채널 @8TonGolf · 다음 추천 영상" };
+    return { href: href, title: "@8TonGolf 섞인 구간 교정 영상 보기", sub: "유튜브 채널 @8TonGolf · 다음 추천 영상" };
+  }
+
+  function renderTools(d) {
+    var drill = drillFor(d);
+    if ($("resDrill")) $("resDrill").innerHTML = '<div class="tool-card" id="drillCard"><div class="tool-head"><span class="boxhd">오늘의 1가지 드릴</span><span>내 타입 맞춤 처방</span></div>'
+      + '<p class="tool-title">' + esc(drill.title) + '</p><p class="tool-body">' + esc(drill.body) + '</p>'
+      + '<a class="tool-btn yt" id="drillYtBtn" href="https://www.youtube.com/@8TonGolf/join?utm_source=check_result&utm_medium=drill" target="_blank" rel="noopener"><span>▶ 유튜브 멤버십에서 단계별 교정 영상 보기</span><span>→</span></a></div>';
+
+    if ($("resChecklist")) $("resChecklist").innerHTML = checklistHtml(d);
+
+    var sum = consultSummary(d);
+    if ($("resCode")) $("resCode").innerHTML = '<div class="tool-card code-card" id="codeCard"><div class="tool-head"><span class="boxhd">상담 코드</span><span>카카오 오픈채팅에 붙여 넣기</span></div>'
+      + '<span class="code-big" id="consultCode">' + esc(consultCode()) + '</span>'
+      + '<p class="code-line" id="consultLine">' + esc(sum) + '</p>'
+      + '<button type="button" class="tool-btn" id="codeCopyBtn"><span>📋 상담 코드 · 한 줄 요약 복사</span><span>→</span></button></div>';
+    var copyBtn = $("codeCopyBtn");
+    if (copyBtn) copyBtn.addEventListener("click", function () {
+      copyText(sum + "\n" + SITE_URL + "?r=" + (lastCode || codeOf()), "상담 코드와 요약을 복사했습니다. 카카오 오픈채팅에 붙여넣으십시오.");
+      gaEv("consult_code_copy", { code: consultCode() });
+    });
+
+    var nv = nextVideoFor(d);
+    if ($("nextVideoWrap")) $("nextVideoWrap").innerHTML = '<a class="nextvid" id="nextVideoCard" href="' + nv.href + '" target="_blank" rel="noopener" data-rec-type="' + resultTypeKey(d) + '"><span class="nv-txt"><span class="nv-k">NEXT · 다음 추천 영상</span><span class="nv-t">' + esc(nv.title) + '</span><span class="nv-s">' + esc(nv.sub) + '</span></span><span class="nv-go" aria-hidden="true">▶</span></a>';
+
+    bindChecklist();
+
+    var ft = $("fxToggle");
+    if (ft) { ft.setAttribute("aria-pressed", soundOn ? "true" : "false"); ft.textContent = soundOn ? "🔊 소리·진동 ON" : "🔇 소리·진동 OFF"; }
+  }
+
+  /* 6) 친구 결과 화면의 ‘나도 진단하고 비교하기’ */
+  function startOwnTest() {
+    state = [null, null, null, null, null];
+    confidence = [null, null, null, null, null];
+    cur = 0; fromResult = false; lock = false; sessionRecorded = false;
+    viewingFriend = false;
+    newShuffle();
+    setUrlCode("");
+    renderStep();
+    show("step");
+  }
+  if ($("resTopExtra")) $("resTopExtra").addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("#compareStartBtn") : null;
+    if (b) startOwnTest();
+  });
+
+  /* 5) 정직한 로컬 기록 카운터 */
+  function updateLocalHistory() {
+    var el = $("localHistory"); if (!el) return;
+    var hist = [];
+    try { hist = JSON.parse(lsGet("8tg_history", "[]")) || []; } catch (e) { hist = []; }
+    if (hist.length > 0) { el.hidden = false; el.textContent = "내 진단 기록 " + hist.length + "회 · 이 기기에만 저장됩니다"; }
+    else { el.hidden = true; }
+  }
+  updateLocalHistory();
+
+  /* 1) 1.4초 서스펜스 분석 오버레이 (5단계 완료 탭에서만 · ?r= 직접 링크는 즉시) */
+  function runSuspense(done) {
+    var ov = document.createElement("div");
+    ov.id = "suspenseOverlay";
+    ov.setAttribute("role", "status");
+    ov.setAttribute("aria-live", "polite");
+    ov.innerHTML = '<div class="sp-in"><span class="sp-kicker">8TONGOLF · SWING ANALYSIS</span>'
+      + '<p class="sp-title">내 스윙 타입 분석 중...</p>'
+      + '<p class="sp-sub">5단계 선택을 원플·투플 기준에 맞춰 정리하고 있습니다</p>'
+      + '<div class="sp-gauge"><i></i></div>'
+      + '<div class="sp-steps"><span>어드레스</span><span>테이크</span><span>전환</span><span>임팩트</span><span>피니시</span></div></div>';
+    document.body.appendChild(ov);
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
+      ov.classList.add("sp-out");
+      setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 220);
+      done();
+    }
+    setTimeout(finish, 1400);
+  }
+
+  /* 5) GA4 이벤트 + 결과 공개 본체 */
+  function realShowResult(opts) {
+    opts = opts || {};
     var d = diagnose();
     lastCode = codeOf();
     setUrlCode(lastCode);
-    renderResult(d);
+    var isOwn = !viewingFriend && !opts.friendView;
+    var prev = null;
+    if (isOwn && !sessionRecorded) {
+      try { prev = JSON.parse(lsGet("8tg_last_result", "null")); } catch (e) { prev = null; }
+      if (!prev || !prev.ts) prev = null;
+    }
+    renderResult(d, { prev: prev, friendView: !!viewingFriend });
     fromResult = false;
     show("result");
+    if (isOwn) recordOwnResult(d);
+    if (!viewingFriend) gaEv("swing_result_" + d.kind.replace(/-/g, "_"), { code: lastCode, one: d.o, two: d.t });
+    if (!viewingFriend) { try { playFxSound(d.kind); } catch (e) {} }
     try {
       if (typeof window.__fxResult === "function") window.__fxResult(d.kind);
       else window.__wantResultFx = d.kind;
     } catch (e) {}
   }
 
+  function recordOwnResult(d) {
+    if (sessionRecorded) { updateLocalHistory(); return; }
+    sessionRecorded = true;
+    var hist = [];
+    try { hist = JSON.parse(lsGet("8tg_history", "[]")) || []; } catch (e) { hist = []; }
+    var now = Date.now();
+    hist.push({ code: codeOf(), kind: d.kind, o: d.o, t: d.t, ts: now });
+    if (hist.length > 50) hist = hist.slice(-50);
+    lsSet("8tg_history", JSON.stringify(hist));
+    lsSet("8tg_last_result", JSON.stringify({ code: codeOf(), kind: d.kind, o: d.o, t: d.t, ts: now }));
+    updateLocalHistory();
+  }
+
+  function showResult(opts) {
+    if (!allAnswered()) return;
+    opts = opts || {};
+    if (opts.suspense && !REDUCE_MOTION) {
+      var token = ++suspenseToken;
+      runSuspense(function () { if (token === suspenseToken) realShowResult(opts); });
+      return;
+    }
+    realShowResult(opts);
+  }
+
   $("selList").addEventListener("click", function (ev) {
+    if (viewingFriend) return;
     var row = ev.target && ev.target.closest ? ev.target.closest(".sel-row") : null;
     if (!row) return;
     var idx = parseInt(row.getAttribute("data-revisit"), 10);
@@ -1423,10 +1884,16 @@ img{border:0}
     } else { fallback(); }
   }
 
+  /* 10) 타입별 정적 OG 공유 페이지 주소 (r/pure-one.html · r/pure-two.html · r/mixed.html) */
+  function shareUrlForCode(code, kind) {
+    var page = kind === "pure-one" ? "r/pure-one.html" : (kind === "pure-two" ? "r/pure-two.html" : "r/mixed.html");
+    return SITE_URL + page + "?r=" + code + "&utm_source=kakao_share&utm_medium=referral";
+  }
+
   $("shareBtn").addEventListener("click", function () {
     if (!allAnswered()) return;
     var d = diagnose();
-    var url = SITE_URL + "?r=" + lastCode;
+    var url = shareUrlForCode(lastCode, d.kind);
     var text = shareText(d);
     if (navigator.share) {
       try {
@@ -1442,14 +1909,18 @@ img{border:0}
 
   $("linkBtn").addEventListener("click", function () {
     if (!allAnswered()) return;
-    copyText(SITE_URL + "?r=" + lastCode, "결과 링크를 복사했습니다.");
+    var d = diagnose();
+    copyText(shareUrlForCode(lastCode, d.kind), "결과 링크를 복사했습니다.");
   });
 
   $("againBtn").addEventListener("click", function () {
     state = [null, null, null, null, null];
-    cur = 0; fromResult = false; lock = false;
+    confidence = [null, null, null, null, null];
+    cur = 0; fromResult = false; lock = false; sessionRecorded = false;
+    viewingFriend = false;
     newShuffle();
     setUrlCode("");
+    updateLocalHistory();
     show("intro");
   });
 
@@ -1603,27 +2074,46 @@ img{border:0}
     return new File([arr], name, { type: "image/png" });
   }
 
-  function openCardSheet(dataUrl) {
+  /* iOS 인스타·카톡 인앱 브라우저 감지 — <a download>·canvas 길게 누르기가 막히는 환경 안내 */
+  var IN_APP = /Instagram|KAKAOTALK|FBAN|FBAV|Line|NAVER/i.test(navigator.userAgent || "");
+
+  /* 3·11) 모든 PNG 모달 공통: 실제 <img src="data:image/png;base64,..."> 미리보기 + 공유 시트 우선 + 길게 눌러 ‘사진에 저장’ 안내 */
+  function openCardSheet(dataUrl, opts) {
+    opts = opts || {};
     var modal = $("cardModal");
-    $("cardPreview").src = dataUrl;
+    var heading = opts.heading || "내 결과 카드 · 1080×1080 PNG";
+    var filename = opts.filename || "8TONGOLF_내스윙결과.png";
+    var w = opts.w || 1080, h = opts.h || 1080;
+    $("cardModalH").textContent = heading;
+    $("cardSaveGuide").textContent = IN_APP
+      ? "인스타·카톡에서는 아래 이미지를 꾹 눌러 \"사진에 저장\" 하거나, 우측 상단 ⋯ → Safari에서 여십시오."
+      : "아래 이미지를 꾹 눌러 \"사진에 저장\" 하거나, 공유 시트로 저장하십시오.";
+    var img = $("cardPreview");
+    img.src = dataUrl;
+    img.setAttribute("width", String(w));
+    img.setAttribute("height", String(h));
+    img.classList.toggle("tall", h > w);
     $("cardDl").href = dataUrl;
+    $("cardDl").setAttribute("download", filename);
+    $("cardDl").textContent = "⬇ PNG 저장 (" + filename + ")";
     $("cardOpen").href = dataUrl;
     $("cardShareBtn").hidden = true;
     cardShareFile = null;
     var canShare = false;
     try {
       if (navigator.canShare && window.File) {
-        var file = dataUrlToPngFile(dataUrl, "8TONGOLF_내스윙결과.png");
+        var file = dataUrlToPngFile(dataUrl, filename);
         if (navigator.canShare({ files: [file] })) { cardShareFile = file; canShare = true; }
       }
     } catch (e) { canShare = false; }
-    if (canShare) $("cardShareBtn").hidden = false;
+    if (canShare && navigator.share) $("cardShareBtn").hidden = false;
+    $("cardDl").classList.toggle("secondary", canShare);
     modal.hidden = false;
     if (!canShare) {
-      try { $("cardDl").click(); } catch (e) {}
-      toast("결과 카드 PNG를 저장했습니다 · 안 되면 길게 눌러 저장하십시오.");
+      if (!IN_APP) { try { $("cardDl").click(); } catch (e) {} }
+      toast(IN_APP ? "아래 이미지를 꾹 눌러 ‘사진에 저장’을 누르십시오." : "PNG 저장을 시도했습니다 · 안 되면 이미지를 길게 눌러 저장하십시오.");
     } else {
-      toast("공유 시트로 저장하거나 아래 ‘PNG 저장’을 누르십시오.");
+      toast("‘공유 시트로 저장’ 또는 이미지를 길게 눌러 ‘사진에 저장’ 하십시오.");
     }
   }
 
@@ -1631,17 +2121,223 @@ img{border:0}
     if (!allAnswered()) return;
     var d = diagnose();
     var type = resultTypeKey(d);
-    try { if (typeof gtag === "function") gtag("event", "result_card_save", { page: "check", type: type }); } catch (e) {}
+    try { if (typeof gtag === "function") gtag("event", "result_card_save", { page: "check", type: type, variant: "1x1" }); } catch (e) {}
     var code = codeOf();
-    if (cardDataUrl && cardForCode === code) { openCardSheet(cardDataUrl); return; }
+    if (cardDataUrl && cardForCode === code) { openCardSheet(cardDataUrl, { heading: "내 결과 카드 · 1080×1080 PNG", filename: "8TONGOLF_내스윙결과.png", w: 1080, h: 1080 }); return; }
     cardForCode = code;
     withCardFonts(function () {
       try {
         cardDataUrl = drawResultCard(d).toDataURL("image/png");
-        openCardSheet(cardDataUrl);
+        openCardSheet(cardDataUrl, { heading: "내 결과 카드 · 1080×1080 PNG", filename: "8TONGOLF_내스윙결과.png", w: 1080, h: 1080 });
       } catch (e) { toast("카드를 만들지 못했습니다. 다시 누르십시오."); }
     });
   });
+
+  /* 11·3) 배경형 라운드 사각형 헬퍼 */
+  function rrect(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function drawCrestPill(c, d, x, y, SANS) {
+    var text = d.kind === "mixed" ? ("혼합 감지 · 원플 " + d.o + " · 투플 " + d.t) : "완벽 일치 · 5/5";
+    c.font = "900 40px " + SANS;
+    var tw = c.measureText(text).width;
+    var w = tw + 64, h = 72;
+    c.fillStyle = d.kind === "mixed" ? "#8F1216" : "#D4A72C";
+    rrect(c, x, y, w, h, 36); c.fill();
+    c.strokeStyle = d.kind === "mixed" ? "#8F1216" : "#B8891C"; c.lineWidth = 3; c.stroke();
+    c.fillStyle = d.kind === "mixed" ? "#FFFFFF" : "#14171A";
+    c.textAlign = "left"; c.textBaseline = "middle";
+    c.fillText(text, x + 32, y + h / 2 + 2);
+    c.textBaseline = "alphabetic";
+    return w;
+  }
+
+  /* 3) 인스타그램 스토리 1080×1920 PNG 카드 */
+  function drawStoryCard(d) {
+    var W = 1080, H = 1920, M = 64;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var c = cv.getContext("2d");
+    if (!c) throw new Error("canvas 2d unavailable");
+    var INK = "#14171A", RED = "#8F1216", SKY = "#89CADC", CRM = "#FEFDE1", QUIET = "#5A5E62", WHITE = "#FFFFFF";
+    var SANS = "'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+    var SERIF = "'Noto Serif KR', 'Nanum Myeongjo', serif";
+    var DISP = "'Playfair Display', Georgia, serif";
+    var i;
+
+    c.fillStyle = WHITE; c.fillRect(0, 0, W, H);
+    c.textBaseline = "alphabetic";
+
+    /* 상단 레드 바 */
+    c.fillStyle = RED; c.fillRect(0, 0, W, 150);
+    c.fillStyle = WHITE; c.textAlign = "left"; c.font = "900 56px " + SANS;
+    c.fillText("8TONGOLF", M, 96);
+    c.textAlign = "right"; c.font = "italic 700 28px " + DISP;
+    c.fillText("ONE PLANE vs. TWO PLANE", W - M, 94);
+    c.fillStyle = INK; c.fillRect(0, 150, W, 8);
+
+    /* 서브 바 */
+    c.textAlign = "left"; c.fillStyle = INK; c.font = "800 30px " + SANS;
+    c.fillText("내 스윙 타입 찾기표 · 5단계 자가 진단", M, 216);
+    c.textAlign = "right"; c.fillStyle = RED; c.font = "italic 700 28px " + DISP;
+    c.fillText("VOL. 01", W - M, 216);
+    c.fillStyle = INK; c.fillRect(M, 238, W - M * 2, 3);
+
+    /* RESULT kicker */
+    var kick = "RESULT · 진단 결과";
+    c.font = "900 30px " + SANS; c.textAlign = "left";
+    var kw = c.measureText(kick).width + 32;
+    c.fillStyle = RED; c.fillRect(M, 276, kw, 54);
+    c.fillStyle = WHITE; c.fillText(kick, M + 16, 314);
+
+    /* 타이틀 + 점수 */
+    var titleText = d.kind === "pure-one" ? "순수 원플레인" : (d.kind === "pure-two" ? "순수 투플레인" : "혼합형");
+    var ts = fitFontSize(c, titleText, "700", 132, SERIF, W - M * 2);
+    c.fillStyle = INK; c.textAlign = "left"; c.font = "700 " + ts + "px " + SERIF;
+    c.fillText(titleText, M, 490);
+    var scoreText = d.kind === "mixed" ? ("원플 " + d.o + " · 투플 " + d.t) : "원플 " + d.o + " · 투플 " + d.t + "  ·  5/5";
+    c.fillStyle = QUIET; c.font = "800 44px " + SANS;
+    c.fillText(scoreText, M + 2, 564);
+
+    /* 크레스트 배지 */
+    drawCrestPill(c, d, M, 600, SANS);
+
+    /* 점수 박스 2개 */
+    var by = 716, bh = 168, bw = (W - M * 2 - 20) / 2;
+    function scoreBox(x, bg, label, n) {
+      c.fillStyle = bg; c.fillRect(x, by, bw, bh);
+      c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x + 1.5, by + 1.5, bw - 3, bh - 3);
+      c.fillStyle = INK; c.textAlign = "left"; c.font = "900 38px " + SANS;
+      c.fillText(label, x + 26, by + 60);
+      c.textAlign = "right"; c.font = "900 112px " + DISP;
+      c.fillText(String(n), x + bw - 26, by + 140);
+    }
+    scoreBox(M, SKY, "원플레인", d.o);
+    scoreBox(M + bw + 20, CRM, "투플레인", d.t);
+
+    /* 5단계 */
+    c.fillStyle = INK; c.textAlign = "left"; c.font = "900 34px " + SANS;
+    c.fillText("내 5단계 선택", M, 964);
+    c.textAlign = "right"; c.fillStyle = QUIET; c.font = "700 26px " + SANS;
+    c.fillText("단계별 원플 · 투플", W - M, 964);
+    c.fillStyle = INK; c.fillRect(M, 980, W - M * 2, 4);
+
+    var cy = 1004, ch = 112, cg = 16;
+    for (i = 0; i < 5; i++) {
+      var y = cy + i * (ch + cg);
+      var isOne = state[i] === "one";
+      c.fillStyle = isOne ? SKY : CRM; c.fillRect(M, y, W - M * 2, ch);
+      c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(M + 1.5, y + 1.5, W - M * 2 - 3, ch - 3);
+      c.fillStyle = INK; c.fillRect(M, y, 88, ch);
+      c.fillStyle = CRM; c.textAlign = "center"; c.font = "900 36px " + DISP;
+      c.fillText(pad2(i + 1), M + 44, y + 70);
+      c.textAlign = "left"; c.fillStyle = INK; c.font = "900 42px " + SANS;
+      c.fillText(SHORT_LABELS[i], M + 116, y + 52);
+      if (STEPS[i].name !== SHORT_LABELS[i]) {
+        c.fillStyle = QUIET; c.font = "700 24px " + SANS;
+        c.fillText(STEPS[i].name, M + 116, y + 90);
+      }
+      c.textAlign = "right"; c.fillStyle = INK; c.font = "900 40px " + SANS;
+      c.fillText(isOne ? "원플" : "투플", W - M - 30, y + 70);
+    }
+
+    /* 하단 핸들 + 주소 */
+    c.textAlign = "center"; c.fillStyle = INK; c.font = "italic 900 78px " + DISP;
+    c.fillText("@8tongolf", W / 2, 1748);
+    c.fillStyle = INK; c.fillRect(0, 1806, W, 114);
+    c.textAlign = "left";
+    var lead = "8초 자가진단 → ";
+    var urlS = "kythaha7-dotcom.github.io/8tongolf-check/";
+    var bfs = 32;
+    c.font = "900 " + bfs + "px " + SANS;
+    while (bfs > 20 && c.measureText(lead).width + c.measureText(urlS).width > W - M * 2) { bfs -= 1; c.font = "900 " + bfs + "px " + SANS; }
+    c.fillStyle = SKY; c.fillText(lead, M, 1852);
+    c.fillStyle = WHITE; c.fillText(urlS, M + c.measureText(lead).width, 1852);
+    c.fillStyle = "#C9C6BF"; c.font = "700 24px " + SANS;
+    c.fillText("무료 배포 · 기획·분석 김윤택 프로 · 8TONGOLF (@8tongolf)", M, 1894);
+    return cv;
+  }
+
+  /* 11) 연습장 1장 요약 — 휴대폰 배경용 세로 PNG (1080×1920) */
+  function drawWallCard(d) {
+    var W = 1080, H = 1920;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var c = cv.getContext("2d");
+    if (!c) throw new Error("canvas 2d unavailable");
+    var INK = "#14171A", RED = "#8F1216", SKY = "#89CADC", CRM = "#FEFDE1", QUIET = "#5A5E62", PAPER = "#FAF8F4", WHITE = "#FFFFFF";
+    var SANS = "'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+    var SERIF = "'Noto Serif KR', 'Nanum Myeongjo', serif";
+    var DISP = "'Playfair Display', Georgia, serif";
+    var i;
+
+    c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
+    c.strokeStyle = INK; c.lineWidth = 5; c.strokeRect(36, 36, W - 72, H - 72);
+    c.strokeStyle = "#D4A72C"; c.lineWidth = 2; c.strokeRect(50, 50, W - 100, H - 100);
+
+    c.textAlign = "center"; c.fillStyle = INK; c.font = "900 28px " + SANS;
+    c.fillText("8TONGOLF  ·  SWING TEXTBOOK VOL. 01", W / 2, 150);
+    c.fillStyle = RED; c.font = "italic 700 34px " + DISP;
+    c.fillText("MY SWING TYPE", W / 2, 320);
+
+    var l1 = d.kind === "mixed" ? "혼합형" : "순수";
+    var l2 = d.kind === "pure-one" ? "원플레인" : (d.kind === "pure-two" ? "투플레인" : ("원플 " + d.o + " · 투플 " + d.t));
+    c.fillStyle = INK; c.font = "600 76px " + SERIF;
+    c.fillText(l1, W / 2, 450);
+    var fs2 = fitFontSize(c, l2, "700", 148, SERIF, W - 240);
+    c.font = "700 " + fs2 + "px " + SERIF;
+    c.fillText(l2, W / 2, 624);
+    c.fillStyle = RED; c.font = "900 34px " + SANS;
+    c.fillText(d.kind === "mixed" ? "5단계 중 섞인 구간을 먼저 점검" : "5단계 완벽 일치 · 5/5", W / 2, 706);
+
+    /* 5단계 요약 칩 */
+    var cw = 660, cx = (W - cw) / 2, cy = 800, chh = 112, cg = 20;
+    for (i = 0; i < 5; i++) {
+      var y = cy + i * (chh + cg);
+      var isOne = state[i] === "one";
+      c.fillStyle = isOne ? SKY : CRM; c.fillRect(cx, y, cw, chh);
+      c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(cx + 1.5, y + 1.5, cw - 3, chh - 3);
+      c.fillStyle = INK; c.fillRect(cx, y, 80, chh);
+      c.fillStyle = CRM; c.textAlign = "center"; c.font = "900 32px " + DISP;
+      c.fillText(pad2(i + 1), cx + 40, y + 68);
+      c.textAlign = "left"; c.fillStyle = INK; c.font = "900 44px " + SANS;
+      c.fillText(SHORT_LABELS[i], cx + 108, y + 70);
+      c.textAlign = "right"; c.fillStyle = INK; c.font = "900 40px " + SANS;
+      c.fillText(isOne ? "원플" : "투플", cx + cw - 28, y + 70);
+    }
+
+    c.textAlign = "center"; c.fillStyle = INK; c.font = "italic 900 84px " + DISP;
+    c.fillText("@8tongolf", W / 2, 1600);
+    c.fillStyle = INK; c.font = "900 30px " + SANS;
+    c.fillText("8TONGOLF · 김윤택 프로", W / 2, 1656);
+    c.fillStyle = QUIET; c.font = "700 26px " + SANS;
+    c.fillText("연습장에서 1장 요약 · 정면·다운더라인 영상과 함께 보십시오", W / 2, 1728);
+    c.fillStyle = RED; c.font = "800 26px " + SANS;
+    c.fillText("kythaha7-dotcom.github.io/8tongolf-check/", W / 2, 1774);
+    return cv;
+  }
+
+  function saveAuxCard(kind) {
+    if (!allAnswered()) return;
+    var d = diagnose();
+    gaEv("result_card_save", { page: "check", type: resultTypeKey(d), variant: kind });
+    withCardFonts(function () {
+      try {
+        var cv = kind === "story" ? drawStoryCard(d) : drawWallCard(d);
+        var url = cv.toDataURL("image/png");
+        if (kind === "story") openCardSheet(url, { heading: "스토리용 세로 카드 · 1080×1920 PNG", filename: "8TONGOLF_스토리카드.png", w: 1080, h: 1920 });
+        else openCardSheet(url, { heading: "연습장 1장 요약 · 1080×1920 PNG", filename: "8TONGOLF_연습장요약.png", w: 1080, h: 1920 });
+      } catch (e) { toast("카드를 만들지 못했습니다. 다시 눌러 주십시오."); }
+    });
+  }
+  if ($("saveStoryBtn")) $("saveStoryBtn").addEventListener("click", function () { saveAuxCard("story"); });
+  if ($("saveWallBtn")) $("saveWallBtn").addEventListener("click", function () { saveAuxCard("wall"); });
 
   $("cardShareBtn").addEventListener("click", function () {
     if (!cardShareFile || !navigator.share) return;
@@ -1649,20 +2345,81 @@ img{border:0}
       var p = navigator.share({ files: [cardShareFile], title: "8TONGOLF 내 스윙 타입 결과", text: "내 스윙 타입 결과 카드" });
       if (p && p.catch) p.catch(function (err) {
         if (err && err.name === "AbortError") return;
-        toast("공유가 안 되면 ‘PNG 저장’을 누르십시오.");
+        toast("공유가 안 되면 이미지를 길게 눌러 ‘사진에 저장’ 하십시오.");
       });
-    } catch (e) { toast("공유가 안 되면 ‘PNG 저장’을 누르십시오."); }
+    } catch (e) { toast("공유가 안 되면 이미지를 길게 눌러 ‘사진에 저장’ 하십시오."); }
   });
 
   $("cardCloseBtn").addEventListener("click", function () { $("cardModal").hidden = true; });
   $("cardModal").addEventListener("click", function (ev) { if (ev.target === $("cardModal")) $("cardModal").hidden = true; });
 
-  /* ── boot: shared result deep-link (?r=12112) ── */
+  /* 13) 선택 사항: 소리·진동 (기본 OFF · localStorage 저장 · iOS는 try/catch로 안전하게) */
+  var soundOn = lsGet("8tg_fx_sound", "0") === "1";
+  function playFxSound(kind) {
+    if (!soundOn) return;
+    try { if (navigator.vibrate) navigator.vibrate(kind === "mixed" ? [45, 60, 45] : [18, 40, 18]); } catch (e) {}
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ac = new AC();
+      if (ac.state === "suspended" && ac.resume) { try { ac.resume(); } catch (e) {} }
+      var t0 = ac.currentTime;
+      function tone(freq, t, dur, type, vol) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = type || "sine";
+        o.frequency.setValueAtTime(freq, t0 + t);
+        g.gain.setValueAtTime(0.0001, t0 + t);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + t + dur);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t0 + t); o.stop(t0 + t + dur + 0.03);
+      }
+      if (kind === "mixed") {
+        tone(120, 0, 0.22, "triangle", 0.16);
+        tone(70, 0.16, 0.32, "sine", 0.2);
+      } else {
+        tone(523.25, 0, 0.28, "sine", 0.12);
+        tone(659.25, 0.11, 0.3, "sine", 0.12);
+        tone(783.99, 0.22, 0.42, "sine", 0.12);
+      }
+      setTimeout(function () { try { ac.close(); } catch (e) {} }, 1400);
+    } catch (e) {}
+  }
+  function updateFxToggle() {
+    var b = $("fxToggle"); if (!b) return;
+    b.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    b.textContent = soundOn ? "🔊 소리·진동 ON" : "🔇 소리·진동 OFF";
+  }
+  if ($("fxToggle")) $("fxToggle").addEventListener("click", function () {
+    soundOn = !soundOn;
+    lsSet("8tg_fx_sound", soundOn ? "1" : "0");
+    updateFxToggle();
+    if (soundOn) { try { playFxSound("pure-one"); } catch (e) {} }
+    toast(soundOn ? "소리·진동을 켰습니다." : "소리·진동을 껐습니다.");
+  });
+  updateFxToggle();
+
+  /* 9) 촬영 각도 ? 모달 */
+  if ($("angleHelpBtn")) $("angleHelpBtn").addEventListener("click", function () { $("angleModal").hidden = false; });
+  if ($("angleModalClose")) $("angleModalClose").addEventListener("click", function () { $("angleModal").hidden = true; });
+  if ($("angleModal")) $("angleModal").addEventListener("click", function (ev) { if (ev.target === $("angleModal")) $("angleModal").hidden = true; });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") {
+      if ($("angleModal") && !$("angleModal").hidden) $("angleModal").hidden = true;
+      if ($("cardModal") && !$("cardModal").hidden) $("cardModal").hidden = true;
+    }
+  });
+
+  /* ── boot: shared result deep-link (?r=12112) + 친구 코드 (?f=) ── */
   function boot() {
+    var fq = paramOf("f");
+    if (fq && /^[12]{5}$/.test(fq)) friendCode = fq;
     var m = /[?&]r=([12]{5})(?:&|$)/.exec(window.location.search || "");
     if (m) {
       state = m[1].split("").map(function (c) { return c === "1" ? "one" : "two"; });
-      showResult();
+      friendCode = m[1];
+      viewingFriend = true;
+      showResult({ friendView: true });
       return;
     }
     show("intro");
@@ -2256,10 +3013,20 @@ img{border:0}
     }
     var sb = e.target && e.target.closest && e.target.closest('#partnerShareBtn');
     if(sb){
-      var shareUrl = 'https://kythaha7-dotcom.github.io/8tongolf-check/?utm_source=kakao_share&utm_medium=referral';
       var rtEl = document.getElementById('resTitle');
       var myRes = rtEl ? (rtEl.textContent || '').replace(/\s+/g, ' ').trim() : '내 스윙 결과';
       if (!myRes || myRes === '진단 결과') myRes = '내 스윙 결과';
+      var myCode = '';
+      try { var mm = /[?&]r=([12]{5})(?:&|$)/.exec(location.search || ''); if (mm) myCode = mm[1]; } catch(err0){}
+      if (!myCode) {
+        var selRows = Array.prototype.slice.call(document.querySelectorAll('#selList .sel-row'));
+        if (selRows.length === 5) {
+          myCode = selRows.map(function(el){ return ((el.textContent || '').indexOf('원플레인') !== -1) ? '1' : '2'; }).join('');
+        }
+      }
+      var myKind = (myRes.indexOf('혼합') !== -1) ? 'mixed' : ((myRes.indexOf('투플') !== -1) ? 'pure-two' : 'pure-one');
+      var myPage = myKind === 'pure-one' ? 'r/pure-one.html' : (myKind === 'pure-two' ? 'r/pure-two.html' : 'r/mixed.html');
+      var shareUrl = 'https://kythaha7-dotcom.github.io/8tongolf-check/' + myPage + (myCode ? '?r=' + myCode + '&' : '?') + 'utm_source=kakao_share&utm_medium=referral';
       var shareTxt = '야, 나는 ' + myRes + ' 나왔는데 너는 원플이야 투플이야? 바로 공유가능!\n' + shareUrl;
       if(navigator.share){
         navigator.share({ title: '8TONGOLF 8초 스윙 타입 자가진단', text: shareTxt, url: shareUrl }).catch(function(){});
