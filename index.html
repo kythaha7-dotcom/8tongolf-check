@@ -425,6 +425,15 @@ img{border:0}
 #partnerShareBtn::after,#codeCopyBtn::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:24%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.58) 50%,transparent 100%);transform:translateX(-280%) skewX(-18deg);animation:shimmer 3.6s ease-in-out infinite}
 #partnerShareBtn::after{background:linear-gradient(100deg,transparent 0%,rgba(254,229,0,.35) 50%,transparent 100%);animation-delay:.55s}
 #codeCopyBtn::after{background:linear-gradient(100deg,transparent 0%,rgba(212,167,44,.26) 50%,transparent 100%);animation-delay:1.2s}
+#codeCopyBtn{border:1.5px solid #14171A;background:#FAF6EC;color:#14171A;box-shadow:0 2px 0 rgba(20,23,26,.14);transition:transform .12s ease,box-shadow .12s ease,background-color .18s ease,color .18s ease,border-color .18s ease}
+#codeCopyBtn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(20,23,26,.14)}
+#codeCopyBtn.cc-done{background:#14171A;color:#FFFFFF;border-color:#14171A}
+#codeCopyBtn.cc-done:active{box-shadow:0 1px 0 rgba(20,23,26,.14)}
+.code-card .cc-flow{margin:8px 2px 0;font-size:12px;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:var(--quiet);text-align:center;word-break:keep-all}
+#lessonQuickBtn{position:relative;overflow:hidden;box-shadow:0 3px 0 #5E0A0D,0 8px 18px rgba(143,18,22,.22);transition:transform .12s ease,box-shadow .12s ease}
+#lessonQuickBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #5E0A0D,0 3px 10px rgba(143,18,22,.2)}
+#lessonQuickBtn::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:24%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.5) 50%,transparent 100%);transform:translateX(-280%) skewX(-18deg);animation:shimmer 3.6s ease-in-out infinite;animation-delay:1.6s}
+#lessonQuickHint{padding:6px 10px;border:1px solid #DFD4A6;border-radius:6px;background:#FEFDE1;color:#14171A;font-size:12.5px;font-weight:700;line-height:1.45;text-align:center;word-break:keep-all}
 
 /* 터치 리플·스파크·컴페티 레이어 */
 #fxLayer{position:fixed;inset:0;z-index:110;pointer-events:none;overflow:hidden}
@@ -601,7 +610,7 @@ img{border:0}
 </style>
 <style id="upgrade-v2">
 /* ── 15 UPGRADES v2 (2026-12-23) · Phase 2~4 ── */
-/* 0) 결과 점수표 — 5단계 타일 (Golf Digest 에디토리얼: 01~05 인덱스 · 원/투 앵커 · 단계 라벨) */
+/* 0) 결과 점수표 · 5단계 타일 (Golf Digest 에디토리얼: 01~05 인덱스 · 원/투 앵커 · 단계 라벨) */
 .score-strip .sc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px;padding:10px 2px 9px;min-height:80px;border-radius:10px;box-shadow:0 1px 3px rgba(20,23,26,.06)}
 .score-strip .sc.one{background:var(--sky);border-color:#66B2C7;color:var(--ink)}
 .score-strip .sc.two{background:var(--cream);border-color:#D4C99A;color:var(--ink)}
@@ -1064,7 +1073,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         </div>
       </div>
       <h1 class="cover-h1" id="coverH1">원플레인 <em>vs.</em> 투플레인<br><span class="h1b">내 스윙 타입 찾기표</span></h1>
-      <p class="cover-deck" data-en="Find which swing fundamentals match your feel: compare the two swings at each step and tap the closer one in <mark>8 seconds</mark>. It is not about which is better — each step simply follows its own condition.">내가 배운 기본동작 감각이 어느 쪽인지,<br>다섯 단계를 톡톡 눌러 <mark>8초 만에</mark> 확인하십시오.<br>우열이 아니라 단계마다 다른 조건입니다.</p>
+      <p class="cover-deck" data-en="Find which swing fundamentals match your feel: compare the two swings at each step and tap the closer one in <mark>8 seconds</mark>. It is not about which is better; each step simply follows its own condition.">내가 배운 기본동작 감각이 어느 쪽인지,<br>다섯 단계를 톡톡 눌러 <mark>8초 만에</mark> 확인하십시오.<br>우열이 아니라 단계마다 다른 조건입니다.</p>
 
       <p class="start-sub" data-en="No sign-up · 8-second check · result right after step 5">가입 없이 바로 · 8초 자가진단 · 5단계 완료 즉시 결과</p>
       <p style="margin:6px 0 9px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#3A3F43;line-height:1.45;word-break:keep-all;">여러분의 스윙을 찾아 드리고자 무료로 제작·배포합니다<br>기획·분석 <strong style="color:#14171A;">김윤택 프로</strong> · <strong style="color:#8F1216;">8TONGOLF</strong> (@8tongolf)</p>
@@ -1091,7 +1100,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         <div class="ps-track" id="psTrack">
           <button type="button" class="ps-card" data-ps="0">
             <span class="ps-num" aria-hidden="true">01</span>
-            <span><span class="ps-t" data-en="Tap the closer of A / B">A · B 중 더 가까운 쪽을 톡</span><span class="ps-s" data-en="Blind A/B comparison — names hidden, choose by feel.">원플·투플 정체를 숨긴 블라인드 비교 — 감각으로 고르면 됩니다.</span></span>
+            <span><span class="ps-t" data-en="Tap the closer of A / B">A · B 중 더 가까운 쪽을 톡</span><span class="ps-s" data-en="Blind A/B comparison · names hidden, choose by feel.">원플·투플 정체를 숨긴 블라인드 비교 · 감각으로 고르면 됩니다.</span></span>
           </button>
           <button type="button" class="ps-card" data-ps="1">
             <span class="ps-num" aria-hidden="true">02</span>
@@ -1229,8 +1238,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
               <button type="button" class="c-chip" data-st="05 피니시" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:1px solid #DCD6C8;border-radius:6px;background:#FFFFFF;color:#14171A;cursor:pointer;">05 피니시</button>
             </div>
             <div id="resCode"></div>
-            <a id="lessonQuickBtn" href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:14px 14px;border:1px solid #8F1216;border-radius:8px;background:#8F1216;color:#FFFFFF;box-shadow:0 2px 12px rgba(143,18,22,.22);font-size:15px;font-weight:900;text-decoration:none;text-align:center;">💬 1:1 레슨 오픈채팅 바로 문의 →</a>
-            <div id="lessonQuickHint" style="margin-top:6px;font-size:12.5px;font-weight:700;color:#6B6F76;text-align:center;">누르면 결과와 선택한 단계가 자동으로 복사됩니다</div>
+            <a id="lessonQuickBtn" href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:14px 14px;border:1px solid #8F1216;border-radius:8px;background:#8F1216;color:#FFFFFF;font-size:15px;font-weight:900;text-decoration:none;text-align:center;">💬 1:1 레슨 오픈채팅 바로 문의 →</a>
+            <div id="lessonQuickHint" style="margin-top:8px;" data-en="Once KakaoTalk opens, long-press the chat box and tap Paste to send your result">카톡이 열리면 채팅창 꾹 눌러 ‘붙여넣기’ → 내 진단 결과 그대로 전송됩니다</div>
           </div>
         </div>
 
@@ -1348,8 +1357,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 <div class="g-modal" id="angleModal" hidden role="dialog" aria-modal="true" aria-labelledby="angleModalH">
   <div class="g-modal-in">
     <div class="g-modal-top"><span class="g-modal-h" id="angleModalH">촬영 각도 안내</span><button type="button" class="g-modal-x" id="angleModalClose">닫기 ✕</button></div>
-    <div class="g-tip"><b>정면 촬영 — 어드레스 · 임팩트 · 피니시에 좋습니다</b><span>카메라를 목표선 정면에 놓고 머리부터 발끝까지 화면에 다 들어오게 찍습니다. 척추 기울기와 상체 숙임 각도, 어깨 회전을 보기 좋습니다.</span></div>
-    <div class="g-tip"><b>다운더라인 촬영 — 테이크백 · 전환에 좋습니다</b><span>카메라를 공 뒤쪽 목표선 연장선에 놓고 양손과 클럽이 화면에 들어오게 찍습니다. 샤프트 방향과 팔이 오르는 길을 보기 좋습니다.</span></div>
+    <div class="g-tip"><b>정면 촬영 · 어드레스 · 임팩트 · 피니시에 좋습니다</b><span>카메라를 목표선 정면에 놓고 머리부터 발끝까지 화면에 다 들어오게 찍습니다. 척추 기울기와 상체 숙임 각도, 어깨 회전을 보기 좋습니다.</span></div>
+    <div class="g-tip"><b>다운더라인 촬영 · 테이크백 · 전환에 좋습니다</b><span>카메라를 공 뒤쪽 목표선 연장선에 놓고 양손과 클럽이 화면에 들어오게 찍습니다. 샤프트 방향과 팔이 오르는 길을 보기 좋습니다.</span></div>
     <p class="g-note">휴대폰은 가슴 높이에 고정하고 한 걸음 뒤에서 1~2초 천천히 스윙을 찍으면 판독이 가장 쉽습니다. 두 각도를 함께 비교하면 5단계 진단이 더 정확해집니다.</p>
   </div>
 </div>
@@ -1819,7 +1828,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     }, 300);
   });
 
-  /* 사진만 진단 모드 ‘설명 보기’ 토글 — Enter / Space 키보드 지원 (2026-12-23) */
+  /* 사진만 진단 모드 ‘설명 보기’ 토글 · Enter / Space 키보드 지원 (2026-12-23) */
   $("stepCards").addEventListener("keydown", function (ev) {
     if (ev.key !== "Enter" && ev.key !== " " && ev.key !== "Spacebar") return;
     var zb = ev.target && ev.target.closest ? ev.target.closest(".zoom-btn") : null;
@@ -2010,7 +2019,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     } else {
       var maj = PLANE[d.majority], min = PLANE[d.majority === "one" ? "two" : "one"];
       var m = d.minority.length;
-      desc = "나머지 <b>" + (5 - m) + "단계는 " + maj + " 조건</b>인데, 아래 <b>" + m + "단계만 " + min + " 조건</b>입니다. 우열이 아니라, 어느 단계가 어느 플레인 기준인지부터 맞추십시오.";
+      desc = "나머지 <b>" + (5 - m) + "단계는 " + maj + " 조건</b>인데, 아래 <b>" + m + "단계만 " + min + " 조건</b>입니다. 우열이 아니라, 어느 단계가 어느 플레인 기준인지부터 맞추십시오. 서로 다른 기준이 섞이면 보상동작이 나오고, 공의 구질이 흔들리며, 스윙이 막히는 감각으로 이어집니다.";
     }
 
     var body = counts + strip + '<p class="res-desc">' + desc + '</p>';
@@ -2020,9 +2029,9 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       var summary;
       if (single) {
         var si = d.minority[0], ss = STEPS[si], sv = state[si];
-        summary = "지금 " + ss.n + "번 " + esc(ss.name) + " 단계만 " + PLANE[sv] + "이 섞여 있습니다.";
+        summary = "지금 " + ss.n + "번 " + esc(ss.name) + " 단계만 " + PLANE[sv] + "이 섞여 있습니다. → 보상동작 · 구질 흔들림 · 스윙 막힘";
       } else {
-        summary = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + esc(STEPS[ix].name); }).join(" · ") + " · 두 단계가 " + PLANE[state[d.minority[0]]] + "으로 섞여 있습니다.";
+        summary = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + esc(STEPS[ix].name); }).join(" · ") + " · 두 단계가 " + PLANE[state[d.minority[0]]] + "으로 섞여 있습니다. → 보상동작 · 구질 흔들림 · 스윙 막힘";
       }
       body += '<div class="mix-wrap"><div class="mix-summary"><span class="mix-alert-k">⚠️ 주의 · 혼합 감지</span><br>' + summary + '</div><div class="mix-list">';
       d.minority.forEach(function (ix) { body += mixedCardHtml(ix, single); });
@@ -2051,7 +2060,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var unsureIdx = [];
     for (var ui = 0; ui < 5; ui++) { if (confidence[ui] === "unsure") unsureIdx.push(ui); }
     if (unsureIdx.length) {
-      topExtra += '<div class="conf-hl" id="confHighlight"><span class="chl-k">핵심 확인 구간</span>' + unsureIdx.map(function (ix) { return STEPS[ix].n + '번 ' + esc(STEPS[ix].name); }).join(' · ') + ' — 애매하다고 표시하신 단계입니다. 아래 ‘내 5단계 선택’에서 다시 확인하거나 1:1 레슨에서 먼저 짚어 보십시오.</div>';
+      topExtra += '<div class="conf-hl" id="confHighlight"><span class="chl-k">핵심 확인 구간</span>' + unsureIdx.map(function (ix) { return STEPS[ix].n + '번 ' + esc(STEPS[ix].name); }).join(' · ') + '. 애매하다고 표시하신 단계입니다. 아래 ‘내 5단계 선택’에서 다시 확인하거나 1:1 레슨에서 먼저 짚어 보십시오.</div>';
     }
     if ($("resTopExtra")) $("resTopExtra").innerHTML = topExtra;
 
@@ -2124,7 +2133,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 
   /* ───────────── Phase 2~4 추가 UI (2026-12-23) ───────────── */
 
-  /* 6) 나 vs 친구 — 5단계 나란히 비교 */
+  /* 6) 나 vs 친구 · 5단계 나란히 비교 */
   function compareCardHtml(d) {
     var fcode = friendCode || "";
     if (!/^[12]{5}$/.test(fcode)) return "";
@@ -2147,11 +2156,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   /* 7) 타입 맞춤 1가지 드릴 */
   function drillFor(d) {
     if (d.kind === "pure-one") {
-      return { title: "원플레인 유지 드릴 — 제자리 몸통 회전",
+      return { title: "원플레인 유지 드릴 · 제자리 몸통 회전",
         body: "어드레스를 35~45°로 깊게 숙이고 클럽을 가슴 앞에 가로로 든 채, 엉덩이가 옆으로 밀리지 않게 제자리에서 몸통만 좌우로 10회 천천히 돌립니다. 3세트." };
     }
     if (d.kind === "pure-two") {
-      return { title: "투플레인 유지 드릴 — 왼발 딛기 스텝",
+      return { title: "투플레인 유지 드릴 · 왼발 딛기 스텝",
         body: "어드레스에서 왼발을 반 보 앞으로 내디디며 팔이 몸 앞에서 수직으로 내려오는 스텝 스루 동작을 10회, 천천히 3세트 합니다." };
     }
     var names = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name; }).join(" · ");
@@ -2179,7 +2188,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       "5단계 전체 스윙을 정면 영상으로 촬영해 1회 점검",
       "DAY 1 영상과 오늘 영상을 나란히 놓고 어드레스~피니시 흐름 비교"
     ];
-    var mixLines = d.minority.map(function (ix) { var s = STEPS[ix]; return "섞인 " + s.n + "번 " + s.name + " — 3초 구분: " + s.three; }).join(" / ");
+    var mixLines = d.minority.map(function (ix) { var s = STEPS[ix]; return "섞인 " + s.n + "번 " + s.name + " · 3초 구분: " + s.three; }).join(" / ");
     return [
       mixLines + " 확인",
       "섞인 단계만 목표로 50% 속도로 10회 반복",
@@ -2248,12 +2257,30 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     if ($("resCode")) $("resCode").innerHTML = '<div class="tool-card code-card" id="codeCard"><div class="tool-head"><span class="boxhd">상담 코드</span><span>카카오 오픈채팅에 붙여 넣기</span></div>'
       + '<span class="code-big" id="consultCode">' + esc(consultCode()) + '</span>'
       + '<p class="code-line" id="consultLine">' + esc(sum) + '</p>'
-      + '<button type="button" class="tool-btn" id="codeCopyBtn"><span>📋 상담 코드 · 한 줄 요약 복사</span><span>→</span></button></div>';
+      + '<button type="button" class="tool-btn" id="codeCopyBtn"><span>📋 상담 코드 · 한 줄 요약 복사</span><span>→</span></button>'
+      + '<p class="cc-flow" id="codeFlowHint">① 위 버튼으로 코드 복사 → ② 아래 오픈채팅에 붙여 넣기</p></div>';
     var copyBtn = $("codeCopyBtn");
-    if (copyBtn) copyBtn.addEventListener("click", function () {
-      copyText(sum + "\n" + SITE_URL + "?r=" + (lastCode || codeOf()), "상담 코드와 요약을 복사했습니다. 카카오 오픈채팅에 붙여넣으십시오.");
-      gaEv("consult_code_copy", { code: consultCode() });
-    });
+    if (copyBtn) {
+      var ccOrig = copyBtn.innerHTML;
+      copyBtn.addEventListener("click", function () {
+        copyText(sum + "\n" + SITE_URL + "?r=" + (lastCode || codeOf()), "상담 코드와 요약을 복사했습니다. 카카오 오픈채팅에 붙여넣으십시오.");
+        gaEv("consult_code_copy", { code: consultCode() });
+        copyBtn.classList.add("cc-done");
+        copyBtn.innerHTML = "<span>✓ 복사됨! 아래 오픈채팅에 붙여 넣으세요 ↓</span>";
+        clearTimeout(copyBtn._ccTimer);
+        copyBtn._ccTimer = setTimeout(function () {
+          copyBtn.classList.remove("cc-done");
+          copyBtn.innerHTML = ccOrig;
+        }, 2600);
+        var lq = $("lessonQuickBtn");
+        if (lq) {
+          lq.classList.remove("jump-pulse");
+          void lq.offsetWidth;
+          lq.classList.add("jump-pulse");
+          setTimeout(function () { lq.classList.remove("jump-pulse"); }, 950);
+        }
+      });
+    }
 
     var nv = nextVideoFor(d);
     if ($("nextVideoWrap")) $("nextVideoWrap").innerHTML = '<a class="nextvid" id="nextVideoCard" href="' + nv.href + '" target="_blank" rel="noopener" data-rec-type="' + resultTypeKey(d) + '"><span class="nv-txt"><span class="nv-k">NEXT · 다음 추천 영상</span><span class="nv-t">' + esc(nv.title) + '</span><span class="nv-s">' + esc(nv.sub) + '</span></span><span class="nv-go" aria-hidden="true">▶</span></a>';
@@ -2407,7 +2434,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var messageWithUrl = text + "\n" + url;
     if (navigator.share) {
       try {
-        /* iOS 카카오톡 중복 OG 카드 방지 — url 필드 없이 text 안의 링크 1개만 전달 */
+        /* iOS 카카오톡 중복 OG 카드 방지 · url 필드 없이 text 안의 링크 1개만 전달 */
         navigator.share({ title: "8TONGOLF 내 스윙 타입 찾기표", text: messageWithUrl }).catch(function (err) {
           if (err && err.name === "AbortError") return;
           copyText(text + "\n" + url, "결과 문구와 링크를 복사했습니다. 카톡에 붙여넣어 보내십시오.");
@@ -2588,7 +2615,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     return new File([arr], name, { type: "image/png" });
   }
 
-  /* iOS 인스타·카톡 인앱 브라우저 감지 — <a download>·canvas 길게 누르기가 막히는 환경 안내 */
+  /* iOS 인스타·카톡 인앱 브라우저 감지 · <a download>·canvas 길게 누르기가 막히는 환경 안내 */
   var IN_APP = /Instagram|KAKAOTALK|FBAN|FBAV|Line|NAVER/i.test(navigator.userAgent || "");
 
   /* 3·11) 모든 PNG 모달 공통: 실제 <img src="data:image/png;base64,..."> 미리보기 + 공유 시트 우선 + 길게 눌러 ‘사진에 저장’ 안내 */
@@ -2672,7 +2699,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     return w;
   }
 
-  /* 3) 인스타그램 스토리 1080×1920 PNG 카드 — Bright Light Editorial (IMG_6614 감성) + 실제 QR */
+  /* 3) 인스타그램 스토리 1080×1920 PNG 카드 · Bright Light Editorial (IMG_6614 감성) + 실제 QR */
   function drawStoryCard(d) {
     var W = 1080, H = 1920, M = 60;
     var cv = document.createElement("canvas");
@@ -2713,11 +2740,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 
     /* xg = 남는 세로 여백을 섹션 사이에 고르게 나눠 넣는 추가 간격 (여백이 좀 달라도 좋다는 지시 반영) */
     function paint(xg) {
-      /* 배경 — 웜 에디토리얼 크림 (#FAF6EC) */
+      /* 배경 · 웜 에디토리얼 크림 (#FAF6EC) */
       c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
       c.textBaseline = "alphabetic";
 
-      /* 상단 마스트헤드 — 딥레드 바 (8TONGOLF 내 스윙 타입 찾기표 · italic VOL. 01) */
+      /* 상단 마스트헤드 · 딥레드 바 (8TONGOLF 내 스윙 타입 찾기표 · italic VOL. 01) */
       c.fillStyle = RED; c.fillRect(0, 0, W, 88);
       c.textAlign = "left"; c.fillStyle = FOOT_CREAM; c.font = "900 29px " + SANS; ls("0.5px");
       var brand = "8TONGOLF";
@@ -2734,7 +2761,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       c.strokeStyle = LINE; c.lineWidth = 1.5;
       c.strokeRect(22, 106, W - 44, H - 128);
 
-      /* 히어로 — RESULT 딥레드 필 + 잉크 세리프 타이틀 + 골드 캡슐 */
+      /* 히어로 · RESULT 딥레드 필 + 잉크 세리프 타이틀 + 골드 캡슐 */
       var pillTxt = "RESULT · 진단 결과";
       ls("2.5px"); c.font = "900 21px " + SANS;
       var pillW = c.measureText(pillTxt).width + 48, py = 132, ph = 42;
@@ -2773,14 +2800,14 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       ls("0px");
       var cursor = capY + capH;
 
-      /* 10-SECOND SUMMARY · 10초 요약 — 화이트 카드 + 레드 상단 룰 */
+      /* 10-SECOND SUMMARY · 10초 요약 · 화이트 카드 + 레드 상단 룰 */
       var conclusion, avoid, keyTxt;
       if (d.kind === "pure-one") {
-        conclusion = "순수 원플레인 5/5 — 5단계 모두 몸통 회전이 이끄는 원플레인 조건";
+        conclusion = "순수 원플레인 5/5 · 5단계 모두 몸통 회전이 이끄는 원플레인 조건";
         avoid = "3번 전환만 투플레인(골반 옆 이동)으로 섞기 → 갇힘 · 훅";
         keyTxt = "힘은 몸통 회전에서 난다 · 클럽은 몸 왼쪽 in to in으로 감겨 들어온다";
       } else if (d.kind === "pure-two") {
-        conclusion = "순수 투플레인 5/5 — 5단계 모두 팔이 먼저 내려오는 투플레인 조건";
+        conclusion = "순수 투플레인 5/5 · 5단계 모두 팔이 먼저 내려오는 투플레인 조건";
         avoid = "3번 전환만 원플레인(제자리 회전)으로 섞기 → 슬라이스 · 뒤땅 · 탑볼";
         keyTxt = "힘은 왼발 딛기와 팔 하강에서 난다 · 오른팔이 왼팔 위로 지나 1시로 던진다";
       } else {
@@ -2793,7 +2820,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
             m.split(" · ").forEach(function (t) { t = t.trim(); if (t && misses.indexOf(t) === -1) misses.push(t); });
           });
         });
-        conclusion = "혼합형(원플 " + d.o + " · 투플 " + d.t + ") — " + mNames + "만 " + minPl + " 조건";
+        conclusion = "혼합형(원플 " + d.o + " · 투플 " + d.t + ") · " + mNames + "만 " + minPl + " 조건 → 보상동작 · 구질 흔들림 · 스윙 막힘";
         avoid = mNames + " " + minPl + " + 나머지 " + majPl + " → " + misses.join(" · ");
         keyTxt = "섞인 " + mNames + " 단계 하나부터 절반 속도로 10회 반복하며 기준을 맞춘다";
       }
@@ -2847,7 +2874,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       }
       cursor = cardTop + cardH;
 
-      /* 점수 페어 — 스카이 원플레인 / 크림 투플레인 (숫자 세로 완전 중앙 정렬 · 잘림 0) */
+      /* 점수 페어 · 스카이 원플레인 / 크림 투플레인 (숫자 세로 완전 중앙 정렬 · 잘림 0) */
       var pairY = cursor + 26 + xg, pairH = 108, pairGap = 20, pairW = (cardW - pairGap) / 2;
       function scoreBox(x, bg, border, label, n) {
         c.fillStyle = bg; rr(x, pairY, pairW, pairH, 12); c.fill();
@@ -2869,7 +2896,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       scoreBox(cardX, SKY, "rgba(20,23,26,0.22)", "원플레인", d.o);
       scoreBox(cardX + pairW + pairGap, CRM, CRM_LINE, "투플레인", d.t);
 
-      /* 5단계 박스 — 1 원 어드레스 / 2 원 테이크백 / 3 원 전환 / 4 원 임팩트 / 5 원 피니시 */
+      /* 5단계 박스 · 1 원 어드레스 / 2 원 테이크백 / 3 원 전환 / 4 원 임팩트 / 5 원 피니시 */
       var stY = pairY + pairH + 14 + xg, stH = 128, stGap = 10, stW = (cardW - stGap * 4) / 5;
       for (i = 0; i < 5; i++) {
         var sx = cardX + i * (stW + stGap);
@@ -2894,7 +2921,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       else {
         var majP = PLANE[d.majority], minP = PLANE[d.majority === "one" ? "two" : "one"];
         var minNamesP = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name; }).join(" · ");
-        para = "나머지 " + (5 - d.minority.length) + "단계는 " + majP + " 조건인데, " + minNamesP + " 단계만 " + minP + " 조건입니다. 우열이 아니라, 어느 단계가 어느 플레인 기준인지부터 맞추십시오.";
+        para = "나머지 " + (5 - d.minority.length) + "단계는 " + majP + " 조건인데, " + minNamesP + " 단계만 " + minP + " 조건입니다. 우열이 아니라, 기준이 섞이면 보상동작이 나오고 공의 구질이 흔들리며 스윙이 막히는 감각으로 이어집니다.";
       }
       var paraY = cursor + 26 + xg;
       c.textAlign = "left"; c.fillStyle = INK; c.font = "600 26px " + SANS;
@@ -2903,7 +2930,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       for (i = 0; i < paraLines.length; i++) c.fillText(paraLines[i], M, paraY + 26 + i * paraLH);
       var paraBottom = paraY + paraLines.length * paraLH + 2;
 
-      /* 합격 포인트 / 주의 포인트 — 화이트 카드 (좌측 컬러 액센트) */
+      /* 합격 포인트 / 주의 포인트 · 화이트 카드 (좌측 컬러 액센트) */
       var pcX = M, pcW = cardW, pcTop = paraBottom + 20 + xg;
       var isPure = d.kind !== "mixed";
       var accent = d.kind === "pure-one" ? SKY : (d.kind === "pure-two" ? GOLD : RED);
@@ -2963,7 +2990,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var xg = Math.max(0, Math.min(48, (H - footH - 26 - bottom0) / 5));
     var bottom = paint(xg);
 
-    /* 풋터 — 다크 차콜 스트립 + 실제 스캔 가능 QR (QR_MATRICES.share) */
+    /* 풋터 · 다크 차콜 스트립 + 실제 스캔 가능 QR (QR_MATRICES.share) */
     var footTop = Math.max(bottom + 24, H - footH);
     c.fillStyle = FOOT; c.fillRect(0, footTop, W, H - footTop);
     c.fillStyle = RED; c.fillRect(0, footTop, W, 5);
@@ -2995,7 +3022,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     return cv;
   }
 
-  /* 11) 연습장 1장 요약 — 휴대폰 배경용 세로 PNG (1080×1920) */
+  /* 11) 연습장 1장 요약 · 휴대폰 배경용 세로 PNG (1080×1920) */
   function drawWallCard(d) {
     var W = 1080, H = 1920;
     var cv = document.createElement("canvas");
@@ -3242,6 +3269,17 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var ct = $("viewCompactBtn2"); if (ct) ct.setAttribute("aria-pressed", VIEW_MODE === "compact" ? "true" : "false");
     if (opts && opts.scrollToDrawer && drawer) {
       try { setTimeout(function () { drawer.scrollIntoView({ block: "start", behavior: REDUCE_MOTION ? "auto" : "smooth" }); }, 30); } catch (e) {}
+      var ph = $("resMoreHead") || drawer;
+      setTimeout(function () {
+        ph.classList.remove("jump-pulse");
+        void ph.offsetWidth;
+        ph.classList.add("jump-pulse");
+        setTimeout(function () { ph.classList.remove("jump-pulse"); }, 950);
+      }, REDUCE_MOTION ? 80 : 420);
+    }
+    if (opts && opts.scrollToToggle) {
+      var vt = $("viewModeToggle") || cb;
+      if (vt) { try { vt.scrollIntoView({ block: "center", behavior: REDUCE_MOTION ? "auto" : "smooth" }); } catch (e) {} }
     }
     if (opts && opts.ga) gaEv("view_mode_toggle", { mode: VIEW_MODE });
   }
@@ -3513,11 +3551,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   function quickSummaryHtml(d) {
     var conclusion, avoid, key;
     if (d.kind === "pure-one") {
-      conclusion = T("순수 원플레인 5/5 — 5단계 모두 몸통 회전이 이끄는 원플레인 조건", "Pure One-plane 5/5 — all five steps follow the one-plane body turn");
+      conclusion = T("순수 원플레인 5/5 · 5단계 모두 몸통 회전이 이끄는 원플레인 조건", "Pure One-plane 5/5 · all five steps follow the one-plane body turn");
       avoid = T("3번 전환만 투플레인(골반 옆 이동)으로 섞기 → 갇힘 · 훅", "Step 3 only switched to two-plane (hip slide) → stuck · hook");
       key = T("힘은 몸통 회전에서 난다 · 클럽은 몸 왼쪽 in to in으로 감겨 들어온다", "Power from the body turn · club exits in-to-in on the left");
     } else if (d.kind === "pure-two") {
-      conclusion = T("순수 투플레인 5/5 — 5단계 모두 팔이 먼저 내려오는 투플레인 조건", "Pure Two-plane 5/5 — all five steps follow the two-plane arm drop");
+      conclusion = T("순수 투플레인 5/5 · 5단계 모두 팔이 먼저 내려오는 투플레인 조건", "Pure Two-plane 5/5 · all five steps follow the two-plane arm drop");
       avoid = T("3번 전환만 원플레인(제자리 회전)으로 섞기 → 슬라이스 · 뒤땅 · 탑볼", "Step 3 only switched to one-plane → slice · fat · thin");
       key = T("힘은 왼발 딛기와 팔 하강에서 난다 · 오른팔이 왼팔 위로 지나 1시로 던진다", "Power from the lead-foot plant & arm drop · throw to 1 o'clock");
     } else {
@@ -3525,7 +3563,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       var minPl = PLANE[d.majority === "one" ? "two" : "one"];
       var majPl = PLANE[d.majority];
       var misses = missTokens(d);
-      conclusion = T("혼합형(원플 " + d.o + " · 투플 " + d.t + ") — " + names + "만 " + minPl + " 조건", "Mixed (" + d.o + " one · " + d.t + " two) — only " + names + " is " + minPl);
+      conclusion = T("혼합형(원플 " + d.o + " · 투플 " + d.t + ") · " + names + "만 " + minPl + " 조건 → 보상동작 · 구질 흔들림 · 스윙 막힘", "Mixed (" + d.o + " one · " + d.t + " two) · only " + names + " is " + minPl + " → compensation moves · stray ball flight · stuck swing");
       avoid = T(names + " " + minPl + " + 나머지 " + majPl + " → " + misses.join(" · "), names + " " + minPl + " + rest " + majPl + " → " + misses.join(" · "));
       key = T("섞인 " + names + " 단계 하나부터 절반 속도로 10회 반복하며 기준을 맞춘다", "Start with " + names + " at half speed, 10 reps");
     }
@@ -3539,8 +3577,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var majPl = PLANE[d.majority], minPl = PLANE[d.majority === "one" ? "two" : "one"];
     var stages = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name + "(" + PLANE[state[ix]] + ")"; }).join(" + ");
     var misses = missTokens(d);
-    var note = T(stages + "만 " + minPl + " — 나머지 " + (5 - d.minority.length) + "단계 " + majPl + " 기준과 정반대 조건이 섞여 있다 · " + misses.join(" · ") + " 주의",
-      "Only " + stages + " is " + minPl + " — opposite conditions are mixed in · watch " + misses.join(" · "));
+    var note = T(stages + "만 " + minPl + "입니다. 나머지 " + (5 - d.minority.length) + "단계 " + majPl + " 기준과 섞여 보상동작 · 구질 흔들림 · 스윙 막힘 → " + misses.join(" · ") + " 주의",
+      "Only " + stages + " is " + minPl + ". Mixed with the rest " + majPl + " → compensation moves · stray ball flight · stuck swing · watch " + misses.join(" · "));
     return '<span class="mwc-k" data-en="TOP MISMATCH">⚠️ 헷갈림 1순위</span><span class="mwc-t">' + esc(note) + '</span>';
   }
 
@@ -3562,7 +3600,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     host.innerHTML = '<div class="pr-head"><span class="pr-brand">8TONGOLF</span><span class="pr-sub">내 스윙 타입 찾기표 · 5단계 자가 진단 1장 리포트 · ' + dateS + '</span></div>'
       + '<h1 class="pr-title">' + esc(title) + ' <span class="pr-chip">원플레인 ' + d.o + ' · 투플레인 ' + d.t + '</span></h1>'
       + '<div class="pr-rows"><p><b>상담 코드:</b> ' + esc("8TG-" + (lastCode || codeOf())) + '</p>' + mixLine
-      + '<p><b>오늘의 1가지 드릴:</b> ' + esc(drill.title) + ' — ' + esc(drill.body) + '</p></div>'
+      + '<p><b>오늘의 1가지 드릴:</b> ' + esc(drill.title) + ' · ' + esc(drill.body) + '</p></div>'
       + '<table class="pr-tbl"><thead><tr><th>단계</th><th>이름</th><th>내 선택</th><th>3초 구분</th></tr></thead><tbody>' + rows + '</tbody></table>'
       + '<div class="pr-foot"><span>무료 배포 · 기획·분석 김윤택 프로 · 8TONGOLF (@8tongolf)</span><span>kythaha7-dotcom.github.io/8tongolf-check/</span></div>';
   }
@@ -3702,9 +3740,9 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       ["qrModal", "pwaModal", "stageModal", "lightboxModal"].forEach(function (id) { var m = $(id); if (m && !m.hidden) m.hidden = true; });
     });
     /* #31 보기 모드 */
-    if ($("viewCompactBtn")) $("viewCompactBtn").addEventListener("click", function () { setViewMode("compact", { ga: true }); });
-    if ($("viewAllBtn")) $("viewAllBtn").addEventListener("click", function () { setViewMode("all", { ga: true }); });
-    if ($("viewCompactBtn2")) $("viewCompactBtn2").addEventListener("click", function () { setViewMode("compact", { ga: true }); });
+    if ($("viewCompactBtn")) $("viewCompactBtn").addEventListener("click", function () { setViewMode("compact", { ga: true, scrollToToggle: true }); toast(T("핵심만 보기로 접었습니다", "Collapsed · Essentials view")); });
+    if ($("viewAllBtn")) $("viewAllBtn").addEventListener("click", function () { setViewMode("all", { ga: true, scrollToDrawer: true }); });
+    if ($("viewCompactBtn2")) $("viewCompactBtn2").addEventListener("click", function () { setViewMode("compact", { ga: true, scrollToToggle: true }); toast(T("핵심만 보기로 접었습니다", "Collapsed · Essentials view")); });
     if ($("moreOpenBtn")) $("moreOpenBtn").addEventListener("click", function () { setViewMode("all", { ga: true, scrollToDrawer: true }); });
     if ($("moreCloseBtn")) $("moreCloseBtn").addEventListener("click", function () {
       setViewMode("compact", { ga: true });
@@ -3963,7 +4001,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 })();
 </script>
 <script id="result-fx">
-/* 결과 화면 엔트런스 이펙트 (2026-12-23) — 순수: 골드·스카이 축하 / 혼합: 번개·경고 (OS 모션 설정과 무관하게 상시 ON) */
+/* 결과 화면 엔트런스 이펙트 (2026-12-23) · 순수: 골드·스카이 축하 / 혼합: 번개·경고 (OS 모션 설정과 무관하게 상시 ON) */
 (function () {
   "use strict";
   var GOLD = "#D4A72C", SKY = "#89CADC", CREAM = "#FEFDE1", WHITE = "#FFFFFF";
@@ -3988,7 +4026,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     if (cr && cr.parentNode) cr.parentNode.removeChild(cr);
   }
 
-  /* 골드 크레스트 배지 — 결과가 순수일 때만 (reduced-motion에서도 정적으로 표시) */
+  /* 골드 크레스트 배지 · 결과가 순수일 때만 (reduced-motion에서도 정적으로 표시) */
   function setCrest(kind) {
     var rt = $("resTitle");
     if (!rt) return;
@@ -4403,24 +4441,58 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       }
       if(qh){
         qh.textContent = sel.length
-          ? '선택됨: ' + sel.join(', ') + ' (버튼을 누르면 자동 복사 후 이동)'
-          : '누르면 결과와 선택한 단계가 자동으로 복사됩니다';
+          ? '선택됨: ' + sel.join(', ') + ' · 카톡이 열리면 채팅창 꾹 눌러 ‘붙여넣기’ → 내 진단 결과 그대로 전송됩니다'
+          : '카톡이 열리면 채팅창 꾹 눌러 ‘붙여넣기’ → 내 진단 결과 그대로 전송됩니다';
       }
       return;
     }
     var ka = e.target && e.target.closest && e.target.closest('#screen-result a[href*="open.kakao.com"]');
     if(ka){
+      var kaMsg = '';
       try {
         var rs = getResultSummary();
         var conf = Object.keys(picked).filter(function(k){ return picked[k]; });
         var label = (rs.code ? '8TG-' + rs.code + ' · ' : '') + rs.title;
-        var msg = '안녕하십니까! 8초 자가진단 결과' + (label ? ' [' + label + ']' : '') + ' 확인했습니다.' +
+        kaMsg = '안녕하십니까! 8초 자가진단 결과' + (label ? ' [' + label + ']' : '') + ' 확인했습니다.' +
                   (conf.length ? ' 특히 헷갈리는 단계: ' + conf.join(', ') + '.' : '') +
                   ' 정확한 스윙 타입 구분 1:1 레슨 문의드립니다.';
-        if(navigator.clipboard && navigator.clipboard.writeText){
-          navigator.clipboard.writeText(msg).catch(function(){});
+        if (rs.code) {
+          var kpage = rs.code === '11111' ? 'r/pure-one.html' : (rs.code === '22222' ? 'r/pure-two.html' : 'r/mixed.html');
+          kaMsg += '\n결과지 보기: https://kythaha7-dotcom.github.io/8tongolf-check/' + kpage + '?r=' + rs.code;
         }
       } catch(err){}
+      try { e.preventDefault(); } catch (errP) {}
+      if (kaMsg) {
+        /* iOS 인앱 브라우저 대비: 동기 폴백 복사 먼저 → 비동기 Clipboard API 병렬 → 180ms 뒤 이동 */
+        try {
+          var kta = document.createElement('textarea');
+          kta.value = kaMsg; kta.setAttribute('readonly', '');
+          kta.style.position = 'fixed'; kta.style.top = '0'; kta.style.left = '-9999px'; kta.style.opacity = '0';
+          document.body.appendChild(kta);
+          try { kta.focus(); kta.select(); kta.setSelectionRange(0, 99999); document.execCommand('copy'); } catch (errC) {}
+          document.body.removeChild(kta);
+        } catch (errT) {}
+        try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(kaMsg).catch(function(){}); } catch (errN) {}
+        try {
+          var kt = document.getElementById('toast');
+          if (kt) {
+            kt.textContent = '✓ 복사됨! 입장 후 채팅창에 붙여넣기';
+            kt.classList.add('show');
+            clearTimeout(window.__kaToastTimer);
+            window.__kaToastTimer = setTimeout(function () { kt.classList.remove('show'); }, 2800);
+          }
+        } catch (errTo) {}
+      }
+      setTimeout(function () {
+        try {
+          var kaInApp = /Instagram|KAKAOTALK|FBAN|FBAV|Line|NAVER/i.test(navigator.userAgent || '');
+          if (ka.target === '_blank' && !kaInApp) {
+            var kw = window.open(ka.href, '_blank');
+            if (kw) { try { kw.opener = null; } catch (errO) {} return; }
+          }
+          window.location.href = ka.href;
+        } catch (errG) { try { window.location.href = ka.href; } catch (errH) {} }
+      }, 180);
       return;
     }
     var sb = e.target && e.target.closest && e.target.closest('#partnerShareBtn');
@@ -4441,7 +4513,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       var shareUrl = 'https://kythaha7-dotcom.github.io/8tongolf-check/' + myPage + (myCode ? '?r=' + myCode + '&' : '?') + 'utm_source=kakao_share&utm_medium=referral';
       var shareTxt = '야, 나는 ' + myRes + ' 나왔는데 너는 원플이야 투플이야? 바로 공유가능!\n' + shareUrl;
       if(navigator.share){
-        /* iOS 카카오톡 중복 OG 카드 방지 — url 필드를 빼고 shareTxt 안의 링크 1개만 전달 */
+        /* iOS 카카오톡 중복 OG 카드 방지 · url 필드를 빼고 shareTxt 안의 링크 1개만 전달 */
         navigator.share({ title: '8TONGOLF 8초 스윙 타입 자가진단', text: shareTxt }).catch(function(){});
       } else if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(shareTxt).then(function(){
