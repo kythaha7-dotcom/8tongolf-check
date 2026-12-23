@@ -437,6 +437,58 @@ img{border:0}
 @keyframes pgFill{0%{transform:scaleX(.28);opacity:.5}100%{transform:scaleX(1);opacity:1}}
 @keyframes pgShine{0%{transform:translateX(-130%)}100%{transform:translateX(230%)}}
 
+/* ── 결과 화면 엔트런스 이펙트 (2026-12-23) · 순수=골드 축하 / 혼합=번개 경고 ── */
+#screen-result{position:relative;isolation:isolate}
+#screen-result.fx-pure::before{content:"";position:absolute;left:0;right:0;top:-46px;height:360px;pointer-events:none;z-index:-1;animation:fxHalo 2.6s cubic-bezier(.2,.7,.25,1) both}
+#screen-result.fx-pure-one::before{background:radial-gradient(ellipse 52% 46% at 50% 46%,rgba(137,202,220,.62) 0%,rgba(137,202,220,.32) 34%,rgba(212,167,44,.30) 62%,rgba(254,253,225,0) 100%)}
+#screen-result.fx-pure-two::before{background:radial-gradient(ellipse 52% 46% at 50% 46%,rgba(254,253,225,.96) 0%,rgba(212,167,44,.44) 38%,rgba(254,253,225,.24) 66%,rgba(254,253,225,0) 100%)}
+#screen-result.fx-pure::after{content:"";position:absolute;left:-12%;top:2px;width:124%;height:210px;pointer-events:none;z-index:-1;background:linear-gradient(104deg,transparent 30%,rgba(255,255,255,.92) 48%,rgba(254,253,225,.78) 54%,transparent 70%);transform:translateX(-120%) skewX(-14deg);animation:fxSweep 1.05s cubic-bezier(.25,.6,.3,1) .12s both}
+#resTitle.fx-pop{transform-origin:0 60%;animation:fxPopSettle .56s cubic-bezier(.22,1.2,.36,1) both}
+.fx-crest{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:5px 12px 5px 10px;border-radius:999px;background:linear-gradient(135deg,#F3DC8A 0%,#D4A72C 52%,#B8891C 100%);color:#14171A;border:1px solid #B8891C;box-shadow:0 2px 12px rgba(212,167,44,.45),inset 0 1px 0 rgba(255,255,255,.65);font-size:12.5px;font-weight:900;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;position:relative;overflow:hidden;animation:fxCrestIn .5s cubic-bezier(.3,1.6,.5,1) both}
+.fx-crest.one{border-color:#89CADC;box-shadow:0 2px 12px rgba(137,202,220,.55),inset 0 1px 0 rgba(255,255,255,.65)}
+.fx-crest .fx-crest-star{font-size:13px;line-height:1;color:#8F1216}
+.fx-crest::after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:26%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.85) 50%,transparent 100%);transform:translateX(-280%) skewX(-18deg);animation:fxCrestShine .9s ease-out .35s both}
+#screen-result.fx-shake{animation:fxShake .45s cubic-bezier(.36,.07,.19,.97) both}
+#screen-result.fx-mix .mix-summary{animation:fxSumFlash 2.4s ease-out both}
+#screen-result.fx-mix .mix-wrap{animation:fxWrapEdge 1.5s ease-out both}
+#mixFxOverlay{position:fixed;inset:0;z-index:118;pointer-events:none;overflow:hidden}
+#mixFxOverlay .fx-mspark{position:absolute;inset:0;pointer-events:none}
+#mixFxOverlay .fx-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 90% 52% at 50% 10%,rgba(255,246,196,.70) 0%,rgba(250,204,21,.28) 30%,rgba(143,18,22,0) 62%),radial-gradient(ellipse at 50% 50%,rgba(143,18,22,0) 42%,rgba(143,18,22,.60) 78%,rgba(143,18,22,.86) 100%)}
+#mixFxOverlay svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#mixFxOverlay .fx-bolt{opacity:0}
+#celebCanvas{position:fixed;inset:0;z-index:116;pointer-events:none}
+@keyframes fxHalo{0%{opacity:0;transform:scale(.72)}18%{opacity:1;transform:scale(1.06)}42%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
+@keyframes fxSweep{0%{transform:translateX(-120%) skewX(-14deg);opacity:0}15%{opacity:1}100%{transform:translateX(120%) skewX(-14deg);opacity:0}}
+@keyframes fxPopSettle{0%{transform:scale(.84) translateY(5px);opacity:0}58%{transform:scale(1.035) translateY(0);opacity:1}100%{transform:scale(1) translateY(0);opacity:1}}
+@keyframes fxCrestIn{0%{opacity:0;transform:translateY(6px) scale(.7)}100%{opacity:1;transform:none}}
+@keyframes fxCrestShine{0%{transform:translateX(-280%) skewX(-18deg)}100%{transform:translateX(620%) skewX(-18deg)}}
+@keyframes fxShake{0%{transform:translate3d(0,0,0)}10%{transform:translate3d(-7px,2px,0) rotate(-.35deg)}22%{transform:translate3d(6px,-2px,0) rotate(.3deg)}36%{transform:translate3d(-5px,1px,0)}50%{transform:translate3d(4px,-1px,0)}64%{transform:translate3d(-3px,1px,0)}78%{transform:translate3d(2px,0,0)}90%{transform:translate3d(-1px,0,0)}100%{transform:translate3d(0,0,0)}}
+@keyframes fxSumFlash{0%{border-color:#FACC15;box-shadow:0 0 0 0 rgba(143,18,22,.85),0 0 30px 8px rgba(217,72,72,.85);transform:scale(1.02)}7%{border-color:#FACC15;box-shadow:0 0 0 6px rgba(217,72,72,.4),0 0 36px 12px rgba(217,72,72,.7);transform:scale(1.02)}16%{border-color:#D94848;box-shadow:0 0 0 2px rgba(143,18,22,.3),0 0 14px 2px rgba(217,72,72,.3);transform:scale(1.008)}24%{border-color:#FACC15;box-shadow:0 0 0 0 rgba(143,18,22,.8),0 0 30px 8px rgba(217,72,72,.8);transform:scale(1.02)}33%,42%{border-color:#D94848;box-shadow:0 2px 12px rgba(20,23,26,.10),0 0 12px 2px rgba(217,72,72,.35);transform:none}46%{border-color:#FACC15;box-shadow:0 0 0 0 rgba(143,18,22,.7),0 0 26px 6px rgba(217,72,72,.7);transform:scale(1.015)}56%,100%{border-color:#8F1216;box-shadow:0 2px 12px rgba(20,23,26,.10);transform:none}}
+@keyframes fxWrapEdge{0%{box-shadow:0 0 0 3px rgba(143,18,22,.75),0 0 30px 4px rgba(217,72,72,.55);border-radius:10px}30%{box-shadow:0 0 0 1px rgba(143,18,22,.35),0 0 14px 0 rgba(217,72,72,.25)}55%{box-shadow:0 0 0 2px rgba(143,18,22,.55),0 0 22px 2px rgba(217,72,72,.4)}100%{box-shadow:0 0 0 0 rgba(143,18,22,0)}}
+
+/* ── 진단 모드 3종 토글 + 블라인드 A/B · 사진만 진단 크롬 (2026-12-23 · 사진·44줄 원문 무수정) ── */
+.mode-toggle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.mode-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;min-height:60px;min-width:0;padding:6px 7px 7px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--soft);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mode-opt .mo-top{display:flex;align-items:center;min-height:15px;width:100%}
+.mode-opt .mo-rec{display:inline-block;padding:2px 5px;border-radius:2px;background:var(--red);color:#fff;font-size:9.5px;font-weight:900;line-height:1;letter-spacing:.02em}
+.mode-opt .mo-t{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.045em;line-height:1.15;color:var(--ink);white-space:nowrap}
+.mode-opt .mo-s{display:block;font-size:10px;font-weight:700;letter-spacing:-.03em;line-height:1.2;color:var(--quiet);white-space:nowrap}
+.mode-opt[aria-checked="true"]{background:#FFFFFF;border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink),0 2px 12px rgba(20,23,26,.10)}
+.mode-opt[aria-checked="true"] .mo-t{color:var(--red)}
+.mode-opt:active{transform:scale(.985)}
+.mode-note{margin:7px 2px 0;font-size:12px;font-weight:700;letter-spacing:-.01em;line-height:1.4;color:var(--quiet);text-align:center;word-break:keep-all}
+.cards.blind .card{background:#FFFFFF;border-color:#D8D3C8;color:var(--ink)}
+.cards.blind .card.slot-b{background:#F5F3EE}
+.cards.blind .card .plane{font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:-.03em}
+.cards.blind .card .tap{background:var(--ink);color:var(--cream)}
+.cards.blind .card.chosen{border-color:var(--red);box-shadow:0 0 0 2px var(--red),0 2px 12px rgba(20,23,26,.12)}
+.cards.blind .card .check-badge{background:#FFFFFF;border-color:var(--ink);color:var(--ink)}
+#screen-step.blind .pg.done.one,#screen-step.blind .pg.done.two{background:#4A4F55;outline:1px solid #4A4F55}
+.extra-grid .t.tn{background:#F5F3EE;color:var(--ink);border-bottom:1px solid var(--line)}
+.cards.photo .card .pts[hidden]{display:none !important}
+.cards.photo .card .pts-toggle{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 8px 0;padding:8px 6px;min-height:38px;border:1px dashed #C9C2B4;border-radius:4px;background:#FAF8F4;color:var(--ink);font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1.2;cursor:pointer;-webkit-user-select:none;user-select:none}
+.cards.photo .card .pts-toggle:active{background:var(--cream)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none !important;animation:none !important}
 }
@@ -566,11 +618,17 @@ img{border:0}
         <figcaption class="fig-cap"><b>같은 스윙, 정반대 조건.</b> 왼쪽 <b>1번 원플레인</b> · 오른쪽 <b>2번 투플레인</b> · 단계마다 같은 장면을 나란히 놓고 비교했습니다.</figcaption>
       </figure>
       <div style="margin:14px 0 6px;padding:7px 10px;background:#FFFFFF;border:1px solid #DCD6C8;border-radius:6px;box-shadow:0 2px 12px rgba(20,23,26,.06);font-size:13px;font-weight:900;color:#8F1216;text-align:center;">현재 무료 공개 중 · 추후 유료 멤버십 전용으로 전환 예정</div>
-      <button type="button" class="start-btn" id="startBtn" style="margin:6px 0 14px;">▶ 눌러서 바로 시작 · 5단계 자가 진단 →</button>
+      <div class="mode-toggle" id="modeToggle" role="radiogroup" aria-label="진단 모드 선택">
+        <button type="button" class="mode-opt" id="modeBlind" role="radio" aria-checked="true" data-mode="blind"><span class="mo-top"><span class="mo-rec">추천</span></span><span class="mo-t">블라인드 진단</span><span class="mo-s">A·B 정체 숨김</span></button>
+        <button type="button" class="mode-opt" id="modePhoto" role="radio" aria-checked="false" data-mode="photo"><span class="mo-top"></span><span class="mo-t">사진만 진단</span><span class="mo-s">사진으로만 비교</span></button>
+        <button type="button" class="mode-opt" id="modeStudy" role="radio" aria-checked="false" data-mode="study"><span class="mo-top"></span><span class="mo-t">비교 학습</span><span class="mo-s">원플·투플 비교</span></button>
+      </div>
+      <p class="mode-note" id="modeNote">원플·투플을 가린 블라인드 A/B 진단 · 5단계 후 정체 공개</p>
+      <button type="button" class="start-btn" id="startBtn" style="margin:10px 0 14px;">▶ 눌러서 바로 시작 · 5단계 자가 진단 →</button>
 
 
       <ol class="how">
-        <li><b>01</b><span>단계마다 <strong>1번 원플레인</strong> · <strong>2번 투플레인</strong> 중 내 스윙과 더 가까운 쪽을 선택하십시오.</span></li>
+        <li><b>01</b><span><span id="how01Blind">단계마다 <strong>A 타입</strong> · <strong>B 타입</strong> 중 내 스윙과 더 가까운 쪽을 선택하십시오. 어느 쪽이 원플·투플인지는 5단계 후 결과에서 공개됩니다.</span><span id="how01Photo" hidden>사진만 보고 <strong>A 타입</strong> · <strong>B 타입</strong> 중 더 가까운 쪽을 선택하십시오. 궁금하면 카드의 ‘설명 보기’로 설명을 펼쳐 볼 수 있습니다.</span><span id="how01Study" hidden>단계마다 <strong>1번 원플레인</strong> · <strong>2번 투플레인</strong> 중 내 스윙과 더 가까운 쪽을 선택하십시오.</span></span></li>
         <li><b>02</b><span>5단계를 마치면 <span class="hl">내 스윙 타입</span>과 <span class="hl">섞인 단계</span>가 바로 나옵니다.</span></li>
         <li><b>03</b><span>결과는 카톡으로 친구에게 보내 <strong>“너는 원플 나왔어 투플 나왔어?”</strong> 문의하십시오.</span></li>
       </ol>
@@ -854,6 +912,8 @@ img{border:0}
   var lock = false;
   var fromResult = false;
   var lastCode = "";
+  var testMode = "blind"; /* blind | photo | study */
+  var stepSwap = [false, false, false, false, false];
 
   var $ = function (id) { return document.getElementById(id); };
   var scrIntro = $("screen-intro"), scrStep = $("screen-step"), scrResult = $("screen-result");
@@ -901,33 +961,87 @@ img{border:0}
     return keys;
   }
 
+  /* ── 진단 모드 3종 토글 (블라인드 / 사진만 / 비교 학습) ── */
+  function newShuffle() {
+    for (var i = 0; i < 5; i++) stepSwap[i] = Math.random() < 0.5;
+  }
+  newShuffle();
+  function updateModeUI() {
+    var ids = { blind: "modeBlind", photo: "modePhoto", study: "modeStudy" };
+    Object.keys(ids).forEach(function (m) {
+      var el = $(ids[m]);
+      if (el) el.setAttribute("aria-checked", testMode === m ? "true" : "false");
+    });
+    var hb = $("how01Blind"), hp = $("how01Photo"), hs = $("how01Study"), note = $("modeNote");
+    if (hb) hb.hidden = testMode !== "blind";
+    if (hp) hp.hidden = testMode !== "photo";
+    if (hs) hs.hidden = testMode !== "study";
+    if (note) note.textContent = testMode === "blind"
+      ? "원플·투플을 가린 블라인드 A/B 진단 · 5단계 후 정체 공개"
+      : (testMode === "photo"
+        ? "사진만 보고 A·B 선택 · 설명은 ‘설명 보기’로 펼침 · 5단계 후 정체 공개"
+        : "1번 One plane · 2번 Two plane을 나란히 비교하며 학습");
+  }
+  function setMode(m) {
+    testMode = (m === "photo" || m === "study") ? m : "blind";
+    updateModeUI();
+    try { localStorage.setItem("8tg_check_mode", testMode); } catch (e) {}
+  }
+  (function initMode() {
+    try { var sv = localStorage.getItem("8tg_check_mode"); if (sv === "photo" || sv === "study") testMode = sv; } catch (e) {}
+    var tg = $("modeToggle");
+    if (tg) tg.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest(".mode-opt") : null;
+      if (!b) return;
+      setMode(b.getAttribute("data-mode"));
+    });
+    updateModeUI();
+  })();
+
   /* ── step render ── */
-  function cardHtml(s, plane) {
+  function cardHtml(s, plane, neutral, slot) {
     var o = s[plane];
     var key = PLANE_KEY[plane], en = PLANE_EN[plane], ko = PLANE[plane];
+    var label = neutral ? (slot + " 타입") : (key + " " + ko);
+    var keyLabel = neutral ? slot : key;
     var pts = o.pts.map(function (p) { return '<span class="pt">' + esc(p) + '</span>'; }).join("");
     var markFile = plane === "one" ? "assets/mark_oneplane.png" : "assets/mark_twoplane.png";
     var shotHtml = o.altImg
       ? '<span class="card-shot has-alt" data-side-src="' + o.img + '" data-front-src="' + o.altImg + '">'
-        + '<img class="shot-side" src="' + o.img + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 측면 사진" width="260" height="420">'
-        + '<img class="shot-front" src="' + o.altImg + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 정면 사진" width="260" height="420">'
+        + '<img class="shot-side" src="' + o.img + '" alt="' + label + ' 실제 ' + esc(s.name) + ' 측면 사진" width="260" height="420">'
+        + '<img class="shot-front" src="' + o.altImg + '" alt="' + label + ' 실제 ' + esc(s.name) + ' 정면 사진" width="260" height="420">'
         + '<span class="view-pill">측면</span>'
         + '<span class="tap-float">👆 터치</span></span>'
-      : '<span class="card-shot"><img src="' + o.img + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 동작 사진" width="260" height="420"><span class="tap-float">👆 터치</span></span>';
-    return '<button type="button" class="card ' + plane + '" data-plane="' + plane + '" aria-label="' + key + ' ' + ko + (o.metaphor ? ' · ' + esc(o.metaphor) : '') + '">'
-      + '<span class="card-top"><span class="key">' + key + '</span><img class="mark" src="' + markFile + '" alt="" width="22" height="22"><span class="plane"><b>' + en + '</b> plane</span></span>'
+      : '<span class="card-shot"><img src="' + o.img + '" alt="' + label + ' 실제 ' + esc(s.name) + ' 동작 사진" width="260" height="420"><span class="tap-float">👆 터치</span></span>';
+    var cls = "card " + plane + (neutral ? " blindcard slot-" + slot.toLowerCase() : "");
+    var top = neutral
+      ? '<span class="card-top"><span class="key">' + slot + '</span> <span class="plane"><b>타입</b></span></span>'
+      : '<span class="card-top"><span class="key">' + key + '</span><img class="mark" src="' + markFile + '" alt="" width="22" height="22"><span class="plane"><b>' + en + '</b> plane</span></span>';
+    var photoMode = neutral && testMode === "photo";
+    return '<button type="button" class="' + cls + '" data-plane="' + plane + '" aria-label="' + label + (o.metaphor ? ' · ' + esc(o.metaphor) : '') + '">'
+      + top
       + (o.metaphor ? '<span class="card-meta"><span class="meta">' + esc(o.metaphor) + '</span></span>' : '')
       + shotHtml
-      + '<span class="pts">' + pts + '</span>'
+      + (photoMode
+        ? '<span class="pts-toggle" role="button" tabindex="0" aria-expanded="false">설명 보기 ▾</span><span class="pts" hidden>' + pts + '</span>'
+        : '<span class="pts">' + pts + '</span>')
       + '<span class="tap">👆 터치해서 선택 →</span>'
       + '<span class="pick">✓ 이쪽 선택됨</span>'
       + '<span class="check-badge" aria-hidden="true">✓</span>'
       + '</button>';
   }
 
-  function extraHtml(s) {
+  function extraHtml(s, neutral, leftP, rightP) {
     if (!s.extra) return "";
     var x = s.extra;
+    if (neutral) {
+      function fig(pl, slot) {
+        return '<figure><div class="t tn"><span>' + slot + ' 타입</span><span class="lab2">DAY 4</span></div>'
+          + '<img class="shot2" src="' + (pl === "one" ? x.one : x.two) + '" alt="' + slot + ' 타입 DAY 4 백스윙 탑에서 임팩트 직전 동작 사진" loading="lazy"></figure>';
+      }
+      return '<details class="extra-box"><summary><span class="boxhd">추가 컷</span><span>' + esc(x.title) + '</span><span class="more">보기 ▾</span></summary>'
+        + '<div class="extra-grid">' + fig(leftP, "A") + fig(rightP, "B") + '</div></details>';
+    }
     return '<details class="extra-box"><summary><span class="boxhd">추가 컷</span><span>' + esc(x.title) + '</span><span class="more">보기 ▾</span></summary>'
       + '<div class="extra-grid">'
       + '<figure><div class="t one"><img src="assets/mark_oneplane.png" alt="" width="18" height="18"><span>1번 원플레인</span><span class="lab2">DAY 4</span></div><img class="shot2" src="' + x.one + '" alt="1번 원플레인 DAY 4 백스윙 탑에서 임팩트 직전 동작 사진" loading="lazy"></figure>'
@@ -937,6 +1051,8 @@ img{border:0}
 
   function renderStep() {
     var s = STEPS[cur];
+    var neutral = testMode !== "study";
+    var photo = testMode === "photo";
     $("stepNo").textContent = pad2(cur + 1);
     $("stepDay").textContent = s.day;
     $("stepNumeral").textContent = pad2(s.n);
@@ -955,16 +1071,37 @@ img{border:0}
 
     var cards = $("stepCards");
     cards.classList.remove("has-choice");
-    cards.innerHTML = cardHtml(s, "one") + cardHtml(s, "two");
+    cards.classList.toggle("blind", neutral);
+    cards.classList.toggle("photo", photo);
+    var leftP = stepSwap[cur] ? "two" : "one";
+    var rightP = stepSwap[cur] ? "one" : "two";
+    cards.innerHTML = neutral
+      ? cardHtml(s, leftP, true, "A") + cardHtml(s, rightP, true, "B")
+      : cardHtml(s, "one") + cardHtml(s, "two");
     /* 다음 카드 슬라이드·페이드 업 */
     cards.classList.remove("enter");
     void cards.offsetWidth;
     cards.classList.add("enter");
-    $("stepExtra").innerHTML = extraHtml(s);
+    $("stepExtra").innerHTML = extraHtml(s, neutral, leftP, rightP);
+    var stepSec = $("screen-step");
+    if (stepSec) stepSec.classList.toggle("blind", neutral);
     $("backBtn").textContent = fromResult ? "← 결과로 돌아가기" : (cur === 0 ? "← 처음 화면" : "← 이전 단계");
   }
 
   $("stepCards").addEventListener("click", function (ev) {
+    var tg = ev.target && ev.target.closest ? ev.target.closest(".pts-toggle") : null;
+    if (tg) {
+      ev.preventDefault();
+      var cardEl = tg.closest(".card");
+      var ptsEl = cardEl ? cardEl.querySelector(".pts") : null;
+      if (ptsEl) {
+        var open = ptsEl.hasAttribute("hidden");
+        if (open) ptsEl.removeAttribute("hidden"); else ptsEl.setAttribute("hidden", "");
+        tg.setAttribute("aria-expanded", open ? "true" : "false");
+        tg.textContent = open ? "설명 접기 ▴" : "설명 보기 ▾";
+      }
+      return;
+    }
     var btn = ev.target && ev.target.closest ? ev.target.closest(".card") : null;
     if (!btn || lock) return;
     var plane = btn.getAttribute("data-plane");
@@ -1010,6 +1147,7 @@ img{border:0}
       if (lock) return;
       fromResult = false;
       setUrlCode("");
+      newShuffle();
       show("intro");
     });
   }
@@ -1017,6 +1155,7 @@ img{border:0}
   $("startBtn").addEventListener("click", function () {
     state = [null, null, null, null, null];
     cur = 0; fromResult = false; lock = false;
+    newShuffle();
     setUrlCode("");
     show("intro");
     renderStep();
@@ -1250,8 +1389,8 @@ img{border:0}
     fromResult = false;
     show("result");
     try {
-      if (typeof window.__fxConfetti === "function") window.__fxConfetti();
-      else window.__wantConfetti = true;
+      if (typeof window.__fxResult === "function") window.__fxResult(d.kind);
+      else window.__wantResultFx = d.kind;
     } catch (e) {}
   }
 
@@ -1309,6 +1448,7 @@ img{border:0}
   $("againBtn").addEventListener("click", function () {
     state = [null, null, null, null, null];
     cur = 0; fromResult = false; lock = false;
+    newShuffle();
     setUrlCode("");
     show("intro");
   });
@@ -1649,6 +1789,335 @@ img{border:0}
     requestAnimationFrame(frame);
   };
   if (window.__wantConfetti) { window.__wantConfetti = false; window.__fxConfetti(); }
+})();
+</script>
+<script id="result-fx">
+/* 결과 화면 엔트런스 이펙트 (2026-12-23) — 순수: 골드·스카이 축하 / 혼합: 번개·경고 (prefers-reduced-motion 존중) */
+(function () {
+  "use strict";
+  var REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var GOLD = "#D4A72C", SKY = "#89CADC", CREAM = "#FEFDE1", WHITE = "#FFFFFF";
+  var timers = [], rafs = [];
+
+  function $(id) { return document.getElementById(id); }
+  function addTimer(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+  function addRaf(fn) { var id = requestAnimationFrame(fn); rafs.push(id); return id; }
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+
+  function clearAll() {
+    for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
+    for (var j = 0; j < rafs.length; j++) cancelAnimationFrame(rafs[j]);
+    timers = []; rafs = [];
+    var cv = $("celebCanvas"); if (cv && cv.parentNode) cv.parentNode.removeChild(cv);
+    var ov = $("mixFxOverlay"); if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    var sr = $("screen-result");
+    if (sr) sr.classList.remove("fx-pure", "fx-pure-one", "fx-pure-two", "fx-mix", "fx-shake");
+    var rt = $("resTitle");
+    if (rt) rt.classList.remove("fx-pop");
+    var cr = $("fxCrest");
+    if (cr && cr.parentNode) cr.parentNode.removeChild(cr);
+  }
+
+  /* 골드 크레스트 배지 — 결과가 순수일 때만 (reduced-motion에서도 정적으로 표시) */
+  function setCrest(kind) {
+    var rt = $("resTitle");
+    if (!rt) return;
+    var old = $("fxCrest");
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (kind !== "pure-one" && kind !== "pure-two") return;
+    var b = document.createElement("div");
+    b.id = "fxCrest";
+    b.className = "fx-crest " + (kind === "pure-one" ? "one" : "two");
+    b.innerHTML = '<span class="fx-crest-star" aria-hidden="true">★</span><span>완벽 일치 · 5/5</span>';
+    if (rt.insertAdjacentElement) rt.insertAdjacentElement("afterend", b);
+    else if (rt.parentNode) rt.parentNode.insertBefore(b, rt.nextSibling);
+  }
+
+  /* ── 순수 결과: 골드·스카이·크림 리본 + 스파클 컨페티 (3연발 · 약 2.8초) ── */
+  function playPure(kind) {
+    var W = window.innerWidth, H = window.innerHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cv = document.createElement("canvas");
+    cv.id = "celebCanvas";
+    cv.width = Math.max(1, Math.round(W * dpr));
+    cv.height = Math.max(1, Math.round(H * dpr));
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    document.body.appendChild(cv);
+    var ctx = cv.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    var pal = kind === "pure-one"
+      ? [SKY, SKY, GOLD, GOLD, CREAM, WHITE]
+      : [GOLD, GOLD, CREAM, CREAM, WHITE, SKY];
+    var parts = [];
+
+    function burst(x, y, n, a0, a1, spMin, spMax, spread, delay) {
+      for (var i = 0; i < n; i++) {
+        var ang = a0 + (a1 - a0) * Math.random();
+        var sp = spMin + Math.random() * (spMax - spMin);
+        var spark = Math.random() < 0.34;
+        parts.push({
+          x: x + (Math.random() - 0.5) * spread,
+          y: y + (Math.random() - 0.5) * spread * 0.5,
+          vx: Math.cos(ang) * sp,
+          vy: Math.sin(ang) * sp,
+          w: spark ? 3.2 + Math.random() * 2.6 : 5 + Math.random() * 5.5,
+          h: spark ? 3.2 + Math.random() * 2.6 : 10 + Math.random() * 9,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 9.5,
+          sway: Math.random() * Math.PI * 2,
+          swayAmp: 18 + Math.random() * 42,
+          spark: spark,
+          col: pal[i % pal.length],
+          delay: delay,
+          life: 2.1 + Math.random() * 0.6
+        });
+      }
+    }
+
+    /* 1차: 타이틀 위 중앙 폭발 / 2·3차: 좌우 사이드 캐논 */
+    burst(W * 0.5, H * 0.23, 62, -Math.PI * 0.96, -Math.PI * 0.04, 230, 640, 76, 0);
+    burst(W * 0.5, H * 0.2, 16, -Math.PI, Math.PI, 90, 220, 30, 0.05);
+    burst(-8, H * 0.66, 28, -Math.PI * 0.36, -Math.PI * 0.14, 520, 900, 10, 0.3);
+    burst(W + 8, H * 0.66, 28, -Math.PI * 0.86, -Math.PI * 0.64, 520, 900, 10, 0.56);
+
+    var DUR = 2800;
+    var t0 = performance.now();
+    var last = t0;
+    var done = false;
+
+    function frame(now) {
+      if (done) return;
+      var t = now - t0;
+      var dt = Math.min(0.034, Math.max(0, (now - last) / 1000));
+      last = now;
+      ctx.clearRect(0, 0, W, H);
+      var fade = Math.min(1, Math.max(0, (DUR - t) / 460));
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i];
+        var age = t / 1000 - p.delay;
+        if (age < 0 || age > p.life) continue;
+        var hDrag = Math.pow(0.15, dt);
+        var vDrag = Math.pow(0.42, dt);
+        p.vx *= hDrag;
+        p.vy = p.vy * vDrag + 640 * dt;
+        p.x += (p.vx + Math.cos(p.sway + age * 5.2) * p.swayAmp) * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+        var a = fade * Math.min(1, age / 0.06) * Math.min(1, Math.max(0, (p.life - age) / 0.55));
+        if (a <= 0) continue;
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.translate(p.x, p.y);
+        if (p.spark) {
+          var gl = p.w * (0.78 + 0.3 * Math.sin(age * 9 + p.sway));
+          ctx.rotate(p.rot * 0.35);
+          ctx.fillStyle = p.col;
+          ctx.shadowColor = p.col;
+          ctx.shadowBlur = 9;
+          ctx.beginPath();
+          ctx.moveTo(0, -gl * 2.1); ctx.lineTo(gl * 0.42, -gl * 0.42);
+          ctx.lineTo(gl * 2.1, 0); ctx.lineTo(gl * 0.42, gl * 0.42);
+          ctx.lineTo(0, gl * 2.1); ctx.lineTo(-gl * 0.42, gl * 0.42);
+          ctx.lineTo(-gl * 2.1, 0); ctx.lineTo(-gl * 0.42, -gl * 0.42);
+          ctx.closePath(); ctx.fill();
+        } else {
+          var flip = Math.cos(p.rot * 1.6 + p.sway);
+          ctx.rotate(p.rot * 0.32);
+          ctx.scale(Math.max(0.22, Math.abs(flip)), 1);
+          ctx.fillStyle = p.col;
+          ctx.shadowColor = p.col === WHITE ? "rgba(212,167,44,.85)" : "rgba(212,167,44,.55)";
+          ctx.shadowBlur = 6;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = "rgba(255,255,255,.55)";
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w * 0.34, p.h);
+        }
+        ctx.restore();
+      }
+      if (t < DUR) addRaf(frame);
+      else { done = true; ctx.clearRect(0, 0, W, H); if (cv.parentNode) cv.parentNode.removeChild(cv); }
+    }
+    addRaf(frame);
+  }
+
+  /* ── 혼합 결과: 번개 줄기 3연속 + 스톰 스트로브 + 붉은 경고 ── */
+  function jagPoints(x0, y0, x1, y1, segs, jit) {
+    var dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var nx = -dy / len, ny = dx / len;
+    var pts = [[x0, y0]];
+    for (var i = 1; i < segs; i++) {
+      var t = i / segs;
+      var off = (Math.random() - 0.5) * 2 * jit * Math.sin(Math.PI * t);
+      pts.push([x0 + dx * t + nx * off, y0 + dy * t + ny * off]);
+    }
+    pts.push([x1, y1]);
+    return pts;
+  }
+  function ptsToD(pts) {
+    var out = "";
+    for (var i = 0; i < pts.length; i++) out += (i ? "L" : "M") + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1);
+    return out;
+  }
+  function branchD(pts, frac, len, sign) {
+    var i0 = Math.max(1, Math.round(pts.length * frac));
+    var p0 = pts[i0] || pts[pts.length - 2];
+    var p1 = pts[i0 + 1] || pts[pts.length - 1];
+    var base = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) + sign * rnd(0.42, 0.95);
+    var ex = p0[0] + Math.cos(base) * len, ey = p0[1] + Math.sin(base) * len;
+    return ptsToD(jagPoints(p0[0], p0[1], ex, ey, 4, len * 0.2));
+  }
+  function boltMarkup(spec) {
+    var main = jagPoints(spec.x0, spec.y0, spec.x1, spec.y1, spec.segs, spec.jit);
+    var d = ptsToD(main);
+    var d2 = d + " " + branchD(main, 0.34, spec.branch, 1) + " " + branchD(main, 0.58, spec.branch * 0.72, -1);
+    return '<g class="fx-bolt">'
+      + '<path d="' + d2 + '" fill="none" stroke="#8F1216" stroke-width="20" stroke-linejoin="miter" stroke-linecap="round" filter="url(#fxBoltRed)" opacity=".96"/>'
+      + '<path d="' + d2 + '" fill="none" stroke="#D94848" stroke-width="12" stroke-linejoin="miter" stroke-linecap="round" filter="url(#fxBoltGold)" opacity=".96"/>'
+      + '<path d="' + d2 + '" fill="none" stroke="#FACC15" stroke-width="6.4" stroke-linejoin="round" filter="url(#fxBoltGold)"/>'
+      + '<path d="' + d2 + '" fill="none" stroke="#8F1216" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>'
+      + '<path d="' + d2 + '" fill="none" stroke="#FFFDF2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
+      + '</g>';
+  }
+
+  function playMixed() {
+    var W = Math.max(1, window.innerWidth), H = Math.max(1, window.innerHeight);
+    var ov = document.createElement("div");
+    ov.id = "mixFxOverlay";
+    ov.setAttribute("aria-hidden", "true");
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var cv = document.createElement("canvas");
+    cv.className = "fx-mspark";
+    cv.width = Math.max(1, Math.round(W * dpr));
+    cv.height = Math.max(1, Math.round(H * dpr));
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+    ov.appendChild(cv);
+
+    var specs = [
+      { x0: 334, y0: -24, x1: 122, y1: 556, segs: 11, jit: 40, branch: 96 },
+      { x0: 46, y0: -18, x1: 270, y1: 436, segs: 10, jit: 34, branch: 84 },
+      { x0: 404, y0: 92, x1: 196, y1: 620, segs: 12, jit: 42, branch: 104 }
+    ];
+    var wrap = document.createElement("div");
+    wrap.innerHTML = '<div class="fx-flash"></div>'
+      + '<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
+      + '<defs>'
+      + '<filter id="fxBoltRed" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>'
+      + '<filter id="fxBoltGold" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>'
+      + '</defs>'
+      + specs.map(boltMarkup).join("")
+      + '</svg>';
+    while (wrap.firstChild) ov.appendChild(wrap.firstChild);
+    document.body.appendChild(ov);
+
+    var flash = ov.querySelector(".fx-flash");
+    var boltEls = ov.querySelectorAll(".fx-bolt");
+    var schedule = [
+      [[0.0, 0.24], [0.28, 0.50]],
+      [[0.22, 0.46], [0.50, 0.72]],
+      [[0.46, 0.70], [0.74, 0.98]]
+    ];
+    function pulseEnv(t, pulses) {
+      var env = 0;
+      for (var i = 0; i < pulses.length; i++) {
+        var s = pulses[i][0], e = pulses[i][1];
+        if (t >= s && t <= e) {
+          var p = (t - s) / (e - s);
+          var v = p < 0.14 ? p / 0.14 : (p < 0.62 ? 1 : Math.max(0, (1 - p) / 0.38));
+          if (v > env) env = v;
+        }
+      }
+      return env;
+    }
+
+    /* 낙하 불꽃 스파크 */
+    var cctx = cv.getContext("2d");
+    cctx.scale(dpr, dpr);
+    var sxk = W / 390, syk = H / 844;
+    var sparks = [];
+    for (var i = 0; i < 46; i++) {
+      var src = specs[i % 3];
+      sparks.push({
+        x: (src.x0 + (src.x1 - src.x0) * rnd(0.05, 0.72)) * sxk,
+        y: (src.y0 + (src.y1 - src.y0) * rnd(0.05, 0.6)) * syk,
+        vx: rnd(-80, 80), vy: rnd(70, 280),
+        len: rnd(7, 20), w: rnd(1.2, 2.6),
+        col: i % 3 === 0 ? "#FACC15" : (i % 3 === 1 ? "#FFF8D6" : "#D94848"),
+        delay: rnd(0.02, 0.62), life: rnd(0.28, 0.6)
+      });
+    }
+
+    var T0 = performance.now();
+    var last = T0;
+    var DUR = 1.22;
+    var done = false;
+    function frame(now) {
+      if (done) return;
+      var t = (now - T0) / 1000;
+      var dt = Math.min(0.034, Math.max(0, (now - last) / 1000));
+      last = now;
+      var maxEnv = 0;
+      for (var b = 0; b < boltEls.length; b++) {
+        var env = pulseEnv(t, schedule[b]);
+        boltEls[b].style.opacity = env.toFixed(3);
+        if (env > maxEnv) maxEnv = env;
+      }
+      flash.style.opacity = ((t < 1.1 ? maxEnv : 0) * 0.92).toFixed(3);
+      cctx.clearRect(0, 0, W, H);
+      for (var s = 0; s < sparks.length; s++) {
+        var sp = sparks[s];
+        var age = t - sp.delay;
+        if (age < 0 || age > sp.life) continue;
+        sp.vy += 520 * dt;
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        var a = Math.min(1, age / 0.05) * Math.max(0, 1 - age / sp.life);
+        cctx.globalAlpha = a * 0.9;
+        cctx.strokeStyle = sp.col;
+        cctx.lineWidth = sp.w;
+        cctx.lineCap = "round";
+        cctx.beginPath();
+        cctx.moveTo(sp.x, sp.y);
+        cctx.lineTo(sp.x - sp.vx * 0.02, sp.y - sp.vy * 0.02 - sp.len * 0.25);
+        cctx.stroke();
+      }
+      cctx.globalAlpha = 1;
+      if (t < DUR) addRaf(frame);
+      else { done = true; if (ov.parentNode) ov.parentNode.removeChild(ov); }
+    }
+    addRaf(frame);
+  }
+
+  window.__fxResult = function (kind) {
+    try { clearAll(); } catch (e) {}
+    try { void document.body.offsetWidth; } catch (e) {}
+    var sr = $("screen-result");
+    var rt = $("resTitle");
+    setCrest(kind);
+    if (REDUCE) return;
+    if (kind === "pure-one" || kind === "pure-two") {
+      if (sr) sr.classList.add("fx-pure", kind === "pure-one" ? "fx-pure-one" : "fx-pure-two");
+      if (rt) rt.classList.add("fx-pop");
+      playPure(kind);
+      addTimer(function () {
+        if (sr) sr.classList.remove("fx-pure", "fx-pure-one", "fx-pure-two");
+        if (rt) rt.classList.remove("fx-pop");
+      }, 2800);
+    } else if (kind === "mixed") {
+      if (sr) sr.classList.add("fx-mix", "fx-shake");
+      playMixed();
+      addTimer(function () {
+        if (sr) sr.classList.remove("fx-mix", "fx-shake");
+      }, 2700);
+    }
+  };
+
+  if (window.__wantResultFx) {
+    var pending = window.__wantResultFx;
+    window.__wantResultFx = null;
+    try { window.__fxResult(pending); } catch (e) {}
+  }
 })();
 </script>
 <script>
