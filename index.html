@@ -623,6 +623,10 @@ img{border:0}
 
     <!-- ══════════ RESULT ══════════ -->
     <section class="screen" id="screen-result" hidden aria-labelledby="resTitle">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+        <button type="button" class="back-btn" id="resBackBtn" style="padding:8px 12px;font-size:13px;">← 5단계로 돌아가기</button>
+        <button type="button" class="back-btn" id="resHomeBtn" style="padding:8px 12px;font-size:13px;">처음으로</button>
+      </div>
       <span class="res-kicker">RESULT · 진단 결과</span>
       <h2 class="res-title" id="resTitle">진단 결과</h2>
       <div id="resBody"></div>
@@ -991,6 +995,24 @@ img{border:0}
     renderStep();
     show("step");
   });
+
+  if ($("resBackBtn")) {
+    $("resBackBtn").addEventListener("click", function () {
+      if (lock) return;
+      fromResult = false;
+      cur = 4;
+      renderStep();
+      show("step");
+    });
+  }
+  if ($("resHomeBtn")) {
+    $("resHomeBtn").addEventListener("click", function () {
+      if (lock) return;
+      fromResult = false;
+      setUrlCode("");
+      show("intro");
+    });
+  }
 
   $("startBtn").addEventListener("click", function () {
     state = [null, null, null, null, null];
