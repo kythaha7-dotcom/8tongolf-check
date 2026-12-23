@@ -912,7 +912,7 @@ img{border:0}
       : '<span class="card-shot"><img src="' + o.img + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 동작 사진" width="260" height="420"><span class="tap-float">👆 터치</span></span>';
     return '<button type="button" class="card ' + plane + '" data-plane="' + plane + '" aria-label="' + key + ' ' + ko + (o.metaphor ? ' · ' + esc(o.metaphor) : '') + '">'
       + '<span class="card-top"><span class="key">' + key + '</span><img class="mark" src="' + markFile + '" alt="" width="22" height="22"><span class="plane"><b>' + en + '</b> plane</span></span>'
-      + '<span class="card-meta"><span class="ko">' + ko + '</span>' + (o.metaphor ? '<span class="meta">' + esc(o.metaphor) + '</span>' : '') + '</span>'
+      + (o.metaphor ? '<span class="card-meta"><span class="meta">' + esc(o.metaphor) + '</span></span>' : '')
       + shotHtml
       + '<span class="pts">' + pts + '</span>'
       + '<span class="tap">👆 터치해서 선택 →</span>'
