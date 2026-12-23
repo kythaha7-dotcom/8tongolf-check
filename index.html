@@ -285,7 +285,7 @@ img{border:0}
   .rec-grid.two{grid-template-columns:1fr 1fr}
 }
 
-/* ── 내 결과 카드 저장 (1080×1080 PNG · canvas) ── */
+/* ── 스토리 세로 카드 저장 (1080×1920 PNG · canvas) ── */
 .save-card-btn{display:flex;align-items:center;gap:9px;width:100%;margin-top:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--soft);color:var(--ink);font-weight:900;font-size:15px;line-height:1.3;letter-spacing:-.02em;text-align:left;cursor:pointer}
 .save-card-btn:active{transform:scale(.985);background:var(--ink);color:var(--cream)}
 .save-card-btn .scb-tag{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 7px;border-radius:2px;background:var(--ink);color:var(--cream);font-family:var(--disp);font-weight:900;font-size:12px;letter-spacing:.06em;line-height:1}
@@ -466,8 +466,8 @@ img{border:0}
 @keyframes fxSumFlash{0%{border-color:#FACC15;box-shadow:0 0 0 0 rgba(143,18,22,.85),0 0 30px 8px rgba(217,72,72,.85);transform:scale(1.02)}7%{border-color:#FACC15;box-shadow:0 0 0 6px rgba(217,72,72,.4),0 0 36px 12px rgba(217,72,72,.7);transform:scale(1.02)}16%{border-color:#D94848;box-shadow:0 0 0 2px rgba(143,18,22,.3),0 0 14px 2px rgba(217,72,72,.3);transform:scale(1.008)}24%{border-color:#FACC15;box-shadow:0 0 0 0 rgba(143,18,22,.8),0 0 30px 8px rgba(217,72,72,.8);transform:scale(1.02)}33%,42%{border-color:#D94848;box-shadow:0 2px 12px rgba(20,23,26,.10),0 0 12px 2px rgba(217,72,72,.35);transform:none}46%{border-color:#FACC15;box-shadow:0 0 0 0 rgba(143,18,22,.7),0 0 26px 6px rgba(217,72,72,.7);transform:scale(1.015)}56%,100%{border-color:#8F1216;box-shadow:0 2px 12px rgba(20,23,26,.10);transform:none}}
 @keyframes fxWrapEdge{0%{box-shadow:0 0 0 3px rgba(143,18,22,.75),0 0 30px 4px rgba(217,72,72,.55);border-radius:10px}30%{box-shadow:0 0 0 1px rgba(143,18,22,.35),0 0 14px 0 rgba(217,72,72,.25)}55%{box-shadow:0 0 0 2px rgba(143,18,22,.55),0 0 22px 2px rgba(217,72,72,.4)}100%{box-shadow:0 0 0 0 rgba(143,18,22,0)}}
 
-/* ── 진단 모드 3종 토글 + 블라인드 A/B · 사진만 진단 크롬 (2026-12-23 · 사진·44줄 원문 무수정) ── */
-.mode-toggle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+/* ── 진단 모드 2종 토글 (블라인드 A/B · 비교 학습) (2026-12-23 · 사진·44줄 원문 무수정) ── */
+.mode-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}
 .mode-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;min-height:60px;min-width:0;padding:6px 7px 7px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--soft);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .mode-opt .mo-top{display:flex;align-items:center;min-height:15px;width:100%}
 .mode-opt .mo-rec{display:inline-block;padding:2px 5px;border-radius:2px;background:var(--red);color:#fff;font-size:9.5px;font-weight:900;line-height:1;letter-spacing:.02em}
@@ -485,9 +485,6 @@ img{border:0}
 .cards.blind .card .check-badge{background:#FFFFFF;border-color:var(--ink);color:var(--ink)}
 #screen-step.blind .pg.done.one,#screen-step.blind .pg.done.two{background:#4A4F55;outline:1px solid #4A4F55}
 .extra-grid .t.tn{background:#F5F3EE;color:var(--ink);border-bottom:1px solid var(--line)}
-.cards.photo .card .pts[hidden]{display:none !important}
-.cards.photo .card .pts-toggle{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 8px 0;padding:8px 6px;min-height:38px;border:1px dashed #C9C2B4;border-radius:4px;background:#FAF8F4;color:var(--ink);font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1.2;cursor:pointer;-webkit-user-select:none;user-select:none}
-.cards.photo .card .pts-toggle:active{background:var(--cream)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none !important;animation:none !important}
@@ -615,26 +612,12 @@ img{border:0}
 @keyframes spFill{0%{width:0}12%{width:14%}36%{width:46%}64%{width:74%}100%{width:100%}}
 @keyframes spFlip{0%{transform:translateY(6px) scale(.86);opacity:.15;background:#FFFFFF;color:var(--quiet)}60%{transform:translateY(0) scale(1.04);opacity:1;background:#FEFDE1;color:#14171A;border-color:#DDD8A8}100%{transform:none;opacity:1;background:#FEFDE1;color:#14171A;border-color:#DDD8A8}}
 
-/* 2) 단계 확신도 pill (선택 사항 · 넘어가는 것을 막지 않음) */
-.conf-row{display:flex;align-items:center;gap:7px;margin-top:10px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
-.conf-q{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;color:var(--quiet);line-height:1.3;letter-spacing:-.02em}
-.conf-q small{font-weight:700;font-size:10px;color:var(--mute)}
-.conf-btn{flex:0 0 auto;min-height:36px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:#FFFFFF;font-size:12.5px;font-weight:900;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.conf-btn[aria-pressed="true"].conf-yes{background:#14171A;border-color:#14171A;color:#FEFDE1}
-.conf-btn[aria-pressed="true"].conf-unsure{background:#8F1216;border-color:#8F1216;color:#FFFFFF}
-
-/* 9) 촬영 각도 ? 버튼 + 공용 모달 */
-.angle-help{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid var(--ink);background:var(--card);color:var(--ink);font-size:16px;font-weight:900;line-height:1;cursor:pointer;box-shadow:var(--soft)}
-.angle-help:active{background:#14171A;color:#FEFDE1}
+/* 공용 모달 (단계 팝업) */
 .g-modal{position:fixed;inset:0;z-index:145;display:flex;align-items:center;justify-content:center;padding:16px 14px;background:rgba(20,23,26,.72);overflow-y:auto}
 .g-modal-in{width:100%;max-width:410px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 12px rgba(20,23,26,.14);padding:13px 13px 15px}
 .g-modal-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .g-modal-h{font-family:var(--serif);font-weight:700;font-size:20px;letter-spacing:-.04em}
 .g-modal-x{min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--card);font-weight:800;font-size:12.5px;cursor:pointer}
-.g-tip{margin:10px 0 0;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#FAF8F4}
-.g-tip b{display:block;font-size:13px;font-weight:900;color:#8F1216;margin-bottom:3px}
-.g-tip span{display:block;font-size:12.5px;line-height:1.55;color:#2E3236;font-weight:600}
-.g-note{margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--quiet);font-weight:600}
 
 /* 4) 혼합 전용 1:1 영상 진단 CTA */
 .mix-cta{margin:0 0 12px;padding:12px 12px 13px;border:1px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
@@ -647,9 +630,7 @@ img{border:0}
 .mix-cta-btn.yt{background:#8F1216;border:1px solid #8F1216;color:#FFFFFF}
 .mix-cta-btn:active{transform:scale(.985)}
 
-/* 6·8·2 결과 상단 추가: 지난번 대비 배지 · 친구 비교 · 핵심 확인 구간 */
-.delta-badge{display:flex;align-items:center;gap:7px;margin-top:10px;padding:9px 11px;border:1px solid var(--cream-line);border-left:4px solid #D4A72C;border-radius:6px;background:var(--cream);font-size:13px;font-weight:800;line-height:1.45;letter-spacing:-.02em;color:var(--ink);word-break:keep-all}
-.delta-badge .db-k{flex:0 0 auto;padding:2px 6px;border-radius:2px;background:var(--ink);color:var(--cream);font-size:10.5px;font-weight:900;line-height:1.2}
+/* 6 결과 상단 추가: 친구 비교 */
 .friend-bar{margin-top:10px;padding:12px 12px 13px;border:1px solid var(--ink);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
 .friend-bar .fb-k{display:inline-block;padding:2px 7px;border-radius:2px;background:#8F1216;color:#FFFFFF;font-size:11px;font-weight:900;line-height:1.2}
 .friend-bar .fb-t{display:block;margin-top:7px;font-size:14px;font-weight:800;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
@@ -669,12 +650,9 @@ img{border:0}
 .cmp-grid .cr{font-size:10px;font-weight:900;text-align:center;line-height:1.1}
 .cmp-grid .cr.same{color:var(--quiet)}
 .cmp-grid .cr.diff{color:#8F1216}
-.conf-hl{margin-top:10px;padding:10px 11px;border:1px solid #8F1216;border-left:4px solid #8F1216;border-radius:6px;background:var(--cream);font-size:13px;font-weight:800;line-height:1.55;letter-spacing:-.02em;word-break:keep-all}
-.conf-hl .chl-k{display:inline-block;margin-right:6px;padding:2px 6px;border-radius:2px;background:#8F1216;color:#FFFFFF;font-size:10.5px;font-weight:900;vertical-align:2px}
-.sel-row .rconf{flex:0 0 auto;padding:2px 5px;border-radius:2px;background:#8F1216;color:#FFFFFF;font-size:10px;font-weight:900;line-height:1.2;white-space:nowrap}
 .sel-row[disabled]{cursor:default;opacity:1}
 
-/* 7·12·14·15) 맞춤 드릴 · 7일 체크리스트 · 상담 코드 · 다음 추천 영상 */
+/* 7·15) 맞춤 드릴 · 다음 추천 영상 */
 .tool-card{margin-top:14px;padding:12px 13px 13px;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
 .tool-head{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
 .tool-head .boxhd{flex:0 0 auto}
@@ -683,21 +661,6 @@ img{border:0}
 .tool-btn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;margin-top:10px;padding:8px 11px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:900;font-size:13.5px;line-height:1.3;letter-spacing:-.02em;background:var(--card);color:var(--ink);cursor:pointer;text-align:left}
 .tool-btn.yt{background:#8F1216;border-color:#8F1216;color:#FFFFFF}
 .tool-btn:active{transform:scale(.985)}
-.chk-box{margin-top:14px;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
-.chk-box summary{display:flex;align-items:center;gap:8px;min-height:52px;padding:10px 12px;font-size:13.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;list-style:none}
-.chk-box summary::-webkit-details-marker{display:none}
-.chk-box summary .chk-prog{margin-left:auto;flex:0 0 auto;padding:2px 6px;border-radius:2px;background:var(--ink);color:var(--cream);font-size:10.5px;font-weight:900;line-height:1.2}
-.chk-box summary .more{flex:0 0 auto;color:#8F1216;font-weight:800;font-size:12px;white-space:nowrap}
-.chk-box[open] summary{border-bottom:1px solid var(--line)}
-.chk-list{padding:4px 12px 10px}
-.chk-item{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.chk-item:last-child{border-bottom:0}
-.chk-item input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:#8F1216}
-.chk-item .ci-d{flex:0 0 auto;min-width:44px;font-family:var(--disp);font-weight:900;font-size:12px;letter-spacing:.01em;color:#8F1216;line-height:1.5}
-.chk-item .ci-t{flex:1 1 auto;font-size:12.5px;line-height:1.5;font-weight:700;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
-.chk-item.done .ci-t{color:var(--quiet);text-decoration:line-through}
-.code-card .code-big{display:inline-block;margin-top:7px;padding:7px 10px;border:1px dashed #8F1216;border-radius:6px;background:var(--cream);font-family:var(--disp);font-weight:900;font-size:22px;letter-spacing:.03em;line-height:1;color:var(--ink)}
-.code-line{margin:8px 0 0;font-size:12.5px;line-height:1.5;font-weight:700;color:#2E3236;letter-spacing:-.01em;word-break:keep-all}
 .nextvid{display:flex;align-items:center;gap:10px;margin-top:16px;padding:11px 12px;border:1px solid var(--line);border-top:4px solid #8F1216;border-radius:8px;background:var(--card);box-shadow:var(--soft);text-decoration:none;color:var(--ink)}
 .nextvid .nv-txt{flex:1 1 auto;min-width:0}
 .nextvid .nv-k{display:block;font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#8F1216;line-height:1.2}
@@ -706,8 +669,6 @@ img{border:0}
 .nextvid .nv-go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#8F1216;color:#FFFFFF;font-size:14px;font-weight:900;line-height:1}
 .nextvid:active{transform:scale(.985)}
 .local-hist{margin:8px 0 0;text-align:center;font-size:11.5px;font-weight:800;color:var(--quiet);letter-spacing:-.01em}
-.fx-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:11px;font-weight:900;color:var(--ink);cursor:pointer;white-space:nowrap}
-.fx-toggle[aria-pressed="true"]{background:#14171A;border-color:#14171A;color:#FEFDE1}
 .card-modal-img.tall{width:auto;max-width:100%;max-height:68vh;margin:0 auto}
 .card-save-guide{margin:2px 0 8px;padding:8px 10px;border:1px solid var(--cream-line);border-radius:6px;background:var(--cream);font-size:12px;font-weight:800;line-height:1.45;color:var(--ink);letter-spacing:-.01em;word-break:keep-all;text-align:center}
 .card-dl.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:13.5px;min-height:44px}
@@ -715,101 +676,7 @@ img{border:0}
 .card-share.primary{background:#8F1216;border:1px solid #8F1216;color:#FFFFFF}
 </style>
 <style id="upgrade-v3">
-/* ── 24 UPGRADES · Phase 5~9 (2026-12-23) · #16~#35, #37~#40 ── */
-.xx{display:none} /* sentinel */
-
-/* #39 util bar · 오프라인 배지 · 언어 · 글자 크기 · 야간 · 홈화면 */
-.util-bar{display:flex;flex-wrap:wrap;align-items:center;gap:5px;padding:5px 10px;border-bottom:1px solid var(--line);background:var(--paper)}
-.offline-badge{display:inline-flex;align-items:center;gap:3px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);font-size:10px;font-weight:800;line-height:1.3;letter-spacing:-.01em;color:var(--quiet);background:var(--card);white-space:nowrap}
-.offline-badge.on{color:#1E6B2E;border-color:#BFD9C3;background:#EEF7EF}
-.offline-badge.off{color:#8A5A00;border-color:#E5D2A0;background:#FBF3DC}
-.util-sp{flex:1 1 auto}
-.util-btn{display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 8px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:10.5px;font-weight:900;letter-spacing:-.01em;color:var(--ink);cursor:pointer;white-space:nowrap;line-height:1}
-.util-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-.util-btn:active{transform:scale(.97)}
-
-/* #32 스튜디오 배너 */
-.studio-banner{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--ink);border-left:4px solid var(--red);border-radius:8px;background:var(--cream);color:var(--ink);font-size:12.5px;font-weight:900;line-height:1.3;word-break:keep-all}
-.studio-banner .sb-pill{flex:0 0 auto;padding:2px 7px;border-radius:2px;background:var(--red);color:#FFFFFF;font-size:11px;font-weight:900;letter-spacing:-.01em;line-height:1.3}
-.studio-banner .sb-kakao{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:4px 10px;border-radius:999px;background:#FEE500;border:1px solid #E5CE00;color:#191919;text-decoration:none;font-size:12px;font-weight:900;white-space:nowrap}
-
-/* #29 첫 화면 3장 미리보기 */
-.preview-strip{margin:10px 0 0;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:var(--soft);overflow:hidden}
-.ps-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.ps-track::-webkit-scrollbar{display:none}
-.ps-card{flex:0 0 100%;scroll-snap-align:center;display:flex;gap:9px;align-items:flex-start;padding:10px 12px;min-height:84px;box-sizing:border-box;border:0;background:transparent;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.ps-num{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:6px;background:var(--ink);color:var(--cream);font-family:var(--disp);font-weight:900;font-size:15px;line-height:1}
-.ps-t{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.03em;line-height:1.3;color:var(--ink)}
-.ps-s{display:block;margin-top:3px;font-size:11.5px;font-weight:700;line-height:1.45;color:var(--quiet);letter-spacing:-.01em}
-.ps-dots{display:flex;justify-content:center;gap:6px;padding:0 0 6px}
-.ps-dot{width:26px;height:22px;padding:0;border:0;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.ps-dot::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--line);transition:width .15s,background .15s}
-.ps-dot[aria-current="true"]::before{width:20px;background:var(--red)}
-
-/* #21 이어하기 배너 */
-.resume-banner{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0 0;padding:10px 11px;border:1px solid var(--ink);border-left:4px solid var(--red);border-radius:8px;background:var(--card);box-shadow:var(--soft)}
-.resume-banner .rb-k{flex:0 0 auto;padding:2px 6px;border-radius:2px;background:var(--red);color:#FFFFFF;font-size:10.5px;font-weight:900;line-height:1.3}
-.resume-banner .rb-t{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;line-height:1.4;color:var(--ink);letter-spacing:-.01em}
-.resume-banner .rb-btns{flex:1 1 100%;display:flex;gap:7px}
-.resume-banner .rb-btn{flex:1 1 0;min-height:44px;padding:8px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:13px;font-weight:900;cursor:pointer}
-.resume-banner .rb-btn.primary{flex:1.5 1 0;background:var(--red);border-color:var(--red);color:#FFFFFF}
-.intro-tools{display:flex;gap:7px;margin:8px 0 0}
-.intro-tool-btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:var(--soft)}
-
-/* #19 / #38 QR */
-.qr-wrap{display:flex;align-items:center;justify-content:center;margin:12px auto 6px;padding:10px;width:min(260px,78vw);background:#FFFFFF;border:1px solid var(--line);border-radius:8px}
-.qr-wrap svg{display:block;width:100%;height:auto}
-.qr-url{margin:0;text-align:center;font-size:11px;font-weight:800;color:var(--quiet);word-break:normal;overflow-wrap:normal;white-space:nowrap;letter-spacing:-.02em;line-height:1.3}
-.qr-share-row{display:flex;align-items:center;gap:10px;margin-top:9px}
-.qr-share-row .qr-box{flex:0 0 auto;width:108px;padding:5px;background:#FFFFFF;border:1px solid var(--line);border-radius:6px}
-.qr-share-row .qr-box svg{display:block;width:100%;height:auto}
-.qr-share-row .qr-side{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
-.qr-share-row .qr-side .tool-btn{margin-top:0}
-.qr-cap{font-size:10.5px;font-weight:700;color:var(--quiet);line-height:1.35}
-
-/* #33 사진 확대 · #24 한손 모드 */
-.zoom-btn{position:absolute;top:6px;right:6px;z-index:4;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(20,23,26,.74);border:1px solid rgba(255,255,255,.36);color:#FFFFFF;font-size:14px;line-height:1;cursor:zoom-in;-webkit-user-select:none;user-select:none}
-.zoom-btn:active{transform:scale(.92)}
-.thumb-toggle{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 9px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:11px;font-weight:900;white-space:nowrap;cursor:pointer}
-.thumb-toggle[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
-body.thumb-mode #screen-step{padding-bottom:96px}
-.thumb-bar{display:none}
-body.thumb-mode.on-step .thumb-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;max-width:520px;margin:0 auto;gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(20,23,26,.18)}
-.tb-btn{flex:0 0 auto;min-height:54px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:13.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer;white-space:nowrap}
-.tb-btn.tb-prev{flex:0 0 84px}
-.tb-btn.tb-opt{flex:1 1 0;background:var(--red);border-color:var(--red);color:#FFFFFF;font-size:15px}
-.tb-btn.tb-opt:active{transform:scale(.97)}
-
-/* 라이트박스 */
-.lightbox{position:fixed;inset:0;z-index:160;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,10,12,.92)}
-.lb-in{position:relative;width:100%;max-width:520px;max-height:100%;display:flex;flex-direction:column;align-items:center;gap:8px}
-.lb-x{align-self:flex-end;min-height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(20,23,26,.7);color:#FFFFFF;font-size:12.5px;font-weight:900;cursor:pointer}
-.lightbox img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;object-fit:contain;border-radius:8px;background:#0E1114;border:1px solid rgba(255,255,255,.25)}
-.lb-cap{font-size:12px;font-weight:800;color:#E8E4DA;text-align:center;line-height:1.4}
-
-/* #31 결과 화면 핵심만/전체 토글 + 더보기 드로어 */
-.view-toggle{display:flex;gap:0;margin:12px 0 0;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:var(--soft);overflow:hidden}
-.view-toggle .vt-btn{flex:1 1 0;min-height:44px;padding:8px 8px;border:0;border-radius:0;background:transparent;color:var(--quiet);font-size:13.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer}
-.view-toggle .vt-btn[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
-.res-more-head .vt-btn{flex:0 0 auto;min-height:34px;padding:0 10px;font-size:11.5px;font-weight:900;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
-.more-open-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:52px;margin-top:16px;padding:10px 12px;border:1px dashed var(--ink);border-radius:8px;background:var(--card);color:var(--ink);font-size:14.5px;font-weight:900;letter-spacing:-.02em;cursor:pointer}
-.more-open-btn .mob-k{flex:0 0 auto;padding:2px 7px;border-radius:2px;background:var(--ink);color:var(--cream);font-size:11px;font-weight:900}
-.more-open-btn .mob-arr{color:var(--red);font-size:16px}
-.more-close-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin-top:14px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--quiet);font-size:12.5px;font-weight:900;cursor:pointer}
-.res-more{margin-top:0}
-.res-more-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:14px 0 0;padding:8px 10px;border:1px solid var(--line);border-top:4px solid var(--ink);border-radius:8px;background:var(--card)}
-.res-more-head .rmh-k{padding:2px 6px;border-radius:2px;background:var(--ink);color:var(--cream);font-size:10.5px;font-weight:900;line-height:1.3}
-.res-more-head .rmh-s{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.3}
-/* 전체 도구 바로가기 미니 필 (7일 교정·별표·메모·4인 비교·인쇄·기록) */
-.res-more-head .rmh-jump{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0;align-items:center}
-.res-more-head .jump-pill{flex:0 0 auto;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:#FAF6EC;color:var(--ink);font-size:11.5px;font-weight:800;line-height:1.35;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.res-more-head .jump-pill:active{transform:scale(.95);border-color:#D4A72C;background:#FEFDE1}
-.res-more-head .rmh-jump + .vt-btn{margin-left:auto}
-html.dark .res-more-head .jump-pill{background:#232B33;border-color:#44505C;color:#F1EEE6}
-html.dark .res-more-head .jump-pill:active{background:#2B3540;border-color:#D4A72C}
-@keyframes jumpPulse{0%{box-shadow:0 0 0 0 rgba(212,167,44,0)}18%{box-shadow:0 0 0 3px rgba(212,167,44,.78)}70%{box-shadow:0 0 0 3px rgba(212,167,44,.42)}100%{box-shadow:0 0 0 0 rgba(212,167,44,0)}}
-.jump-pulse{animation:jumpPulse .8s ease both}
-@media (prefers-reduced-motion:reduce){.jump-pulse{animation:none;box-shadow:0 0 0 3px rgba(212,167,44,.7)}}
+/* ── 정예 도구 (10초 요약 · 혼합 경고 칩 · 단계 팝업) ── */
 
 /* #20 10초 요약 카드 */
 .quick-summary{margin-top:10px;border:1px solid var(--line);border-top:4px solid var(--red);border-radius:8px;background:var(--card);box-shadow:var(--soft);padding:10px 11px 11px}
@@ -824,49 +691,6 @@ html.dark .res-more-head .jump-pill:active{background:#2B3540;border-color:#D4A7
 .mix-warn-chip .mwc-k{flex:0 0 auto;padding:2px 6px;border-radius:2px;background:var(--red);color:#FFFFFF;font-size:10.5px;font-weight:900;line-height:1.35;white-space:nowrap}
 .mix-warn-chip .mwc-t{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;line-height:1.45;letter-spacing:-.015em;word-break:keep-all}
 
-/* #16 인스타 DM 한 줄 복사 */
-.ig-dm-btn{display:flex;align-items:center;gap:9px;width:100%;margin-top:10px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-left:4px solid #C13584;border-radius:8px;box-shadow:var(--soft);color:var(--ink);font-size:14.5px;font-weight:900;line-height:1.3;letter-spacing:-.02em;text-align:left;cursor:pointer}
-.ig-dm-btn .ig-tag{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 7px;border-radius:2px;background:linear-gradient(135deg,#F58529,#DD2A7B 55%,#8134AF);color:#FFFFFF;font-family:var(--disp);font-weight:900;font-size:11.5px;letter-spacing:.04em;line-height:1}
-.ig-dm-btn .ig-txt{flex:1 1 auto;min-width:0}
-.ig-dm-btn .ig-txt small{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--quiet);letter-spacing:-.01em}
-.ig-dm-btn .ig-arr{flex:0 0 auto;font-size:18px;line-height:1;color:var(--red)}
-.ig-dm-btn:active{transform:scale(.985)}
-
-/* #22 별표 문장 · #23 메모 · #37 기록 · #17 4인 비교 */
-.tool-note{margin:6px 0 0;font-size:11.5px;font-weight:700;color:var(--quiet);line-height:1.45}
-.fav-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
-.fav-row{display:flex;align-items:flex-start;gap:7px;width:100%;padding:8px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:left;font-size:12px;line-height:1.42;cursor:pointer}
-.fav-row .fav-star{flex:0 0 auto;font-size:15px;line-height:1.2;color:var(--quiet)}
-.fav-row .fav-stage{flex:0 0 auto;min-width:54px;font-size:10.5px;font-weight:900;color:var(--red);line-height:1.5;letter-spacing:-.03em}
-.fav-row .fav-txt{flex:1 1 auto;min-width:0;font-weight:600;font-size:12px;letter-spacing:-.01em}
-.fav-row[aria-pressed="true"]{background:var(--cream);border-color:#D4A72C}
-.fav-row[aria-pressed="true"] .fav-star{color:#D4A72C}
-.fav-row[aria-pressed="true"] .fav-txt{font-weight:800}
-.memo-row{display:flex;gap:6px;margin-top:8px}
-.memo-row input{flex:1 1 auto;min-width:0;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700}
-.memo-row button{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--cream);font-size:13px;font-weight:900;cursor:pointer}
-.memo-recall{margin-top:10px;padding:9px 11px;border:1px dashed var(--cream-line);border-radius:8px;background:var(--cream);font-size:12.5px;font-weight:800;line-height:1.45;color:var(--ink);letter-spacing:-.01em}
-.ht-list{margin-top:8px;display:flex;flex-direction:column;gap:6px}
-.ht-row{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800}
-.ht-date{flex:0 0 auto;width:36px;font-family:var(--disp);font-weight:900;color:var(--quiet)}
-.ht-bar{flex:1 1 auto;display:flex;height:12px;border-radius:2px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.ht-bar i{display:block;height:100%}
-.ht-bar i.one{background:var(--sky)}
-.ht-bar i.two{background:var(--cream);box-shadow:inset 0 0 0 1px var(--cream-line)}
-.ht-score{flex:0 0 auto;width:96px;text-align:right;font-weight:900;white-space:nowrap}
-.fs-input{width:100%;margin-top:8px;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;font-weight:700;resize:vertical}
-.fs-out{margin-top:10px}
-.fs-table{display:grid;grid-template-columns:62px repeat(var(--n),minmax(0,1fr));gap:4px;align-items:stretch}
-.fs-table .fh{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;border-radius:4px;background:var(--ink);color:var(--cream);font-size:10px;font-weight:900;line-height:1.2;text-align:center;word-break:break-all}
-.fs-table .fh.h0{background:var(--card);color:var(--quiet);border:1px solid var(--line)}
-.fs-table .fs-st{display:flex;align-items:center;padding:0 2px;font-size:10.5px;font-weight:900;letter-spacing:-.05em;line-height:1.15;color:var(--ink)}
-.fs-table .fs-c{display:flex;align-items:center;justify-content:center;min-height:28px;border-radius:4px;border:1px solid transparent;font-size:11px;font-weight:900;line-height:1}
-.fs-table .fs-c.one{background:var(--sky);border-color:var(--sky);color:#14171A}
-.fs-table .fs-c.two{background:var(--cream);border-color:var(--cream-line);color:#14171A}
-.fs-table .fs-v{display:flex;align-items:center;justify-content:center;min-height:30px;border-radius:4px;border:1px dashed var(--line);font-size:9.5px;font-weight:900;line-height:1.15;text-align:center;padding:0 1px;word-break:keep-all}
-.fs-table .fs-v.pure{background:var(--ink);color:var(--cream);border-style:solid}
-.rep-btns{display:flex;flex-direction:column;gap:7px}
-
 /* #26 단계 팝업 */
 .stage-badge{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:3px;font-size:12px;font-weight:900;line-height:1.3}
 .stage-badge.one{background:var(--sky);color:#14171A}
@@ -877,126 +701,10 @@ html.dark .res-more-head .jump-pill:active{background:#2B3540;border-color:#D4A7
 .stage-pts .sp-it{position:relative;padding-left:11px;font-size:12.5px;font-weight:600;line-height:1.45;color:var(--ink)}
 .stage-pts .sp-it::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;background:currentColor}
 
-/* #34 홈 화면 추가 안내 */
-.pwa-tip{margin:10px 0 0;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
-.pwa-tip b{display:block;font-size:13px;font-weight:900;color:var(--red);margin-bottom:4px}
-.pwa-tip ol{margin:0;padding-left:18px;font-size:12.5px;line-height:1.6;font-weight:700;color:var(--ink)}
-
 /* #26 결과 점수표 버튼 리셋 */
 .score-strip .sc{font:inherit;cursor:pointer;appearance:none;-webkit-appearance:none}
 .score-strip .sc:active{transform:scale(.96)}
 
-/* #28 1장 리포트 (인쇄 전용) */
-.print-report{display:none}
-@media print{
-  @page{size:A4 portrait;margin:11mm}
-  html,body{background:#FFFFFF !important}
-  body > *:not(#printReport){display:none !important}
-  #printReport{display:block !important;color:#111;font-family:'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:11.5pt;line-height:1.45}
-  .pr-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.4pt solid #8F1216;padding-bottom:5pt}
-  .pr-brand{font-weight:900;font-size:19pt;letter-spacing:.02em;color:#8F1216}
-  .pr-sub{font-size:9pt;font-weight:700;color:#444}
-  .pr-title{margin:12pt 0 0;font-size:25pt;font-weight:800;letter-spacing:-.04em}
-  .pr-chip{display:inline-block;margin-left:6pt;padding:1pt 6pt;border:1pt solid #111;border-radius:2pt;font-size:9pt;font-weight:800;letter-spacing:0}
-  .pr-rows{margin-top:10pt;font-size:10.5pt}
-  .pr-rows p{margin:0 0 4pt}
-  .pr-tbl{width:100%;border-collapse:collapse;margin-top:10pt}
-  .pr-tbl th,.pr-tbl td{border:1pt solid #999;padding:4pt 6pt;text-align:left;font-size:10pt;vertical-align:top}
-  .pr-tbl th{background:#F1ECE0;font-weight:800}
-  .pr-foot{margin-top:14pt;border-top:1pt solid #999;padding-top:5pt;font-size:8.5pt;color:#555;display:flex;justify-content:space-between}
-  #printReport .one{color:#0B6A85;font-weight:800}
-  #printReport .two{color:#8A6A00;font-weight:800}
-}
-
-/* #40 큰 글자 (보통/크게 · 약 1.15배) */
-html.large-text .cover-h1{font-size:40px}
-html.large-text .cover-deck{font-size:17.5px}
-html.large-text .start-sub{font-size:14px}
-html.large-text .mode-opt .mo-t{font-size:15px}
-html.large-text .mode-opt .mo-s{font-size:11.5px}
-html.large-text .mode-note{font-size:14px}
-html.large-text .how li{font-size:16px}
-html.large-text .qtext{font-size:22px}
-html.large-text .three{font-size:15px}
-html.large-text .pt{font-size:14.5px;line-height:1.45}
-html.large-text .card .tap{font-size:15px}
-html.large-text .res-title{font-size:43px}
-html.large-text .res-desc{font-size:17.5px}
-html.large-text .mix-lead{font-size:18.5px}
-html.large-text .mix-text{font-size:15.5px}
-html.large-text .quick-summary .qs-v{font-size:15px}
-html.large-text .quick-summary .qs-k{font-size:11.5px}
-html.large-text .mix-warn-chip .mwc-t{font-size:14.5px}
-html.large-text .tool-body{font-size:15.5px}
-html.large-text .chk-item .ci-t{font-size:14.5px}
-html.large-text .sel-row{font-size:16px}
-html.large-text .dict-list .dl-row{font-size:15px}
-html.large-text .share-sub{font-size:15px}
-html.large-text .save-card-btn{font-size:17px}
-html.large-text .share-btn{font-size:18px}
-html.large-text .g-tip span{font-size:14.5px}
-html.large-text .fav-row .fav-txt{font-size:14px}
-html.large-text .fav-row .fav-stage{font-size:12px}
-html.large-text .stage-pts .sp-it{font-size:14.5px}
-
-/* #27 Range Night · 야간 모드 (차콜 고대비) */
-html.dark{
-  color-scheme:dark;
-  --paper:#0E1114; --card:#1A1F25;
-  --red:#C7363D; --sky:#2E6677; --cream:#2B2818; --cream-line:#5F5827;
-  --ink:#F1EEE6; --quiet:#B9C0C7; --mute:#98A0A8; --line:#343C44;
-  --soft:0 2px 12px rgba(0,0,0,.55);
-}
-html.dark body,html.dark .app{background:#0E1114;color:#F1EEE6}
-html.dark .mast,html.dark .mast-sub,html.dark .util-bar{background:#0E1114}
-html.dark .mast-sub{border-color:#2B323A;color:#B9C0C7}
-html.dark .ribbon{background:#7E1419}
-html.dark .site-foot{background:#07090B;color:#B9C0C7}
-html.dark .cover-h1,html.dark .step-head h2,html.dark .res-title,html.dark .mix-name{color:#F1EEE6}
-html.dark .cover-h1 em{color:#FF9AA0}
-html.dark .cover-deck,html.dark .res-desc,html.dark .mix-text,html.dark .three,html.dark .pure-lead,
-html.dark .tool-body,html.dark .cta-prem-body,html.dark .cta-sub,html.dark .diag-fit .df-l,
-html.dark .g-tip span,html.dark .chk-item .ci-t{color:#D9D5CB}
-html.dark .cards.blind .card{background:#1B2128;border-color:#3A434C;color:#F1EEE6}
-html.dark .cards.blind .card.slot-b{background:#151A20}
-html.dark .cards.blind .card .tap{background:#E9E5DB;color:#14171A}
-html.dark .cards.blind .card .check-badge{background:#0E1114;border-color:#E9E5DB;color:#E9E5DB}
-html.dark .cards.photo .card .pts-toggle{background:#12171C;color:#F1EEE6;border-color:#4A5560}
-html.dark .card.one .tap{background:#0E1114;color:#F1EEE6;border:1px solid #3A434C}
-html.dark .card.one .check-badge{background:#0E1114;border-color:#E9E5DB;color:#E9E5DB}
-html.dark .card .check-badge{background:#0E1114;color:#FF9AA0;border-color:#B02A30}
-html.dark .card.two .check-badge{background:#E9E5DB;border-color:#E9E5DB;color:#14171A}
-html.dark .mode-opt[aria-checked="true"]{background:#232B33;border-color:#F1EEE6;color:#F1EEE6}
-html.dark .mode-opt[aria-checked="true"] .mo-t{color:#FF9AA0}
-html.dark .mode-opt .mo-t{color:#F1EEE6}
-html.dark .conf-btn{background:#1A1F25;color:#F1EEE6;border-color:#3A434C}
-html.dark .conf-btn[aria-pressed="true"].conf-yes{background:#E9E5DB;border-color:#E9E5DB;color:#14171A}
-html.dark .g-tip{background:#151A20}
-html.dark .pg{background:#2A3038}
-html.dark .pg.now{background:#E9E5DB}
-html.dark .pg.done.two{background:#8E8440;outline-color:#8E8440}
-html.dark #screen-step.blind .pg.done.one,html.dark #screen-step.blind .pg.done.two{background:#8B939B;outline-color:#8B939B}
-html.dark .fig-shot{background:#111;border-color:#3A434C}
-html.dark .how li .hl,html.dark .qtext b,html.dark .cover-deck mark{background:#3A3512;color:#FFE9A8;box-shadow:none}
-html.dark #suspenseOverlay{background:radial-gradient(ellipse 90% 60% at 50% 34%,#1C2228 0%,#0E1114 56%,#07090B 100%);color:#F1EEE6}
-html.dark .sp-steps span{background:#1A1F25;color:#B9C0C7;border-color:#343C44}
-html.dark .fs-table .fs-c.one,html.dark .fs-table .fs-c.two{color:#F1EEE6}
-html.dark .stage-badge.one,html.dark .stage-badge.two{color:#F1EEE6}
-html.dark .toast{background:#E9E5DB;color:#14171A}
-html.dark .lightbox{background:rgba(4,6,8,.95)}
-html.dark .offline-badge.on{color:#9BE0AC;border-color:#2F5A3A;background:#12251A}
-html.dark .offline-badge.off{color:#F2C879;border-color:#5D4A22;background:#2A2110}
-html.dark [style*="background:#FFFFFF"]{background:#1A1F25 !important;border-color:#343C44 !important}
-html.dark [style*="background:#FAF8F4"]{background:#151A20 !important}
-html.dark [style*="background:#FEFDE1"]{background:#2B2818 !important;border-color:#5F5827 !important}
-html.dark [style*="color:#14171A"]{color:#F1EEE6 !important}
-html.dark [style*="color:#2E3236"],html.dark [style*="color:#3A3F43"],html.dark [style*="color:#555046"],html.dark [style*="color:#6B6F76"]{color:#C9CFD6 !important}
-html.dark #mixedNote{background:#2B2818 !important;border-color:#5F5827 !important;color:#F1EEE6 !important}
-html.dark .mt2{background:#1A1F25;border-color:#343C44}
-html.dark .mt2 .mt2-h{color:#FF9AA0}
-html.dark .c-chip{background:#1A1F25 !important;color:#F1EEE6 !important;border-color:#343C44 !important}
-html.dark .c-chip[data-is-mix="1"]{background:#2B2818 !important;border-color:#7A3034 !important}
-html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 </style>
 </head>
 <body>
@@ -1005,14 +713,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   <header class="mast">
     <div class="ribbon"><span class="rb1">8TONGOLF</span><span class="rb2">내 스윙 타입 찾기표</span><span class="vol">VOL. 01</span></div>
     <div class="mast-sub"><span data-en="SWING ANALYSIS SPECIAL">스윙분석 특집</span><span class="ms-r">SWING FUNDAMENTALS · VOL. 01</span></div>
-    <div class="util-bar" id="utilBar">
-      <span class="offline-badge on" id="offlineBadge" role="status" aria-live="polite">● 온라인</span>
-      <span class="util-sp" aria-hidden="true"></span>
-      <button type="button" class="util-btn" id="langToggle" aria-pressed="false" aria-label="언어 바꾸기 KR / EN">KR | EN</button>
-      <button type="button" class="util-btn" id="textSizeToggle" aria-pressed="false" aria-label="글자 크기 보통 / 크게">보통 | 크게</button>
-      <button type="button" class="util-btn" id="darkToggle" aria-pressed="false" aria-label="야간 모드">🌙 야간</button>
-      <button type="button" class="util-btn" id="pwaBtn" aria-label="홈 화면에 추가 안내">📲 홈화면</button>
-    </div>
   </header>
 
   <main class="main">
@@ -1020,18 +720,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     <!-- ══════════ INTRO ══════════ -->
     <section class="screen" id="screen-intro" aria-labelledby="coverH1">
       <div class="kicker"><span class="chip">ONE PLANE vs. TWO PLANE</span><span class="kline"></span><span class="kright" data-en="5-STEP SELF CHECK">5단계 자가 진단</span></div>
-      <div id="studioBanner" class="studio-banner" hidden>
-        <span class="sb-pill" data-en="8TONGOLF STUDIO CHECK MODE">8TONGOLF 레슨실 진단 모드</span>
-        <a class="sb-kakao" href="https://open.kakao.com/o/sTO6vx6e?utm_source=check_studio&utm_medium=banner" target="_blank" rel="noopener" data-en="💬 Kakao OpenChat">💬 카카오 오픈채팅 바로 문의</a>
-      </div>
-      <div id="resumeBanner" class="resume-banner" hidden>
-        <span class="rb-k" data-en="RESUME">이어하기</span>
-        <span class="rb-t" id="resumeText">멈춘 단계부터 이어서 할 수 있습니다.</span>
-        <div class="rb-btns">
-          <button type="button" class="rb-btn primary" id="resumeBtn">2단계부터 이어하기</button>
-          <button type="button" class="rb-btn" id="resumeFreshBtn" data-en="Start over">처음부터</button>
-        </div>
-      </div>
       <h1 class="cover-h1" id="coverH1">원플레인 <em>vs.</em> 투플레인<br><span class="h1b">내 스윙 타입 찾기표</span></h1>
       <p class="cover-deck" data-en="Find out which fundamentals your swing follows: tap <strong>1 (One plane) · 2 (Two plane)</strong> through five steps in <mark>8 seconds</mark>. Each step simply follows its own condition.">내가 배운 기본동작 감각이 어느 쪽인지, 다섯 단계를 <strong>1번(원플레인) · 2번(투플레인)</strong>으로 톡톡 눌러 <mark>8초 만에</mark> 찾으십시오. 어느 쪽이 옳다가 아니라, 단계마다 조건이 다르다는 것이 핵심입니다.</p>
 
@@ -1052,39 +740,13 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       <div style="margin:14px 0 6px;padding:7px 10px;background:#FFFFFF;border:1px solid #DCD6C8;border-radius:6px;box-shadow:0 2px 12px rgba(20,23,26,.06);font-size:13px;font-weight:900;color:#8F1216;text-align:center;" data-en="Free for now · will move to paid membership later">현재 무료 공개 중 · 추후 유료 멤버십 전용으로 전환 예정</div>
       <div class="mode-toggle" id="modeToggle" role="radiogroup" aria-label="진단 모드 선택">
         <button type="button" class="mode-opt" id="modeBlind" role="radio" aria-checked="true" data-mode="blind"><span class="mo-top"><span class="mo-rec" data-en="BEST">추천</span></span><span class="mo-t" data-en="Blind check">블라인드 진단</span><span class="mo-s" data-en="Hide A·B names">A·B 정체 숨김</span></button>
-        <button type="button" class="mode-opt" id="modePhoto" role="radio" aria-checked="false" data-mode="photo"><span class="mo-top"></span><span class="mo-t" data-en="Photo only">사진만 진단</span><span class="mo-s" data-en="Compare photos">사진으로만 비교</span></button>
         <button type="button" class="mode-opt" id="modeStudy" role="radio" aria-checked="false" data-mode="study"><span class="mo-top"></span><span class="mo-t" data-en="Study compare">비교 학습</span><span class="mo-s" data-en="One vs Two">원플·투플 비교</span></button>
       </div>
       <p class="mode-note" id="modeNote">원플·투플을 가린 블라인드 A/B 진단 · 5단계 후 정체 공개</p>
-      <div class="preview-strip" id="previewStrip" aria-label="진단 미리보기 3장">
-        <div class="ps-track" id="psTrack">
-          <button type="button" class="ps-card" data-ps="0">
-            <span class="ps-num" aria-hidden="true">01</span>
-            <span><span class="ps-t" data-en="Tap the closer of A / B">A · B 중 더 가까운 쪽을 톡</span><span class="ps-s" data-en="Blind A/B comparison — names hidden, choose by feel.">원플·투플 정체를 숨긴 블라인드 비교 — 감각으로 고르면 됩니다.</span></span>
-          </button>
-          <button type="button" class="ps-card" data-ps="1">
-            <span class="ps-num" aria-hidden="true">02</span>
-            <span><span class="ps-t" data-en="5 steps and the names are revealed">5단계면 끝, 정체 공개</span><span class="ps-s" data-en="Address → Takeaway → Transition → Impact → Finish · about 8 seconds.">어드레스 → 테이크백 → 전환 → 임팩트 → 피니시 · 약 8초</span></span>
-          </button>
-          <button type="button" class="ps-card" data-ps="2">
-            <span class="ps-num" aria-hidden="true">03</span>
-            <span><span class="ps-t" data-en="Share the result, compare with friends">결과를 카톡으로 친구와 비교</span><span class="ps-s" data-en="“Are you One plane or Two plane?” · up to a 4-player table.">“너는 원플 나왔어 투플 나왔어?” · 4인 비교표까지</span></span>
-          </button>
-        </div>
-        <div class="ps-dots" id="psDots">
-          <button type="button" class="ps-dot" data-dot="0" aria-label="1번 카드 미리보기" aria-current="true"></button>
-          <button type="button" class="ps-dot" data-dot="1" aria-label="2번 카드 미리보기" aria-current="false"></button>
-          <button type="button" class="ps-dot" data-dot="2" aria-label="3번 카드 미리보기" aria-current="false"></button>
-        </div>
-      </div>
       <button type="button" class="start-btn" id="startBtn" data-en="▶ Tap to start · 5-step self check →" style="margin:10px 0 14px;">▶ 눌러서 바로 시작 · 5단계 자가 진단 →</button>
       <p class="local-hist" id="localHistory" hidden></p>
-      <div class="intro-tools">
-        <button type="button" class="intro-tool-btn" id="qrOpenBtn" data-en="📷 Studio / Range QR (large)">📷 연습장·레슨실 QR 크게 보기</button>
-      </div>
-
       <ol class="how">
-        <li><b>01</b><span><span id="how01Blind" data-en="At each step pick <strong>Type A</strong> or <strong>Type B</strong>, whichever is closer to your swing. Which one is One plane or Two plane is revealed after step 5.">단계마다 <strong>A 타입</strong> · <strong>B 타입</strong> 중 내 스윙과 더 가까운 쪽을 선택하십시오. 어느 쪽이 원플·투플인지는 5단계 후 결과에서 공개됩니다.</span><span id="how01Photo" hidden data-en="Look at the photos and pick <strong>Type A</strong> or <strong>Type B</strong>. Tap ‘Show notes’ on a card if you want details.">사진만 보고 <strong>A 타입</strong> · <strong>B 타입</strong> 중 더 가까운 쪽을 선택하십시오. 궁금하면 카드의 ‘설명 보기’로 설명을 펼쳐 볼 수 있습니다.</span><span id="how01Study" hidden data-en="At each step pick <strong>No.1 One plane</strong> or <strong>No.2 Two plane</strong>.">단계마다 <strong>1번 원플레인</strong> · <strong>2번 투플레인</strong> 중 내 스윙과 더 가까운 쪽을 선택하십시오.</span></span></li>
+        <li><b>01</b><span><span id="how01Blind" data-en="At each step pick <strong>Type A</strong> or <strong>Type B</strong>, whichever is closer to your swing. Which one is One plane or Two plane is revealed after step 5.">단계마다 <strong>A 타입</strong> · <strong>B 타입</strong> 중 내 스윙과 더 가까운 쪽을 선택하십시오. 어느 쪽이 원플·투플인지는 5단계 후 결과에서 공개됩니다.</span><span id="how01Study" hidden data-en="At each step pick <strong>No.1 One plane</strong> or <strong>No.2 Two plane</strong>.">단계마다 <strong>1번 원플레인</strong> · <strong>2번 투플레인</strong> 중 내 스윙과 더 가까운 쪽을 선택하십시오.</span></span></li>
         <li><b>02</b><span data-en="After 5 steps, your <span class='hl'>swing type</span> and <span class='hl'>mixed steps</span> appear right away.">5단계를 마치면 <span class="hl">내 스윙 타입</span>과 <span class="hl">섞인 단계</span>가 바로 나옵니다.</span></li>
         <li><b>03</b><span data-en="Send the result to a friend on Kakao: <strong>“Are you One plane or Two plane?”</strong>">결과는 카톡으로 친구에게 보내 <strong>“너는 원플 나왔어 투플 나왔어?”</strong> 문의하십시오.</span></li>
       </ol>
@@ -1111,9 +773,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         <span class="sec-no">STEP <span id="stepNo">01</span></span>
         <span class="step-of">/ 05</span>
         <span class="step-photo-day" id="stepDay"></span>
-        <button type="button" class="thumb-toggle" id="thumbToggle" aria-pressed="false" title="엄지로 누르기 쉬운 하단 버튼 사용">👍 한손</button>
-        <button type="button" class="angle-help" id="angleHelpBtn" aria-label="촬영 각도 안내" title="촬영 각도 안내">?</button>
-      </div>
       <div class="progress" id="progress" aria-hidden="true"></div>
 
       <div class="step-head">
@@ -1129,18 +788,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 
       <div class="cards" id="stepCards" role="group" aria-labelledby="stepName"></div>
 
-      <div id="stepConf"></div>
-
       <div id="stepExtra"></div>
 
       <div class="under">
         <button type="button" class="back-btn" id="backBtn">← 이전 단계</button>
         <span class="under-hint" data-en="Tap the closer card and it moves to the next step.">더 가까운 쪽을 톡 누르면 바로 다음 단계로 넘어갑니다.</span>
-      </div>
-      <div class="thumb-bar" id="thumbBar" aria-label="한손 모드 하단 버튼">
-        <button type="button" class="tb-btn tb-prev" id="thumbPrev" data-en="← Back">← 이전</button>
-        <button type="button" class="tb-btn tb-opt" id="thumbOptA" data-plane="one">A 선택</button>
-        <button type="button" class="tb-btn tb-opt" id="thumbOptB" data-plane="two">B 선택</button>
       </div>
     </section>
 
@@ -1149,21 +801,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px;">
         <button type="button" class="back-btn" id="resBackBtn" data-en="← Back to step 5" style="padding:8px 12px;font-size:13px;">← 5단계로 돌아가기</button>
         <button type="button" class="back-btn" id="resHomeBtn" data-en="Home" style="padding:8px 12px;font-size:13px;">처음으로</button>
-        <button type="button" class="fx-toggle" id="fxToggle" aria-pressed="false">🔇 소리·진동 OFF</button>
-      </div>
-      <div id="studioBannerRes" class="studio-banner" hidden>
-        <span class="sb-pill" data-en="8TONGOLF STUDIO CHECK MODE">8TONGOLF 레슨실 진단 모드</span>
-        <a class="sb-kakao" href="https://open.kakao.com/o/sTO6vx6e?utm_source=check_studio&utm_medium=banner" target="_blank" rel="noopener" data-en="💬 Kakao OpenChat">💬 카카오 오픈채팅 바로 문의</a>
       </div>
       <span class="res-kicker">RESULT · 진단 결과</span>
       <h2 class="res-title" id="resTitle">진단 결과</h2>
       <div id="mixWarnChip" class="mix-warn-chip" hidden></div>
       <div id="quickSummary" class="quick-summary" hidden></div>
-
-      <div class="view-toggle" id="viewModeToggle" role="group" aria-label="결과 화면 보기">
-        <button type="button" class="vt-btn" id="viewCompactBtn" aria-pressed="true" data-en="Essentials">핵심만 보기</button>
-        <button type="button" class="vt-btn" id="viewAllBtn" aria-pressed="false" data-en="Show all">전체 보기</button>
-      </div>
 
       <div id="resTopExtra"></div>
       <div id="resBody"></div>
@@ -1171,12 +813,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       <a class="pdf-btn result" id="pdfResult" data-loc="result" href="./assets/8tongolf-swing-guide-4p.pdf" download="8TONGOLF_내스윙타입찾기표.pdf" target="_blank" rel="noopener"><span class="pdf-tag" aria-hidden="true">PDF</span><span class="pdf-txt"><span data-en="Save the 4-page lookbook PDF (free)">4쪽 화보형 PDF 무료 저장</span><small data-en="My Swing Type Guide · 4 pages · 1.9MB">내 스윙 타입 찾기표 · 4쪽 화보형 · 1.9MB</small></span><span class="pdf-arr" aria-hidden="true">↓</span></a>
       <p style="margin:4px 0 8px;font-size:12.5px;font-weight:800;color:#8F1216;text-align:center;" data-en="※ Save it now while it is free (paid membership later)">※ 무료로 열려 있을 때 미리 저장해 두십시오 (추후 유료 전환 예정)</p>
 
-      <button type="button" class="save-card-btn" id="saveCardBtn"><span class="scb-tag" aria-hidden="true">PNG</span><span class="scb-txt"><span data-en="Save my result card (Kakao·Story)">내 결과 카드 저장 (카톡·스토리용)</span><small data-en="1080×1080 result card image · tap to save">1080×1080 결과 카드 이미지 · 탭하면 저장</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
       <button type="button" class="save-card-btn" id="saveStoryBtn"><span class="scb-tag" aria-hidden="true">9:16</span><span class="scb-txt"><span data-en="Save vertical Story PNG">스토리용 세로 PNG 저장</span><small data-en="1080×1920 Instagram story card · tap to save">1080×1920 인스타 스토리 카드 · 탭하면 저장</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
-      <button type="button" class="save-card-btn" id="saveWallBtn"><span class="scb-tag" aria-hidden="true">1장</span><span class="scb-txt"><span data-en="Save 1-page range summary">연습장 1장 요약 저장</span><small data-en="Vertical PNG phone wallpaper · one-page summary">휴대폰 배경용 세로 PNG · 내 스윙 타입 1장 요약</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
       <button type="button" id="partnerShareBtn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:8px 0 6px;padding:13px 14px;border:1px solid #DCD6C8;border-radius:8px;background:#FFFFFF;color:#14171A;box-shadow:0 2px 12px rgba(20,23,26,.06);font-size:14.5px;font-weight:900;cursor:pointer;text-align:center;"><span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 4px;border-radius:999px;background:#FEE500;color:#191919;font-size:12px;font-weight:900;border:1px solid #E5CE00;flex-shrink:0;line-height:1;"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="display:block;"><circle cx="12" cy="12" r="12" fill="#FEE500"/><path d="M12 6C7.8 6 4.5 8.6 4.5 11.7c0 2 1.3 3.8 3.4 4.8l-.8 2.8c-.1.2.2.4.4.3l3.3-2.2c.4.1.8.1 1.2.1 4.2 0 7.5-2.6 7.5-5.8S16.2 6 12 6z" fill="#191919"/></svg>카톡</span><span id="partnerShareTxt" style="word-break:keep-all;line-height:1.35;text-align:left;">동반자 스윙도 확인<br><span style="font-size:13.5px;color:#555046;font-weight:800;">너는 원플 나왔어? 투플 나왔어?</span></span></button>
-      <button type="button" class="ig-dm-btn" id="igDmCopyBtn"><span class="ig-tag" aria-hidden="true">DM</span><span class="ig-txt"><span data-en="Copy Instagram DM / Threads one-liner">인스타 DM·스레드 한 줄 복사</span><small data-en="One-line result message + link">결과 한 줄 문구 + 링크</small></span><span class="ig-arr" aria-hidden="true">→</span></button>
-
       <div class="share-box">
         <h3 class="share-h" data-en="Ask friends for their result">친구에게 결과 물어보기</h3>
         <p class="share-sub" data-en="“Are you One plane or Two plane?” · Send your result by Kakao/SMS or copy the link.">“너 원플 나왔어 투플 나왔어?” · 내 결과를 카톡·문자로 보내거나 링크를 복사하십시오.</p>
@@ -1184,29 +822,9 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         <button type="button" class="share-btn secondary" id="linkBtn" data-en="🔗 Copy result link">🔗 결과 링크 복사</button>
       </div>
 
-      <div id="memoRecall" class="memo-recall" hidden></div>
-
       <div class="reset-row">
         <button type="button" class="reset-btn" id="againBtn" data-en="↺ Start over">↺ 처음부터 다시 진단</button>
       </div>
-
-      <button type="button" class="more-open-btn" id="moreOpenBtn" aria-expanded="false" aria-controls="resMoreDrawer"><span class="mob-k" data-en="MORE">더보기</span><span data-en="Open all tools">전체 도구 열기</span><span class="mob-arr" aria-hidden="true">▾</span></button>
-
-      <div id="resMoreDrawer" class="res-more" hidden>
-        <div class="res-more-head" id="resMoreHead">
-          <span class="rmh-k" data-en="ALL TOOLS">전체 도구</span>
-          <div class="rmh-jump" id="resMoreJump" role="group" aria-label="전체 도구 바로가기">
-            <button type="button" class="jump-pill" data-jump="day" data-en="7-day plan">7일 교정</button>
-            <button type="button" class="jump-pill" data-jump="fav" data-en="Stars">별표</button>
-            <button type="button" class="jump-pill" data-jump="memo" data-en="Memo">메모</button>
-            <button type="button" class="jump-pill" data-jump="foursome" data-en="4-player">4인 비교</button>
-            <button type="button" class="jump-pill" data-jump="report" data-en="Print">인쇄</button>
-            <button type="button" class="jump-pill" data-jump="history" data-en="History">기록</button>
-          </div>
-          <button type="button" class="vt-btn small" id="viewCompactBtn2" data-en="Collapse">접기 · 핵심만 보기 ▴</button>
-        </div>
-
-        <div id="resFavs"></div>
 
         <div style="margin:14px 0 12px;padding:18px 16px;border:1px solid #DCD6C8;background:#FFFFFF;border-left:4px solid #8F1216;border-radius:8px;box-shadow:0 2px 12px rgba(20,23,26,.06);text-align:left;word-break:keep-all;line-height:1.56;">
           <div style="font-size:13px;font-weight:900;letter-spacing:.03em;color:#8F1216;margin-bottom:6px;">1:1 레슨 안내</div>
@@ -1230,8 +848,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         <div id="recWrap" class="rec-wrap" hidden></div>
 
         <div id="resDrill"></div>
-        <div id="resChecklist"></div>
-        <div id="resCode"></div>
 
         <div class="sec-h">
           <h3 data-en="My 5 steps">내 5단계 선택</h3>
@@ -1240,38 +856,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         <div class="sel-list" id="selList"></div>
 
         <div id="resDict"></div>
-
-        <div id="resHistory"></div>
-
-        <div id="resMemoBox"></div>
-
-        <div class="tool-card" id="foursomeBox">
-          <div class="tool-head"><span class="boxhd" data-en="4-PLAYER">4인 비교</span><span data-en="Paste 2-4 codes to compare side by side">동반자 2~4명 코드를 붙여넣어 한눈에 비교</span></div>
-          <p class="tool-note" data-en="e.g. 8TG-11111, 8TG-22112 (2-4 codes)">예: 8TG-11111, 8TG-22112 (2~4개)</p>
-          <textarea class="fs-input" id="foursomeInput" rows="2" data-en-ph="8TG-11111 8TG-22112" placeholder="8TG-11111 8TG-22112"></textarea>
-          <button type="button" class="tool-btn" id="foursomeBtn"><span data-en="👥 Build 4-player table">👥 4인 비교표 만들기</span><span aria-hidden="true">→</span></button>
-          <div class="fs-out" id="foursomeOut"></div>
-        </div>
-
-        <div class="tool-card" id="resReportBox">
-          <div class="tool-head"><span class="boxhd" data-en="REPORT">1장 리포트 · 재진단</span><span data-en="Print·PDF · 2-week .ics reminder">인쇄·PDF 저장 · 2주 뒤 캘린더 알림</span></div>
-          <div class="rep-btns">
-            <button type="button" class="tool-btn" id="printBtn"><span data-en="🖨️ Print 1-page report / PDF">🖨️ 1장 리포트 인쇄·PDF</span><span aria-hidden="true">→</span></button>
-            <button type="button" class="tool-btn" id="icsBtn"><span data-en="📅 2-week re-check reminder (.ics)">📅 2주 뒤 재진단 일정(.ics)</span><span aria-hidden="true">→</span></button>
-          </div>
-        </div>
-
-        <div class="tool-card qr-share-card" id="qrShareCard">
-          <div class="tool-head"><span class="boxhd" data-en="RECOMMEND">친구 추천</span><span data-en="Copy blurb + QR card">문구 복사 + QR 카드</span></div>
-          <p class="tool-body" id="recBlurb">8초 만에 내 스윙이 원플레인인지 투플레인인지 알려주는 무료 자가진단 해보세요 → https://kythaha7-dotcom.github.io/8tongolf-check/</p>
-          <div class="qr-share-row">
-            <div class="qr-box" id="qrShareBox" data-url="https://kythaha7-dotcom.github.io/8tongolf-check/"></div>
-            <div class="qr-side">
-              <button type="button" class="tool-btn" id="recCopyBtn"><span data-en="📋 Copy recommendation">📋 추천 문구 복사</span><span aria-hidden="true">→</span></button>
-              <span class="qr-cap" data-en="QR for studio · group chat · stories">매장·레슨실·단체방 게시용 QR</span>
-            </div>
-          </div>
-        </div>
 
         <div class="cta-box">
           <div class="cta-line"><i>8TONGOLF</i><span>내가 배운 기본 동작이 원플인지 투플인지 확인</span></div>
@@ -1294,8 +878,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         </div>
 
         <div id="nextVideoWrap"></div>
-        <button type="button" class="more-close-btn" id="moreCloseBtn" data-en="Collapse · Essentials only ▴">접기 · 핵심만 보기 ▴</button>
-      </div>
 
       <footer class="site-foot">
         <div class="ff-top"><b>8TONGOLF</b> · 원플·투플 내 스윙 타입 찾기표 · 5단계 자가 진단</div>
@@ -1315,56 +897,13 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 
 <div class="card-modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-label="내 결과 카드 저장">
   <div class="card-modal-in">
-    <div class="card-modal-top"><span class="card-modal-h" id="cardModalH">내 결과 카드 · 1080×1080 PNG</span><button type="button" class="card-modal-x" id="cardCloseBtn">닫기 ✕</button></div>
+    <div class="card-modal-top"><span class="card-modal-h" id="cardModalH">스토리용 세로 카드 · 1080×1920 PNG</span><button type="button" class="card-modal-x" id="cardCloseBtn">닫기 ✕</button></div>
     <p class="card-save-guide" id="cardSaveGuide">아래 이미지를 꾹 눌러 "사진에 저장" 하거나, 공유 시트로 저장하십시오.</p>
     <img class="card-modal-img" id="cardPreview" alt="내 스윙 타입 진단 결과 카드 이미지" width="1080" height="1080">
     <button type="button" class="card-share primary" id="cardShareBtn" hidden>📤 공유 시트로 저장 · 사진에 저장</button>
     <a class="card-dl" id="cardDl" download="8TONGOLF_내스윙결과.png" href="#">⬇ PNG 저장 (8TONGOLF_내스윙결과.png)</a>
     <a class="card-open" id="cardOpen" target="_blank" rel="noopener" href="#">이미지 새 창에서 열기</a>
     <p class="card-modal-hint">저장이 안 되면 위 이미지를 길게 눌러 ‘사진에 저장’을 누르십시오. 인스타·카톡 앱 안에서는 우측 상단 ⋯ → ‘Safari에서 열기’로 저장하는 것이 가장 확실합니다.</p>
-  </div>
-</div>
-
-<div class="g-modal" id="angleModal" hidden role="dialog" aria-modal="true" aria-labelledby="angleModalH">
-  <div class="g-modal-in">
-    <div class="g-modal-top"><span class="g-modal-h" id="angleModalH">촬영 각도 안내</span><button type="button" class="g-modal-x" id="angleModalClose">닫기 ✕</button></div>
-    <div class="g-tip"><b>정면 촬영 — 어드레스 · 임팩트 · 피니시에 좋습니다</b><span>카메라를 목표선 정면에 놓고 머리부터 발끝까지 화면에 다 들어오게 찍습니다. 척추 기울기와 상체 숙임 각도, 어깨 회전을 보기 좋습니다.</span></div>
-    <div class="g-tip"><b>다운더라인 촬영 — 테이크어웨이 · 전환에 좋습니다</b><span>카메라를 공 뒤쪽 목표선 연장선에 놓고 양손과 클럽이 화면에 들어오게 찍습니다. 샤프트 방향과 팔이 오르는 길을 보기 좋습니다.</span></div>
-    <p class="g-note">휴대폰은 가슴 높이에 고정하고 한 걸음 뒤에서 1~2초 천천히 스윙을 찍으면 판독이 가장 쉽습니다. 두 각도를 함께 비교하면 5단계 진단이 더 정확해집니다.</p>
-  </div>
-</div>
-
-<div class="g-modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrModalH">
-  <div class="g-modal-in">
-    <div class="g-modal-top"><span class="g-modal-h" id="qrModalH" data-en="Studio / Range QR">연습장·레슨실 QR</span><button type="button" class="g-modal-x" id="qrModalClose" data-en="Close ✕">닫기 ✕</button></div>
-    <div class="qr-wrap" id="qrBox" data-url="https://kythaha7-dotcom.github.io/8tongolf-check/?ref=studio"></div>
-    <p class="qr-url" id="qrUrlText">kythaha7-dotcom.github.io/8tongolf-check/?ref=studio</p>
-    <p class="g-note" data-en="Scan with a phone camera to open Studio Check Mode (?ref=studio) right away. Show it on the coach's phone or print it.">학생이 폰 카메라로 스캔하면 레슨실 진단 모드(?ref=studio)로 바로 열립니다. 강사 폰 화면을 보여 주거나 인쇄해 붙여 두십시오.</p>
-  </div>
-</div>
-
-<div class="g-modal" id="pwaModal" hidden role="dialog" aria-modal="true" aria-labelledby="pwaModalH">
-  <div class="g-modal-in">
-    <div class="g-modal-top"><span class="g-modal-h" id="pwaModalH" data-en="Add to Home Screen">홈 화면에 추가</span><button type="button" class="g-modal-x" id="pwaModalClose" data-en="Close ✕">닫기 ✕</button></div>
-    <div class="pwa-tip">
-      <b data-en="iPhone · Safari">아이폰 · Safari</b>
-      <ol>
-        <li data-en="Open this page in Safari (⋯ → Open in Safari inside Instagram/Kakao).">Safari로 이 페이지를 엽니다 (인스타·카톡 안이면 ⋯ → Safari에서 열기).</li>
-        <li data-en="Tap the Share button at the bottom.">하단 가운데 공유 버튼(□↑)을 누릅니다.</li>
-        <li data-en="Choose “Add to Home Screen”.">“홈 화면에 추가”를 고릅니다.</li>
-        <li data-en="Tap “Add” at the top right.">오른쪽 위 “추가”를 누릅니다.</li>
-      </ol>
-    </div>
-    <div class="pwa-tip">
-      <b data-en="Android · Chrome">안드로이드 · Chrome</b>
-      <ol>
-        <li data-en="Open this page in Chrome.">Chrome으로 이 페이지를 엽니다.</li>
-        <li data-en="Tap the ⋮ menu at the top right.">오른쪽 위 ⋮ 메뉴를 누릅니다.</li>
-        <li data-en="Choose “Add to Home screen” or “Install app”.">“홈 화면에 추가” 또는 “앱 설치”를 고릅니다.</li>
-        <li data-en="Tap “Add” / “Install”.">“추가” / “설치”를 누릅니다.</li>
-      </ol>
-    </div>
-    <p class="g-note" data-en="Once added, the check opens in one tap at the range.">한 번 추가해 두면 연습장에서 한 번에 열립니다.</p>
   </div>
 </div>
 
@@ -1377,16 +916,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     <div class="stage-pts" id="stageModalPts"></div>
   </div>
 </div>
-
-<div class="lightbox" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-label="사진 크게 보기">
-  <div class="lb-in">
-    <button type="button" class="lb-x" id="lightboxClose" data-en="Close ✕">닫기 ✕</button>
-    <img id="lightboxImg" src="" alt="단계 사진 크게 보기">
-    <div class="lb-cap" id="lightboxCap"></div>
-  </div>
-</div>
-
-<section class="print-report" id="printReport" aria-hidden="true"></section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1517,9 +1046,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   var lock = false;
   var fromResult = false;
   var lastCode = "";
-  var testMode = "blind"; /* blind | photo | study */
+  var testMode = "blind"; /* blind | study */
   var stepSwap = [false, false, false, false, false];
-  var confidence = [null, null, null, null, null]; /* sure | unsure | null (선택 사항) */
   var friendCode = null;   /* ?f= 또는 친구 공유 링크에서 읽은 5자리 코드 */
   var viewingFriend = false; /* ?r= 로 친구 결과를 보는 중 */
   var sessionRecorded = false; /* 이번 진단 1회당 1번만 기록 */
@@ -1554,7 +1082,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       document.body.classList.toggle("on-step", name === "step");
       document.body.classList.toggle("on-result", name === "result");
     } catch (e) {}
-    if (name === "intro") { try { showResumeBanner(); } catch (e) {} }
     try { window.scrollTo(0, 0); } catch (e) {}
   }
   function toast(msg) {
@@ -1590,37 +1117,34 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     return keys;
   }
 
-  /* ── 진단 모드 3종 토글 (블라인드 / 사진만 / 비교 학습) ── */
+  /* ── 진단 모드 2종 토글 (블라인드 / 비교 학습) ── */
   function newShuffle() {
     for (var i = 0; i < 5; i++) stepSwap[i] = Math.random() < 0.5;
   }
   newShuffle();
   function updateModeUI() {
-    var ids = { blind: "modeBlind", photo: "modePhoto", study: "modeStudy" };
+    var ids = { blind: "modeBlind", study: "modeStudy" };
     Object.keys(ids).forEach(function (m) {
       var el = $(ids[m]);
       if (el) el.setAttribute("aria-checked", testMode === m ? "true" : "false");
     });
-    var hb = $("how01Blind"), hp = $("how01Photo"), hs = $("how01Study"), note = $("modeNote");
+    var hb = $("how01Blind"), hs = $("how01Study"), note = $("modeNote");
     if (hb) hb.hidden = testMode !== "blind";
-    if (hp) hp.hidden = testMode !== "photo";
     if (hs) hs.hidden = testMode !== "study";
     if (note) note.textContent = testMode === "blind"
-      ? T("원플·투플을 가린 블라인드 A/B 진단 · 5단계 후 정체 공개", "Blind A/B check (planes hidden) · names revealed after step 5")
-      : (testMode === "photo"
-        ? T("사진만 보고 A·B 선택 · 설명은 ‘설명 보기’로 펼침 · 5단계 후 정체 공개", "Photos only · tap ‘Show notes’ for details · names revealed after step 5")
-        : T("1번 One plane · 2번 Two plane을 나란히 비교하며 학습", "Compare No.1 One plane vs No.2 Two plane side by side"));
+      ? "원플·투플을 가린 블라인드 A/B 진단 · 5단계 후 정체 공개"
+      : "1번 One plane · 2번 Two plane을 나란히 비교하며 학습";
   }
   function setMode(m, fromUser) {
-    testMode = (m === "photo" || m === "study") ? m : "blind";
+    testMode = (m === "study") ? "study" : "blind";
     updateModeUI();
     lsSet("8tg_check_mode", testMode);
     if (fromUser) gaEv("check_mode_select", { mode: testMode });
   }
   (function initMode() {
     var qm = paramOf("mode");
-    if (qm === "blind" || qm === "photo" || qm === "study") testMode = qm;
-    else { var sv = lsGet("8tg_check_mode", ""); if (sv === "blind" || sv === "photo" || sv === "study") testMode = sv; }
+    if (qm === "blind" || qm === "study") testMode = qm;
+    else { var sv = lsGet("8tg_check_mode", ""); if (sv === "blind" || sv === "study") testMode = sv; }
     var tg = $("modeToggle");
     if (tg) tg.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest(".mode-opt") : null;
@@ -1643,21 +1167,17 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         + '<img class="shot-side" src="' + o.img + '" alt="' + label + ' 실제 ' + esc(s.name) + ' 측면 사진" width="260" height="420">'
         + '<img class="shot-front" src="' + o.altImg + '" alt="' + label + ' 실제 ' + esc(s.name) + ' 정면 사진" width="260" height="420">'
         + '<span class="view-pill">측면</span>'
-        + '<span class="tap-float">👆 터치</span>'
-        + '<span class="zoom-btn" role="button" tabindex="0" aria-label="사진 크게 보기" title="사진 크게 보기">🔍</span></span>'
-      : '<span class="card-shot"><img src="' + o.img + '" alt="' + label + ' 실제 ' + esc(s.name) + ' 동작 사진" width="260" height="420"><span class="tap-float">👆 터치</span><span class="zoom-btn" role="button" tabindex="0" aria-label="사진 크게 보기" title="사진 크게 보기">🔍</span></span>';
+        + '<span class="tap-float">👆 터치</span></span>'
+      : '<span class="card-shot"><img src="' + o.img + '" alt="' + label + ' 실제 ' + esc(s.name) + ' 동작 사진" width="260" height="420"><span class="tap-float">👆 터치</span></span>';
     var cls = "card " + plane + (neutral ? " blindcard slot-" + slot.toLowerCase() : "");
     var top = neutral
       ? '<span class="card-top"><span class="key">' + slot + '</span> <span class="plane"><b>타입</b></span></span>'
       : '<span class="card-top"><span class="key">' + key + '</span><img class="mark" src="' + markFile + '" alt="" width="22" height="22"><span class="plane"><b>' + en + '</b> plane</span></span>';
-    var photoMode = neutral && testMode === "photo";
     return '<button type="button" class="' + cls + '" data-plane="' + plane + '" aria-label="' + label + (o.metaphor ? ' · ' + esc(o.metaphor) : '') + '">'
       + top
       + (o.metaphor ? '<span class="card-meta"><span class="meta">' + esc(o.metaphor) + '</span></span>' : '')
       + shotHtml
-      + (photoMode
-        ? '<span class="pts-toggle" role="button" tabindex="0" aria-expanded="false">설명 보기 ▾</span><span class="pts" hidden>' + pts + '</span>'
-        : '<span class="pts">' + pts + '</span>')
+      + '<span class="pts">' + pts + '</span>'
       + '<span class="tap">👆 터치해서 선택 →</span>'
       + '<span class="pick">✓ 이쪽 선택됨</span>'
       + '<span class="check-badge" aria-hidden="true">✓</span>'
@@ -1685,7 +1205,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   function renderStep() {
     var s = STEPS[cur];
     var neutral = testMode !== "study";
-    var photo = testMode === "photo";
     $("stepNo").textContent = pad2(cur + 1);
     $("stepDay").textContent = s.day;
     $("stepNumeral").textContent = pad2(s.n);
@@ -1705,7 +1224,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var cards = $("stepCards");
     cards.classList.remove("has-choice");
     cards.classList.toggle("blind", neutral);
-    cards.classList.toggle("photo", photo);
     var leftP = stepSwap[cur] ? "two" : "one";
     var rightP = stepSwap[cur] ? "one" : "two";
     cards.innerHTML = neutral
@@ -1719,58 +1237,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var stepSec = $("screen-step");
     if (stepSec) stepSec.classList.toggle("blind", neutral);
     $("backBtn").textContent = fromResult ? T("← 결과로 돌아가기", "← Back to result") : (cur === 0 ? T("← 처음 화면", "← Home") : T("← 이전 단계", "← Previous"));
-    renderConf();
-    var tA = $("thumbOptA"), tB = $("thumbOptB");
-    if (tA && tB) {
-      tA.textContent = neutral ? T("A 타입 선택", "Pick A") : "1번 원플레인";
-      tB.textContent = neutral ? T("B 타입 선택", "Pick B") : "2번 투플레인";
-      tA.setAttribute("data-plane", leftP); tB.setAttribute("data-plane", rightP);
-    }
     if (cur === 0) setTimeout(preloadStepImages, 250);
-    saveResume();
     applyLang();
   }
-
-  /* 2) 단계 확신도 pill (선택 사항 · 탭해도 넘어가지 않음) */
-  function renderConf() {
-    var host = $("stepConf");
-    if (!host) return;
-    var c = confidence[cur];
-    host.innerHTML = '<div class="conf-row"><span class="conf-q" data-en="Sure about this step? <small>Optional · skip if unsure</small>">이 단계, 확실한가요? <small>선택 사항 · 안 눌러도 넘어갑니다</small></span>'
-      + '<button type="button" class="conf-btn conf-yes" data-conf="sure" aria-pressed="' + (c === "sure" ? "true" : "false") + '" data-en="Sure">확실</button>'
-      + '<button type="button" class="conf-btn conf-unsure" data-conf="unsure" aria-pressed="' + (c === "unsure" ? "true" : "false") + '" data-en="Unsure">애매</button></div>';
-    applyLang();
-  }
-  if ($("stepConf")) $("stepConf").addEventListener("click", function (ev) {
-    var b = ev.target && ev.target.closest ? ev.target.closest(".conf-btn") : null;
-    if (!b) return;
-    var v = b.getAttribute("data-conf");
-    confidence[cur] = confidence[cur] === v ? null : v;
-    renderConf();
-  });
 
   $("stepCards").addEventListener("click", function (ev) {
-    var zb = ev.target && ev.target.closest ? ev.target.closest(".zoom-btn") : null;
-    if (zb) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      var zc = zb.closest(".card");
-      if (zc) openLightbox(zc);
-      return;
-    }
-    var tg = ev.target && ev.target.closest ? ev.target.closest(".pts-toggle") : null;
-    if (tg) {
-      ev.preventDefault();
-      var cardEl = tg.closest(".card");
-      var ptsEl = cardEl ? cardEl.querySelector(".pts") : null;
-      if (ptsEl) {
-        var open = ptsEl.hasAttribute("hidden");
-        if (open) ptsEl.removeAttribute("hidden"); else ptsEl.setAttribute("hidden", "");
-        tg.setAttribute("aria-expanded", open ? "true" : "false");
-        tg.textContent = open ? "설명 접기 ▴" : "설명 보기 ▾";
-      }
-      return;
-    }
     var btn = ev.target && ev.target.closest ? ev.target.closest(".card") : null;
     if (!btn || lock) return;
     var plane = btn.getAttribute("data-plane");
@@ -1791,24 +1262,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       renderStep();
       show("step");
     }, 300);
-  });
-
-  /* 사진만 진단 모드 ‘설명 보기’ 토글 — Enter / Space 키보드 지원 (2026-12-23) */
-  $("stepCards").addEventListener("keydown", function (ev) {
-    if (ev.key !== "Enter" && ev.key !== " " && ev.key !== "Spacebar") return;
-    var zb = ev.target && ev.target.closest ? ev.target.closest(".zoom-btn") : null;
-    if (zb) {
-      ev.preventDefault();
-      ev.stopPropagation();
-      var zc = zb.closest(".card");
-      if (zc) openLightbox(zc);
-      return;
-    }
-    var tg = ev.target && ev.target.closest ? ev.target.closest(".pts-toggle") : null;
-    if (!tg) return;
-    ev.preventDefault();
-    ev.stopPropagation();
-    tg.click();
   });
 
   $("backBtn").addEventListener("click", function () {
@@ -1835,7 +1288,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       fromResult = false;
       viewingFriend = false;
       friendCode = null;
-      clearResume();
       setUrlCode("");
       newShuffle();
       updateLocalHistory();
@@ -1844,10 +1296,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   }
 
   $("startBtn").addEventListener("click", function () {
-    clearResume();
-    var rb = $("resumeBanner"); if (rb) rb.hidden = true;
     state = [null, null, null, null, null];
-    confidence = [null, null, null, null, null];
     cur = 0; fromResult = false; lock = false; sessionRecorded = false;
     viewingFriend = false;
     newShuffle();
@@ -1969,8 +1418,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 
     var strip = '<div class="score-strip">';
     for (var i = 0; i < 5; i++) {
-      var cfU = confidence[i] === "unsure";
-      strip += '<button type="button" class="sc ' + state[i] + (cfU ? " unsure" : "") + '" data-stage="' + i + '" aria-label="' + (i + 1) + '번 ' + esc(STEPS[i].name) + ' 선택 보기"><b>' + (i + 1) + '</b><span class="sc-v">' + (state[i] === "one" ? "원" : "투") + '</span><span class="sc-l">' + SHORT_LABELS[i] + '</span>' + (cfU ? '<span class="sc-u">핵심</span>' : '') + '</button>';
+      strip += '<button type="button" class="sc ' + state[i] + '" data-stage="' + i + '" aria-label="' + (i + 1) + '번 ' + esc(STEPS[i].name) + ' 선택 보기"><b>' + (i + 1) + '</b><span class="sc-v">' + (state[i] === "one" ? "원" : "투") + '</span><span class="sc-l">' + SHORT_LABELS[i] + '</span></button>';
     }
     strip += '</div>';
 
@@ -2013,20 +1461,12 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     }
     $("resBody").innerHTML = body;
 
-    /* 결과 상단 추가: 지난번 대비 배지 · 친구 결과 배너 · 나 vs 친구 비교 · 핵심 확인 구간 */
+    /* 결과 상단 추가: 친구 결과 배너 · 나 vs 친구 비교 */
     var topExtra = '';
-    if (ctx.prev) {
-      topExtra += '<div class="delta-badge" id="deltaBadge"><span class="db-k">지난번 대비</span><span>이전 ' + esc(kindShort(ctx.prev.kind, ctx.prev.o, ctx.prev.t)) + ' → 오늘 ' + esc(kindShort(d.kind, d.o, d.t)) + (d.kind !== "mixed" ? "!" : "") + '</span></div>';
-    }
     if (ctx.friendView) {
       topExtra += '<div class="friend-bar" id="friendBar"><span class="fb-k">친구가 보낸 결과</span><span class="fb-t">친구의 스윙 타입은 「' + esc(verdictLabel(d)) + '」입니다. 내 스윙도 진단하면 5단계를 나란히 비교해 드립니다.</span><button type="button" class="fb-btn" id="compareStartBtn">나도 진단하고 비교하기 →</button></div>';
     }
     if (friendCode && !ctx.friendView) topExtra += compareCardHtml(d);
-    var unsureIdx = [];
-    for (var ui = 0; ui < 5; ui++) { if (confidence[ui] === "unsure") unsureIdx.push(ui); }
-    if (unsureIdx.length) {
-      topExtra += '<div class="conf-hl" id="confHighlight"><span class="chl-k">핵심 확인 구간</span>' + unsureIdx.map(function (ix) { return STEPS[ix].n + '번 ' + esc(STEPS[ix].name); }).join(' · ') + ' — 애매하다고 표시하신 단계입니다. 아래 ‘내 5단계 선택’에서 다시 확인하거나 1:1 레슨에서 먼저 짚어 보십시오.</div>';
-    }
     if ($("resTopExtra")) $("resTopExtra").innerHTML = topExtra;
 
     /* 내 5단계 선택 */
@@ -2034,7 +1474,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     STEPS.forEach(function (s, idx) {
       sel += '<button type="button" class="sel-row" data-revisit="' + idx + '"' + (ctx.friendView ? ' disabled' : '') + '>'
         + '<span class="rn">' + pad2(s.n) + '</span><span class="rname">' + esc(s.name) + '</span>'
-        + (confidence[idx] === "unsure" ? '<span class="rconf">핵심</span>' : '')
         + '<span class="rchip ' + state[idx] + '">' + PLANE[state[idx]] + '</span>'
         + '<span class="redit">' + (ctx.friendView ? '친구 선택' : '바꾸기 ›') + '</span></button>';
     });
@@ -2048,10 +1487,9 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     dict += '</dl></details>';
     $("resDict").innerHTML = dict;
 
-    /* 타입별 추천 카드 + 결과 카드 PNG 준비 + 드릴·체크리스트·상담코드·다음영상 */
+    /* 타입별 추천 카드 + 맞춤 드릴 + 다음 추천 영상 */
     renderRec(d);
     renderTools(d);
-    prepResultCard(d);
 
     /* 혼합형 전용: 자주 섞이는 조합 TOP 2 */
     var mn = $("mixedNote");
@@ -2144,75 +1582,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       body: "섞인 " + names + " 단계만 떼어 내고, 50% 속도로 10회씩 3세트 반복합니다. 나머지 단계는 그대로 두고 이 단계 하나만 바꿔 봅니다." };
   }
 
-  /* 12) 7일 교정 체크리스트 */
-  function checklistItems(d) {
-    if (d.kind === "pure-one") return [
-      "어드레스: 상체를 35~45° 깊게 숙이고 정면에서 척추가 수직인지 확인 (영상 1회)",
-      "테이크어웨이: 왼팔 윗부분이 가슴을 가로질러 몸 안쪽으로 감기는지 확인",
-      "전환: 엉덩이가 공 쪽으로 밀리지 않고 제자리에서 몸통 회전이 풀리는지 확인",
-      "임팩트: 손과 클럽이 몸 왼쪽 in to in 방향으로 감겨 들어오는지 확인",
-      "피니시: 배꼽이 목표를 보고 왼어깨가 목표 쪽으로 충분히 돌았는지 확인",
-      "5단계 전체 스윙을 정면 영상으로 촬영해 1회 점검",
-      "DAY 1 영상과 오늘 영상을 나란히 놓고 어드레스~피니시 흐름 비교"
-    ];
-    if (d.kind === "pure-two") return [
-      "어드레스: 상체를 10~20°로 세우고 척추를 우측으로 살짝 기울여 선다 (영상 1회)",
-      "테이크어웨이: 팔이 몸 앞에서 위로 올라가고 샤프트가 신발 앞끝 위에 세로로 서는지 확인",
-      "전환: 골반이 목표 방향으로 옆으로 이동하며 왼골반에 벽을 세우는지 확인",
-      "임팩트: 오른팔이 왼팔 위로 회전하며 클럽을 in to out(1시 방향)으로 던지는지 확인",
-      "피니시: 피니시가 높고 손이 왼쪽 어깨 위로 올라오며 1시 방향으로 마무리하는지 확인",
-      "5단계 전체 스윙을 정면 영상으로 촬영해 1회 점검",
-      "DAY 1 영상과 오늘 영상을 나란히 놓고 어드레스~피니시 흐름 비교"
-    ];
-    var mixLines = d.minority.map(function (ix) { var s = STEPS[ix]; return "섞인 " + s.n + "번 " + s.name + " — 3초 구분: " + s.three; }).join(" / ");
-    return [
-      mixLines + " 확인",
-      "섞인 단계만 목표로 50% 속도로 10회 반복",
-      "섞인 단계를 정면 또는 다운더라인 한 각도로 촬영",
-      "나머지 단계는 그대로 두고 섞인 단계 1가지만 연습",
-      "5단계 전체 연결 스윙 20회 (천천히)",
-      "DAY 3과 같은 각도로 다시 촬영해 비교",
-      "5단계 자가진단을 다시 해서 오늘 결과와 비교"
-    ];
-  }
-  function checklistHtml(d) {
-    var items = checklistItems(d);
-    var keyBase = "8tg_chk_" + codeOf();
-    var doneN = 0;
-    var li = items.map(function (t, i) {
-      var k = keyBase + "_" + i;
-      var on = lsGet(k, "0") === "1";
-      if (on) doneN++;
-      return '<label class="chk-item' + (on ? " done" : "") + '"><input type="checkbox" data-chk="' + k + '"' + (on ? " checked" : "") + '><span class="ci-d">DAY ' + (i + 1) + '</span><span class="ci-t">' + esc(t) + '</span></label>';
-    }).join("");
-    return '<details class="chk-box" id="chkBox"><summary><span class="boxhd">7일 교정</span><span>내 타입 7일 교정 체크리스트</span><span class="chk-prog" id="chkProg">' + doneN + '/7</span><span class="more">펼치기 ▾</span></summary><div class="chk-list">' + li + '</div></details>';
-  }
-  function bindChecklist() {
-    var box = $("chkBox");
-    if (!box) return;
-    box.addEventListener("change", function (ev) {
-      var cb = ev.target && ev.target.closest ? ev.target.closest('input[data-chk]') : null;
-      if (!cb) return;
-      lsSet(cb.getAttribute("data-chk"), cb.checked ? "1" : "0");
-      var lab = cb.closest(".chk-item"); if (lab) lab.classList.toggle("done", cb.checked);
-      var cbs = box.querySelectorAll('input[data-chk]');
-      var n = 0; for (var i = 0; i < cbs.length; i++) if (cbs[i].checked) n++;
-      var pr = $("chkProg"); if (pr) pr.textContent = n + "/7";
-    });
-    box.addEventListener("toggle", function () { var m = box.querySelector("summary .more"); if (m) m.textContent = box.open ? "접기 ▴" : "펼치기 ▾"; });
-  }
-
-  /* 14) 1:1 레슨 상담 코드 + 한 줄 요약 */
-  function consultCode() { return "8TG-" + (lastCode || codeOf()); }
-  function consultSummary(d) {
-    var parts = [consultCode(), verdictLabel(d)];
-    if (d.kind === "mixed") {
-      parts.push("섞인 단계: " + d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name + "(" + PLANE[state[ix]] + ")"; }).join(", "));
-    }
-    parts.push("5단계 선택 " + (lastCode || codeOf()));
-    return parts.join(" · ");
-  }
-
   /* 15) 다음 추천 영상 (채널 링크만 사용 · 영상 ID 생성 안 함) */
   function nextVideoFor(d) {
     var href = "https://www.youtube.com/@8TonGolf?utm_source=check_result&utm_medium=next_video";
@@ -2227,32 +1596,13 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       + '<p class="tool-title">' + esc(drill.title) + '</p><p class="tool-body">' + esc(drill.body) + '</p>'
       + '<a class="tool-btn yt" id="drillYtBtn" href="https://www.youtube.com/@8TonGolf/join?utm_source=check_result&utm_medium=drill" target="_blank" rel="noopener"><span>▶ 유튜브 멤버십에서 단계별 교정 영상 보기</span><span>→</span></a></div>';
 
-    if ($("resChecklist")) $("resChecklist").innerHTML = checklistHtml(d);
-
-    var sum = consultSummary(d);
-    if ($("resCode")) $("resCode").innerHTML = '<div class="tool-card code-card" id="codeCard"><div class="tool-head"><span class="boxhd">상담 코드</span><span>카카오 오픈채팅에 붙여 넣기</span></div>'
-      + '<span class="code-big" id="consultCode">' + esc(consultCode()) + '</span>'
-      + '<p class="code-line" id="consultLine">' + esc(sum) + '</p>'
-      + '<button type="button" class="tool-btn" id="codeCopyBtn"><span>📋 상담 코드 · 한 줄 요약 복사</span><span>→</span></button></div>';
-    var copyBtn = $("codeCopyBtn");
-    if (copyBtn) copyBtn.addEventListener("click", function () {
-      copyText(sum + "\n" + SITE_URL + "?r=" + (lastCode || codeOf()), "상담 코드와 요약을 복사했습니다. 카카오 오픈채팅에 붙여넣으십시오.");
-      gaEv("consult_code_copy", { code: consultCode() });
-    });
-
     var nv = nextVideoFor(d);
     if ($("nextVideoWrap")) $("nextVideoWrap").innerHTML = '<a class="nextvid" id="nextVideoCard" href="' + nv.href + '" target="_blank" rel="noopener" data-rec-type="' + resultTypeKey(d) + '"><span class="nv-txt"><span class="nv-k">NEXT · 다음 추천 영상</span><span class="nv-t">' + esc(nv.title) + '</span><span class="nv-s">' + esc(nv.sub) + '</span></span><span class="nv-go" aria-hidden="true">▶</span></a>';
-
-    bindChecklist();
-
-    var ft = $("fxToggle");
-    if (ft) { ft.setAttribute("aria-pressed", soundOn ? "true" : "false"); ft.textContent = soundOn ? T("🔊 소리·진동 ON", "🔊 Sound·vibe ON") : T("🔇 소리·진동 OFF", "🔇 Sound·vibe OFF"); }
   }
 
   /* 6) 친구 결과 화면의 ‘나도 진단하고 비교하기’ */
   function startOwnTest() {
     state = [null, null, null, null, null];
-    confidence = [null, null, null, null, null];
     cur = 0; fromResult = false; lock = false; sessionRecorded = false;
     viewingFriend = false;
     newShuffle();
@@ -2305,18 +1655,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     lastCode = codeOf();
     setUrlCode(lastCode);
     var isOwn = !viewingFriend && !opts.friendView;
-    var prev = null;
-    if (isOwn && !sessionRecorded) {
-      try { prev = JSON.parse(lsGet("8tg_last_result", "null")); } catch (e) { prev = null; }
-      if (!prev || !prev.ts) prev = null;
-    }
-    clearResume();
-    renderResult(d, { prev: prev, friendView: !!viewingFriend });
+    renderResult(d, { friendView: !!viewingFriend });
     fromResult = false;
     show("result");
     if (isOwn) recordOwnResult(d);
     if (!viewingFriend) gaEv("swing_result_" + d.kind.replace(/-/g, "_"), { code: lastCode, one: d.o, two: d.t });
-    if (!viewingFriend) { try { playFxSound(d.kind); } catch (e) {} }
     try {
       if (typeof window.__fxResult === "function") window.__fxResult(d.kind);
       else window.__wantResultFx = d.kind;
@@ -2332,9 +1675,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     hist.push({ code: codeOf(), kind: d.kind, o: d.o, t: d.t, ts: now });
     if (hist.length > 50) hist = hist.slice(-50);
     lsSet("8tg_history", JSON.stringify(hist));
-    lsSet("8tg_last_result", JSON.stringify({ code: codeOf(), kind: d.kind, o: d.o, t: d.t, ts: now }));
     updateLocalHistory();
-    try { renderHistory(); } catch (e) {}
   }
 
   function showResult(opts) {
@@ -2410,10 +1751,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   });
 
   $("againBtn").addEventListener("click", function () {
-    clearResume();
-    var rb2 = $("resumeBanner"); if (rb2) rb2.hidden = true;
     state = [null, null, null, null, null];
-    confidence = [null, null, null, null, null];
     cur = 0; fromResult = false; lock = false; sessionRecorded = false;
     viewingFriend = false;
     newShuffle();
@@ -2422,9 +1760,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     show("intro");
   });
 
-  /* ── 내 결과 카드 저장 · 1080×1080 PNG (외부 라이브러리 없이 canvas) ── */
-  var cardDataUrl = "";
-  var cardForCode = "";
+  /* ── 스토리 9:16 세로 카드 · 1080×1920 PNG (외부 라이브러리 없이 canvas) ── */
   var cardShareFile = null;
 
   function withCardFonts(cb) {
@@ -2452,120 +1788,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     return s;
   }
 
-  function drawResultCard(d) {
-    var W = 1080, H = 1080, M = 64;
-    var cv = document.createElement("canvas");
-    cv.width = W; cv.height = H;
-    var c = cv.getContext("2d");
-    if (!c) throw new Error("canvas 2d unavailable");
-    var INK = "#14171A", RED = "#8F1216", YEL = "#89CADC", SKY = "#89CADC", CRM = "#FEFDE1",
-        QUIET = "#5A5E62", WHITE = "#FFFFFF", GOLD_TINT = "#FEFDE1";
-    var SANS = "'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
-    var SERIF = "'Noto Serif KR', 'Nanum Myeongjo', serif";
-    var DISP = "'Playfair Display', Georgia, serif";
-    var i;
-
-    c.fillStyle = WHITE; c.fillRect(0, 0, W, H);
-    c.textBaseline = "alphabetic";
-
-    /* 상단 마스트 · 레드 바 + ONE PLANE vs. TWO PLANE */
-    c.fillStyle = RED; c.fillRect(0, 0, W, 92);
-    c.fillStyle = WHITE; c.textAlign = "left"; c.font = "900 46px " + SANS;
-    c.fillText("8TONGOLF", M, 62);
-    c.textAlign = "right"; c.font = "italic 700 30px " + DISP;
-    c.fillText("ONE PLANE vs. TWO PLANE", W - M, 60);
-    c.fillStyle = INK; c.fillRect(0, 92, W, 6);
-
-    /* 서브 바 */
-    c.textAlign = "left"; c.fillStyle = INK; c.font = "800 26px " + SANS;
-    c.fillText("내 스윙 타입 찾기표 · 5단계 자가 진단", M, 136);
-    c.textAlign = "right"; c.fillStyle = RED; c.font = "italic 700 26px " + DISP;
-    c.fillText("VOL. 01", W - M, 136);
-    c.fillStyle = INK; c.fillRect(M, 150, W - M * 2, 2);
-
-    /* RESULT kicker */
-    var kick = "RESULT · 진단 결과";
-    c.font = "900 26px " + SANS; c.textAlign = "left";
-    var kw = c.measureText(kick).width + 28;
-    c.fillStyle = RED; c.fillRect(M, 172, kw, 46);
-    c.fillStyle = WHITE; c.fillText(kick, M + 14, 205);
-
-    /* 메인 결과 타이틀 + 점수 */
-    var titleText = d.kind === "pure-one" ? "순수 원플레인" : (d.kind === "pure-two" ? "순수 투플레인" : "혼합형");
-    var ts = fitFontSize(c, titleText, "700", 112, SERIF, W - M * 2);
-    c.fillStyle = INK; c.textAlign = "left"; c.font = "700 " + ts + "px " + SERIF;
-    c.fillText(titleText, M, 344);
-    var scoreText = "원플 " + d.o + " · 투플 " + d.t + (d.kind === "mixed" ? "" : "  ·  5/5");
-    c.fillStyle = QUIET; c.font = "800 40px " + SANS;
-    c.fillText(scoreText, M + 2, 404);
-
-    /* 점수 박스 2개 */
-    var by = 430, bh = 132, bw = (W - M * 2 - 20) / 2;
-    function scoreBox(x, bg, label, n, fg) {
-      c.fillStyle = bg; c.fillRect(x, by, bw, bh);
-      c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x + 1.5, by + 1.5, bw - 3, bh - 3);
-      c.fillStyle = fg; c.textAlign = "left"; c.font = "900 32px " + SANS;
-      c.fillText(label, x + 22, by + 50);
-      c.textAlign = "right"; c.font = "900 92px " + DISP;
-      c.fillText(String(n), x + bw - 24, by + 108);
-    }
-    scoreBox(M, SKY, "원플레인", d.o, INK);
-    scoreBox(M + bw + 20, CRM, "투플레인", d.t, INK);
-
-    /* 5단계 한 줄 요약 칩 */
-    c.fillStyle = INK; c.textAlign = "left"; c.font = "900 28px " + SANS;
-    c.fillText("내 5단계 선택", M, 612);
-    c.textAlign = "right"; c.fillStyle = QUIET; c.font = "700 22px " + SANS;
-    c.fillText("단계별 원플 · 투플", W - M, 612);
-    c.fillStyle = INK; c.fillRect(M, 624, W - M * 2, 4);
-
-    var cy = 642, ch = 50, cg = 9;
-    for (i = 0; i < 5; i++) {
-      var y = cy + i * (ch + cg);
-      var isOne = state[i] === "one";
-      var valKo = isOne ? "원플" : "투플";
-      c.fillStyle = isOne ? SKY : CRM; c.fillRect(M, y, W - M * 2, ch);
-      c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(M + 1.5, y + 1.5, W - M * 2 - 3, ch - 3);
-      c.fillStyle = INK; c.fillRect(M, y, 66, ch);
-      c.fillStyle = GOLD_TINT; c.textAlign = "center"; c.font = "900 26px " + DISP;
-      c.fillText(pad2(i + 1), M + 33, y + 34);
-      c.textAlign = "left"; c.fillStyle = INK;
-      var line = STEPS[i].name + " : " + valKo;
-      var lfs = fitFontSize(c, line, "800", 29, SANS, W - M * 2 - 66 - 24);
-      c.font = "800 " + lfs + "px " + SANS;
-      c.fillText(line, M + 84, y + 34);
-    }
-
-    /* 하단 안내 바 · 8초 자가진단 URL + 4쪽 화보형 PDF 안내 */
-    c.fillStyle = INK; c.fillRect(0, 946, W, 134);
-    c.textAlign = "left";
-    var lead = "8초 자가진단 → ";
-    var url = "kythaha7-dotcom.github.io/8tongolf-check/";
-    var bfs = 28;
-    c.font = "900 " + bfs + "px " + SANS;
-    while (bfs > 18 && c.measureText(lead).width + c.measureText(url).width > W - M * 2 - 2) {
-      bfs -= 1; c.font = "900 " + bfs + "px " + SANS;
-    }
-    c.fillStyle = YEL; c.fillText(lead, M, 1008);
-    var lw = c.measureText(lead).width;
-    c.fillStyle = WHITE; c.fillText(url, M + lw, 1008);
-    c.fillStyle = "#C9C6BF"; c.font = "700 25px " + SANS;
-    c.fillText("무료 배포 · 기획·분석 김윤택 프로 · 8TONGOLF (@8tongolf)", M, 1052);
-    return cv;
-  }
-
-  function prepResultCard(d) {
-    cardDataUrl = "";
-    cardForCode = codeOf();
-    var codeAt = cardForCode;
-    withCardFonts(function () {
-      try {
-        var cv = drawResultCard(d);
-        if (codeOf() === codeAt) cardDataUrl = cv.toDataURL("image/png");
-      } catch (e) { cardDataUrl = ""; }
-    });
-  }
-
   function dataUrlToPngFile(dataUrl, name) {
     var bin = atob(dataUrl.split(",")[1]);
     var arr = new Uint8Array(bin.length);
@@ -2580,7 +1802,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   function openCardSheet(dataUrl, opts) {
     opts = opts || {};
     var modal = $("cardModal");
-    var heading = opts.heading || "내 결과 카드 · 1080×1080 PNG";
+    var heading = opts.heading || "스토리용 세로 카드 · 1080×1920 PNG";
     var filename = opts.filename || "8TONGOLF_내스윙결과.png";
     var w = opts.w || 1080, h = opts.h || 1080;
     $("cardModalH").textContent = heading;
@@ -2616,22 +1838,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     }
   }
 
-  $("saveCardBtn").addEventListener("click", function () {
-    if (!allAnswered()) return;
-    var d = diagnose();
-    var type = resultTypeKey(d);
-    try { if (typeof gtag === "function") gtag("event", "result_card_save", { page: "check", type: type, variant: "1x1" }); } catch (e) {}
-    var code = codeOf();
-    if (cardDataUrl && cardForCode === code) { openCardSheet(cardDataUrl, { heading: "내 결과 카드 · 1080×1080 PNG", filename: "8TONGOLF_내스윙결과.png", w: 1080, h: 1080 }); return; }
-    cardForCode = code;
-    withCardFonts(function () {
-      try {
-        cardDataUrl = drawResultCard(d).toDataURL("image/png");
-        openCardSheet(cardDataUrl, { heading: "내 결과 카드 · 1080×1080 PNG", filename: "8TONGOLF_내스윙결과.png", w: 1080, h: 1080 });
-      } catch (e) { toast("카드를 만들지 못했습니다. 다시 누르십시오."); }
-    });
-  });
-
   /* 11·3) 배경형 라운드 사각형 헬퍼 */
   function rrect(c, x, y, w, h, r) {
     c.beginPath();
@@ -2642,21 +1848,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     c.arcTo(x, y, x + w, y, r);
     c.closePath();
   }
-  function drawCrestPill(c, d, x, y, SANS) {
-    var text = d.kind === "mixed" ? ("혼합 감지 · 원플 " + d.o + " · 투플 " + d.t) : "완벽 일치 · 5/5";
-    c.font = "900 40px " + SANS;
-    var tw = c.measureText(text).width;
-    var w = tw + 64, h = 72;
-    c.fillStyle = d.kind === "mixed" ? "#8F1216" : "#D4A72C";
-    rrect(c, x, y, w, h, 36); c.fill();
-    c.strokeStyle = d.kind === "mixed" ? "#8F1216" : "#B8891C"; c.lineWidth = 3; c.stroke();
-    c.fillStyle = d.kind === "mixed" ? "#FFFFFF" : "#14171A";
-    c.textAlign = "left"; c.textBaseline = "middle";
-    c.fillText(text, x + 32, y + h / 2 + 2);
-    c.textBaseline = "alphabetic";
-    return w;
-  }
-
   /* 3) 인스타그램 스토리 1080×1920 PNG 카드 — Bright Light Editorial (IMG_6614 감성) + 실제 QR */
   function drawStoryCard(d) {
     var W = 1080, H = 1920, M = 60;
@@ -2980,80 +2171,19 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     return cv;
   }
 
-  /* 11) 연습장 1장 요약 — 휴대폰 배경용 세로 PNG (1080×1920) */
-  function drawWallCard(d) {
-    var W = 1080, H = 1920;
-    var cv = document.createElement("canvas");
-    cv.width = W; cv.height = H;
-    var c = cv.getContext("2d");
-    if (!c) throw new Error("canvas 2d unavailable");
-    var INK = "#14171A", RED = "#8F1216", SKY = "#89CADC", CRM = "#FEFDE1", QUIET = "#5A5E62", PAPER = "#FAF8F4", WHITE = "#FFFFFF";
-    var SANS = "'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
-    var SERIF = "'Noto Serif KR', 'Nanum Myeongjo', serif";
-    var DISP = "'Playfair Display', Georgia, serif";
-    var i;
-
-    c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
-    c.strokeStyle = INK; c.lineWidth = 5; c.strokeRect(36, 36, W - 72, H - 72);
-    c.strokeStyle = "#D4A72C"; c.lineWidth = 2; c.strokeRect(50, 50, W - 100, H - 100);
-
-    c.textAlign = "center"; c.fillStyle = INK; c.font = "900 28px " + SANS;
-    c.fillText("8TONGOLF  ·  SWING TEXTBOOK VOL. 01", W / 2, 150);
-    c.fillStyle = RED; c.font = "italic 700 34px " + DISP;
-    c.fillText("MY SWING TYPE", W / 2, 320);
-
-    var l1 = d.kind === "mixed" ? "혼합형" : "순수";
-    var l2 = d.kind === "pure-one" ? "원플레인" : (d.kind === "pure-two" ? "투플레인" : ("원플 " + d.o + " · 투플 " + d.t));
-    c.fillStyle = INK; c.font = "600 76px " + SERIF;
-    c.fillText(l1, W / 2, 450);
-    var fs2 = fitFontSize(c, l2, "700", 148, SERIF, W - 240);
-    c.font = "700 " + fs2 + "px " + SERIF;
-    c.fillText(l2, W / 2, 624);
-    c.fillStyle = RED; c.font = "900 34px " + SANS;
-    c.fillText(d.kind === "mixed" ? "5단계 중 섞인 구간을 먼저 점검" : "5단계 완벽 일치 · 5/5", W / 2, 706);
-
-    /* 5단계 요약 칩 */
-    var cw = 660, cx = (W - cw) / 2, cy = 800, chh = 112, cg = 20;
-    for (i = 0; i < 5; i++) {
-      var y = cy + i * (chh + cg);
-      var isOne = state[i] === "one";
-      c.fillStyle = isOne ? SKY : CRM; c.fillRect(cx, y, cw, chh);
-      c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(cx + 1.5, y + 1.5, cw - 3, chh - 3);
-      c.fillStyle = INK; c.fillRect(cx, y, 80, chh);
-      c.fillStyle = CRM; c.textAlign = "center"; c.font = "900 32px " + DISP;
-      c.fillText(pad2(i + 1), cx + 40, y + 68);
-      c.textAlign = "left"; c.fillStyle = INK; c.font = "900 44px " + SANS;
-      c.fillText(SHORT_LABELS[i], cx + 108, y + 70);
-      c.textAlign = "right"; c.fillStyle = INK; c.font = "900 40px " + SANS;
-      c.fillText(isOne ? "원플" : "투플", cx + cw - 28, y + 70);
-    }
-
-    c.textAlign = "center"; c.fillStyle = INK; c.font = "italic 900 84px " + DISP;
-    c.fillText("@8tongolf", W / 2, 1600);
-    c.fillStyle = INK; c.font = "900 30px " + SANS;
-    c.fillText("8TONGOLF · 김윤택 프로", W / 2, 1656);
-    c.fillStyle = QUIET; c.font = "700 26px " + SANS;
-    c.fillText("연습장에서 1장 요약 · 정면·다운더라인 영상과 함께 보십시오", W / 2, 1728);
-    c.fillStyle = RED; c.font = "800 26px " + SANS;
-    c.fillText("kythaha7-dotcom.github.io/8tongolf-check/", W / 2, 1774);
-    return cv;
-  }
-
-  function saveAuxCard(kind) {
+  function saveAuxCard() {
     if (!allAnswered()) return;
     var d = diagnose();
-    gaEv("result_card_save", { page: "check", type: resultTypeKey(d), variant: kind });
+    gaEv("result_card_save", { page: "check", type: resultTypeKey(d), variant: "story" });
     withCardFonts(function () {
       try {
-        var cv = kind === "story" ? drawStoryCard(d) : drawWallCard(d);
+        var cv = drawStoryCard(d);
         var url = cv.toDataURL("image/png");
-        if (kind === "story") openCardSheet(url, { heading: "스토리용 세로 카드 · 1080×1920 PNG", filename: "8TONGOLF_스토리카드.png", w: 1080, h: 1920 });
-        else openCardSheet(url, { heading: "연습장 1장 요약 · 1080×1920 PNG", filename: "8TONGOLF_연습장요약.png", w: 1080, h: 1920 });
+        openCardSheet(url, { heading: "스토리용 세로 카드 · 1080×1920 PNG", filename: "8TONGOLF_스토리카드.png", w: 1080, h: 1920 });
       } catch (e) { toast("카드를 만들지 못했습니다. 다시 눌러 주십시오."); }
     });
   }
-  if ($("saveStoryBtn")) $("saveStoryBtn").addEventListener("click", function () { saveAuxCard("story"); });
-  if ($("saveWallBtn")) $("saveWallBtn").addEventListener("click", function () { saveAuxCard("wall"); });
+  if ($("saveStoryBtn")) $("saveStoryBtn").addEventListener("click", saveAuxCard);
 
   $("cardShareBtn").addEventListener("click", function () {
     if (!cardShareFile || !navigator.share) return;
@@ -3069,228 +2199,30 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   $("cardCloseBtn").addEventListener("click", function () { $("cardModal").hidden = true; });
   $("cardModal").addEventListener("click", function (ev) { if (ev.target === $("cardModal")) $("cardModal").hidden = true; });
 
-  /* 13) 선택 사항: 소리·진동 (기본 OFF · localStorage 저장 · iOS는 try/catch로 안전하게) */
-  var soundOn = lsGet("8tg_fx_sound", "0") === "1";
-  function playFxSound(kind) {
-    if (!soundOn) return;
-    try { if (navigator.vibrate) navigator.vibrate(kind === "mixed" ? [45, 60, 45] : [18, 40, 18]); } catch (e) {}
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      var ac = new AC();
-      if (ac.state === "suspended" && ac.resume) { try { ac.resume(); } catch (e) {} }
-      var t0 = ac.currentTime;
-      function tone(freq, t, dur, type, vol) {
-        var o = ac.createOscillator(), g = ac.createGain();
-        o.type = type || "sine";
-        o.frequency.setValueAtTime(freq, t0 + t);
-        g.gain.setValueAtTime(0.0001, t0 + t);
-        g.gain.exponentialRampToValueAtTime(vol, t0 + t + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + t + dur);
-        o.connect(g); g.connect(ac.destination);
-        o.start(t0 + t); o.stop(t0 + t + dur + 0.03);
-      }
-      if (kind === "mixed") {
-        tone(120, 0, 0.22, "triangle", 0.16);
-        tone(70, 0.16, 0.32, "sine", 0.2);
-      } else {
-        tone(523.25, 0, 0.28, "sine", 0.12);
-        tone(659.25, 0.11, 0.3, "sine", 0.12);
-        tone(783.99, 0.22, 0.42, "sine", 0.12);
-      }
-      setTimeout(function () { try { ac.close(); } catch (e) {} }, 1400);
-    } catch (e) {}
-  }
-  function updateFxToggle() {
-    var b = $("fxToggle"); if (!b) return;
-    b.setAttribute("aria-pressed", soundOn ? "true" : "false");
-    b.textContent = soundOn ? T("🔊 소리·진동 ON", "🔊 Sound·vibe ON") : T("🔇 소리·진동 OFF", "🔇 Sound·vibe OFF");
-  }
-  if ($("fxToggle")) $("fxToggle").addEventListener("click", function () {
-    soundOn = !soundOn;
-    lsSet("8tg_fx_sound", soundOn ? "1" : "0");
-    updateFxToggle();
-    if (soundOn) { try { playFxSound("pure-one"); } catch (e) {} }
-    toast(soundOn ? "소리·진동을 켰습니다." : "소리·진동을 껐습니다.");
-  });
-  updateFxToggle();
-
-  /* 9) 촬영 각도 ? 모달 */
-  if ($("angleHelpBtn")) $("angleHelpBtn").addEventListener("click", function () { $("angleModal").hidden = false; });
-  if ($("angleModalClose")) $("angleModalClose").addEventListener("click", function () { $("angleModal").hidden = true; });
-  if ($("angleModal")) $("angleModal").addEventListener("click", function (ev) { if (ev.target === $("angleModal")) $("angleModal").hidden = true; });
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape") {
-      if ($("angleModal") && !$("angleModal").hidden) $("angleModal").hidden = true;
       if ($("cardModal") && !$("cardModal").hidden) $("cardModal").hidden = true;
+      if ($("stageModal") && !$("stageModal").hidden) $("stageModal").hidden = true;
     }
   });
 
   /* ════════════════ Phase 5~9 (2026-12-23) · 24 UPGRADES ════════════════
      #16~#35, #37~#40 · 44개 pts 문구·사진 원문 무수정 */
-  var LANG = lsGet("8tg_lang", "ko") === "en" ? "en" : "ko";
-  var DARK = lsGet("8tg_dark", "0") === "1";
-  var LARGE = lsGet("8tg_large", "0") === "1";
-  var THUMB = lsGet("8tg_thumb", "0") === "1";
-  var VIEW_MODE = "compact"; /* 결과 화면은 항상 핵심만 보기로 시작 */
-  var STUDIO_REF = (function () { try { return paramOf("ref") === "studio"; } catch (e) { return false; } })();
+  var LANG = "ko";
   var PRELOADED = false;
   var lastD = null, lastCtx = null;
-  var RESUME_KEY = "8tg_resume";
 
-  var QR_URLS = {
-    studio: "https://kythaha7-dotcom.github.io/8tongolf-check/?ref=studio",
-    share: "https://kythaha7-dotcom.github.io/8tongolf-check/"
-  };
   var QR_MATRICES = {
-    studio: ["111111100000010010111001001111111", "100000100110011111001100001000001", "101110101011110110110100101011101", "101110101000101101100010101011101", "101110101110100101011001001011101", "100000101010010111001100001000001", "111111101010101010101010101111111", "000000001111000010001101100000000", "101111100111010011000010101111100", "100000011001000011111101001101101", "001101111101000100000110110010100", "011001001001101100001110111011111", "001011100000000001000011110111011", "110001010101111011011101001001011", "000100111000001110000100011111010", "110100011101110100010110011010100", "000100111110011001101001110111001", "000001001110010010111111001101101", "000010101000001101101000111110110", "001100011010001110011110011111110", "100111110001000101011010110111001", "111101001000001011011101101000001", "101111110001100101001010101010110", "101010011100100110111111011011100", "101001101000100111010000111111011", "000000001101101010111001100010101", "111111100111110110000001101010110", "100000101110000100101111100011101", "101110101011100001001000111111011", "101110101001110010010001110011111", "101110101000010111001110011100100", "100000100010111110011110011011100", "111111101111100101010011100100010"],
     share: ["111111100111100010111001001111111", "100000100110100110101100001000001", "101110101101101110010100101011101", "101110101010100100100010101011101", "101110101100101111001001001011101", "100000101110010001010100001000001", "111111101010101010101010101111111", "000000001000000010011101100000000", "101111100010110011010010101111100", "110100011001110011111101001101101", "111000101111111101000110110010100", "101000011111110101101110111011111", "011010101000101010001011110111011", "110110010000110101100101001001011", "101111100101011110001100011111010", "011110001110000100000110011010100", "101000101011110101101001110111001", "010111001001101010111111001101101", "000111110101101100101000111110110", "011100000010001110011110011111110", "101110110011011100110010110111001", "111011010011100111001101101000001", "100110100111011001010010101010110", "101111000111000010111111011011110", "101010100000001011010000111111000", "000000001000010011111001100010101", "111111100010111111000001101010110", "100000101000100101101111100011101", "101110101111111010000000111111011", "101110101110110100100001110011111", "101110101101011111001110011100100", "100000100010010100011110011011100", "111111101111011101010011100100010"]
   };
 
   function T(ko, en) { return LANG === "en" ? en : ko; }
 
-  function qrSvg(key, label) {
-    var m = QR_MATRICES[key]; if (!m) return "";
-    var n = m.length, d = "";
-    for (var y = 0; y < n; y++) {
-      var row = m[y];
-      for (var x = 0; x < n; x++) { if (row.charAt(x) === "1") d += "M" + x + " " + y + "h1v1h-1z"; }
-    }
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 ' + (n + 6) + ' ' + (n + 6) + '" shape-rendering="crispEdges" role="img" aria-label="' + esc(label || "QR 코드") + '" data-url="' + QR_URLS[key] + '" data-qr="' + key + '">'
-      + '<rect x="-3" y="-3" width="' + (n + 6) + '" height="' + (n + 6) + '" fill="#FFFFFF"/>'
-      + '<path d="' + d + '" fill="#14171A"/></svg>';
-  }
-
-  /* #25 KR|EN · UI 크롬만 전환 (STEP 문구·사진은 해당 없음) */
+  /* 화면 언어 고정(한국어) · 모드/기록 표시만 갱신 */
   function applyLang() {
-    try { document.documentElement.lang = LANG === "en" ? "en" : "ko"; } catch (e) {}
-    var els = document.querySelectorAll("[data-en]");
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      if (!el.hasAttribute("data-ko")) el.setAttribute("data-ko", el.innerHTML);
-      var want = LANG === "en" ? el.getAttribute("data-en") : el.getAttribute("data-ko");
-      if (el.innerHTML !== want) el.innerHTML = want;
-    }
-    var phs = document.querySelectorAll("[data-en-ph]");
-    for (var j = 0; j < phs.length; j++) {
-      var p = phs[j];
-      if (!p.hasAttribute("data-ko-ph")) p.setAttribute("data-ko-ph", p.getAttribute("placeholder") || "");
-      p.setAttribute("placeholder", LANG === "en" ? p.getAttribute("data-en-ph") : p.getAttribute("data-ko-ph"));
-    }
-    var lb = $("langToggle");
-    if (lb) { lb.textContent = LANG === "en" ? "EN | KR" : "KR | EN"; lb.setAttribute("aria-pressed", LANG === "en" ? "true" : "false"); }
+    try { document.documentElement.lang = "ko"; } catch (e) {}
     updateModeUI();
     updateLocalHistory();
-    updateFxToggle();
-    updateToolbarLabels();
-  }
-
-  function updateToolbarLabels() {
-    var dt = $("darkToggle");
-    if (dt) dt.textContent = DARK ? T("☀️ 주간", "☀️ Day") : T("🌙 야간", "🌙 Night");
-    var tt = $("textSizeToggle");
-    if (tt) tt.textContent = LARGE ? T("글자 크게", "Large") : T("보통 | 크게", "Text");
-    var th = $("thumbToggle");
-    if (th) th.textContent = THUMB ? T("👍 한손 ON", "👍 Thumb ON") : T("👍 한손", "👍 Thumb");
-  }
-
-  /* #27 야간 모드 · #40 큰 글자 */
-  function applyDark() {
-    document.documentElement.classList.toggle("dark", DARK);
-    var b = $("darkToggle");
-    if (b) b.setAttribute("aria-pressed", DARK ? "true" : "false");
-    updateToolbarLabels();
-  }
-  function applyLarge() {
-    document.documentElement.classList.toggle("large-text", LARGE);
-    var b = $("textSizeToggle");
-    if (b) b.setAttribute("aria-pressed", LARGE ? "true" : "false");
-    updateToolbarLabels();
-  }
-
-  /* #39 오프라인 배지 */
-  function syncOnline() {
-    var el = $("offlineBadge"); if (!el) return;
-    var on = (typeof navigator.onLine === "boolean") ? navigator.onLine : true;
-    el.classList.toggle("on", on); el.classList.toggle("off", !on);
-    el.textContent = on ? T("● 온라인", "● Online") : T("○ 오프라인 · 저장 화면 유지", "○ Offline · cached");
-  }
-
-  /* #31 핵심만 보기 / 전체 보기 + 더보기 드로어 */
-  function setViewMode(mode, opts) {
-    VIEW_MODE = mode === "all" ? "all" : "compact";
-    var drawer = $("resMoreDrawer"), open = $("moreOpenBtn"), cb = $("viewCompactBtn"), ab = $("viewAllBtn");
-    if (drawer) drawer.hidden = VIEW_MODE !== "all";
-    if (open) { open.hidden = VIEW_MODE === "all"; open.setAttribute("aria-expanded", VIEW_MODE === "all" ? "true" : "false"); }
-    if (cb) cb.setAttribute("aria-pressed", VIEW_MODE === "compact" ? "true" : "false");
-    if (ab) ab.setAttribute("aria-pressed", VIEW_MODE === "all" ? "true" : "false");
-    var ct = $("viewCompactBtn2"); if (ct) ct.setAttribute("aria-pressed", VIEW_MODE === "compact" ? "true" : "false");
-    if (opts && opts.scrollToDrawer && drawer) {
-      try { setTimeout(function () { drawer.scrollIntoView({ block: "start", behavior: REDUCE_MOTION ? "auto" : "smooth" }); }, 30); } catch (e) {}
-    }
-    if (opts && opts.ga) gaEv("view_mode_toggle", { mode: VIEW_MODE });
-  }
-
-  /* 전체 도구 헤더 미니 필 → 해당 카드로 바로 이동 + 0.8초 골드 하이라이트 */
-  function jumpToTool(key) {
-    var ids = { day: "chkBox", fav: "favCard", memo: "memoBox", foursome: "foursomeBox", report: "resReportBox", history: "historyTimeline" };
-    var el = $(ids[key] || "");
-    if (!el) return;
-    if (VIEW_MODE !== "all") setViewMode("all");
-    if (el.tagName === "DETAILS" && !el.open) {
-      el.open = true;
-      try { el.dispatchEvent(new Event("toggle")); } catch (e) {}
-    }
-    setTimeout(function () {
-      try { el.scrollIntoView({ behavior: REDUCE_MOTION ? "auto" : "smooth", block: "center" }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
-      el.classList.remove("jump-pulse");
-      void el.offsetWidth;
-      el.classList.add("jump-pulse");
-      setTimeout(function () { el.classList.remove("jump-pulse"); }, 950);
-    }, 40);
-    gaEv("tool_jump", { tool: key });
-  }
-
-  /* #21 자동 저장 · 이어하기 */
-  function saveResume() {
-    if (viewingFriend) return;
-    var any = false, all = true;
-    for (var i = 0; i < 5; i++) { if (state[i]) any = true; else all = false; }
-    if (!any || all) { try { localStorage.removeItem(RESUME_KEY); } catch (e) {} return; }
-    var next = 0; for (var j = 0; j < 5; j++) { if (!state[j]) { next = j; break; } }
-    lsSet(RESUME_KEY, JSON.stringify({ state: state.slice(), confidence: confidence.slice(), cur: next, ts: Date.now() }));
-  }
-  function loadResume() {
-    try {
-      var o = JSON.parse(lsGet(RESUME_KEY, "null"));
-      if (!o || !o.state || o.state.length !== 5) return null;
-      var any = false, all = true;
-      for (var i = 0; i < 5; i++) { if (o.state[i] === "one" || o.state[i] === "two") any = true; else all = false; }
-      if (!any || all) return null;
-      return o;
-    } catch (e) { return null; }
-  }
-  function clearResume() { try { localStorage.removeItem(RESUME_KEY); } catch (e) {} }
-  function showResumeBanner() {
-    var bn = $("resumeBanner"); if (!bn) return;
-    var r = loadResume();
-    if (!r || !scrIntro || scrIntro.hidden) { bn.hidden = true; return; }
-    var next = 0; for (var j = 0; j < 5; j++) { if (!r.state[j]) { next = j; break; } }
-    var b = $("resumeBtn"); if (b) b.textContent = T((next + 1) + "단계부터 이어하기", "Resume from step " + (next + 1));
-    var tx = $("resumeText"); if (tx) tx.textContent = T("멈춘 " + (next + 1) + "단계부터 이어서 할 수 있습니다.", "Pick up from step " + (next + 1) + ".");
-    bn.hidden = false;
-  }
-  function resumeTest() {
-    var r = loadResume(); if (!r) return;
-    var next = 0; for (var j = 0; j < 5; j++) { if (!r.state[j]) { next = j; break; } }
-    state = r.state.slice();
-    confidence = (r.confidence && r.confidence.length === 5) ? r.confidence.slice() : [null, null, null, null, null];
-    cur = next; fromResult = false; lock = false; sessionRecorded = false; viewingFriend = false;
-    var bn = $("resumeBanner"); if (bn) bn.hidden = true;
-    setUrlCode("");
-    renderStep();
-    show("step");
-    gaEv("resume_continue", { step: next + 1 });
   }
 
   /* #35 이미지 프리로드 (1단계가 열리면 2~5단계를 조용히 미리 받음) */
@@ -3309,27 +2241,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     } catch (e) {}
   }
 
-  /* #33 사진 확대 라이트박스 */
-  function openLightbox(card) {
-    if (!card) return;
-    var box = card.querySelector(".card-shot"), src = "";
-    if (box) {
-      var front = box.querySelector("img.shot-front"), side = box.querySelector("img.shot-side"), first = box.querySelector("img");
-      if (front && box.classList.contains("show-front")) src = front.getAttribute("src");
-      else if (side) src = side.getAttribute("src");
-      else if (first) src = first.getAttribute("src");
-    }
-    if (!src) return;
-    var im = $("lightboxImg"); if (!im) return;
-    im.src = src;
-    im.alt = (STEPS[cur] ? STEPS[cur].name : "단계") + " 사진 크게 보기";
-    var cap = $("lightboxCap"), s = STEPS[cur];
-    if (cap && s) cap.textContent = T(s.n + "번 " + s.name + " · 사진 크게 보기 · 바깥을 누르면 닫힙니다", "Step " + s.n + " · " + s.name + " · tap outside to close");
-    $("lightboxModal").hidden = false;
-    gaEv("photo_zoom", { step: s ? s.n : 0 });
-  }
-  function closeLightbox() { var m = $("lightboxModal"); if (m) m.hidden = true; }
-
   /* #26 결과 점수표 단계 미니 뷰어 */
   function openStageModal(idx) {
     if (isNaN(idx) || idx < 0 || idx > 4 || !state[idx]) return;
@@ -3343,124 +2254,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     gaEv("stage_popup", { step: s.n, plane: pl });
   }
   function closeStageModal() { var m = $("stageModal"); if (m) m.hidden = true; }
-
-  /* #22 별표 문장 */
-  function favsAll() { try { var o = JSON.parse(lsGet("8tg_favs", "{}")); return (o && typeof o === "object") ? o : {}; } catch (e) { return {}; } }
-  function favsForCode(code) {
-    var a = favsAll(), v = a[code];
-    if (!v || !v.length) return [];
-    var out = [];
-    for (var i = 0; i < v.length; i++) { var n = Number(v[i]); if (n >= 0 && n < 5 && out.indexOf(n) === -1) out.push(n); }
-    return out;
-  }
-  function renderFavs() {
-    var host = $("resFavs"); if (!host) return;
-    var code = lastCode || codeOf();
-    var favs = favsForCode(code);
-    var rows = "";
-    for (var i = 0; i < 5; i++) {
-      var s = STEPS[i], pl = state[i]; if (!pl) continue;
-      var txt = (s[pl].pts && s[pl].pts[0]) ? s[pl].pts[0] : "";
-      var on = favs.indexOf(i) !== -1;
-      rows += '<button type="button" class="fav-row" data-fav="' + i + '" aria-pressed="' + (on ? "true" : "false") + '">'
-        + '<span class="fav-star" aria-hidden="true">' + (on ? "★" : "☆") + '</span>'
-        + '<span class="fav-stage">' + pad2(i + 1) + ' ' + SHORT_LABELS[i] + '</span>'
-        + '<span class="fav-txt">' + esc(txt) + '</span></button>';
-    }
-    host.innerHTML = '<div class="tool-card fav-card" id="favCard"><div class="tool-head"><span class="boxhd" data-en="STAR">별표 문장</span><span data-en="Star 1-2 key lines to keep">기억할 핵심 문장 1~2개에 ★</span></div>'
-      + '<p class="tool-note" data-en="Saved on this device only. Shown again next time.">이 기기에만 저장됩니다 · 다음 진단 때 다시 표시</p>'
-      + '<div class="fav-list">' + rows + '</div></div>';
-    applyLang();
-  }
-
-  /* #23 1줄 레슨 메모 */
-  function getMemo() { try { var o = JSON.parse(lsGet("8tg_memo", "null")); return (o && typeof o.text === "string") ? o : null; } catch (e) { return null; } }
-  function renderMemo() {
-    var host = $("resMemoBox"); if (!host) return;
-    var memo = getMemo();
-    host.innerHTML = '<div class="tool-card" id="memoBox"><div class="tool-head"><span class="boxhd" data-en="MEMO">레슨 메모</span><span data-en="Private · saved on this device">1줄 개인 메모 · 이 기기에만 저장</span></div>'
-      + '<div class="memo-row"><input type="text" id="memoInput" maxlength="120" data-en-ph="e.g. 7-iron felt great today" placeholder="예: 오늘 7번 아이언 느낌 좋았음" value="' + esc(memo ? memo.text : "") + '"><button type="button" id="memoSaveBtn" data-en="Save">저장</button></div>'
-      + '<p class="tool-note" id="memoHint" data-en="Shown again on your next check.">다음 진단 때 결과 화면에 다시 보여 줍니다.</p></div>';
-    applyLang();
-  }
-  function renderMemoRecall() {
-    var rc = $("memoRecall"); if (!rc) return;
-    var memo = getMemo();
-    if (memo && memo.text) {
-      rc.innerHTML = '<span class="mr-k" data-en="MEMO">📝 레슨 메모</span><span>' + esc(memo.text) + '</span>';
-      rc.hidden = false;
-    } else { rc.hidden = true; rc.innerHTML = ""; }
-  }
-  function saveMemo(silent) {
-    var inp = $("memoInput"); if (!inp) return;
-    var txt = (inp.value || "").replace(/\s+/g, " ").trim().slice(0, 120);
-    lsSet("8tg_memo", JSON.stringify({ text: txt, ts: Date.now(), code: lastCode || codeOf() }));
-    renderMemoRecall();
-    if (!silent) {
-      toast(T(txt ? "레슨 메모를 저장했습니다." : "메모를 비웠습니다.", txt ? "Lesson memo saved." : "Memo cleared."));
-      gaEv("lesson_memo_save", { len: txt.length });
-    }
-  }
-
-  /* #37 최근 진단 5회 미니 타임라인 */
-  function renderHistory() {
-    var host = $("resHistory"); if (!host) return;
-    var hist = [];
-    try { hist = JSON.parse(lsGet("8tg_history", "[]")) || []; } catch (e) { hist = []; }
-    var last5 = hist.slice(-5);
-    if (!last5.length) {
-      host.innerHTML = '<div class="tool-card" id="historyTimeline"><div class="tool-head"><span class="boxhd" data-en="HISTORY">최근 진단</span><span data-en="Last 5 on this device">이 기기 최근 5회</span></div><p class="tool-note" data-en="No records yet.">아직 기록이 없습니다.</p></div>';
-      applyLang(); return;
-    }
-    var rows = "";
-    last5.slice().reverse().forEach(function (h) {
-      var d = new Date(h.ts || Date.now());
-      var date = pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
-      var o = Number(h.o) || 0, t = Number(h.t) || 0;
-      var score = h.kind === "pure-one" ? "순수 원플 5/5" : (h.kind === "pure-two" ? "순수 투플 5/5" : "원플 " + o + " · 투플 " + t);
-      rows += '<div class="ht-row"><span class="ht-date">' + date + '</span>'
-        + '<span class="ht-bar"><i class="one" style="width:' + (o * 20) + '%"></i><i class="two" style="width:' + (t * 20) + '%"></i></span>'
-        + '<span class="ht-score">' + esc(score) + '</span></div>';
-    });
-    host.innerHTML = '<div class="tool-card" id="historyTimeline"><div class="tool-head"><span class="boxhd" data-en="HISTORY">최근 진단</span><span data-en="Last 5 on this device">이 기기 최근 5회</span></div><div class="ht-list">' + rows + '</div></div>';
-    applyLang();
-  }
-
-  /* #17 4인 비교표 */
-  function parseFoursomeCodes(str) {
-    var toks = String(str || "").toUpperCase().split(/[\s,;\/]+/);
-    var out = [];
-    for (var i = 0; i < toks.length; i++) {
-      var t = toks[i].replace(/^8TG-?/, "");
-      if (/^[12]{5}$/.test(t) && out.indexOf(t) === -1) out.push(t);
-    }
-    return out;
-  }
-  function renderFoursome() {
-    var inp = $("foursomeInput"), out = $("foursomeOut"); if (!out) return;
-    var codes = parseFoursomeCodes(inp ? inp.value : "");
-    if (codes.length < 2) { toast(T("코드를 2개 이상 넣어 주십시오 · 예: 8TG-11111 8TG-22112", "Enter 2+ codes · e.g. 8TG-11111 8TG-22112")); return; }
-    codes = codes.slice(0, 4);
-    var n = codes.length;
-    function verdictOf(c) {
-      var o = 0; for (var i = 0; i < 5; i++) if (c.charAt(i) === "1") o++;
-      var t = 5 - o;
-      if (t === 0) return "순수 원플";
-      if (o === 0) return "순수 투플";
-      return "원플" + o + "·투플" + t;
-    }
-    var html = '<div class="fs-table" style="--n:' + n + '"><span class="fh h0">단계</span>';
-    codes.forEach(function (c, i) { html += '<span class="fh">참가자 ' + (i + 1) + '<br>' + c + '</span>'; });
-    for (var s = 0; s < 5; s++) {
-      html += '<span class="fs-st">' + (s + 1) + '. ' + SHORT_LABELS[s] + '</span>';
-      codes.forEach(function (c) { var pl = c.charAt(s) === "1" ? "one" : "two"; html += '<span class="fs-c ' + pl + '">' + (pl === "one" ? "원" : "투") + '</span>'; });
-    }
-    html += '<span class="fs-st" style="min-height:30px">결과</span>';
-    codes.forEach(function (c) { var v = verdictOf(c); html += '<span class="fs-v' + (v.indexOf("·") === -1 ? " pure" : "") + '">' + esc(v) + '</span>'; });
-    html += '</div>';
-    out.innerHTML = html;
-    gaEv("foursome_compare", { n: codes.length });
-  }
 
   function missTokens(d) {
     var out = [];
@@ -3507,134 +2300,18 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     return '<span class="mwc-k" data-en="TOP MISMATCH">⚠️ 헷갈림 1순위</span><span class="mwc-t">' + esc(note) + '</span>';
   }
 
-  /* #28 1장 리포트 (인쇄) · #30 .ics 재진단 일정 */
-  function buildPrintReport() {
-    var d = diagnose();
-    var host = $("printReport"); if (!host) return;
-    var now = new Date();
-    var dateS = now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
-    var title = d.kind === "pure-one" ? "순수 원플레인" : (d.kind === "pure-two" ? "순수 투플레인" : "혼합형");
-    var rows = "";
-    for (var i = 0; i < 5; i++) {
-      var s = STEPS[i], pl = state[i];
-      rows += '<tr><td>' + (i + 1) + '</td><td>' + esc(s.name) + '</td><td class="' + pl + '">' + PLANE[pl] + (confidence[i] === "unsure" ? " (애매)" : "") + '</td><td>' + esc(s.three) + '</td></tr>';
-    }
-    var mixLine = "";
-    if (d.kind === "mixed") mixLine = '<p><b>섞인 단계:</b> ' + esc(d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name + "(" + PLANE[state[ix]] + ")"; }).join(", ")) + '</p>';
-    var drill = drillFor(d);
-    host.innerHTML = '<div class="pr-head"><span class="pr-brand">8TONGOLF</span><span class="pr-sub">내 스윙 타입 찾기표 · 5단계 자가 진단 1장 리포트 · ' + dateS + '</span></div>'
-      + '<h1 class="pr-title">' + esc(title) + ' <span class="pr-chip">원플레인 ' + d.o + ' · 투플레인 ' + d.t + '</span></h1>'
-      + '<div class="pr-rows"><p><b>상담 코드:</b> ' + esc("8TG-" + (lastCode || codeOf())) + '</p>' + mixLine
-      + '<p><b>오늘의 1가지 드릴:</b> ' + esc(drill.title) + ' — ' + esc(drill.body) + '</p></div>'
-      + '<table class="pr-tbl"><thead><tr><th>단계</th><th>이름</th><th>내 선택</th><th>3초 구분</th></tr></thead><tbody>' + rows + '</tbody></table>'
-      + '<div class="pr-foot"><span>무료 배포 · 기획·분석 김윤택 프로 · 8TONGOLF (@8tongolf)</span><span>kythaha7-dotcom.github.io/8tongolf-check/</span></div>';
-  }
-  function buildIcsText() {
-    var d = diagnose();
-    var start = new Date(); start.setDate(start.getDate() + 14); start.setHours(10, 0, 0, 0);
-    var end = new Date(start.getTime() + 30 * 60000);
-    function z(dt) { return dt.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z"; }
-    var code = lastCode || codeOf();
-    var desc = "2주 뒤 내 스윙 타입 재진단 · 이전 결과: " + verdictLabel(d) + " · " + SITE_URL + "?r=" + code;
-    desc = desc.replace(/\\/g, "\\\\").replace(/,/g, "\\,").replace(/;/g, "\\;").replace(/\n/g, "\\n");
-    var lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//8TONGOLF//Swing Check//KO", "CALSCALE:GREGORIAN", "BEGIN:VEVENT",
-      "UID:8tg-recheck-" + code + "-" + Date.now() + "@8tongolf",
-      "DTSTAMP:" + z(new Date()), "DTSTART:" + z(start), "DTEND:" + z(end),
-      "SUMMARY:8TONGOLF 스윙 재진단", "DESCRIPTION:" + desc, "URL:" + SITE_URL + "?r=" + code,
-      "BEGIN:VALARM", "TRIGGER:-PT30M", "ACTION:DISPLAY", "DESCRIPTION:8TONGOLF 스윙 재진단", "END:VALARM",
-      "END:VEVENT", "END:VCALENDAR"];
-    return lines.join("\r\n") + "\r\n";
-  }
-  function downloadIcs() {
-    try {
-      var ics = buildIcsText();
-      var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url; a.download = "8TONGOLF_스윙재진단.ics";
-      document.body.appendChild(a); a.click();
-      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
-      toast(T("2주 뒤 재진단 일정 파일(.ics)을 만들었습니다.", "2-week re-check .ics file created."));
-      gaEv("ics_download", { code: lastCode || codeOf() });
-    } catch (e) { toast(T("일정 파일을 만들지 못했습니다.", "Could not create the calendar file.")); }
-  }
-
-  /* #32 스튜디오 모드 배너 */
-  function setupStudio() {
-    if (!STUDIO_REF) return;
-    var a = $("studioBanner"), b = $("studioBannerRes");
-    if (a) a.hidden = false;
-    if (b) b.hidden = false;
-  }
-
-  /* 결과 화면 확장 렌더 (요약·경고칩·별표·메모·기록·QR 등) */
+  /* 결과 화면 확장 렌더 (10초 요약·혼합 경고칩) */
   function renderResultExtras(d, ctx) {
     lastD = d; lastCtx = ctx || {};
     var chip = $("mixWarnChip");
     if (chip) { var h = mixWarnHtml(d); chip.innerHTML = h; chip.hidden = !h; }
     var qs = $("quickSummary");
     if (qs) { qs.innerHTML = quickSummaryHtml(d); qs.hidden = false; }
-    setViewMode(VIEW_MODE);
-    renderFavs();
-    renderMemo();
-    renderMemoRecall();
-    renderHistory();
-    var sh = $("qrShareBox"); if (sh) sh.innerHTML = qrSvg("share", "8TONGOLF 스윙 타입 찾기표 추천 QR");
-    var qb = $("qrBox"); if (qb) qb.innerHTML = qrSvg("studio", "8TONGOLF 연습장·레슨실 QR");
-    setupStudio();
     applyLang();
-    syncOnline();
   }
 
   function bindPhase59() {
-    /* 초기 상태 */
-    applyDark(); applyLarge();
-    document.body.classList.toggle("thumb-mode", THUMB);
-    var tb = $("thumbToggle"); if (tb) tb.setAttribute("aria-pressed", THUMB ? "true" : "false");
-    setViewMode(VIEW_MODE);
-    setupStudio();
-    syncOnline();
-    window.addEventListener("online", syncOnline);
-    window.addEventListener("offline", syncOnline);
-    applyLang();
-
-    /* #25 언어 */
-    if ($("langToggle")) $("langToggle").addEventListener("click", function () {
-      LANG = LANG === "en" ? "ko" : "en";
-      lsSet("8tg_lang", LANG);
-      applyLang();
-      if (!scrStep.hidden) renderStep();
-      if (!scrResult.hidden && lastD) renderResultExtras(lastD, lastCtx);
-      toast(LANG === "en" ? "UI language: English (step photos & 44 Korean lines stay as-is)" : "화면 언어: 한국어");
-      gaEv("lang_toggle", { lang: LANG });
-    });
-    /* #40 큰 글자 */
-    if ($("textSizeToggle")) $("textSizeToggle").addEventListener("click", function () {
-      LARGE = !LARGE; lsSet("8tg_large", LARGE ? "1" : "0");
-      applyLarge();
-      toast(LARGE ? T("글자를 크게 키웠습니다.", "Large text ON.") : T("글자를 보통 크기로 돌렸습니다.", "Text size back to normal."));
-      gaEv("text_size_toggle", { large: LARGE });
-    });
-    /* #27 야간 */
-    if ($("darkToggle")) $("darkToggle").addEventListener("click", function () {
-      DARK = !DARK; lsSet("8tg_dark", DARK ? "1" : "0");
-      applyDark();
-      toast(DARK ? T("Range Night 야간 모드를 켰습니다.", "Range Night ON.") : T("주간 모드로 돌아왔습니다.", "Day mode ON."));
-      gaEv("dark_mode_toggle", { dark: DARK });
-    });
-    /* #34 홈 화면 추가 */
-    if ($("pwaBtn")) $("pwaBtn").addEventListener("click", function () { $("pwaModal").hidden = false; });
-    if ($("pwaModalClose")) $("pwaModalClose").addEventListener("click", function () { $("pwaModal").hidden = true; });
-    if ($("pwaModal")) $("pwaModal").addEventListener("click", function (ev) { if (ev.target === $("pwaModal")) $("pwaModal").hidden = true; });
-    /* #19 연습장 QR */
-    if ($("qrOpenBtn")) $("qrOpenBtn").addEventListener("click", function () {
-      var qb = $("qrBox"); if (qb && !qb.innerHTML) qb.innerHTML = qrSvg("studio", "8TONGOLF 연습장·레슨실 QR");
-      $("qrModal").hidden = false;
-      gaEv("qr_modal_open", {});
-    });
-    if ($("qrModalClose")) $("qrModalClose").addEventListener("click", function () { $("qrModal").hidden = true; });
-    if ($("qrModal")) $("qrModal").addEventListener("click", function (ev) { if (ev.target === $("qrModal")) $("qrModal").hidden = true; });
-    /* #26 단계 팝업 · #33 라이트박스 */
+    /* #26 결과 점수표 단계 미니 뷰어 */
     if ($("resBody")) $("resBody").addEventListener("click", function (ev) {
       var sc = ev.target && ev.target.closest ? ev.target.closest(".score-strip .sc[data-stage]") : null;
       if (!sc) return;
@@ -3642,133 +2319,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     });
     if ($("stageModalClose")) $("stageModalClose").addEventListener("click", closeStageModal);
     if ($("stageModal")) $("stageModal").addEventListener("click", function (ev) { if (ev.target === $("stageModal")) closeStageModal(); });
-    if ($("lightboxClose")) $("lightboxClose").addEventListener("click", closeLightbox);
-    if ($("lightboxModal")) $("lightboxModal").addEventListener("click", function (ev) { if (ev.target === $("lightboxModal") || ev.target === $("lightboxImg")) closeLightbox(); });
-    document.addEventListener("keydown", function (ev) {
-      if (ev.key !== "Escape") return;
-      ["qrModal", "pwaModal", "stageModal", "lightboxModal"].forEach(function (id) { var m = $(id); if (m && !m.hidden) m.hidden = true; });
-    });
-    /* #31 보기 모드 */
-    if ($("viewCompactBtn")) $("viewCompactBtn").addEventListener("click", function () { setViewMode("compact", { ga: true }); });
-    if ($("viewAllBtn")) $("viewAllBtn").addEventListener("click", function () { setViewMode("all", { ga: true }); });
-    if ($("viewCompactBtn2")) $("viewCompactBtn2").addEventListener("click", function () { setViewMode("compact", { ga: true }); });
-    if ($("moreOpenBtn")) $("moreOpenBtn").addEventListener("click", function () { setViewMode("all", { ga: true, scrollToDrawer: true }); });
-    if ($("moreCloseBtn")) $("moreCloseBtn").addEventListener("click", function () {
-      setViewMode("compact", { ga: true });
-      try { $("viewModeToggle").scrollIntoView({ block: "center" }); } catch (e) {}
-    });
-    if ($("resMoreHead")) $("resMoreHead").addEventListener("click", function (ev) {
-      var jb = ev.target && ev.target.closest ? ev.target.closest(".jump-pill[data-jump]") : null;
-      if (!jb) return;
-      jumpToTool(jb.getAttribute("data-jump"));
-    });
-    /* #21 이어하기 */
-    if ($("resumeBtn")) $("resumeBtn").addEventListener("click", resumeTest);
-    if ($("resumeFreshBtn")) $("resumeFreshBtn").addEventListener("click", function () {
-      clearResume(); var bn = $("resumeBanner"); if (bn) bn.hidden = true;
-      if ($("startBtn")) $("startBtn").click();
-    });
-    /* #24 한손 모드 */
-    if ($("thumbToggle")) $("thumbToggle").addEventListener("click", function () {
-      THUMB = !THUMB; lsSet("8tg_thumb", THUMB ? "1" : "0");
-      document.body.classList.toggle("thumb-mode", THUMB);
-      this.setAttribute("aria-pressed", THUMB ? "true" : "false");
-      updateToolbarLabels();
-      toast(THUMB ? T("한손 모드를 켰습니다. 하단 버튼으로 이전·선택을 누르십시오.", "Thumb mode ON.") : T("한손 모드를 껐습니다.", "Thumb mode OFF."));
-      gaEv("thumb_mode_toggle", { on: THUMB });
-    });
-    if ($("thumbPrev")) $("thumbPrev").addEventListener("click", function () { var b = $("backBtn"); if (b) b.click(); });
-    ["thumbOptA", "thumbOptB"].forEach(function (id) {
-      var b = $(id); if (!b) return;
-      b.addEventListener("click", function () {
-        if (lock) return;
-        var pl = b.getAttribute("data-plane");
-        var card = document.querySelector('#stepCards .card[data-plane="' + pl + '"]');
-        if (card) card.click();
-      });
-    });
-    /* #16 인스타 DM·스레드 한 줄 복사 */
-    if ($("igDmCopyBtn")) $("igDmCopyBtn").addEventListener("click", function () {
-      if (!allAnswered()) return;
-      var d = diagnose(), head;
-      if (d.kind === "pure-one") head = "나는 순수 원플 5/5 나옴! 너는 원플이야 투플이야?";
-      else if (d.kind === "pure-two") head = "나는 순수 투플 5/5 나옴! 너는 원플이야 투플이야?";
-      else head = "나는 원플 " + d.o + " · 투플 " + d.t + " 나옴! 너는 원플이야 투플이야?";
-      copyText(head + "\n" + SITE_URL + "?r=" + (lastCode || codeOf()), T("인스타 DM·스레드용 한 줄 문구를 복사했습니다.", "Copied the 1-line DM/Threads message."));
-      gaEv("ig_dm_copy", { kind: d.kind });
-    });
-    /* #22 별표 */
-    if ($("resFavs")) $("resFavs").addEventListener("click", function (ev) {
-      var b = ev.target && ev.target.closest ? ev.target.closest(".fav-row") : null;
-      if (!b) return;
-      var idx = parseInt(b.getAttribute("data-fav"), 10); if (isNaN(idx)) return;
-      var code = lastCode || codeOf();
-      var all = favsAll(), curF = favsForCode(code);
-      var pos = curF.indexOf(idx);
-      if (pos !== -1) curF.splice(pos, 1);
-      else if (curF.length >= 2) { toast(T("별표는 2개까지 가능합니다. 하나를 먼저 해제하십시오.", "You can star up to 2.")); return; }
-      else curF.push(idx);
-      all[code] = curF; lsSet("8tg_favs", JSON.stringify(all));
-      renderFavs();
-      gaEv("favorite_bullet", { step: idx + 1, on: pos === -1 });
-    });
-    /* #23 메모 */
-    if ($("resMemoBox")) {
-      $("resMemoBox").addEventListener("click", function (ev) {
-        var b = ev.target && ev.target.closest ? ev.target.closest("#memoSaveBtn") : null;
-        if (b) saveMemo(false);
-      });
-      $("resMemoBox").addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter" && ev.target && ev.target.id === "memoInput") { ev.preventDefault(); saveMemo(false); }
-      });
-    }
-    /* #17 4인 비교 */
-    if ($("foursomeBtn")) $("foursomeBtn").addEventListener("click", renderFoursome);
-    /* #28 인쇄 · #30 .ics */
-    if ($("printBtn")) $("printBtn").addEventListener("click", function () {
-      try { buildPrintReport(); gaEv("report_print", { kind: diagnose().kind }); } catch (e) {}
-      try { window.print(); } catch (e) {}
-    });
-    if ($("icsBtn")) $("icsBtn").addEventListener("click", downloadIcs);
-    /* #38 추천 문구 복사 */
-    if ($("recCopyBtn")) $("recCopyBtn").addEventListener("click", function () {
-      var blurb = "8초 만에 내 스윙이 원플레인인지 투플레인인지 알려주는 무료 자가진단 해보세요 → " + SITE_URL;
-      copyText(blurb, T("추천 문구를 복사했습니다. 단체방에 붙여넣으십시오.", "Recommendation copied. Paste it in your group chat."));
-      gaEv("recommend_copy", {});
-    });
-    /* #29 첫 화면 3장 미리보기 */
-    var psTrack = $("psTrack");
-    if (psTrack) {
-      var psDots = document.querySelectorAll("#psDots .ps-dot");
-      function setDot(i) {
-        for (var k = 0; k < psDots.length; k++) psDots[k].setAttribute("aria-current", k === i ? "true" : "false");
-      }
-      for (var di = 0; di < psDots.length; di++) {
-        (function (i) {
-          psDots[i].addEventListener("click", function () {
-            try { psTrack.scrollTo({ left: psTrack.clientWidth * i, behavior: REDUCE_MOTION ? "auto" : "smooth" }); } catch (e) { psTrack.scrollLeft = psTrack.clientWidth * i; }
-            setDot(i);
-          });
-        })(di);
-      }
-      var cards = psTrack.querySelectorAll(".ps-card");
-      for (var ci = 0; ci < cards.length; ci++) {
-        (function (i) {
-          cards[i].addEventListener("click", function () {
-            var next = (i + 1) % cards.length;
-            try { psTrack.scrollTo({ left: psTrack.clientWidth * next, behavior: REDUCE_MOTION ? "auto" : "smooth" }); } catch (e) { psTrack.scrollLeft = psTrack.clientWidth * next; }
-            setDot(next);
-          });
-        })(ci);
-      }
-      psTrack.addEventListener("scroll", function () {
-        if (!psTrack.clientWidth) return;
-        var i = Math.round(psTrack.scrollLeft / psTrack.clientWidth);
-        if (i < 0) i = 0; if (i > 2) i = 2;
-        setDot(i);
-      }, { passive: true });
-      setDot(0);
-    }
   }
 
   /* ── boot: shared result deep-link (?r=12112) + 친구 코드 (?f=) ── */
@@ -4363,9 +2913,30 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       try {
         var rs = getResultSummary();
         var conf = Object.keys(picked).filter(function(k){ return picked[k]; });
-        var label = [rs.title, rs.code ? '(' + rs.code + ')' : ''].filter(Boolean).join(' ');
+        var codeTag = rs.code ? '8TG-' + rs.code : '';
+        var label = [rs.title, codeTag].filter(Boolean).join(' · ');
+        var mixStep = '';
+        try {
+          var srows = Array.prototype.slice.call(document.querySelectorAll('#selList .sel-row'));
+          if (srows.length === 5) {
+            var bits = srows.map(function(el){ return ((el.textContent || '').indexOf('원플레인') !== -1) ? '1' : '2'; });
+            var ones = bits.filter(function(b){ return b === '1'; }).length;
+            if (ones > 0 && ones < 5) {
+              var majBit = ones > 2 ? '1' : '2';
+              var mlist = [];
+              bits.forEach(function(b, i){
+                if (b !== majBit) {
+                  var nm = srows[i].querySelector('.rname');
+                  mlist.push((i + 1) + '번 ' + ((nm && nm.textContent) || '') + '(' + (b === '1' ? '원플레인' : '투플레인') + ')');
+                }
+              });
+              mixStep = ' 섞인 단계: ' + mlist.join(', ') + '.';
+            }
+          }
+        } catch (mixErr) {}
         var msg = '안녕하십니까! 8초 자가진단 결과' + (label ? ' [' + label + ']' : '') + ' 확인했습니다.' +
                   (conf.length ? ' 특히 헷갈리는 단계: ' + conf.join(', ') + '.' : '') +
+                  mixStep +
                   ' 정확한 스윙 타입 구분 1:1 레슨 문의드립니다.';
         if(navigator.clipboard && navigator.clipboard.writeText){
           navigator.clipboard.writeText(msg).catch(function(){});
