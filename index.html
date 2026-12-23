@@ -96,6 +96,7 @@ img{border:0}
 .fig-tab .mark{width:22px;height:22px;border-radius:50%;flex:0 0 auto;display:block}
 .fig-shot{position:relative;border-left:6px solid var(--sky);border-right:6px solid var(--cream);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);background:#fff;box-shadow:0 0 0 1px var(--cream-line)}
 .fig-shot img{display:block;width:100%;height:auto}
+.fig-vs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#FAF8F4;color:#8F1216;border:1.5px solid #D4A72C;box-shadow:0 2px 10px rgba(20,23,26,.28);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-weight:900;font-size:13px;letter-spacing:0;pointer-events:none;z-index:2}
 .fig-shot .lab{position:absolute;left:8px;bottom:8px;color:#fff;font-weight:900;font-size:15px;letter-spacing:-.035em;line-height:1;text-shadow:0 1px 3px rgba(20,23,26,.66)}
 .fig-shot .lab.r{left:auto;right:8px}
 .fig-cap{margin:7px 2px 0;font-size:12px;line-height:1.45;color:var(--quiet);letter-spacing:-.01em}
@@ -560,7 +561,7 @@ img{border:0}
         </div>
         <div class="fig-shot">
           <img src="assets/compare_swing_original.jpg" alt="원플레인과 투플레인 실제 동작 비교 사진 · 왼쪽 원플레인, 오른쪽 투플레인" width="938" height="778">
-          <span class="lab">원플레인</span><span class="lab r">투플레인</span>
+          <span class="fig-vs" aria-hidden="true">VS</span>
         </div>
         <figcaption class="fig-cap"><b>같은 스윙, 정반대 조건.</b> 왼쪽 <b>1번 원플레인</b> · 오른쪽 <b>2번 투플레인</b> · 단계마다 같은 장면을 나란히 놓고 비교했습니다.</figcaption>
       </figure>
@@ -745,12 +746,12 @@ img{border:0}
       q: "정면에서 봤을 때, <b>척추는 어떤 각도로</b> 서 있고 <b>상체는 얼마나 숙였습니까?</b>",
       three: "정면 영상에서 척추 기울기와 상체 숙인 각도",
       one: {
-        metaphor: "어깨회전 · 물레방아", img: "assets/step1_op.jpg", altImg: "assets/step1_op_front.jpg",
-        pts: ["상체를 더 숙임 35~45° · 허리·골반에서 깊게 숙이기", "정면에서 척추가 곧게 수직으로 섬", "공은 발에서 조금 멀리 · 양발은 비교적 넓게", "왼발 끝은 목표 쪽으로 35~45° 열기 (뒤꿈치 기준 발끝만)"]
+        metaphor: "", img: "assets/step1_op.jpg", altImg: "assets/step1_op_front.jpg",
+        pts: ["상체를 더 숙임 35~45° · 허리·골반에서 깊게 숙이기", "정면에서 척추가 곧게 수직으로 섬", "공은 발에서 조금 멀리 · 양발은 비교적 넓게", "왼발 끝은 목표 쪽으로 35~45° 열기 (뒤꿈치 기준 발끝만)", "어깨회전 감각: 물레방아"]
       },
       two: {
-        metaphor: "어깨회전 · 회전목마", img: "assets/step1_tp.jpg", altImg: "assets/step1_tp_front.jpg",
-        pts: ["상체를 더 세움 10~20° · 상체를 세우기", "척추를 우측으로 살짝 기울임", "공은 몸 가까이 · 양발은 나란히(왼발 열지 않음)", "출발할 때 체중은 오른발 쪽 약 60%"]
+        metaphor: "", img: "assets/step1_tp.jpg", altImg: "assets/step1_tp_front.jpg",
+        pts: ["상체를 더 세움 10~20° · 상체를 세우기", "척추를 우측으로 살짝 기울임", "공은 몸 가까이 · 양발은 나란히(왼발 열지 않음)", "출발할 때 체중은 오른발 쪽 약 60%", "어깨회전 감각: 회전목마"]
       },
       misses: { one: ["배치기", "뒤땅", "생크"], two: ["엎어치기", "푸시 · 훅"] },
       mix: {
@@ -763,12 +764,12 @@ img{border:0}
       q: "클럽이 <b>지면과 평행해지는 순간</b>, 클럽 샤프트는 어디를 향합니까?",
       three: "지면과 평행하는 순간의 클럽 샤프트 방향",
       one: {
-        metaphor: "야구 배트", img: "assets/step2_op.jpg",
+        metaphor: "테이크어웨이", img: "assets/step2_op.jpg", altImg: "assets/step2_op_front.jpg",
         pts: ["왼팔 윗부분이 가슴을 가로질러 몸 안쪽으로 감김", "클럽 샤프트가 지면과 평행 → 목표선과 나란함 · 테이크백에서 페이스가 닫히면(공 방향)", "오른팔꿈치는 몸 뒤쪽으로 접힘", "어깨는 비교적 위쪽으로 가파르게 돌고 왼팔은 그 면에 가깝게"]
       },
       two: {
-        metaphor: "도끼", img: "assets/step2_tp.jpg",
-        pts: ["팔이 몸 앞에서 위로 올라감", "클럽 샤프트가 지면과 평행 → 신발 앞끝 위에 거의 세로로 섬 · 테이크백에서 페이스 면이 열리면(정면)", "머리 위로 도끼를 들어 올리듯 클럽이 섬", "어깨는 비교적 옆으로 납작하게 돌고 왼팔은 그보다 위쪽으로 가파르게"]
+        metaphor: "테이크어웨이", img: "assets/step2_tp.jpg", altImg: "assets/step2_tp_front.jpg",
+        pts: ["팔이 몸 앞에서 위로 올라감", "클럽 샤프트가 지면과 평행 → 신발 앞끝 위에 거의 세로로 섬 · 테이크백에서 페이스 면이 열리면(정면)", "클럽이 몸 앞에서 위로 가파르게 섬", "어깨는 비교적 옆으로 납작하게 돌고 왼팔은 그보다 위쪽으로 가파르게"]
       },
       misses: { one: ["갇힘", "엎어치기", "뒤땅", "왼쪽 훅"], two: ["슬라이스", "엎어치기"] },
       mix: {
@@ -782,11 +783,11 @@ img{border:0}
       three: "다운스윙 시작 시의 골반 · 제자리 회전 vs 옆 이동",
       one: {
         metaphor: "다운스윙 몸감각", img: "assets/step3_op.jpg",
-        pts: ["제자리에서 몸통 회전이 풀림 · 엉덩이를 공 쪽으로 밀지 않음", "체중을 크게 옮기지 않고 중심 잡기", "낮고 깊은 탑 · 팔은 몸을 따라오는 느낌", "힘은 몸통 회전에서 나옴 · 다운스윙 몸감각: 팽이 · 회전문"]
+        pts: ["제자리에서 몸통 회전이 풀림 · 엉덩이를 공 쪽으로 밀지 않음", "체중을 크게 옮기지 않고 중심 잡기", "낮고 깊은 탑 · 팔은 몸을 따라오는 느낌", "힘은 몸통 회전에서 나옴 · 다운스윙 몸감각: 팽이 · 회전문 · 야구 배트"]
       },
       two: {
         metaphor: "다운스윙 몸감각", img: "assets/step3_tp.jpg",
-        pts: ["골반이 목표 방향으로 옆으로 이동", "왼발을 딛고, 팔은 수직 하강의 느낌으로 내려온 뒤 몸이 함께 돎", "손이 높은 탑 · 골반 왼쪽 벽을 세우고 침", "힘은 왼발을 딛는 것과 팔이 내려오는 데서 나옴 · 다운스윙 몸감각: 엘리베이터 · 왼발 딛기"]
+        pts: ["골반이 목표 방향으로 옆으로 이동", "왼발을 딛고, 팔은 수직 하강의 느낌으로 내려온 뒤 몸이 함께 돎", "손이 높은 탑 · 골반 왼쪽 벽을 세우고 침", "힘은 왼발을 딛는 것과 팔이 내려오는 데서 나옴 · 다운스윙 몸감각: 엘리베이터 · 왼발 딛기 · 도끼"]
       },
       misses: { one: ["슬라이스", "뒤땅 · 탑볼"], two: ["갇힘", "훅"] },
       mix: {
@@ -909,9 +910,9 @@ img{border:0}
         + '<span class="view-pill">측면</span>'
         + '<span class="tap-float">👆 터치</span></span>'
       : '<span class="card-shot"><img src="' + o.img + '" alt="' + key + ' ' + ko + ' 실제 ' + esc(s.name) + ' 동작 사진" width="260" height="420"><span class="tap-float">👆 터치</span></span>';
-    return '<button type="button" class="card ' + plane + '" data-plane="' + plane + '" aria-label="' + key + ' ' + ko + ' · ' + esc(o.metaphor) + '">'
+    return '<button type="button" class="card ' + plane + '" data-plane="' + plane + '" aria-label="' + key + ' ' + ko + (o.metaphor ? ' · ' + esc(o.metaphor) : '') + '">'
       + '<span class="card-top"><span class="key">' + key + '</span><img class="mark" src="' + markFile + '" alt="" width="22" height="22"><span class="plane"><b>' + en + '</b> plane</span></span>'
-      + '<span class="card-meta"><span class="ko">' + ko + '</span><span class="meta">' + esc(o.metaphor) + '</span></span>'
+      + '<span class="card-meta"><span class="ko">' + ko + '</span>' + (o.metaphor ? '<span class="meta">' + esc(o.metaphor) + '</span>' : '') + '</span>'
       + shotHtml
       + '<span class="pts">' + pts + '</span>'
       + '<span class="tap">👆 터치해서 선택 →</span>'
