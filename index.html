@@ -421,6 +421,10 @@ img{border:0}
 .cta-btn::after,.share-btn::after{animation-delay:.7s}
 .rec-btn::after,.card-share::after{animation-delay:1.1s}
 .save-card-btn::after,.card-dl::after{animation-delay:.35s}
+#partnerShareBtn,#codeCopyBtn{position:relative;overflow:hidden}
+#partnerShareBtn::after,#codeCopyBtn::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:24%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.58) 50%,transparent 100%);transform:translateX(-280%) skewX(-18deg);animation:shimmer 3.6s ease-in-out infinite}
+#partnerShareBtn::after{background:linear-gradient(100deg,transparent 0%,rgba(254,229,0,.35) 50%,transparent 100%);animation-delay:.55s}
+#codeCopyBtn::after{background:linear-gradient(100deg,transparent 0%,rgba(212,167,44,.26) 50%,transparent 100%);animation-delay:1.2s}
 
 /* 터치 리플·스파크·컴페티 레이어 */
 #fxLayer{position:fixed;inset:0;z-index:110;pointer-events:none;overflow:hidden}
