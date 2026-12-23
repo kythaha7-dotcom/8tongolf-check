@@ -1916,6 +1916,32 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     show("step");
   });
 
+  /* ── 혼합형 핵심 1가지 문구 (원인 단계 우선 · 3:3 동률은 몸통 회전 특징점) ── */
+  function addJosa(word, withBatchim, withoutBatchim) {
+    var c = word.charCodeAt(word.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) return word + (((c - 0xAC00) % 28) ? withBatchim : withoutBatchim);
+    return word + withoutBatchim;
+  }
+  function mixedKeyText(d) {
+    if (d.o === 3 && d.t === 3) return "3:3 동률이면 몸통 회전 특징점을 먼저 본다 · 왼쪽이 많이 열리는 스타일은 원플레인, 왼쪽이 닫히는 스타일은 투플레인 기준으로 맞춘다";
+    var idx = d.minority.slice().sort(function (a, b) { return a - b; });
+    var minIsTwo = d.majority === "one";
+    var minLabel = minIsTwo ? "투플 구간" : "원플 구간";
+    var majLabel = minIsTwo ? "원플" : "투플";
+    var first = STEPS[idx[0]].n + "번 " + STEPS[idx[0]].name;
+    if (idx.length === 1) return minLabel + "인 " + addJosa(first, "을", "를") + " " + majLabel + " 기준으로 맞춘다 · 나머지 " + majLabel + "과 이어져 스윙이 매끄러워진다";
+    var rest = idx.slice(1).map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name; }).join(" · ");
+    return "가장 앞쪽 " + minLabel + "인 " + first + "부터 " + majLabel + " 기준으로 맞춘다 · 뒤쪽 " + addJosa(rest, "은", "는") + " 따라온다";
+  }
+  function mixedKeyTextEn(d) {
+    if (d.o === 3 && d.t === 3) return "At 3:3, check the torso rotation first · open on the left = one-plane, closed on the left = two-plane";
+    var idx = d.minority.slice().sort(function (a, b) { return a - b; });
+    var minIsTwo = d.majority === "one";
+    var first = STEPS[idx[0]].n + " " + STEPS[idx[0]].name;
+    if (idx.length === 1) return "Set the " + (minIsTwo ? "two-plane" : "one-plane") + " step " + first + " to the " + (minIsTwo ? "one-plane" : "two-plane") + " standard · the rest connects smoothly";
+    var rest = idx.slice(1).map(function (ix) { return STEPS[ix].n + " " + STEPS[ix].name; }).join(" · ");
+    return "Start with the front " + (minIsTwo ? "two-plane" : "one-plane") + " step " + first + " to the " + (minIsTwo ? "one-plane" : "two-plane") + " standard · the later " + rest + " follow";
+  }
   /* ── diagnosis ── */
   function diagnose() {
     var one = [], two = [];
@@ -2845,7 +2871,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         });
         conclusion = "혼합형(원플 " + d.o + " · 투플 " + d.t + ") · " + mNames + "만 " + minPl + " 조건 → 보상동작 · 구질 흔들림 · 스윙 막힘";
         avoid = mNames + " " + minPl + " + 나머지 " + majPl + " → " + misses.join(" · ");
-        keyTxt = "섞인 " + mNames + " 단계 하나부터 절반 속도로 10회 반복하며 기준을 맞춘다";
+        keyTxt = mixedKeyText(d);
       }
 
       var cardX = M, cardW = W - M * 2, cardTop = cursor + 28 + xg, padX = 28;
@@ -3588,7 +3614,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       var misses = missTokens(d);
       conclusion = T("혼합형(원플 " + d.o + " · 투플 " + d.t + ") · " + names + "만 " + minPl + " 조건 → 보상동작 · 구질 흔들림 · 스윙 막힘", "Mixed (" + d.o + " one · " + d.t + " two) · only " + names + " is " + minPl + " → compensation moves · stray ball flight · stuck swing");
       avoid = T(names + " " + minPl + " + 나머지 " + majPl + " → " + misses.join(" · "), names + " " + minPl + " + rest " + majPl + " → " + misses.join(" · "));
-      key = T("섞인 " + names + " 단계 하나부터 절반 속도로 10회 반복하며 기준을 맞춘다", "Start with " + names + " at half speed, 10 reps");
+      key = T(mixedKeyText(d), mixedKeyTextEn(d));
     }
     return '<div class="qs-h">10-SECOND SUMMARY · ' + T("10초 요약", "QUICK READ") + '</div>'
       + '<div class="qs-row"><span class="qs-k" data-en="Verdict">결론 1줄</span><span class="qs-v">' + esc(conclusion) + '</span></div>'
