@@ -232,11 +232,14 @@ img{border:0}
 .cnt.one{background:var(--sky);border-color:var(--sky);color:var(--ink)}
 .cnt.two{background:var(--cream);border-color:var(--cream-line);color:var(--ink)}
 .cnt b{font-family:var(--disp);font-size:23px;font-weight:900;line-height:1}
-.score-strip{display:flex;gap:5px;margin-top:8px}
-.sc{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 3px 8px;min-height:74px;border:1px solid var(--line);border-radius:4px;font-size:10px;font-weight:800;line-height:1.15;min-width:0}
-.sc b{display:block;font-family:var(--disp);font-size:16px;font-weight:900;line-height:1.1}
-.sc.one{background:var(--sky);border-color:var(--sky);color:var(--ink)}
-.sc.two{background:var(--cream);border-color:var(--cream-line);color:var(--ink)}
+.score-strip{display:flex;gap:5px;margin-top:8px;align-items:stretch}
+.score-strip .sc{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px;padding:10px 2px 9px;min-height:80px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:var(--sans);font-size:10.5px;font-weight:800;line-height:1.15;min-width:0;box-shadow:0 1px 3px rgba(20,23,26,.06)}
+.score-strip .sc.one{background:var(--sky);border-color:#66B2C7;color:var(--ink)}
+.score-strip .sc.two{background:var(--cream);border-color:#D4C99A;color:var(--ink)}
+.score-strip .sc .sc-n{display:block;font-family:var(--sans);font-size:10px;font-weight:700;line-height:1;letter-spacing:.06em;font-variant-numeric:tabular-nums;opacity:.7}
+.score-strip .sc .sc-v{display:block;font-family:var(--sans);font-size:20px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.score-strip .sc .sc-l{display:block;font-size:10.5px;font-weight:800;line-height:1.15;letter-spacing:-.02em;white-space:nowrap;opacity:.92}
+@media (min-width:390px){.score-strip .sc .sc-l{font-size:11px}}
 .res-desc{margin:12px 0 0;font-size:15px;line-height:1.6;font-weight:500;letter-spacing:-.015em;color:#2E3236}
 .res-desc b{font-weight:800}
 
@@ -469,8 +472,12 @@ img{border:0}
 /* ── 진단 모드 3종 토글 + 블라인드 A/B · 사진만 진단 크롬 (2026-12-23 · 사진·44줄 원문 무수정) ── */
 .mode-toggle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
 .mode-opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:1px;min-height:60px;min-width:0;padding:6px 7px 7px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:var(--soft);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.mode-opt .mo-top{display:flex;align-items:center;min-height:15px;width:100%}
-.mode-opt .mo-rec{display:inline-block;padding:2px 5px;border-radius:2px;background:var(--red);color:#fff;font-size:9.5px;font-weight:900;line-height:1;letter-spacing:.02em}
+.mode-opt .mo-top{display:flex;align-items:center;gap:3px;min-height:18px;width:100%}
+.mode-opt .mo-rec{display:inline-flex;align-items:center;justify-content:center;height:18px;box-sizing:border-box;padding:0 6px;border-radius:999px;background:var(--red);color:#fff;font-size:9.5px;font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.mode-opt .mo-diff{display:inline-flex;align-items:center;justify-content:center;height:18px;box-sizing:border-box;padding:0 6px;border-radius:999px;font-size:9.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.mode-opt .mo-diff.mid{background:#FAF6EC;border:1px solid #C9C1B0;color:#2E3236}
+.mode-opt .mo-diff.hard{background:#FBECEE;border:1px solid #DFB1B4;color:#8F1216}
+.mode-opt .mo-diff.easy{background:#E9F5F9;border:1px solid #A9D6E3;color:#1D6679}
 .mode-opt .mo-t{display:block;font-size:13.5px;font-weight:900;letter-spacing:-.045em;line-height:1.15;color:var(--ink);white-space:nowrap}
 .mode-opt .mo-s{display:block;font-size:10px;font-weight:700;letter-spacing:-.03em;line-height:1.2;color:var(--quiet);white-space:nowrap}
 .mode-opt[aria-checked="true"]{background:#FFFFFF;border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink),0 2px 12px rgba(20,23,26,.10)}
@@ -490,7 +497,9 @@ img{border:0}
 .cards.photo .card .pts-toggle:active{background:var(--cream)}
 
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none !important;animation:none !important}
+  *:not(.fx-ripple):not(.fx-spark):not(.fx-crest):not(.fx-pop):not(.fx-pure):not(.fx-shake):not(.fx-mix):not(.mix-summary):not(.mix-wrap):not(#mixFxOverlay):not(#fxLayer),
+  *:not(.fx-ripple):not(.fx-spark):not(.fx-crest):not(.fx-pop):not(.fx-pure):not(.fx-shake):not(.fx-mix):not(.mix-summary):not(.mix-wrap)::before,
+  *:not(.fx-ripple):not(.fx-spark):not(.fx-crest):not(.fx-pop):not(.fx-pure):not(.fx-shake):not(.fx-mix):not(.mix-summary):not(.mix-wrap)::after{transition:none !important;animation:none !important}
 }
 @supports (overflow-x:clip){
   .app{overflow-x:clip}
@@ -588,13 +597,39 @@ img{border:0}
 </style>
 <style id="upgrade-v2">
 /* ── 15 UPGRADES v2 (2026-12-23) · Phase 2~4 ── */
-/* 0) 결과 점수표 단계 라벨 + 핵심 확인 표시 */
-.score-strip .sc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 3px 8px;min-height:74px}
-.score-strip .sc b{display:block;font-family:var(--disp);font-size:16px;font-weight:900;line-height:1.1}
-.score-strip .sc .sc-v{display:block;font-size:12px;font-weight:900;line-height:1.2;letter-spacing:0}
-.score-strip .sc .sc-l{display:block;margin-top:0;font-size:10px;font-weight:800;letter-spacing:-.05em;line-height:1.15;white-space:nowrap;opacity:.9}
+/* 0) 결과 점수표 — 5단계 타일 (Golf Digest 에디토리얼: 01~05 인덱스 · 원/투 앵커 · 단계 라벨) */
+.score-strip .sc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px;padding:10px 2px 9px;min-height:80px;border-radius:10px;box-shadow:0 1px 3px rgba(20,23,26,.06)}
+.score-strip .sc.one{background:var(--sky);border-color:#66B2C7;color:var(--ink)}
+.score-strip .sc.two{background:var(--cream);border-color:#D4C99A;color:var(--ink)}
+.score-strip .sc .sc-n{display:block;font-family:var(--sans);font-size:10px;font-weight:700;line-height:1;letter-spacing:.06em;font-variant-numeric:tabular-nums;opacity:.7}
+.score-strip .sc .sc-v{display:block;font-family:var(--sans);font-size:20px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.score-strip .sc .sc-l{display:block;margin-top:0;font-size:10.5px;font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;opacity:.92}
+@media (min-width:390px){.score-strip .sc .sc-l{font-size:11px}}
 .score-strip .sc.unsure{border-color:#8F1216;box-shadow:inset 0 0 0 1px #8F1216}
 .score-strip .sc .sc-u{position:absolute;top:-7px;right:-3px;padding:1px 4px;border-radius:2px;background:#8F1216;color:#FFFFFF;font-size:8.5px;font-weight:900;line-height:1.2;letter-spacing:-.02em}
+/* 0-b) 결과 점수표 타일 내 선택 표시 · 탭 안내 · 양쪽 비교 모달 (내 선택 강조 · 이전/다음) */
+.score-strip .sc .sc-top{display:inline-flex;align-items:center;justify-content:center;gap:3px}
+.score-strip .sc .sc-ck{display:inline-flex;align-items:center;justify-content:center;width:11px;height:11px;border-radius:50%;background:#8F1216;color:#FFFFFF;font-size:8px;font-weight:900;line-height:1;letter-spacing:0}
+.score-hint{margin:6px 0 0;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--mute)}
+.sc-cmp-in{max-width:440px;padding:12px 12px 13px}
+.sc-cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;align-items:stretch}
+.sc-cmp-side{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.sc-cmp-side.dim{opacity:.62}
+.sc-cmp-side.picked{border-color:#8F1216;box-shadow:0 0 0 3px #8F1216,0 2px 12px rgba(20,23,26,.14)}
+.sc-cmp-head{display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:30px;padding:5px 7px;font-size:12px;font-weight:900;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.sc-cmp-side.one .sc-cmp-head{background:var(--sky);color:var(--ink);border-bottom:1px solid #66B2C7}
+.sc-cmp-side.two .sc-cmp-head{background:var(--cream);color:var(--ink);border-bottom:1px solid var(--cream-line)}
+.sc-cmp-mine{display:inline-flex;align-items:center;padding:2px 6px;border-radius:999px;background:#8F1216;color:#FFFFFF;font-size:9.5px;font-weight:900;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+.sc-cmp-shot{display:flex;align-items:center;justify-content:center;aspect-ratio:4/5;background:#101418;overflow:hidden}
+.sc-cmp-shot img{display:block;width:100%;height:100%;object-fit:contain}
+.sc-cmp-cue{margin:9px 0 0;font-size:11.5px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--quiet)}
+.sc-cmp-pts{margin:6px 0 0}
+.sc-cmp-pts summary{cursor:pointer;font-size:11px;font-weight:800;letter-spacing:-.02em;color:var(--mute)}
+.sc-cmp-pts .stage-pts{margin-top:6px}
+.sc-cmp-nav{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}
+.sc-cmp-btn{flex:1 1 0;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer}
+.sc-cmp-btn:active{transform:scale(.97)}
+.sc-cmp-count{flex:0 0 auto;font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mute);letter-spacing:.05em}
 
 /* 1) 1.4초 서스펜스 분석 오버레이 */
 #suspenseOverlay{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:26px 22px;background:radial-gradient(ellipse 90% 60% at 50% 34%,#FFFDF2 0%,#FAF8F4 56%,#F1ECE0 100%);opacity:1;transition:opacity .2s ease-out}
@@ -958,6 +993,9 @@ html.dark .card.two .check-badge{background:#E9E5DB;border-color:#E9E5DB;color:#
 html.dark .mode-opt[aria-checked="true"]{background:#232B33;border-color:#F1EEE6;color:#F1EEE6}
 html.dark .mode-opt[aria-checked="true"] .mo-t{color:#FF9AA0}
 html.dark .mode-opt .mo-t{color:#F1EEE6}
+html.dark .mode-opt .mo-diff.mid{background:#2A3037;border-color:#4C5763;color:#E8E4D8}
+html.dark .mode-opt .mo-diff.hard{background:#3A1E21;border-color:#6E3B40;color:#FFB3B8}
+html.dark .mode-opt .mo-diff.easy{background:#16303A;border-color:#2C5C6B;color:#A9DCEA}
 html.dark .conf-btn{background:#1A1F25;color:#F1EEE6;border-color:#3A434C}
 html.dark .conf-btn[aria-pressed="true"].conf-yes{background:#E9E5DB;border-color:#E9E5DB;color:#14171A}
 html.dark .g-tip{background:#151A20}
@@ -1040,9 +1078,9 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       </figure>
       <div style="margin:14px 0 6px;padding:7px 10px;background:#FFFFFF;border:1px solid #DCD6C8;border-radius:6px;box-shadow:0 2px 12px rgba(20,23,26,.06);font-size:13px;font-weight:900;color:#8F1216;text-align:center;" data-en="Free for now · will move to paid membership later">현재 무료 공개 중 · 추후 유료 멤버십 전용으로 전환 예정</div>
       <div class="mode-toggle" id="modeToggle" role="radiogroup" aria-label="진단 모드 선택">
-        <button type="button" class="mode-opt" id="modeBlind" role="radio" aria-checked="true" data-mode="blind"><span class="mo-top"><span class="mo-rec" data-en="BEST">추천</span></span><span class="mo-t" data-en="Blind check">블라인드 진단</span><span class="mo-s" data-en="Hide A·B names">A·B 정체 숨김</span></button>
-        <button type="button" class="mode-opt" id="modePhoto" role="radio" aria-checked="false" data-mode="photo"><span class="mo-top"></span><span class="mo-t" data-en="Photo only">사진만 진단</span><span class="mo-s" data-en="Compare photos">사진으로만 비교</span></button>
-        <button type="button" class="mode-opt" id="modeStudy" role="radio" aria-checked="false" data-mode="study"><span class="mo-top"></span><span class="mo-t" data-en="Study compare">비교 학습</span><span class="mo-s" data-en="One vs Two">원플·투플 비교</span></button>
+        <button type="button" class="mode-opt" id="modeBlind" role="radio" aria-checked="true" data-mode="blind"><span class="mo-top"><span class="mo-rec" data-en="BEST">추천</span><span class="mo-diff mid" data-en="Med">보통</span></span><span class="mo-t" data-en="Blind check">블라인드 진단</span><span class="mo-s" data-en="Hide A·B names">A·B 정체 숨김</span></button>
+        <button type="button" class="mode-opt" id="modePhoto" role="radio" aria-checked="false" data-mode="photo"><span class="mo-top"><span class="mo-diff hard" data-en="Hard">어려움</span></span><span class="mo-t" data-en="Photo only">사진만 진단</span><span class="mo-s" data-en="Compare photos">사진으로만 비교</span></button>
+        <button type="button" class="mode-opt" id="modeStudy" role="radio" aria-checked="false" data-mode="study"><span class="mo-top"><span class="mo-diff easy" data-en="Easy">쉬움</span></span><span class="mo-t" data-en="Study compare">비교 학습</span><span class="mo-s" data-en="One vs Two">원플·투플 비교</span></button>
       </div>
       <p class="mode-note" id="modeNote">원플·투플을 가린 블라인드 A/B 진단 · 5단계 후 정체 공개</p>
       <div class="preview-strip" id="previewStrip" aria-label="진단 미리보기 3장">
@@ -1347,12 +1385,16 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 </div>
 
 <div class="g-modal" id="stageModal" hidden role="dialog" aria-modal="true" aria-labelledby="stageModalTitle">
-  <div class="g-modal-in">
-    <div class="g-modal-top"><span class="g-modal-h" id="stageModalTitle">단계 보기</span><button type="button" class="g-modal-x" id="stageModalClose" data-en="Close ✕">닫기 ✕</button></div>
-    <div class="stage-badge" id="stageModalBadge">원플레인</div>
-    <img class="stage-img" id="stageModalImg" alt="선택한 단계의 실제 동작 사진" src="">
-    <p class="stage-three" id="stageModalThree"></p>
-    <div class="stage-pts" id="stageModalPts"></div>
+  <div class="g-modal-in sc-cmp-in">
+    <div class="g-modal-top"><span class="g-modal-h" id="stageModalTitle">단계 비교</span><button type="button" class="g-modal-x" id="stageModalClose" data-en="Close ✕">닫기 ✕</button></div>
+    <div class="sc-cmp-grid" id="stageCmpGrid"></div>
+    <p class="sc-cmp-cue" id="stageCmpCue"></p>
+    <details class="sc-cmp-pts"><summary data-en="Show my pick points">내 선택 기준 포인트 보기</summary><div class="stage-pts" id="stageModalPts"></div></details>
+    <div class="sc-cmp-nav">
+      <button type="button" class="sc-cmp-btn" id="stagePrevBtn">‹ 이전 단계</button>
+      <span class="sc-cmp-count" id="stageCmpCount">01 / 05</span>
+      <button type="button" class="sc-cmp-btn" id="stageNextBtn">다음 단계 ›</button>
+    </div>
   </div>
 </div>
 
@@ -1550,9 +1592,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   }
   function setUrlCode(code) {
     try {
-      var q = code ? "?r=" + code : "";
-      if (friendCode && !viewingFriend) q += (q ? "&" : "?") + "f=" + friendCode;
-      window.history.replaceState(null, "", window.location.pathname + q);
+      var params = new URLSearchParams(window.location.search || "");
+      if (code) params.set("r", code); else params.delete("r");
+      if (friendCode && !viewingFriend) params.set("f", friendCode); else params.delete("f");
+      var qs = params.toString();
+      window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : ""));
     } catch (e) {}
   }
 
@@ -1948,9 +1992,9 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var strip = '<div class="score-strip">';
     for (var i = 0; i < 5; i++) {
       var cfU = confidence[i] === "unsure";
-      strip += '<button type="button" class="sc ' + state[i] + (cfU ? " unsure" : "") + '" data-stage="' + i + '" aria-label="' + (i + 1) + '번 ' + esc(STEPS[i].name) + ' 선택 보기"><b>' + (i + 1) + '</b><span class="sc-v">' + (state[i] === "one" ? "원" : "투") + '</span><span class="sc-l">' + SHORT_LABELS[i] + '</span>' + (cfU ? '<span class="sc-u">핵심</span>' : '') + '</button>';
+      strip += '<button type="button" class="sc ' + state[i] + (cfU ? " unsure" : "") + '" data-stage="' + i + '" aria-label="' + (i + 1) + '번 ' + esc(STEPS[i].name) + ' 선택 보기 · 양쪽 비교 크게 보기"><span class="sc-top"><span class="sc-n">' + pad2(i + 1) + '</span><span class="sc-ck" aria-hidden="true">✓</span></span><span class="sc-v">' + (state[i] === "one" ? "원" : "투") + '</span><span class="sc-l">' + SHORT_LABELS[i] + '</span>' + (cfU ? '<span class="sc-u">핵심</span>' : '') + '</button>';
     }
-    strip += '</div>';
+    strip += '</div><p class="score-hint" data-en="Tap a step tile to compare both sides side by side">칸을 누르면 양쪽 비교가 크게 열립니다</p>';
 
     var counts = '<div class="res-counts"><span class="cnt one"><span>원플레인</span><b>' + d.o + '</b></span><span class="cnt two"><span>투플레인</span><b>' + d.t + '</b></span></div>';
 
@@ -3297,17 +3341,39 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   }
   function closeLightbox() { var m = $("lightboxModal"); if (m) m.hidden = true; }
 
-  /* #26 결과 점수표 단계 미니 뷰어 */
+  /* #26 결과 점수표 단계 비교 모달 (양쪽 사진 나란히 · 내 선택 강조 · 이전/다음) */
+  var stageCmpIdx = 0;
+  function stagePickLabel() { return viewingFriend ? T("친구 선택", "Friend's pick") : T("내 선택", "Your pick"); }
+  function stageCardHtml(idx, key) {
+    var s = STEPS[idx], o = s[key], on = state[idx] === key;
+    var lab = key === "one" ? T("원플레인", "One plane") : T("투플레인", "Two plane");
+    return '<div class="sc-cmp-side ' + key + (on ? " picked" : " dim") + '" data-side="' + key + '">'
+      + '<div class="sc-cmp-head"><span class="sc-cmp-lab">' + lab + '</span>'
+      + (on ? '<span class="sc-cmp-mine">' + stagePickLabel() + ' ✓</span>' : '')
+      + '</div>'
+      + '<div class="sc-cmp-shot"><img src="' + o.img + '" alt="' + lab + ' ' + esc(s.name) + ' ' + T("실제 동작 사진", "step photo") + '"></div>'
+      + '</div>';
+  }
+  function renderStageCompare(idx) {
+    var s = STEPS[idx], pl = state[idx];
+    $("stageModalTitle").textContent = pad2(s.n) + " · " + s.name;
+    $("stageCmpGrid").innerHTML = stageCardHtml(idx, "one") + stageCardHtml(idx, "two");
+    $("stageCmpCue").textContent = T(stagePickLabel() + " " + PLANE[pl] + " · 3초 구분: " + s.three, stagePickLabel() + " " + PLANE[pl] + " · Quick cue: " + s.three);
+    $("stageModalPts").innerHTML = s[pl].pts.map(function (p) { return '<span class="sp-it">' + esc(p) + '</span>'; }).join("");
+    $("stageCmpCount").textContent = pad2(idx + 1) + " / 05";
+  }
   function openStageModal(idx) {
     if (isNaN(idx) || idx < 0 || idx > 4 || !state[idx]) return;
-    var s = STEPS[idx], pl = state[idx], o = s[pl];
-    $("stageModalTitle").textContent = T(s.n + "번 " + s.name, "Step " + s.n + " · " + s.name);
-    var bd = $("stageModalBadge"); bd.textContent = PLANE[pl]; bd.className = "stage-badge " + pl;
-    var im = $("stageModalImg"); im.src = o.img; im.alt = PLANE[pl] + " " + s.name + " 동작 사진";
-    $("stageModalThree").textContent = T("3초 구분: " + s.three, "Quick cue: " + s.three);
-    $("stageModalPts").innerHTML = o.pts.map(function (p) { return '<span class="sp-it">' + esc(p) + '</span>'; }).join("");
+    stageCmpIdx = idx;
+    renderStageCompare(idx);
     $("stageModal").hidden = false;
-    gaEv("stage_popup", { step: s.n, plane: pl });
+    gaEv("stage_popup", { step: STEPS[idx].n, plane: state[idx] });
+  }
+  function stepStageCmp(delta) {
+    var n = ((stageCmpIdx + delta) % 5 + 5) % 5;
+    if (!state[n]) return;
+    stageCmpIdx = n;
+    renderStageCompare(n);
   }
   function closeStageModal() { var m = $("stageModal"); if (m) m.hidden = true; }
 
@@ -3609,9 +3675,25 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     });
     if ($("stageModalClose")) $("stageModalClose").addEventListener("click", closeStageModal);
     if ($("stageModal")) $("stageModal").addEventListener("click", function (ev) { if (ev.target === $("stageModal")) closeStageModal(); });
+    if ($("stagePrevBtn")) $("stagePrevBtn").addEventListener("click", function () { stepStageCmp(-1); });
+    if ($("stageNextBtn")) $("stageNextBtn").addEventListener("click", function () { stepStageCmp(1); });
+    (function () {
+      var scg = $("stageCmpGrid"), tx = null, ty = null;
+      if (!scg) return;
+      scg.addEventListener("touchstart", function (ev) { if (ev.touches && ev.touches.length) { tx = ev.touches[0].clientX; ty = ev.touches[0].clientY; } }, { passive: true });
+      scg.addEventListener("touchend", function (ev) {
+        if (tx === null || !ev.changedTouches || !ev.changedTouches.length) return;
+        var dx = ev.changedTouches[0].clientX - tx, dy = ev.changedTouches[0].clientY - ty;
+        tx = null; ty = null;
+        if (Math.abs(dx) < 44 || Math.abs(dx) < Math.abs(dy)) return;
+        stepStageCmp(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    })();
     if ($("lightboxClose")) $("lightboxClose").addEventListener("click", closeLightbox);
     if ($("lightboxModal")) $("lightboxModal").addEventListener("click", function (ev) { if (ev.target === $("lightboxModal") || ev.target === $("lightboxImg")) closeLightbox(); });
     document.addEventListener("keydown", function (ev) {
+      var sm = $("stageModal");
+      if (sm && !sm.hidden && (ev.key === "ArrowLeft" || ev.key === "ArrowRight")) { ev.preventDefault(); stepStageCmp(ev.key === "ArrowRight" ? 1 : -1); return; }
       if (ev.key !== "Escape") return;
       ["qrModal", "pwaModal", "stageModal", "lightboxModal"].forEach(function (id) { var m = $(id); if (m && !m.hidden) m.hidden = true; });
     });
@@ -3757,10 +3839,9 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 })();
 </script>
 <script>
-/* 터치 리플·스파크 + 결과 컨페티 (순수 CSS/JS · prefers-reduced-motion 존중) */
+/* 터치 리플·스파크 + 결과 컨페티 (순수 CSS/JS · OS 모션 설정과 무관하게 상시 ON) */
 (function () {
   "use strict";
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var SPARK_COLORS = ["#89CADC", "#89CADC", "#8F1216", "#14171A", "#89CADC", "#14171A"];
   var layer = document.createElement("div");
   layer.id = "fxLayer";
@@ -3878,10 +3959,9 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 })();
 </script>
 <script id="result-fx">
-/* 결과 화면 엔트런스 이펙트 (2026-12-23) — 순수: 골드·스카이 축하 / 혼합: 번개·경고 (prefers-reduced-motion 존중) */
+/* 결과 화면 엔트런스 이펙트 (2026-12-23) — 순수: 골드·스카이 축하 / 혼합: 번개·경고 (OS 모션 설정과 무관하게 상시 ON) */
 (function () {
   "use strict";
-  var REDUCE = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var GOLD = "#D4A72C", SKY = "#89CADC", CREAM = "#FEFDE1", WHITE = "#FFFFFF";
   var timers = [], rafs = [];
 
@@ -4181,7 +4261,6 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var sr = $("screen-result");
     var rt = $("resTitle");
     setCrest(kind);
-    if (REDUCE) return;
     if (kind === "pure-one" || kind === "pure-two") {
       if (sr) sr.classList.add("fx-pure", kind === "pure-one" ? "fx-pure-one" : "fx-pure-two");
       if (rt) rt.classList.add("fx-pop");
