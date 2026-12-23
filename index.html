@@ -233,8 +233,8 @@ img{border:0}
 .cnt.two{background:var(--cream);border-color:var(--cream-line);color:var(--ink)}
 .cnt b{font-family:var(--disp);font-size:23px;font-weight:900;line-height:1}
 .score-strip{display:flex;gap:5px;margin-top:8px}
-.sc{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 0 5px;border:1px solid var(--line);border-radius:4px;font-size:11.5px;font-weight:800;line-height:1.1;min-width:0}
-.sc b{font-family:var(--disp);font-size:16px;font-weight:900;line-height:1}
+.sc{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 3px 8px;min-height:74px;border:1px solid var(--line);border-radius:4px;font-size:10px;font-weight:800;line-height:1.15;min-width:0}
+.sc b{display:block;font-family:var(--disp);font-size:16px;font-weight:900;line-height:1.1}
 .sc.one{background:var(--sky);border-color:var(--sky);color:var(--ink)}
 .sc.two{background:var(--cream);border-color:var(--cream-line);color:var(--ink)}
 .res-desc{margin:12px 0 0;font-size:15px;line-height:1.6;font-weight:500;letter-spacing:-.015em;color:#2E3236}
@@ -589,9 +589,10 @@ img{border:0}
 <style id="upgrade-v2">
 /* ── 15 UPGRADES v2 (2026-12-23) · Phase 2~4 ── */
 /* 0) 결과 점수표 단계 라벨 + 핵심 확인 표시 */
-.score-strip .sc{position:relative;padding:5px 0 4px;gap:0}
-.score-strip .sc .sc-v{display:block;font-size:11px;font-weight:900;line-height:1.05}
-.score-strip .sc .sc-l{display:block;margin-top:2px;font-size:10px;font-weight:800;letter-spacing:-.05em;line-height:1;white-space:nowrap;opacity:.9}
+.score-strip .sc{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 3px 8px;min-height:74px}
+.score-strip .sc b{display:block;font-family:var(--disp);font-size:16px;font-weight:900;line-height:1.1}
+.score-strip .sc .sc-v{display:block;font-size:12px;font-weight:900;line-height:1.2;letter-spacing:0}
+.score-strip .sc .sc-l{display:block;margin-top:0;font-size:10px;font-weight:800;letter-spacing:-.05em;line-height:1.15;white-space:nowrap;opacity:.9}
 .score-strip .sc.unsure{border-color:#8F1216;box-shadow:inset 0 0 0 1px #8F1216}
 .score-strip .sc .sc-u{position:absolute;top:-7px;right:-3px;padding:1px 4px;border-radius:2px;background:#8F1216;color:#FFFFFF;font-size:8.5px;font-weight:900;line-height:1.2;letter-spacing:-.02em}
 
@@ -758,7 +759,7 @@ img{border:0}
 /* #19 / #38 QR */
 .qr-wrap{display:flex;align-items:center;justify-content:center;margin:12px auto 6px;padding:10px;width:min(260px,78vw);background:#FFFFFF;border:1px solid var(--line);border-radius:8px}
 .qr-wrap svg{display:block;width:100%;height:auto}
-.qr-url{margin:0;text-align:center;font-size:11.5px;font-weight:800;color:var(--quiet);word-break:break-all;letter-spacing:-.01em}
+.qr-url{margin:0;text-align:center;font-size:11px;font-weight:800;color:var(--quiet);word-break:normal;overflow-wrap:normal;white-space:nowrap;letter-spacing:-.02em;line-height:1.3}
 .qr-share-row{display:flex;align-items:center;gap:10px;margin-top:9px}
 .qr-share-row .qr-box{flex:0 0 auto;width:108px;padding:5px;background:#FFFFFF;border:1px solid var(--line);border-radius:6px}
 .qr-share-row .qr-box svg{display:block;width:100%;height:auto}
@@ -2371,9 +2372,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var d = diagnose();
     var url = shareUrlForCode(lastCode, d.kind);
     var text = shareText(d);
+    var messageWithUrl = text + "\n" + url;
     if (navigator.share) {
       try {
-        navigator.share({ title: "8TONGOLF 내 스윙 타입 찾기표", text: text, url: url }).catch(function (err) {
+        /* iOS 카카오톡 중복 OG 카드 방지 — url 필드 없이 text 안의 링크 1개만 전달 */
+        navigator.share({ title: "8TONGOLF 내 스윙 타입 찾기표", text: messageWithUrl }).catch(function (err) {
           if (err && err.name === "AbortError") return;
           copyText(text + "\n" + url, "결과 문구와 링크를 복사했습니다. 카톡에 붙여넣어 보내십시오.");
         });
@@ -2636,109 +2639,210 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     return w;
   }
 
-  /* 3) 인스타그램 스토리 1080×1920 PNG 카드 */
+  /* 3) 인스타그램 스토리 1080×1920 PNG 카드 — Luxury Tour Editorial (Golf Digest 2005 cover) */
   function drawStoryCard(d) {
     var W = 1080, H = 1920, M = 64;
     var cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     var c = cv.getContext("2d");
     if (!c) throw new Error("canvas 2d unavailable");
-    var INK = "#14171A", RED = "#8F1216", SKY = "#89CADC", CRM = "#FEFDE1", QUIET = "#5A5E62", WHITE = "#FFFFFF";
+    var IVORY = "#F1EEE6", RED = "#8F1216", GOLD = "#D4A72C", SKY = "#89CADC", CRM = "#FEFDE1",
+        QUIET = "#9AA3AC", BG0 = "#171C22", BG1 = "#0E1114", BG2 = "#0B0D10", INK = "#0E1114";
     var SANS = "'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
     var SERIF = "'Noto Serif KR', 'Nanum Myeongjo', serif";
     var DISP = "'Playfair Display', Georgia, serif";
     var i;
+    var GLOW = d.kind === "pure-one" ? "137,202,220" : (d.kind === "pure-two" ? "212,167,44" : "143,18,22");
 
-    c.fillStyle = WHITE; c.fillRect(0, 0, W, H);
+    function ls(px) { try { c.letterSpacing = px; } catch (e) {} }
+    function rr(x, y, w, h, r) { rrect(c, x, y, w, h, r); }
+
+    /* 배경 — 옵시디언 차콜 세로 그라디언트 + 결과색 상단 앰비언트 글로우 + 비네트 */
+    var bg = c.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, BG0); bg.addColorStop(0.42, BG1); bg.addColorStop(1, BG2);
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    var gl = c.createRadialGradient(W / 2, 90, 0, W / 2, 90, 780);
+    gl.addColorStop(0, "rgba(" + GLOW + ",0.30)");
+    gl.addColorStop(0.45, "rgba(" + GLOW + ",0.10)");
+    gl.addColorStop(1, "rgba(" + GLOW + ",0)");
+    c.fillStyle = gl; c.fillRect(0, 0, W, 900);
+    var vg = c.createRadialGradient(W / 2, H * 0.52, 480, W / 2, H * 0.52, 1180);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,0.42)");
+    c.fillStyle = vg; c.fillRect(0, 0, W, H);
+
     c.textBaseline = "alphabetic";
 
-    /* 상단 레드 바 */
-    c.fillStyle = RED; c.fillRect(0, 0, W, 150);
-    c.fillStyle = WHITE; c.textAlign = "left"; c.font = "900 56px " + SANS;
-    c.fillText("8TONGOLF", M, 96);
-    c.textAlign = "right"; c.font = "italic 700 28px " + DISP;
-    c.fillText("ONE PLANE vs. TWO PLANE", W - M, 94);
-    c.fillStyle = INK; c.fillRect(0, 150, W, 8);
+    /* 상단 크림슨 바 + 골드 헤어라인 */
+    c.fillStyle = RED; c.fillRect(0, 0, W, 12);
+    c.fillStyle = "rgba(212,167,44,0.55)"; c.fillRect(0, 12, W, 2);
 
-    /* 서브 바 */
-    c.textAlign = "left"; c.fillStyle = INK; c.font = "800 30px " + SANS;
-    c.fillText("내 스윙 타입 찾기표 · 5단계 자가 진단", M, 216);
-    c.textAlign = "right"; c.fillStyle = RED; c.font = "italic 700 28px " + DISP;
-    c.fillText("VOL. 01", W - M, 216);
-    c.fillStyle = INK; c.fillRect(M, 238, W - M * 2, 3);
+    /* 이중 헤어라인 에디토리얼 프레임 */
+    c.strokeStyle = "rgba(212,167,44,0.38)"; c.lineWidth = 1.5; c.strokeRect(28, 28, W - 56, H - 56);
+    c.strokeStyle = "rgba(255,255,255,0.07)"; c.lineWidth = 1; c.strokeRect(42, 42, W - 84, H - 84);
 
-    /* RESULT kicker */
-    var kick = "RESULT · 진단 결과";
-    c.font = "900 30px " + SANS; c.textAlign = "left";
-    var kw = c.measureText(kick).width + 32;
-    c.fillStyle = RED; c.fillRect(M, 276, kw, 54);
-    c.fillStyle = WHITE; c.fillText(kick, M + 16, 314);
+    /* 마스트헤드 */
+    c.textAlign = "left"; c.fillStyle = IVORY; c.font = "900 56px " + SANS;
+    ls("1px"); c.fillText("8TONGOLF", M, 128);
+    c.textAlign = "right"; c.fillStyle = GOLD; c.font = "800 24px " + SANS;
+    ls("2px"); c.fillText("SWING LAB · VOL. 01", W - M, 124);
+    ls("0px");
+    c.textAlign = "left"; c.fillStyle = QUIET; c.font = "italic 600 26px " + DISP;
+    c.fillText("ONE PLANE vs. TWO PLANE", M, 170);
+    var hr = c.createLinearGradient(M, 0, W - M, 0);
+    hr.addColorStop(0, "rgba(212,167,44,0.72)"); hr.addColorStop(0.55, "rgba(212,167,44,0.28)"); hr.addColorStop(1, "rgba(212,167,44,0.10)");
+    c.fillStyle = hr; c.fillRect(M, 192, W - M * 2, 1.5);
 
-    /* 타이틀 + 점수 */
-    var titleText = d.kind === "pure-one" ? "순수 원플레인" : (d.kind === "pure-two" ? "순수 투플레인" : "혼합형");
-    var ts = fitFontSize(c, titleText, "700", 132, SERIF, W - M * 2);
-    c.fillStyle = INK; c.textAlign = "left"; c.font = "700 " + ts + "px " + SERIF;
-    c.fillText(titleText, M, 490);
-    var scoreText = d.kind === "mixed" ? ("원플 " + d.o + " · 투플 " + d.t) : "원플 " + d.o + " · 투플 " + d.t + "  ·  5/5";
-    c.fillStyle = QUIET; c.font = "800 44px " + SANS;
-    c.fillText(scoreText, M + 2, 564);
+    /* 히어로 — RESULT 필 + 대형 아이보리 타이틀 + 서브타이틀 */
+    var pill = "RESULT · DIAGNOSIS";
+    ls("3px"); c.font = "900 20px " + SANS;
+    var pw = c.measureText(pill).width + 56;
+    var py = 224, ph = 46;
+    c.fillStyle = RED; rr(M, py, pw, ph, ph / 2); c.fill();
+    c.strokeStyle = "rgba(212,167,44,0.70)"; c.lineWidth = 1.5; c.stroke();
+    c.fillStyle = "#F7E7C6"; c.textAlign = "left";
+    c.fillText(pill, M + 28, py + 31);
+    ls("0px");
 
-    /* 크레스트 배지 */
-    drawCrestPill(c, d, M, 600, SANS);
-
-    /* 점수 박스 2개 */
-    var by = 716, bh = 168, bw = (W - M * 2 - 20) / 2;
-    function scoreBox(x, bg, label, n) {
-      c.fillStyle = bg; c.fillRect(x, by, bw, bh);
-      c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x + 1.5, by + 1.5, bw - 3, bh - 3);
-      c.fillStyle = INK; c.textAlign = "left"; c.font = "900 38px " + SANS;
-      c.fillText(label, x + 26, by + 60);
-      c.textAlign = "right"; c.font = "900 112px " + DISP;
-      c.fillText(String(n), x + bw - 26, by + 140);
+    var titleText = d.kind === "pure-one" ? "순수 원플레인 스윙" : (d.kind === "pure-two" ? "순수 투플레인 스윙" : "혼합형 스윙");
+    var ts = fitFontSize(c, titleText, "700", 112, SERIF, W - M * 2);
+    c.font = "700 " + ts + "px " + SERIF;
+    var tw0 = c.measureText(titleText).width;
+    if (tw0 < (W - M * 2) * 0.82) {
+      var bigger = Math.min(146, Math.floor(ts * ((W - M * 2) / tw0) * 0.96));
+      if (bigger > ts) ts = bigger;
     }
-    scoreBox(M, SKY, "원플레인", d.o);
-    scoreBox(M + bw + 20, CRM, "투플레인", d.t);
+    c.fillStyle = "#F6F3EA"; c.textAlign = "left"; c.font = "700 " + ts + "px " + SERIF;
+    c.fillText(titleText, M, 400);
 
-    /* 5단계 */
-    c.fillStyle = INK; c.textAlign = "left"; c.font = "900 34px " + SANS;
-    c.fillText("내 5단계 선택", M, 964);
-    c.textAlign = "right"; c.fillStyle = QUIET; c.font = "700 26px " + SANS;
-    c.fillText("단계별 원플 · 투플", W - M, 964);
-    c.fillStyle = INK; c.fillRect(M, 980, W - M * 2, 4);
+    var enTitle = d.kind === "pure-one" ? "ONE PLANE SWING" : (d.kind === "pure-two" ? "TWO PLANE SWING" : "MIXED · ONE × TWO PLANE");
+    var scoreText = enTitle + "  ·  원플 " + d.o + " · 투플 " + d.t + (d.kind === "mixed" ? "" : " · 5/5");
+    c.fillStyle = "#B4BCC4"; c.font = "700 28px " + SANS; ls("1px");
+    c.fillText(scoreText, M + 2, 454); ls("0px");
 
-    var cy = 1004, ch = 112, cg = 16;
+    /* 골드 그라디언트 캡슐 */
+    var capText = d.kind === "mixed" ? ("◆ MIXED PROFILE · 원플 " + d.o + " · 투플 " + d.t) : "★ PERFECT MATCH · 5/5";
+    ls("1.5px"); c.font = "900 24px " + SANS;
+    var cw2 = c.measureText(capText).width + 60, cy2 = 484, ch2 = 56;
+    var cg = c.createLinearGradient(M, 0, M + cw2, 0);
+    cg.addColorStop(0, "#EBCE78"); cg.addColorStop(0.5, "#D4A72C"); cg.addColorStop(1, "#A67A12");
+    c.fillStyle = cg; rr(M, cy2, cw2, ch2, ch2 / 2); c.fill();
+    c.fillStyle = "#1A1408"; c.textAlign = "left";
+    c.fillText(capText, M + 30, cy2 + 37);
+    ls("0px");
+
+    /* 점수 페어 — 다크 글래스 카드 2장 (세로 가운데 정렬 숫자 · 하단 잘림 0) */
+    var sy = 578, sh = 198, gap = 24, bw = (W - M * 2 - gap) / 2;
+    function scoreCard(x, accent, label, en, n, glowRgb) {
+      var g = c.createLinearGradient(x, sy, x, sy + sh);
+      g.addColorStop(0, "rgba(255,255,255,0.095)"); g.addColorStop(1, "rgba(255,255,255,0.028)");
+      c.fillStyle = g; rr(x, sy, bw, sh, 20); c.fill();
+      var rg = c.createRadialGradient(x + bw * 0.5, sy + sh * 0.42, 8, x + bw * 0.5, sy + sh * 0.42, bw * 0.62);
+      rg.addColorStop(0, "rgba(" + glowRgb + ",0.22)"); rg.addColorStop(1, "rgba(" + glowRgb + ",0)");
+      c.save(); rr(x, sy, bw, sh, 20); c.clip(); c.fillStyle = rg; c.fillRect(x, sy, bw, sh); c.restore();
+      c.strokeStyle = "rgba(255,255,255,0.10)"; c.lineWidth = 1.2; rr(x, sy, bw, sh, 20); c.stroke();
+      c.save(); rr(x, sy, bw, sh, 20); c.clip(); c.fillStyle = accent; c.fillRect(x, sy, bw, 8); c.restore();
+      c.textAlign = "left"; c.fillStyle = IVORY; c.font = "900 26px " + SANS;
+      c.fillText(label, x + 26, sy + 52);
+      c.fillStyle = accent; c.font = "700 15px " + SANS; ls("1px");
+      c.fillText(en, x + 26, sy + 80); ls("0px");
+      /* 큰 숫자 — 실제 글리프 상하 경계로 시각적 가운데 정렬 */
+      c.font = "900 140px " + DISP; c.textAlign = "center"; c.textBaseline = "alphabetic";
+      var mm = c.measureText(String(n));
+      var asc = mm.actualBoundingBoxAscent || 104, desc = mm.actualBoundingBoxDescent || 0;
+      var gcy = sy + sh / 2 + 14;
+      c.fillStyle = accent;
+      c.fillText(String(n), x + bw / 2, gcy + (asc - desc) / 2);
+    }
+    scoreCard(M, SKY, "원플레인 스윙", "ONE PLANE SWING", d.o, "137,202,220");
+    scoreCard(M + bw + gap, CRM, "투플레인 스윙", "TWO PLANE SWING", d.t, "254,253,225");
+
+    /* 5단계 프로필 헤더 */
+    c.textAlign = "left"; c.fillStyle = IVORY; c.font = "900 30px " + SANS;
+    c.fillText("5단계 프로필", M, 838);
+    c.textAlign = "right"; c.fillStyle = GOLD; c.font = "700 20px " + SANS; ls("2px");
+    c.fillText("STAGE BY STAGE", W - M, 836); ls("0px");
+    c.fillStyle = "rgba(212,167,44,0.35)"; c.fillRect(M, 854, W - M * 2, 1.2);
+
+    /* 5단계 프로필 행 — 5행 모두 2줄(제목 + 부제) 일관 */
+    var SUBTITLES = ["셋업 · 그립 정렬", "테이크어웨이 · 백스윙", "다운스윙 전환", "임팩트 · 클럽 빠져나감", "팔로스루 · 피니시"];
+    var ry0 = 874, rh = 84, rgap = 12;
     for (i = 0; i < 5; i++) {
-      var y = cy + i * (ch + cg);
+      var y = ry0 + i * (rh + rgap);
       var isOne = state[i] === "one";
-      c.fillStyle = isOne ? SKY : CRM; c.fillRect(M, y, W - M * 2, ch);
-      c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(M + 1.5, y + 1.5, W - M * 2 - 3, ch - 3);
-      c.fillStyle = INK; c.fillRect(M, y, 88, ch);
-      c.fillStyle = CRM; c.textAlign = "center"; c.font = "900 36px " + DISP;
-      c.fillText(pad2(i + 1), M + 44, y + 70);
-      c.textAlign = "left"; c.fillStyle = INK; c.font = "900 42px " + SANS;
-      c.fillText(SHORT_LABELS[i], M + 116, y + 52);
-      if (STEPS[i].name !== SHORT_LABELS[i]) {
-        c.fillStyle = QUIET; c.font = "700 24px " + SANS;
-        c.fillText(STEPS[i].name, M + 116, y + 90);
-      }
-      c.textAlign = "right"; c.fillStyle = INK; c.font = "900 40px " + SANS;
-      c.fillText(isOne ? "원플" : "투플", W - M - 30, y + 70);
+      c.fillStyle = "rgba(255,255,255,0.055)"; rr(M, y, W - M * 2, rh, 16); c.fill();
+      c.strokeStyle = "rgba(255,255,255,0.095)"; c.lineWidth = 1.2; rr(M, y, W - M * 2, rh, 16); c.stroke();
+      var bx = M + 16, by2 = y + (rh - 58) / 2;
+      var bgd = c.createLinearGradient(bx, by2, bx + 58, by2 + 58);
+      bgd.addColorStop(0, "#E5C46A"); bgd.addColorStop(1, "#B4881C");
+      c.fillStyle = bgd; rr(bx, by2, 58, 58, 13); c.fill();
+      c.fillStyle = "#1A1408"; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.font = "900 26px " + DISP;
+      c.fillText(pad2(i + 1), bx + 29, by2 + 39);
+      c.textAlign = "left"; c.fillStyle = IVORY; c.font = "900 29px " + SANS;
+      c.fillText(SHORT_LABELS[i], M + 92, y + 36);
+      c.fillStyle = QUIET; c.font = "600 19px " + SANS;
+      c.fillText(SUBTITLES[i], M + 92, y + 64);
+      var stTxt = isOne ? "원플레인 스윙" : "투플레인 스윙";
+      c.font = "900 20px " + SANS;
+      var sw = c.measureText(stTxt).width + 36, shh = 38;
+      var sx = W - M - 18 - sw, syy = y + (rh - shh) / 2;
+      c.fillStyle = isOne ? SKY : CRM; rr(sx, syy, sw, shh, shh / 2); c.fill();
+      c.fillStyle = INK; c.textAlign = "center"; c.font = "900 20px " + SANS;
+      c.fillText(stTxt, sx + sw / 2, syy + 25);
     }
+    var rowsEnd = ry0 + 5 * rh + 4 * rgap;
 
-    /* 하단 핸들 + 주소 */
-    c.textAlign = "center"; c.fillStyle = INK; c.font = "italic 900 78px " + DISP;
-    c.fillText("@8tongolf", W / 2, 1748);
-    c.fillStyle = INK; c.fillRect(0, 1806, W, 114);
+    /* 1줄 핵심 테이크어웨이 */
+    var tk = "";
+    if (d.kind === "pure-one") tk = "몸통 회전 · in to in — 몸통을 적극적으로 돌리고 클럽은 몸 왼쪽으로 감는다";
+    else if (d.kind === "pure-two") tk = "왼발 딛기 · 팔 수직 하강 — 팔을 위로 크게 들어 왼발을 딛고 오른팔이 왼팔 위로 내려온다";
+    else {
+      var oneNs = [], twoNs = [];
+      for (var mi = 0; mi < 5; mi++) { if (state[mi] === "one") oneNs.push(STEPS[mi].n); else twoNs.push(STEPS[mi].n); }
+      var mk = d.minority.map(function (ix) { return STEPS[ix].n; }).join("·");
+      tk = "원플레인 스윙 " + oneNs.join("·") + "단계 · 투플레인 스윙 " + twoNs.join("·") + "단계 — 섞인 " + mk + "단계부터 먼저 맞추십시오";
+    }
+    var ty = rowsEnd + 26, th = 112;
+    c.fillStyle = "rgba(255,255,255,0.04)"; rr(M, ty, W - M * 2, th, 16); c.fill();
+    c.strokeStyle = "rgba(212,167,44,0.38)"; c.lineWidth = 1.3; rr(M, ty, W - M * 2, th, 16); c.stroke();
+    c.fillStyle = GOLD; rr(M + 1, ty + 18, 4, th - 36, 2); c.fill();
+    c.textAlign = "left"; c.fillStyle = GOLD; c.font = "800 18px " + SANS; ls("1px");
+    c.fillText("핵심 1줄", M + 28, ty + 36); ls("0px");
+    var tfs = fitFontSize(c, tk, "800", 26, SANS, W - M * 2 - 56);
+    c.fillStyle = IVORY; c.font = "800 " + tfs + "px " + SANS;
+    c.fillText(tk, M + 28, ty + 80);
+
+    /* 풋터 — 시그니처 + 실제 QR (QR_MATRICES.share · 모듈 6px · 여백 4모듈) */
+    var fr = ty + th + 32;
+    c.fillStyle = "rgba(212,167,44,0.35)"; c.fillRect(M, fr, W - M * 2, 1.2);
+
+    var qm = QR_MATRICES.share;
+    var qn = qm.length, mod = 6, pad = 4 * mod;
+    var inner = qn * mod, box = inner + pad * 2;
+    var qx = W - M - box, qy = fr + 52;
+    c.fillStyle = "#FFFFFF"; rr(qx, qy, box, box, 16); c.fill();
+    c.fillStyle = "#0B0D10";
+    for (var qyy = 0; qyy < qn; qyy++) {
+      var qrow = qm[qyy];
+      for (var qxx = 0; qxx < qn; qxx++) {
+        if (qrow.charAt(qxx) === "1") c.fillRect(qx + pad + qxx * mod, qy + pad + qyy * mod, mod, mod);
+      }
+    }
+    c.textAlign = "center"; c.fillStyle = GOLD; c.font = "700 16px " + SANS; ls("2px");
+    c.fillText("SCAN · 8TONGOLF", qx + box / 2, qy + box + 30); ls("0px");
+
     c.textAlign = "left";
-    var lead = "8초 자가진단 → ";
-    var urlS = "kythaha7-dotcom.github.io/8tongolf-check/";
-    var bfs = 32;
-    c.font = "900 " + bfs + "px " + SANS;
-    while (bfs > 20 && c.measureText(lead).width + c.measureText(urlS).width > W - M * 2) { bfs -= 1; c.font = "900 " + bfs + "px " + SANS; }
-    c.fillStyle = SKY; c.fillText(lead, M, 1852);
-    c.fillStyle = WHITE; c.fillText(urlS, M + c.measureText(lead).width, 1852);
-    c.fillStyle = "#C9C6BF"; c.font = "700 24px " + SANS;
-    c.fillText("무료 배포 · 기획·분석 김윤택 프로 · 8TONGOLF (@8tongolf)", M, 1894);
+    c.fillStyle = IVORY; c.font = "italic 900 58px " + DISP;
+    c.fillText("@8tongolf", M, fr + 104);
+    c.fillStyle = GOLD; c.font = "800 26px " + SANS;
+    c.fillText("8초 자가진단 · 무료", M, fr + 150);
+    c.fillStyle = "#DAD6CC"; c.font = "700 21px " + SANS;
+    c.fillText("kythaha7-dotcom.github.io/8tongolf-check/", M, fr + 190);
+    c.fillStyle = QUIET; c.font = "700 21px " + SANS;
+    c.fillText("기획·분석 김윤택 프로", M, fr + 226);
+    c.fillStyle = "#6F7780"; c.font = "700 15px " + SANS; ls("2px");
+    c.fillText("8TONGOLF SWING LAB · VOL. 01", M, qy + box + 30); ls("0px");
+
+    c.textBaseline = "alphabetic";
     return cv;
   }
 
@@ -4128,7 +4232,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       var shareUrl = 'https://kythaha7-dotcom.github.io/8tongolf-check/' + myPage + (myCode ? '?r=' + myCode + '&' : '?') + 'utm_source=kakao_share&utm_medium=referral';
       var shareTxt = '야, 나는 ' + myRes + ' 나왔는데 너는 원플이야 투플이야? 바로 공유가능!\n' + shareUrl;
       if(navigator.share){
-        navigator.share({ title: '8TONGOLF 8초 스윙 타입 자가진단', text: shareTxt, url: shareUrl }).catch(function(){});
+        /* iOS 카카오톡 중복 OG 카드 방지 — url 필드를 빼고 shareTxt 안의 링크 1개만 전달 */
+        navigator.share({ title: '8TONGOLF 8초 스윙 타입 자가진단', text: shareTxt }).catch(function(){});
       } else if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(shareTxt).then(function(){
           var st = document.getElementById('partnerShareTxt');
