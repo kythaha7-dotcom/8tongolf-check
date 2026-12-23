@@ -1791,7 +1791,7 @@ img{border:0}
       var rtEl = document.getElementById('resTitle');
       var myRes = rtEl ? (rtEl.textContent || '').replace(/\s+/g, ' ').trim() : '내 스윙 결과';
       if (!myRes || myRes === '진단 결과') myRes = '내 스윙 결과';
-      var shareTxt = '야, 나는 ' + myRes + ' 나왔는데 너는 원플이야 투플이야? 8초면 나옴 👇\n' + shareUrl;
+      var shareTxt = '야, 나는 ' + myRes + ' 나왔는데 너는 원플이야 투플이야? 바로 공유가능!\n' + shareUrl;
       if(navigator.share){
         navigator.share({ title: '8TONGOLF 8초 스윙 타입 자가진단', text: shareTxt, url: shareUrl }).catch(function(){});
       } else if(navigator.clipboard && navigator.clipboard.writeText){
