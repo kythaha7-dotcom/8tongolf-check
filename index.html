@@ -429,11 +429,17 @@ img{border:0}
 #codeCopyBtn:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(20,23,26,.14)}
 #codeCopyBtn.cc-done{background:#14171A;color:#FFFFFF;border-color:#14171A}
 #codeCopyBtn.cc-done:active{box-shadow:0 1px 0 rgba(20,23,26,.14)}
+#codeCopyBtn .cc-lead{display:inline-flex;align-items:center;gap:8px;min-width:0;text-align:left}
+#codeCopyBtn .cc-ico{flex:0 0 auto;display:block;width:15px;height:15px}
+#codeCopyBtn .cc-arrow{flex:0 0 auto;font-weight:900}
+#codeCopyBtn.cc-done .cc-ico{stroke:#FFFFFF}
 .code-card .cc-flow{margin:8px 2px 0;font-size:12px;font-weight:800;line-height:1.4;letter-spacing:-.01em;color:var(--quiet);text-align:center;word-break:keep-all}
-#lessonQuickBtn{position:relative;overflow:hidden;box-shadow:0 3px 0 #5E0A0D,0 8px 18px rgba(143,18,22,.22);transition:transform .12s ease,box-shadow .12s ease}
-#lessonQuickBtn:active{transform:translateY(2px);box-shadow:0 1px 0 #5E0A0D,0 3px 10px rgba(143,18,22,.2)}
-#lessonQuickBtn::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:24%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.5) 50%,transparent 100%);transform:translateX(-280%) skewX(-18deg);animation:shimmer 3.6s ease-in-out infinite;animation-delay:1.6s}
-#lessonQuickHint{padding:6px 10px;border:1px solid #DFD4A6;border-radius:6px;background:#FEFDE1;color:#14171A;font-size:12.5px;font-weight:700;line-height:1.45;text-align:center;word-break:keep-all}
+#lessonQuickBtn{position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(20,23,26,.16);transition:transform .12s ease,box-shadow .12s ease}
+#lessonQuickBtn:active{transform:translateY(1px);box-shadow:0 2px 8px rgba(20,23,26,.18)}
+#lessonQuickBtn::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:24%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.16) 50%,transparent 100%);transform:translateX(-280%) skewX(-18deg);animation:shimmer 3.6s ease-in-out infinite;animation-delay:1.6s}
+#lessonQuickBtn .lq-ico{flex:0 0 auto;display:block;width:16px;height:16px}
+#lessonQuickBtn .lq-arrow{flex:0 0 auto;color:#DFB454;font-weight:900}
+#lessonQuickHint{background:transparent;border:0;border-radius:0;padding:2px 2px 0;margin-top:7px;color:#5A5E62;font-size:11px;font-weight:600;letter-spacing:-.02em;line-height:1.35;text-align:center;word-break:keep-all;text-wrap:balance}
 
 /* 터치 리플·스파크·컴페티 레이어 */
 #fxLayer{position:fixed;inset:0;z-index:110;pointer-events:none;overflow:hidden}
@@ -1238,8 +1244,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
               <button type="button" class="c-chip" data-st="05 피니시" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:1px solid #DCD6C8;border-radius:6px;background:#FFFFFF;color:#14171A;cursor:pointer;">05 피니시</button>
             </div>
             <div id="resCode"></div>
-            <a id="lessonQuickBtn" href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:12px;padding:14px 14px;border:1px solid #8F1216;border-radius:8px;background:#8F1216;color:#FFFFFF;font-size:15px;font-weight:900;text-decoration:none;text-align:center;">💬 1:1 레슨 오픈채팅 바로 문의 →</a>
-            <div id="lessonQuickHint" style="margin-top:8px;" data-en="Once KakaoTalk opens, long-press the chat box and tap Paste to send your result">카톡이 열리면 채팅창 꾹 눌러 ‘붙여넣기’ → 내 진단 결과 그대로 전송됩니다</div>
+            <a id="lessonQuickBtn" href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;padding:14px 14px;border:1px solid #2E3236;border-radius:8px;background:#14171A;color:#FFFFFF;font-size:15px;font-weight:800;letter-spacing:-.02em;text-decoration:none;text-align:center;"><svg class="lq-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" stroke="#DFB454" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8.6" cy="11.5" r="1.05" fill="#DFB454"/><circle cx="12.5" cy="11.5" r="1.05" fill="#DFB454"/><circle cx="16.4" cy="11.5" r="1.05" fill="#DFB454"/></svg><span id="lessonQuickLabel">1:1 레슨 오픈채팅 바로 문의</span><span class="lq-arrow" aria-hidden="true">→</span></a>
+            <div id="lessonQuickHint" style="margin-top:7px;" data-en="Once KakaoTalk opens, long-press the chat box and tap Paste to send your result">카톡이 열리면 채팅창 꾹 눌러 ‘붙여넣기’ → 내 진단 결과 그대로 전송됩니다</div>
           </div>
         </div>
 
@@ -2257,7 +2263,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     if ($("resCode")) $("resCode").innerHTML = '<div class="tool-card code-card" id="codeCard"><div class="tool-head"><span class="boxhd">상담 코드</span><span>카카오 오픈채팅에 붙여 넣기</span></div>'
       + '<span class="code-big" id="consultCode">' + esc(consultCode()) + '</span>'
       + '<p class="code-line" id="consultLine">' + esc(sum) + '</p>'
-      + '<button type="button" class="tool-btn" id="codeCopyBtn"><span>📋 상담 코드 · 한 줄 요약 복사</span><span>→</span></button>'
+      + '<button type="button" class="tool-btn" id="codeCopyBtn"><span class="cc-lead"><svg class="cc-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="14" height="14" rx="2.2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="cc-txt">상담 코드 · 한 줄 요약 복사</span></span><span class="cc-arrow" aria-hidden="true">→</span></button>'
       + '<p class="cc-flow" id="codeFlowHint">① 위 버튼으로 코드 복사 → ② 아래 오픈채팅에 붙여 넣기</p></div>';
     var copyBtn = $("codeCopyBtn");
     if (copyBtn) {
@@ -2266,7 +2272,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         copyText(sum + "\n" + SITE_URL + "?r=" + (lastCode || codeOf()), "상담 코드와 요약을 복사했습니다. 카카오 오픈채팅에 붙여넣으십시오.");
         gaEv("consult_code_copy", { code: consultCode() });
         copyBtn.classList.add("cc-done");
-        copyBtn.innerHTML = "<span>✓ 복사됨! 아래 오픈채팅에 붙여 넣으세요 ↓</span>";
+        copyBtn.innerHTML = '<span class="cc-lead"><svg class="cc-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#14171A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span class="cc-txt">✓ 복사됨! 아래 오픈채팅에 붙여 넣으세요 ↓</span></span>';
         clearTimeout(copyBtn._ccTimer);
         copyBtn._ccTimer = setTimeout(function () {
           copyBtn.classList.remove("cc-done");
@@ -4435,9 +4441,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       var qh = document.getElementById('lessonQuickHint');
       var sel = Object.keys(picked).filter(function(x){ return picked[x]; });
       if(qb){
-        qb.textContent = sel.length
-          ? '💬 선택한 ' + sel.length + '개 단계로 1:1 레슨 바로 문의 →'
-          : '💬 1:1 레슨 오픈채팅 바로 문의 →';
+        var ql = document.getElementById('lessonQuickLabel');
+        var qtxt = sel.length
+          ? '선택한 ' + sel.length + '개 단계로 1:1 레슨 바로 문의'
+          : '1:1 레슨 오픈채팅 바로 문의';
+        if (ql) { ql.textContent = qtxt; } else { qb.textContent = qtxt; }
       }
       if(qh){
         qh.textContent = sel.length
