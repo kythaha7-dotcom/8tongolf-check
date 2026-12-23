@@ -635,7 +635,7 @@ img{border:0}
       <p style="margin:4px 0 8px;font-size:12.5px;font-weight:800;color:#8F1216;text-align:center;">※ 무료로 열려 있을 때 미리 저장해 두십시오 (추후 유료 전환 예정)</p>
 
       <button type="button" class="save-card-btn" id="saveCardBtn"><span class="scb-tag" aria-hidden="true">PNG</span><span class="scb-txt">내 결과 카드 저장 (카톡·스토리용)<small>1080×1080 결과 카드 이미지 · 탭하면 저장</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
-      <button type="button" id="partnerShareBtn" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 6px;padding:14px 14px;border:1px solid #DCD6C8;border-radius:8px;background:#FFFFFF;color:#14171A;box-shadow:0 2px 12px rgba(20,23,26,.06);font-size:15px;font-weight:900;cursor:pointer;text-align:center;"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:#FEE500;color:#14171A;font-size:12px;font-weight:900;border:1px solid #14171A;">카톡</span><span>동반자에게 보내기 · 내 스윙 타입 맞혀 보기</span></button>
+      <button type="button" id="partnerShareBtn" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:8px 0 6px;padding:14px 14px;border:1px solid #DCD6C8;border-radius:8px;background:#FFFFFF;color:#14171A;box-shadow:0 2px 12px rgba(20,23,26,.06);font-size:15px;font-weight:900;cursor:pointer;text-align:center;"><span style="display:inline-block;padding:2px 7px;border-radius:4px;background:#FEE500;color:#14171A;font-size:12px;font-weight:900;border:1px solid #14171A;flex-shrink:0;">카톡</span><span id="partnerShareTxt">동반자 스윙도 확인 · 너는 원플 나왔어? 투플 나왔어?</span></button>
       <div style="margin:14px 0 12px;padding:18px 16px;border:1px solid #DCD6C8;background:#FFFFFF;border-left:4px solid #8F1216;border-radius:8px;box-shadow:0 2px 12px rgba(20,23,26,.06);text-align:left;word-break:keep-all;line-height:1.56;">
         <div style="font-size:13px;font-weight:900;letter-spacing:.03em;color:#8F1216;margin-bottom:6px;">1:1 레슨 안내</div>
         <p style="margin:0;font-size:17.5px;font-weight:900;color:#14171A;line-height:1.35;">탑이 낮다고 고민이셨습니까?</p>
@@ -1793,8 +1793,11 @@ img{border:0}
         navigator.share({ title: '8TONGOLF 8초 스윙 타입 자가진단', text: shareTxt, url: shareUrl }).catch(function(){});
       } else if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(shareTxt).then(function(){
-          sb.textContent = '복사 완료! 카톡 단톡방에 붙여 넣으십시오';
-          setTimeout(function(){ sb.textContent = '동반자에게 보내기 · 내 스윙 타입 맞혀 보기'; }, 2400);
+          var st = document.getElementById('partnerShareTxt');
+          if(st){
+            st.textContent = '복사 완료! 카톡 단톡방에 붙여 넣으십시오';
+            setTimeout(function(){ st.textContent = '동반자 스윙도 확인 · 너는 원플 나왔어? 투플 나왔어?'; }, 2400);
+          }
         }).catch(function(){});
       }
     }
