@@ -485,16 +485,12 @@ img{border:0}
 .cards.blind .card .tap{background:var(--ink);color:var(--cream)}
 .cards.blind .card.chosen{border-color:var(--red);box-shadow:0 0 0 2px var(--red),0 2px 12px rgba(20,23,26,.12)}
 .cards.blind .card .check-badge{background:#FFFFFF;border-color:var(--ink);color:var(--ink)}
-/* 블라인드 B안 — 탭 전 흑백(색깔 힌트 제거) → 탭 후 0.8초 양쪽 컬러·정체 동시 공개 (원본 사진·여백·블러 파일 무수정, CSS 필터만) */
-.cards.blind .card .card-shot img{filter:grayscale(100%);transition:filter .25s ease}
-.cards.blind .card .card-shot::before{filter:blur(16px) saturate(1.18) brightness(0.90) grayscale(100%) !important;transition:filter .25s ease}
+/* 블라인드 B안 — 사진은 항상 원본 컬러 유지, 탭 후 0.8초 양쪽 배지(원플레인/투플레인)·색감 동시 공개 (원본 사진·여백·블러 무수정) */
 .cards.blind .card.revealed.plane-one{border-color:#89CADC;background:#FFFFFF;box-shadow:0 0 0 2px #89CADC,0 2px 12px rgba(20,23,26,.12)}
 .cards.blind .card.revealed.plane-two{border-color:#DDD8A8;background:#FEFDE1;box-shadow:0 0 0 2px #DDD8A8,0 2px 12px rgba(20,23,26,.12)}
 .cards.blind .card.revealed.plane-one .card-top .key{background:#89CADC;color:#14171A}
 .cards.blind .card.revealed.plane-two .card-top .key{background:#DDD8A8;color:#14171A}
 .cards.blind .card.revealed .card-top .plane{color:#14171A}
-.cards.blind.revealed .card .card-shot img{filter:grayscale(0%)}
-.cards.blind.revealed .card .card-shot::before{filter:blur(16px) saturate(1.18) brightness(0.90) grayscale(0%) !important}
 .cards.blind.revealing .card:not(.chosen){opacity:1}
 .cards.blind.revealing .card .tap,.cards.blind.revealing .card .tap-float{display:none}
 .cards.blind .card.revealed.chosen{box-shadow:0 0 0 3px var(--red),0 2px 12px rgba(20,23,26,.12)}
@@ -757,11 +753,11 @@ img{border:0}
         <button type="button" class="mode-opt" id="modeBlind" role="radio" aria-checked="true" data-mode="blind"><span class="mo-top"><span class="mo-rec" data-en="BEST">추천</span></span><span class="mo-t" data-en="Blind check">블라인드 진단</span><span class="mo-s" data-en="Hide A·B names">A·B 정체 숨김</span></button>
         <button type="button" class="mode-opt" id="modeStudy" role="radio" aria-checked="false" data-mode="study"><span class="mo-top"></span><span class="mo-t" data-en="Study compare">비교 학습</span><span class="mo-s" data-en="One vs Two">원플·투플 비교</span></button>
       </div>
-      <p class="mode-note" id="modeNote">원플·투플을 가린 블라인드 A/B 진단 · 5단계 후 정체 공개</p>
+      <p class="mode-note" id="modeNote">원플·투플을 가린 블라인드 A/B 진단 · 탭 즉시 정체 공개</p>
       <button type="button" class="start-btn" id="startBtn" data-en="▶ Tap to start · 5-step self check →" style="margin:10px 0 14px;">▶ 눌러서 바로 시작 · 5단계 자가 진단 →</button>
       <p class="local-hist" id="localHistory" hidden></p>
       <ol class="how">
-        <li><b>01</b><span><span id="how01Blind" data-en="At each step pick <strong>Type A</strong> or <strong>Type B</strong>, whichever is closer to your swing. Which one is One plane or Two plane is revealed after step 5.">단계마다 <strong>A 타입</strong> · <strong>B 타입</strong> 중 내 스윙과 더 가까운 쪽을 선택하십시오. 어느 쪽이 원플·투플인지는 5단계 후 결과에서 공개됩니다.</span><span id="how01Study" hidden data-en="At each step pick <strong>No.1 One plane</strong> or <strong>No.2 Two plane</strong>.">단계마다 <strong>1번 원플레인</strong> · <strong>2번 투플레인</strong> 중 내 스윙과 더 가까운 쪽을 선택하십시오.</span></span></li>
+        <li><b>01</b><span><span id="how01Blind" data-en="At each step pick <strong>Type A</strong> or <strong>Type B</strong>, whichever is closer to your swing. Which one is One plane or Two plane is revealed the moment you tap.">단계마다 <strong>A 타입</strong> · <strong>B 타입</strong> 중 내 스윙과 더 가까운 쪽을 선택하십시오. 어느 쪽이 원플·투플인지는 탭하는 즉시 공개됩니다.</span><span id="how01Study" hidden data-en="At each step pick <strong>No.1 One plane</strong> or <strong>No.2 Two plane</strong>.">단계마다 <strong>1번 원플레인</strong> · <strong>2번 투플레인</strong> 중 내 스윙과 더 가까운 쪽을 선택하십시오.</span></span></li>
         <li><b>02</b><span data-en="After 5 steps, your <span class='hl'>swing type</span> and <span class='hl'>mixed steps</span> appear right away.">5단계를 마치면 <span class="hl">내 스윙 타입</span>과 <span class="hl">섞인 단계</span>가 바로 나옵니다.</span></li>
         <li><b>03</b><span data-en="Send the result to a friend on Kakao: <strong>“Are you One plane or Two plane?”</strong>">결과는 카톡으로 친구에게 보내 <strong>“너는 원플 나왔어 투플 나왔어?”</strong> 문의하십시오.</span></li>
       </ol>
@@ -1141,7 +1137,7 @@ img{border:0}
     if (hb) hb.hidden = testMode !== "blind";
     if (hs) hs.hidden = testMode !== "study";
     if (note) note.textContent = testMode === "blind"
-      ? "원플·투플을 가린 블라인드 A/B 진단 · 5단계 후 정체 공개"
+      ? "원플·투플을 가린 블라인드 A/B 진단 · 탭 즉시 정체 공개"
       : "1번 One plane · 2번 Two plane을 나란히 비교하며 학습";
   }
   function setMode(m, fromUser) {
@@ -1250,7 +1246,7 @@ img{border:0}
     applyLang();
   }
 
-  /* ── 블라인드 모드 B안: 탭 직후 양쪽 카드 0.8초 공개 (흑백→컬러 + 원플/투플 정체 동시 공개) ── */
+  /* ── 블라인드 모드 B안: 탭 직후 양쪽 카드 0.8초 공개 (원플/투플 정체·색감 동시 공개, 사진은 항상 원본 컬러) ── */
   var BLIND_REVEAL_MS = 800;
   function revealBlindCards() {
     var cards = $("stepCards");
@@ -1651,7 +1647,7 @@ img{border:0}
     var el = $("localHistory"); if (!el) return;
     var hist = [];
     try { hist = JSON.parse(lsGet("8tg_history", "[]")) || []; } catch (e) { hist = []; }
-    if (hist.length > 0) { el.hidden = false; el.textContent = T("내 진단 기록 " + hist.length + "회 · 이 기기에만 저장됩니다", "My checks: " + hist.length + " · saved on this device only"); }
+    if (hist.length > 0) { el.hidden = false; el.textContent = T("내 진단 기록 " + hist.length + "회", "My checks: " + hist.length); }
     else { el.hidden = true; }
   }
   updateLocalHistory();
