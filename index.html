@@ -366,6 +366,8 @@ img{border:0}
 .c-chip .mix-pill{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:3px;background:#8F1216;color:var(--cream);font-size:11px;font-weight:900;vertical-align:middle}
 
 .share-box{margin-top:18px;border:1px solid var(--line);border-radius:8px;background:var(--card);box-shadow:var(--soft);padding:12px 12px 13px}
+.share-box-link{margin-top:8px;padding:0;border:0;background:transparent;box-shadow:none}
+.share-box-link .share-btn{margin-top:0}
 .share-h{margin:0;font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.04em}
 .share-sub{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--quiet)}
 .share-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:54px;margin-top:9px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-weight:900;font-size:16px;letter-spacing:-.02em;line-height:1.25;cursor:pointer}
@@ -483,6 +485,19 @@ img{border:0}
 .cards.blind .card .tap{background:var(--ink);color:var(--cream)}
 .cards.blind .card.chosen{border-color:var(--red);box-shadow:0 0 0 2px var(--red),0 2px 12px rgba(20,23,26,.12)}
 .cards.blind .card .check-badge{background:#FFFFFF;border-color:var(--ink);color:var(--ink)}
+/* 블라인드 B안 — 탭 전 흑백(색깔 힌트 제거) → 탭 후 0.8초 양쪽 컬러·정체 동시 공개 (원본 사진·여백·블러 파일 무수정, CSS 필터만) */
+.cards.blind .card .card-shot img{filter:grayscale(100%);transition:filter .25s ease}
+.cards.blind .card .card-shot::before{filter:blur(16px) saturate(1.18) brightness(0.90) grayscale(100%) !important;transition:filter .25s ease}
+.cards.blind .card.revealed.plane-one{border-color:#89CADC;background:#FFFFFF;box-shadow:0 0 0 2px #89CADC,0 2px 12px rgba(20,23,26,.12)}
+.cards.blind .card.revealed.plane-two{border-color:#DDD8A8;background:#FEFDE1;box-shadow:0 0 0 2px #DDD8A8,0 2px 12px rgba(20,23,26,.12)}
+.cards.blind .card.revealed.plane-one .card-top .key{background:#89CADC;color:#14171A}
+.cards.blind .card.revealed.plane-two .card-top .key{background:#DDD8A8;color:#14171A}
+.cards.blind .card.revealed .card-top .plane{color:#14171A}
+.cards.blind.revealed .card .card-shot img{filter:grayscale(0%)}
+.cards.blind.revealed .card .card-shot::before{filter:blur(16px) saturate(1.18) brightness(0.90) grayscale(0%) !important}
+.cards.blind.revealing .card:not(.chosen){opacity:1}
+.cards.blind.revealing .card .tap,.cards.blind.revealing .card .tap-float{display:none}
+.cards.blind .card.revealed.chosen{box-shadow:0 0 0 3px var(--red),0 2px 12px rgba(20,23,26,.12)}
 #screen-step.blind .pg.done.one,#screen-step.blind .pg.done.two{background:#4A4F55;outline:1px solid #4A4F55}
 .extra-grid .t.tn{background:#F5F3EE;color:var(--ink);border-bottom:1px solid var(--line)}
 
@@ -816,10 +831,7 @@ img{border:0}
 
       <button type="button" class="save-card-btn" id="saveStoryBtn"><span class="scb-tag" aria-hidden="true">9:16</span><span class="scb-txt"><span data-en="Save vertical Story PNG">스토리용 세로 PNG 저장</span><small data-en="1080×1920 Instagram story card · tap to save">1080×1920 인스타 스토리 카드 · 탭하면 저장</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
       <button type="button" id="partnerShareBtn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:8px 0 6px;padding:13px 14px;border:1px solid #DCD6C8;border-radius:8px;background:#FFFFFF;color:#14171A;box-shadow:0 2px 12px rgba(20,23,26,.06);font-size:14.5px;font-weight:900;cursor:pointer;text-align:center;"><span style="display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 4px;border-radius:999px;background:#FEE500;color:#191919;font-size:12px;font-weight:900;border:1px solid #E5CE00;flex-shrink:0;line-height:1;"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="display:block;"><circle cx="12" cy="12" r="12" fill="#FEE500"/><path d="M12 6C7.8 6 4.5 8.6 4.5 11.7c0 2 1.3 3.8 3.4 4.8l-.8 2.8c-.1.2.2.4.4.3l3.3-2.2c.4.1.8.1 1.2.1 4.2 0 7.5-2.6 7.5-5.8S16.2 6 12 6z" fill="#191919"/></svg>카톡</span><span id="partnerShareTxt" style="word-break:keep-all;line-height:1.35;text-align:left;">동반자 스윙도 확인<br><span style="font-size:13.5px;color:#555046;font-weight:800;">너는 원플 나왔어? 투플 나왔어?</span></span></button>
-      <div class="share-box">
-        <h3 class="share-h" data-en="Ask friends for their result">친구에게 결과 물어보기</h3>
-        <p class="share-sub" data-en="“Are you One plane or Two plane?” · Send your result by Kakao/SMS or copy the link.">“너 원플 나왔어 투플 나왔어?” · 내 결과를 카톡·문자로 보내거나 링크를 복사하십시오.</p>
-        <button type="button" class="share-btn primary" id="shareBtn" data-en="📤 Share result via Kakao/SMS">📤 카톡·문자로 결과 공유</button>
+      <div class="share-box share-box-link">
         <button type="button" class="share-btn secondary" id="linkBtn" data-en="🔗 Copy result link">🔗 결과 링크 복사</button>
       </div>
 
@@ -836,7 +848,7 @@ img{border:0}
             <div style="font-size:13.5px;font-weight:800;color:#2E3236;margin-bottom:8px;">특히 헷갈리는 단계를 고르고 바로 문의하십시오</div>
             <div id="confuseChips" style="display:flex;flex-wrap:wrap;gap:7px;">
               <button type="button" class="c-chip" data-st="01 어드레스" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:1px solid #DCD6C8;border-radius:6px;background:#FFFFFF;color:#14171A;cursor:pointer;">01 어드레스</button>
-              <button type="button" class="c-chip" data-st="02 테이크어웨이" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:1px solid #DCD6C8;border-radius:6px;background:#FFFFFF;color:#14171A;cursor:pointer;">02 테이크어웨이</button>
+              <button type="button" class="c-chip" data-st="02 테이크백" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:1px solid #DCD6C8;border-radius:6px;background:#FFFFFF;color:#14171A;cursor:pointer;">02 테이크백</button>
               <button type="button" class="c-chip" data-st="03 전환" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:1px solid #DCD6C8;border-radius:6px;background:#FFFFFF;color:#14171A;cursor:pointer;">03 전환</button>
               <button type="button" class="c-chip" data-st="04 임팩트" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:1px solid #DCD6C8;border-radius:6px;background:#FFFFFF;color:#14171A;cursor:pointer;">04 임팩트</button>
               <button type="button" class="c-chip" data-st="05 피니시" style="padding:9px 13px;font-size:13.5px;font-weight:800;border:1px solid #DCD6C8;border-radius:6px;background:#FFFFFF;color:#14171A;cursor:pointer;">05 피니시</button>
@@ -861,17 +873,13 @@ img{border:0}
         <div class="cta-box">
           <div class="cta-line"><i>8TONGOLF</i><span>내가 배운 기본 동작이 원플인지 투플인지 확인</span></div>
           <div class="cta-prem">
-            <div class="cta-prem-head"><span aria-hidden="true">🔒</span><span>유료 멤버십(구독) 전용 탭</span></div>
-            <p class="cta-prem-body">단계별 <b>핵심 교정 영상</b> + <b>실전 연습 방법</b> · <b>전용 첨부 자료</b>가 계속 업데이트됩니다.</p>
+            <div class="diag-fit" id="diagFitCard">
+              <span class="df-h">1회 스윙 타입 진단 체험 안내</span>
+              <span class="df-l"><b>소요 시간</b>: 1:1 영상 분석 또는 스튜디오 대면</span>
+              <span class="df-l"><b>진행 방식</b>: 현재 스윙 타입·섞인 단계 구분 및 방향 제시</span>
+              <span class="df-l"><b>비용·예약</b>: 카카오톡 오픈채팅 문의 시 안내</span>
+            </div>
             <div class="cta-links">
-              <a class="cta-btn yt" href="https://www.youtube.com/@8TonGolf/join" target="_blank" rel="noopener"><span>▶ 유튜브 멤버십 「나는 원플레인스윙어」</span><span class="arr">→</span></a>
-              <a class="cta-btn ig" href="https://www.instagram.com/8tongolf/" target="_blank" rel="noopener"><span>◎ 인스타 구독</span><span class="arr">→</span></a>
-              <div class="diag-fit" id="diagFitCard">
-                <span class="df-h">1회 스윙 타입 진단 체험 안내</span>
-                <span class="df-l"><b>소요 시간</b>: 1:1 영상 분석 또는 스튜디오 대면</span>
-                <span class="df-l"><b>진행 방식</b>: 현재 스윙 타입·섞인 단계 구분 및 방향 제시</span>
-                <span class="df-l"><b>비용·예약</b>: 카카오톡 오픈채팅 문의 시 안내</span>
-              </div>
               <a class="cta-btn lesson" href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener"><span>💬 1:1 레슨 오픈채팅</span><span class="arr">→</span></a>
             </div>
           </div>
@@ -952,12 +960,12 @@ img{border:0}
       },
       misses: { one: ["배치기", "뒤땅", "생크"], two: ["엎어치기", "푸시 · 훅"] },
       mix: {
-        one: "상체를 많이 숙인 어드레스에 팔을 높이 드는 스윙을 섞으면 테이크어웨이부터 클럽이 몸 밖으로 빠집니다. 어깨가 도는 면은 물레방아처럼 비스듬히 기울어 도는데 팔은 도끼처럼 위로 올라가니 방향이 정반대입니다. 배치기 · 뒤땅 · 생크처럼 공과 클럽이 어긋나는 미스가 나기 쉽습니다.",
+        one: "상체를 많이 숙인 어드레스에 팔을 높이 드는 스윙을 섞으면 테이크백부터 클럽이 몸 밖으로 빠집니다. 어깨가 도는 면은 물레방아처럼 비스듬히 기울어 도는데 팔은 도끼처럼 위로 올라가니 방향이 정반대입니다. 배치기 · 뒤땅 · 생크처럼 공과 클럽이 어긋나는 미스가 나기 쉽습니다.",
         two: "세운 어드레스에 낮고 깊은 안쪽 스윙을 억지로 시키면 팔이 몸 뒤쪽에 갇히기 쉽습니다. 회전목마처럼 어깨가 옆으로 납작하게 도는 면 위에서 팔을 몸 뒤로 감아 넣으면 클럽 헤드가 몸 뒤에 갇혀 엎어치기나 푸시 · 훅이 번갈아 나오는 미스로 이어질 수 있습니다."
       }
     },
     {
-      n: 2, day: "실제 동작 사진 · DAY 1", name: "테이크어웨이",
+      n: 2, day: "실제 동작 사진 · DAY 1", name: "테이크백",
       q: "샤프트가 <b>지면과 평행해지는 순간</b>, 헤드면은 어디를 바라보는 느낌입니까?",
       three: "지면과 평행하는 순간의 헤드면 · 샤프트 방향",
       one: {
@@ -970,7 +978,7 @@ img{border:0}
       },
       misses: { one: ["갇힘", "엎어치기", "뒤땅", "왼쪽 훅"], two: ["슬라이스", "엎어치기"] },
       mix: {
-        one: "낮고 깊게 감은 테이크어웨이에 '팔을 먼저 내려라'는 투플 방식을 얹으면, 팔을 더 내려 클럽 헤드가 몸 뒤에 갇히기 쉽습니다. 그러다 가슴이 멈추고 손으로 만회하면서 엎어치기 · 뒤땅 · 왼쪽 훅이 번갈아 나올 수 있습니다.",
+        one: "낮고 깊게 감은 테이크백에 '팔을 먼저 내려라'는 투플 방식을 얹으면, 팔을 더 내려 클럽 헤드가 몸 뒤에 갇히기 쉽습니다. 그러다 가슴이 멈추고 손으로 만회하면서 엎어치기 · 뒤땅 · 왼쪽 훅이 번갈아 나올 수 있습니다.",
         two: "높이 세운 팔 위에 원플의 '가슴을 계속 돌려라'를 얹으면, 팔이 내려오기 전에 어깨가 먼저 덮입니다. 오른어깨가 공 쪽으로 튀어나와 왼쪽으로 출발해 오른쪽으로 크게 휘는 슬라이스나, 급히 손을 돌리는 엎어치기가 나기 쉽습니다."
       }
     },
@@ -1223,7 +1231,7 @@ img{border:0}
     $("progress").innerHTML = prog;
 
     var cards = $("stepCards");
-    cards.classList.remove("has-choice");
+    cards.classList.remove("has-choice", "revealed", "revealing");
     cards.classList.toggle("blind", neutral);
     var leftP = stepSwap[cur] ? "two" : "one";
     var rightP = stepSwap[cur] ? "one" : "two";
@@ -1242,6 +1250,27 @@ img{border:0}
     applyLang();
   }
 
+  /* ── 블라인드 모드 B안: 탭 직후 양쪽 카드 0.8초 공개 (흑백→컬러 + 원플/투플 정체 동시 공개) ── */
+  var BLIND_REVEAL_MS = 800;
+  function revealBlindCards() {
+    var cards = $("stepCards");
+    if (!cards || !cards.classList.contains("blind")) return false;
+    cards.classList.add("revealing");
+    var list = cards.querySelectorAll(".card");
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i];
+      var plane = c.getAttribute("data-plane");
+      if (plane !== "one" && plane !== "two") continue;
+      var slot = c.classList.contains("slot-a") ? "A" : "B";
+      c.classList.add("revealed", plane === "one" ? "plane-one" : "plane-two");
+      var top = c.querySelector(".card-top");
+      if (top) top.innerHTML = '<span class="key">' + slot + '</span><span class="plane"><b>' + PLANE[plane] + '</b></span>';
+    }
+    void cards.offsetWidth;
+    cards.classList.add("revealed");
+    return true;
+  }
+
   $("stepCards").addEventListener("click", function (ev) {
     var btn = ev.target && ev.target.closest ? ev.target.closest(".card") : null;
     if (!btn || lock) return;
@@ -1251,6 +1280,7 @@ img{border:0}
     state[cur] = plane;
     btn.classList.add("chosen");
     btn.parentNode.classList.add("has-choice");
+    var blindReveal = revealBlindCards();
     setTimeout(function () {
       lock = false;
       if (allAnswered()) { showResult({ suspense: !fromResult }); return; }
@@ -1262,7 +1292,7 @@ img{border:0}
       cur = next;
       renderStep();
       show("step");
-    }, 300);
+    }, blindReveal ? BLIND_REVEAL_MS : 300);
   });
 
   $("backBtn").addEventListener("click", function () {
@@ -1726,7 +1756,7 @@ img{border:0}
     return SITE_URL + page + "?r=" + code + "&utm_source=kakao_share&utm_medium=referral";
   }
 
-  $("shareBtn").addEventListener("click", function () {
+  if ($("shareBtn")) $("shareBtn").addEventListener("click", function () {
     if (!allAnswered()) return;
     var d = diagnose();
     var url = shareUrlForCode(lastCode, d.kind);
