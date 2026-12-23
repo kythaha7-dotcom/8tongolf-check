@@ -2313,13 +2313,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     if (b) startOwnTest();
   });
 
-  /* 5) 정직한 로컬 기록 카운터 */
+  /* 5) 로컬 기록 카운터 (2026-12-23 사용자 요청: 화면에 표시하지 않음 · localStorage 기록은 유지) */
   function updateLocalHistory() {
     var el = $("localHistory"); if (!el) return;
-    var hist = [];
-    try { hist = JSON.parse(lsGet("8tg_history", "[]")) || []; } catch (e) { hist = []; }
-    if (hist.length > 0) { el.hidden = false; el.textContent = T("내 진단 기록 " + hist.length + "회", "My checks: " + hist.length); }
-    else { el.hidden = true; }
+    el.hidden = true;
+    el.textContent = "";
   }
   updateLocalHistory();
 
