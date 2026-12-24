@@ -416,11 +416,11 @@ img{border:0}
 .touch-guide.step{position:sticky;top:0;z-index:40;margin:0 0 8px;border-width:1px;box-shadow:0 2px 12px rgba(20,23,26,.08)}
 
 /* 버튼 시머 */
-.pdf-btn,.save-card-btn,.start-btn,.cta-btn,.share-btn,.rec-btn,.card-dl,.card-share{position:relative;overflow:hidden}
-.pdf-btn::after,.save-card-btn::after,.start-btn::after,.cta-btn::after,.share-btn::after,.rec-btn::after,.card-dl::after,.card-share::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:24%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.6) 50%,transparent 100%);transform:translateX(-280%) skewX(-18deg);animation:shimmer 3.6s ease-in-out infinite}
+.pdf-btn,.save-card-btn,.rc-save-btn,.start-btn,.cta-btn,.share-btn,.rec-btn,.card-dl,.card-share{position:relative;overflow:hidden}
+.pdf-btn::after,.save-card-btn::after,.rc-save-btn::after,.start-btn::after,.cta-btn::after,.share-btn::after,.rec-btn::after,.card-dl::after,.card-share::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:24%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.6) 50%,transparent 100%);transform:translateX(-280%) skewX(-18deg);animation:shimmer 3.6s ease-in-out infinite}
 .cta-btn::after,.share-btn::after{animation-delay:.7s}
 .rec-btn::after,.card-share::after{animation-delay:1.1s}
-.save-card-btn::after,.card-dl::after{animation-delay:.35s}
+.save-card-btn::after,.rc-save-btn::after,.card-dl::after{animation-delay:.35s}
 #partnerShareBtn,#codeCopyBtn{position:relative;overflow:hidden}
 #partnerShareBtn::after,#codeCopyBtn::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:24%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.58) 50%,transparent 100%);transform:translateX(-280%) skewX(-18deg);animation:shimmer 3.6s ease-in-out infinite}
 #partnerShareBtn::after{background:linear-gradient(100deg,transparent 0%,rgba(254,229,0,.35) 50%,transparent 100%);animation-delay:.55s}
@@ -514,6 +514,52 @@ img{border:0}
 .cards.photo .card .pts[hidden]{display:none !important}
 .cards.photo .card .pts-toggle{display:flex;align-items:center;justify-content:center;gap:4px;margin:8px 8px 0;padding:8px 6px;min-height:38px;border:1px dashed #C9C2B4;border-radius:4px;background:#FAF8F4;color:var(--ink);font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1.2;cursor:pointer;-webkit-user-select:none;user-select:none}
 .cards.photo .card .pts-toggle:active{background:var(--cream)}
+
+/* ── 카드팩 개봉 리빌 모션 (2026-12-25) ── */
+#screen-result .score-strip .sc.pack-stamp{animation:packStampPop .34s cubic-bezier(.18,1.5,.36,1) both;animation-delay:var(--pack-delay,0ms)}
+@keyframes packStampPop{0%{opacity:0;transform:translateY(10px) scale(.34) rotate(-7deg)}60%{opacity:1;transform:translateY(-2px) scale(1.16) rotate(2.4deg)}82%{transform:translateY(0) scale(.97) rotate(-.4deg)}100%{opacity:1;transform:none}}
+#screen-result .score-strip .sc.mix-step{border-color:#9E0B0F;box-shadow:inset 0 0 0 1px #9E0B0F,0 1px 3px rgba(20,23,26,.06)}
+#screen-result .score-strip .sc .sc-bang{position:absolute;top:-8px;left:-3px;z-index:3;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#8F1216;color:#FFFFFF;border:1.5px solid #FFFFFF;box-shadow:0 1px 4px rgba(20,23,26,.4);font-family:var(--sans);font-size:11px;font-weight:900;line-height:1;letter-spacing:0}
+.tier-banner.pack-pending{opacity:0;transform:translateY(8px) scale(.94)}
+.tier-banner.pack-reveal{animation:tierRevealPop .5s cubic-bezier(.2,1.35,.35,1) both}
+@keyframes tierRevealPop{0%{opacity:0;transform:translateY(10px) scale(.84)}60%{opacity:1;transform:translateY(0) scale(1.045)}100%{opacity:1;transform:none}}
+.tier-badge.fx-badge-sheen{position:relative;overflow:hidden}
+.tier-badge.fx-badge-sheen::after{content:"";position:absolute;top:-40%;bottom:-40%;left:0;width:34%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.92) 50%,transparent 100%);transform:translateX(-280%) skewX(-18deg);animation:badgeSheenSweep .9s cubic-bezier(.3,.6,.3,1) both}
+@keyframes badgeSheenSweep{0%{transform:translateX(-280%) skewX(-18deg)}100%{transform:translateX(520%) skewX(-18deg)}}
+.spot-fig.fx-breathe.is-one .spot-half.left::before,.spot-fig.fx-breathe.is-two .spot-half.right::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;animation:spotBreathe 1.7s ease-in-out 2 both}
+.spot-fig.fx-breathe.is-one .spot-half.left::before{box-shadow:inset 0 0 0 5px rgba(137,202,220,.95),inset 0 0 36px 8px rgba(137,202,220,.55)}
+.spot-fig.fx-breathe.is-two .spot-half.right::before{box-shadow:inset 0 0 0 5px rgba(223,180,84,.95),inset 0 0 36px 8px rgba(223,180,84,.62)}
+@keyframes spotBreathe{0%,100%{opacity:.18}50%{opacity:1}}
+#screen-result.fx-pack-warn .score-strip .sc.mix-step::after{content:"";position:absolute;inset:-3px;border-radius:13px;pointer-events:none;box-shadow:0 0 0 3px rgba(232,162,28,.78),0 0 16px 5px rgba(232,162,28,.55);animation:amberRingPulse 1.25s ease-in-out 2 both}
+@keyframes amberRingPulse{0%,100%{opacity:0}28%,62%{opacity:1}}
+#screen-result.fx-pack-warn .tier-badge{animation:warnNudge .55s ease-in-out both}
+@keyframes warnNudge{0%,100%{transform:translateX(0)}18%{transform:translateX(-4px)}36%{transform:translateX(4px)}54%{transform:translateX(-3px)}72%{transform:translateX(2px)}}
+#screen-result.fx-pack-danger .score-strip .sc.mix-step .sc-bang{animation:bangPulse 1.05s ease-in-out 3 both}
+@keyframes bangPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(143,18,22,0),0 1px 4px rgba(20,23,26,.4)}50%{transform:scale(1.28);box-shadow:0 0 0 4px rgba(143,18,22,.32),0 0 14px 4px rgba(193,24,30,.75)}}
+#screen-result.fx-pack-danger .spot-seam{animation:seamPulse 1.15s ease-in-out 3 both}
+@keyframes seamPulse{0%,100%{opacity:.82;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}50%{opacity:1;box-shadow:0 0 0 3px rgba(255,255,255,1),0 0 18px 5px rgba(214,40,46,.9);background:#E32127}}
+#screen-result.fx-pack-shake{animation:packShake .36s cubic-bezier(.36,.07,.19,.97) both}
+@keyframes packShake{0%{transform:translate3d(0,0,0)}16%{transform:translate3d(-4px,1.5px,0) rotate(-.2deg)}32%{transform:translate3d(3.5px,-1.5px,0) rotate(.18deg)}50%{transform:translate3d(-3px,1px,0)}68%{transform:translate3d(2px,-1px,0)}84%{transform:translate3d(-1px,.5px,0)}100%{transform:translate3d(0,0,0)}}
+#packConfettiCanvas{position:fixed;inset:0;z-index:116;pointer-events:none}
+#packVignette{position:fixed;inset:0;z-index:118;pointer-events:none;opacity:0;background:radial-gradient(ellipse 78% 62% at 50% 46%,rgba(143,18,22,0) 36%,rgba(143,18,22,.5) 74%,rgba(110,6,10,.92) 100%);animation:packVignetteFlash .62s ease-out both}
+@keyframes packVignetteFlash{0%{opacity:0}12%{opacity:1}38%{opacity:.55}100%{opacity:0}}
+#resultPhotoSaveBtn.fx-cta-sheen{animation:ctaGoldGlow 1.15s ease-out both}
+#resultPhotoSaveBtn.fx-cta-sheen::after{width:36%;background:linear-gradient(100deg,rgba(255,255,255,0) 8%,rgba(255,239,170,.6) 36%,rgba(255,255,255,.95) 50%,rgba(255,239,170,.6) 64%,rgba(255,255,255,0) 92%);animation:ctaGoldSweep 1.02s cubic-bezier(.22,.55,.28,1) both}
+@keyframes ctaGoldSweep{0%{transform:translateX(-320%) skewX(-18deg)}100%{transform:translateX(400%) skewX(-18deg)}}
+@keyframes ctaGoldGlow{0%{box-shadow:0 2px 12px rgba(20,23,26,.10)}32%{box-shadow:0 0 0 3px rgba(223,180,84,.9),0 0 28px 9px rgba(223,180,84,.62)}100%{box-shadow:0 2px 12px rgba(20,23,26,.10)}}
+/* ── 6단계 원플 ↔ 투플 차이점 (2005 골프다이제스트 원전 빨간 글씨) — 결과 화면 카드/비교 모달 ── */
+.mix-ver{margin:9px 0 0;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card);display:flex;flex-direction:column;gap:5px}
+.mix-ver .mv-row{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.mix-ver .mv-k{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:2px 4px;border-radius:3px;font-size:10px;font-weight:900;line-height:1.25}
+.mix-ver .mv-row.one .mv-k{background:var(--sky);color:var(--ink);border:1px solid #66B2C7}
+.mix-ver .mv-row.two .mv-k{background:var(--cream);color:var(--ink);border:1px solid #D4C99A}
+.mix-ver .mv-avoid{margin:2px 0 0;padding-top:6px;border-top:1px dashed #DDD6C6;font-size:11px;font-weight:700;line-height:1.4;color:#6A4B00;word-break:keep-all}
+.mix-ver .mv-avoid b{color:#8F1216}
+.sc-cmp-diff{margin:0;padding:7px 8px 8px;font-size:11.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;color:var(--ink);background:var(--card);border-top:1px solid var(--line);word-break:keep-all;text-align:left}
+.sc-cmp-avoid{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#FEF6E0;border:1px solid #E3C46A;font-size:11.5px;font-weight:700;line-height:1.4;color:#5A4700;word-break:keep-all;text-align:left}
+.sc-cmp-avoid b{color:#8F1216}
+html.dark .mix-ver .mv-avoid{color:#E7C97A}
+html.dark .sc-cmp-avoid{background:#2B2818;border-color:#7A5F1E;color:#F2DFA8}
 
 @media (prefers-reduced-motion:reduce){
   *:not(.fx-ripple):not(.fx-spark):not(.fx-crest):not(.fx-pop):not(.fx-pure):not(.fx-shake):not(.fx-mix):not(.mix-summary):not(.mix-wrap):not(#mixFxOverlay):not(#fxLayer),
@@ -757,6 +803,119 @@ img{border:0}
 .card-dl.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line);font-size:13.5px;min-height:44px}
 .card-dl{font-size:15px;padding:0 10px;white-space:nowrap}
 .card-share.primary{background:#8F1216;border:1px solid #8F1216;color:#FFFFFF}
+
+/* ── 결과 카드 사진 저장 (4:5 · 1080×1350) ── */
+.rc-photo{margin:16px 0 4px;padding:12px 12px 14px;background:var(--card);border:1px solid var(--line);border-top:3px solid #D4A72C;border-radius:10px;box-shadow:var(--soft)}
+.rc-photo-head{display:flex;align-items:center;gap:8px}
+.rc-photo-marks{display:flex;align-items:center;flex:0 0 auto}
+.rc-photo-marks .rc-mk{display:block;width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:#fff;object-fit:cover}
+.rc-photo-marks .rc-mk + .rc-mk{margin-left:-10px}
+.rc-photo-titles{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rc-photo-k{font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#8F1216;line-height:1.2}
+.rc-photo-id{display:inline-block;align-self:flex-start;padding:2px 8px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:12.5px;font-weight:900;letter-spacing:-.01em;line-height:1.35;white-space:nowrap}
+.rc-photo-meta{flex:0 0 auto;font-family:var(--disp);font-weight:700;font-style:italic;font-size:11px;color:var(--quiet);white-space:nowrap}
+.rc-thumb-btn{position:relative;display:block;width:100%;max-width:292px;margin:11px auto 0;padding:0;border:1px solid var(--ink);border-radius:8px;background:#F1EEE6;overflow:hidden;box-shadow:0 2px 12px rgba(20,23,26,.12);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rc-thumb-btn:active{transform:scale(.99)}
+.rc-thumb-ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/5;font-size:12px;font-weight:800;color:var(--quiet);letter-spacing:-.01em}
+.rc-thumb{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.rc-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rc-card-col{min-width:0}
+.rc-card-col.is-loading .rc-thumb{display:none}
+.rc-card-col:not(.is-loading) .rc-thumb-ph{display:none}
+.rc-card-lab{display:block;margin:0 0 4px;font-size:11.5px;font-weight:900;letter-spacing:.01em;color:var(--quiet);line-height:1.2}
+.rc-card-lab b{font-family:var(--disp);font-style:italic;font-weight:900;font-size:13px;color:var(--red);margin-right:3px}
+.rc-pair .rc-thumb-btn{margin:0;max-width:none}
+.rc-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.rc-btn-row .rc-save-btn{margin-top:0;min-height:54px;padding:10px 8px;font-size:15.5px;letter-spacing:-.02em}
+.rc-save-btn.alt{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+.rc-save-btn.alt:active{background:var(--red);color:#FFFFFF}
+.rc-thumb-tag{position:absolute;right:8px;top:8px;padding:5px 9px;border-radius:999px;background:rgba(20,23,26,.88);color:#FEFDE1;font-size:10.5px;font-weight:900;letter-spacing:-.01em;line-height:1.2;pointer-events:none}
+.rc-save-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:58px;margin-top:11px;padding:12px 14px;background:var(--red);color:#FFFFFF;border:1px solid var(--red);border-radius:8px;box-shadow:0 2px 12px rgba(20,23,26,.10);font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.2;text-align:center;cursor:pointer}
+.rc-save-btn:active{transform:scale(.985);background:var(--ink);color:var(--cream)}
+.rc-photo-sub{margin:8px 0 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--quiet);letter-spacing:-.01em;line-height:1.45}
+html.dark .rc-save-btn.alt{background:#FEFDE1;border-color:#FEFDE1;color:#14171A}
+html.dark .rc-card-lab b{color:#FF9AA0}
+/* ── 결과 화면 스플릿 스포트라이트 (One plane | Two plane) ── */
+.spot-fig{position:relative;margin:12px 0 10px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background:#20242A;box-shadow:var(--soft)}
+.spot-row{position:relative;display:flex;overflow:hidden}
+.spot-half{position:relative;flex:1 1 0;min-width:0;overflow:hidden}
+.spot-half img{display:block;width:200%;max-width:none;height:auto}
+.spot-half.right img{margin-left:-100%}
+.spot-half.dim img{filter:grayscale(1) brightness(.56) contrast(.96)}
+.spot-half.dim::after{content:"";position:absolute;inset:0;background:rgba(8,10,13,.30);pointer-events:none}
+.spot-pl{position:absolute;left:8px;bottom:8px;z-index:3;font-size:14.5px;font-weight:900;color:#FFFFFF;letter-spacing:-.02em;line-height:1;text-shadow:0 1px 4px rgba(0,0,0,.8);pointer-events:none}
+.spot-pl.r{left:auto;right:8px}
+.spot-half.dim .spot-pl{color:rgba(255,255,255,.6)}
+.spot-badge{position:absolute;top:8px;z-index:4;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;pointer-events:none}
+.spot-badge.mine.one{left:8px;background:var(--sky);color:var(--ink);border:1.5px solid var(--ink)}
+.spot-badge.mine.two{right:8px;background:#FFE600;color:var(--ink);border:1.5px solid var(--ink)}
+.spot-badge.other{background:rgba(20,23,26,.68);color:#DAD7D0;border:1px solid rgba(255,255,255,.34)}
+.spot-badge.other.l{left:8px}
+.spot-badge.other.r{right:8px}
+.spot-badge.count.one{left:8px;background:var(--sky);color:var(--ink);border:1.5px solid var(--ink)}
+.spot-badge.count.two{right:8px;background:var(--cream);color:var(--ink);border:1.5px solid #DFB454}
+.spot-fig.is-one .spot-half.left{box-shadow:inset 0 0 0 4px var(--sky)}
+.spot-fig.is-one .spot-half.right{box-shadow:inset 0 0 0 2px rgba(20,23,26,.55)}
+.spot-fig.is-two .spot-half.right{box-shadow:inset 0 0 0 4px #DFB454}
+.spot-fig.is-two .spot-half.left{box-shadow:inset 0 0 0 2px rgba(20,23,26,.55)}
+.spot-fig.is-mixed{border-color:#9E0B0F}
+.spot-fig.is-mixed.warn{border-color:#B86E00}
+.spot-fig.is-mixed .spot-half.left{box-shadow:inset 0 0 0 4px var(--sky)}
+.spot-fig.is-mixed .spot-half.right{box-shadow:inset 0 0 0 4px #DFB454}
+.spot-fig.is-mixed .spot-half::before{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at center,transparent 48%,rgba(120,6,10,.42) 100%);pointer-events:none}
+.spot-fig.is-mixed.warn .spot-half::before{background:radial-gradient(ellipse at center,transparent 48%,rgba(150,90,0,.40) 100%)}
+.spot-seam{position:absolute;left:50%;top:0;bottom:0;width:5px;margin-left:-2.5px;z-index:5;background:#B8141A;box-shadow:0 0 0 1.5px rgba(255,255,255,.9);pointer-events:none}
+.spot-fig.is-mixed.warn .spot-seam{background:#C77700}
+.spot-warn{position:absolute;left:50%;top:40%;transform:translateX(-50%);z-index:6;display:inline-flex;align-items:center;justify-content:center;padding:6px 11px;border-radius:999px;background:#9E0B0F;border:2px solid #FFFFFF;color:#FFFFFF;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none;max-width:96%;text-align:center}
+.spot-fig.is-mixed.warn .spot-warn{background:#B86E00}
+.spot-cap{margin:0;padding:7px 8px;text-align:center;font-size:13px;font-weight:900;letter-spacing:-.01em;line-height:1.25;background:var(--ink);color:var(--cream)}
+.spot-cap.warn{background:#9E0B0F;color:#FFFFFF}
+.spot-fig.is-mixed.warn .spot-cap.warn{background:#8A5200}
+html.dark .spot-fig{border-color:#3A434C}
+html.dark .spot-cap{background:#0E1216}
+/* ── 결과 화면 3단계 잠금 상태 배지 + 한 줄 ── */
+.tier-banner{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:10px 0 4px}
+.tier-badge{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:999px;font-size:15.5px;font-weight:900;letter-spacing:-.02em;line-height:1.15;border:2px solid}
+.tier-banner .tier-line{margin:0;font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.35;word-break:keep-all}
+.tier-banner.tier-top .tier-badge{background:linear-gradient(90deg,#F3DC92,#D9AE38 52%,#BE8F1B);border-color:#B08517;color:#1A1408}
+.tier-banner.tier-top .tier-line{color:var(--ink)}
+.tier-banner.tier-warn .tier-badge{background:linear-gradient(90deg,#FFD98A,#E8A21C 50%,#C4830A);border-color:#A36A00;color:#1A1408}
+.tier-banner.tier-warn .tier-line{color:#9A5A00}
+.tier-banner.tier-danger .tier-badge{background:linear-gradient(90deg,#C4161C,#9E0B0F 55%,#7C0609);border-color:#5E0508;color:#FFFFFF}
+.tier-banner.tier-danger .tier-line{color:#9E0B0F}
+/* ── 결과 화면: 01~06 스탬프 바로 아래 PDF CTA ── */
+.pdf-btn.stamps{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 8px;min-height:68px;padding:12px 14px;background:var(--red);border:2px solid var(--ink);border-radius:8px;box-shadow:inset 0 0 0 2px #D4A72C,0 3px 14px rgba(20,23,26,.18);color:#FFFFFF;text-decoration:none;font-weight:900;font-size:17.5px;line-height:1.25;letter-spacing:-.02em;text-align:left}
+.pdf-btn.stamps:active{transform:scale(.985);background:var(--ink);color:var(--cream)}
+.pdf-btn.stamps .pdf-tag{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 8px;border-radius:2px;background:#FEFDE1;color:var(--red);font-family:var(--disp);font-weight:900;font-size:13px;letter-spacing:.06em;line-height:1}
+.pdf-btn.stamps .pdf-txt{flex:1 1 auto;min-width:0}
+.pdf-btn.stamps .pdf-txt span{display:block;word-break:keep-all;font-size:16px;line-height:1.28}
+.pdf-btn.stamps .pdf-nw{font-style:normal;white-space:nowrap}
+.pdf-btn.stamps .pdf-txt small{display:block;margin-top:3px;font-size:11.5px;font-weight:800;color:#F6E9B8;letter-spacing:-.01em;word-break:keep-all;line-height:1.3}
+.pdf-btn.stamps .pdf-arr{flex:0 0 auto;font-size:22px;line-height:1;color:#FEFDE1}
+.rp-modal{position:fixed;inset:0;z-index:130;display:flex;align-items:flex-start;justify-content:center;padding:16px 14px calc(16px + env(safe-area-inset-bottom));background:rgba(20,23,26,.86);overflow-y:auto}
+.rp-modal-in{width:100%;max-width:420px;background:var(--card);border:1px solid var(--line);border-top:3px solid #D4A72C;border-radius:10px;box-shadow:0 2px 12px rgba(20,23,26,.12);padding:12px}
+.rp-modal-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rp-modal-h{font-size:13.5px;font-weight:900;letter-spacing:-.01em}
+.rp-modal-x{flex:0 0 auto;min-height:36px;padding:0 10px;background:var(--card);border:1px solid var(--line);border-radius:4px;font-weight:800;font-size:12.5px;cursor:pointer}
+.rp-modal-img{display:block;width:100%;height:auto;margin-top:9px;border:1px solid var(--ink);border-radius:6px;background:#F1EEE6}
+.rp-modal-guide{margin:9px 0 0;padding:9px 10px;border:1px solid var(--cream-line);border-radius:6px;background:var(--cream);font-size:13.5px;font-weight:900;line-height:1.45;color:var(--ink);letter-spacing:-.01em;text-align:center;word-break:keep-all}
+.rp-share{display:block;width:auto;margin:10px auto 0;padding:6px 4px;min-height:0;background:none;border:none;color:var(--quiet);font-size:12.5px;font-weight:800;letter-spacing:-.01em;text-decoration:underline;cursor:pointer;text-align:center}
+.rp-share:active{color:var(--red)}
+.rp-dl{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:8px;padding:0 10px;background:var(--card);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-weight:800;font-size:14px;text-decoration:none}
+.rp-open{display:block;margin-top:9px;text-align:center;font-size:12px;font-weight:800;color:var(--red);text-decoration:underline}
+.rp-hint{margin:9px 0 0;font-size:11.5px;line-height:1.5;color:var(--quiet);letter-spacing:-.01em;word-break:keep-all}
+@media (max-width:380px){.rc-photo-meta{display:none}}
+html.large-text .rc-save-btn{font-size:21px}
+html.dark .rc-photo{border-color:#3A434C;border-top-color:#D4A72C;background:#1B2128}
+html.dark .rc-photo-k{color:#FF9AA0}
+html.dark .rc-photo-id{background:#FEFDE1;color:#14171A}
+html.dark .rc-photo-meta{color:#B9C0C7}
+html.dark .rc-thumb-btn{background:#12171C}
+html.dark .rc-save-btn{background:#A5161C;border-color:#A5161C}
+html.dark .rp-modal-in{background:#1B2128;border-color:#3A434C}
+html.dark .rp-modal-guide{background:#2A2C1E;border-color:#5A5632;color:#F1EEE6}
+html.dark .rp-share{background:#A5161C;border-color:#A5161C}
+html.dark .rp-dl{background:#151A20;border-color:#3A434C;color:#F1EEE6}
 </style>
 <style id="upgrade-v3">
 /* ── 24 UPGRADES · Phase 5~9 (2026-12-23) · #16~#35, #37~#40 ── */
@@ -1203,6 +1362,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       </div>
       <span class="res-kicker">RESULT · 진단 결과</span>
       <h2 class="res-title" id="resTitle">진단 결과</h2>
+      <div id="tierBanner" class="tier-banner" hidden></div>
       <div id="mixWarnChip" class="mix-warn-chip" hidden></div>
       <div id="quickSummary" class="quick-summary" hidden></div>
 
@@ -1213,6 +1373,41 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 
       <div id="resTopExtra"></div>
       <div id="resBody"></div>
+
+      <div class="rc-photo" id="resultPhotoCard">
+        <div class="rc-photo-head">
+          <span class="rc-photo-marks" aria-hidden="true">
+            <img class="rc-mk" id="resultPhotoMarkOne" src="assets/mark_oneplane.png" alt="" width="512" height="512" decoding="async" hidden>
+            <img class="rc-mk" id="resultPhotoMarkTwo" src="assets/mark_twoplane.png" alt="" width="512" height="512" decoding="async" hidden>
+          </span>
+          <div class="rc-photo-titles">
+            <span class="rc-photo-k" data-en="RESULT CARD · Swing result card">RESULT CARD · 스윙 결과 카드</span>
+            <span class="rc-photo-id" id="resultPhotoIdentity">내 스윙 타입</span>
+          </div>
+          <span class="rc-photo-meta">1080×1350 · 4:5</span>
+        </div>
+        <div class="rc-pair">
+          <div class="rc-card-col is-loading" id="resultPhotoCol1">
+            <span class="rc-card-lab"><b>01</b> 결과 카드</span>
+            <button type="button" class="rc-thumb-btn" id="resultPhotoThumbBtn" aria-label="결과 카드 01 사진으로 저장">
+              <span class="rc-thumb-ph" id="resultPhotoThumbPh">카드 만드는 중…</span>
+              <img class="rc-thumb" id="resultPhotoThumb" alt="내 스윙 타입 결과 카드 미리보기" width="1080" height="1350" decoding="async" hidden>
+            </button>
+          </div>
+          <div class="rc-card-col is-loading" id="resultPhotoCol2">
+            <span class="rc-card-lab"><b>02</b> 교정 처방 카드</span>
+            <button type="button" class="rc-thumb-btn" id="resultPhotoThumbBtn2" aria-label="교정 처방 카드 02 사진으로 저장">
+              <span class="rc-thumb-ph" id="resultPhotoThumbPh2">처방 카드 만드는 중…</span>
+              <img class="rc-thumb" id="resultPhotoThumb2" alt="나만의 교정 처방 카드 미리보기" width="1080" height="1350" decoding="async" hidden>
+            </button>
+          </div>
+        </div>
+        <div class="rc-btn-row">
+          <button type="button" class="rc-save-btn" id="resultPhotoSaveBtn" data-en="📥 Save Card 01">📥 01 결과 카드 저장</button>
+          <button type="button" class="rc-save-btn alt" id="resultPhotoSaveBtn2" data-en="📥 Save Card 02">📥 02 처방 카드 저장</button>
+        </div>
+        <p class="rc-photo-sub" data-en="01 result card · 02 correction guide (my practice vs. theirs · move plan)">01 결과 카드 · 02 교정 처방 카드 · 사진을 누르면 바로 저장됩니다</p>
+      </div>
 
       <a class="pdf-btn result" id="pdfResult" data-loc="result" href="./assets/8tongolf-swing-guide-4p.pdf" download="8TONGOLF_내스윙타입찾기표.pdf" target="_blank" rel="noopener"><span class="pdf-tag" aria-hidden="true">PDF</span><span class="pdf-txt"><span data-en="Save the 4-page lookbook PDF (free)">4쪽 화보형 PDF 무료 저장</span><small data-en="My Swing Type Guide · 4 pages · 1.9MB">내 스윙 타입 찾기표 · 4쪽 화보형 · 1.9MB</small></span><span class="pdf-arr" aria-hidden="true">↓</span></a>
       <p style="margin:4px 0 8px;font-size:12.5px;font-weight:800;color:#8F1216;text-align:center;" data-en="※ Save it now while it is free (paid membership later)">※ 무료로 열려 있을 때 미리 저장해 두십시오 (추후 유료 전환 예정)</p>
@@ -1349,6 +1544,18 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   </main>
 </div>
 
+<div class="rp-modal" id="resultPhotoModal" hidden role="dialog" aria-modal="true" aria-labelledby="rpHeading">
+  <div class="rp-modal-in">
+    <div class="rp-modal-top"><span class="rp-modal-h" id="rpHeading">내 스윙 결과 카드 · 1080×1350 PNG</span><button type="button" class="rp-modal-x" id="rpCloseBtn">닫기 ✕</button></div>
+    <img class="rp-modal-img" id="rpPreview" alt="내 스윙 타입 결과 카드 사진" width="1080" height="1350" decoding="async">
+    <p class="rp-modal-guide" id="rpGuide">사진을 꾹 눌러 '사진에 추가'하세요!</p>
+    <button type="button" class="rp-share" id="rpShareBtn" hidden>공유 시트로 열기</button>
+    <a class="rp-dl" id="rpDl" download="8TONGOLF_결과카드_4x5.png" href="#" hidden>⬇ PNG 파일로 저장</a>
+    <a class="rp-open" id="rpOpen" target="_blank" rel="noopener" href="#" hidden>이미지 새 창에서 열기</a>
+    <p class="rp-hint">인스타·카톡 앱 안에서는 우측 상단 ⋯ → ‘Safari에서 열기’ 후 저장하는 것이 가장 확실합니다.</p>
+  </div>
+</div>
+
 <div class="card-modal" id="cardModal" hidden role="dialog" aria-modal="true" aria-label="내 결과 카드 저장">
   <div class="card-modal-in">
     <div class="card-modal-top"><span class="card-modal-h" id="cardModalH">내 결과 카드 · 1080×1080 PNG</span><button type="button" class="card-modal-x" id="cardCloseBtn">닫기 ✕</button></div>
@@ -1409,6 +1616,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     <div class="g-modal-top"><span class="g-modal-h" id="stageModalTitle">단계 비교</span><button type="button" class="g-modal-x" id="stageModalClose" data-en="Close ✕">닫기 ✕</button></div>
     <div class="sc-cmp-grid" id="stageCmpGrid"></div>
     <p class="sc-cmp-cue" id="stageCmpCue"></p>
+    <p class="sc-cmp-avoid" id="stageCmpAvoid"></p>
     <details class="sc-cmp-pts"><summary data-en="Show my pick points">내 선택 기준 포인트 보기</summary><div class="stage-pts" id="stageModalPts"></div></details>
     <div class="sc-cmp-nav">
       <button type="button" class="sc-cmp-btn" id="stagePrevBtn">‹ 이전 단계</button>
@@ -1984,13 +2192,19 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     }).join("") + '</dl>';
   }
 
-  function mixedCardHtml(idx, single) {
+  function mixedCardHtml(idx, single, d) {
     var s = STEPS[idx], val = state[idx];
     var misses = s.misses[val];
     var chips = misses.map(function (m) { return '<span class="miss-chip">' + esc(m) + '</span>'; }).join("");
     var phrase = "<b>" + s.n + "번 " + esc(s.name) + " 단계" + (single ? "만" : "가") + " " + PLANE[val] + "이 섞여서</b>";
+    var vd = VER_DIFF[idx];
+    var verHtml = '<div class="mix-ver">'
+      + '<div class="mv-row one"><span class="mv-k">원플레인</span><span class="mv-v">' + esc(vd.one) + '</span></div>'
+      + '<div class="mv-row two"><span class="mv-k">투플레인</span><span class="mv-v">' + esc(vd.two) + '</span></div>'
+      + '<p class="mv-avoid"><b>섞지 말아야 할 핵심</b> · ' + esc(vd.avoid) + '</p></div>';
     return '<article class="mix-card">'
       + '<div class="mix-head"><span class="mix-num">' + s.n + '</span><div><div class="mix-name">' + esc(s.name) + '</div><span class="mix-tag ' + val + '">' + PLANE[val] + ' 조건</span></div></div>'
+      + verHtml
       + '<p class="mix-lead">당신은 지금 ' + phrase + ' <span class="mix-misses">' + chips + '</span> 같은 미스가 나오기 쉬운 상태입니다.</p>'
       + '<p class="mix-text"><b class="warn">주의:</b> ' + esc(s.mix[val]) + '</p>'
       + missLegendHtml(misses)
@@ -2042,6 +2256,37 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     wrap.hidden = false;
   }
 
+  /* 결과 화면 스플릿 스포트라이트 — 6:0 한쪽만 밝게 / 혼합형 양쪽 밝게 + 경고 심 */
+  function resSpotHtml(d) {
+    var isMixed = d.kind === "mixed";
+    var tier = resultTier(d);
+    var cls = isMixed ? ("is-mixed" + (tier.key === "warn" ? " warn" : "")) : (d.kind === "pure-one" ? "is-one" : "is-two");
+    var dimL = d.kind === "pure-two" ? " dim" : "";
+    var dimR = d.kind === "pure-one" ? " dim" : "";
+    var alt = "원플레인과 투플레인 실제 동작 비교 사진 · 왼쪽 원플레인, 오른쪽 투플레인";
+    var leftBadge, rightBadge;
+    if (d.kind === "pure-one") {
+      leftBadge = '<span class="spot-badge mine one">✓ 내 스윙</span>';
+      rightBadge = '<span class="spot-badge other r">반대쪽</span>';
+    } else if (d.kind === "pure-two") {
+      leftBadge = '<span class="spot-badge other l">반대쪽</span>';
+      rightBadge = '<span class="spot-badge mine two">✓ 내 스윙</span>';
+    } else {
+      leftBadge = '<span class="spot-badge count one">원플 ' + d.o + '</span>';
+      rightBadge = '<span class="spot-badge count two">투플 ' + d.t + '</span>';
+    }
+    var seam = isMixed ? ('<span class="spot-seam" aria-hidden="true"></span><span class="spot-warn">' + esc(tier.badge) + '</span>') : '';
+    var cap = isMixed
+      ? '<figcaption class="spot-cap warn">따로 쓰면 완벽 · 섞이면 충돌!</figcaption>'
+      : '<figcaption class="spot-cap">같은 스윙, 정반대 조건 · 밝은 쪽이 내 스윙</figcaption>';
+    return '<figure class="spot-fig ' + cls + '" id="resSpotFig" aria-label="내 스윙 스포트라이트">'
+      + '<div class="spot-row">'
+      + '<div class="spot-half left' + dimL + '"><img src="assets/compare_swing_original.jpg" alt="' + alt + '" width="1377" height="1142" decoding="async"><span class="spot-pl">원플레인</span>' + leftBadge + '</div>'
+      + '<div class="spot-half right' + dimR + '"><img src="assets/compare_swing_original.jpg" alt="" width="1377" height="1142" decoding="async"><span class="spot-pl r">투플레인</span>' + rightBadge + '</div>'
+      + seam
+      + '</div>' + cap + '</figure>';
+  }
+
   function renderResult(d, ctx) {
     ctx = ctx || {};
     $("resTitle").innerHTML = '';
@@ -2052,10 +2297,21 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var score = d.kind === "mixed" ? "(원플 " + d.o + " · 투플 " + d.t + ")" : "(6/6)";
     $("resTitle").innerHTML = esc(titleText) + ' <span class="res-score">' + esc(score) + '</span>';
 
+    var tbEl = $("tierBanner");
+    if (tbEl) {
+      var tr = resultTier(d);
+      tbEl.className = "tier-banner tier-" + tr.key;
+      tbEl.innerHTML = '<span class="tier-badge" id="tierBadge">' + esc(tr.badge) + '</span><p class="tier-line" id="tierLine">' + esc(tr.line) + '</p>';
+      tbEl.hidden = false;
+    }
+
+    var mixSetStrip = {};
+    if (d.kind === "mixed") d.minority.forEach(function (ix) { mixSetStrip[ix] = 1; });
     var strip = '<div class="score-strip">';
     for (var i = 0; i < 6; i++) {
       var cfU = confidence[i] === "unsure";
-      strip += '<button type="button" class="sc ' + state[i] + (cfU ? " unsure" : "") + '" data-stage="' + i + '" aria-label="' + (i + 1) + '번 ' + esc(STEPS[i].name) + ' 선택 보기 · 양쪽 비교 크게 보기"><span class="sc-top"><span class="sc-n">' + pad2(i + 1) + '</span><span class="sc-ck" aria-hidden="true">✓</span></span><span class="sc-v">' + (state[i] === "one" ? "원" : "투") + '</span><span class="sc-l">' + SHORT_LABELS[i] + '</span>' + (cfU ? '<span class="sc-u">핵심</span>' : '') + '</button>';
+      var isMixS = !!mixSetStrip[i];
+      strip += '<button type="button" class="sc ' + state[i] + (cfU ? " unsure" : "") + (isMixS ? " mix-step" : "") + '" data-stage="' + i + '" aria-label="' + (i + 1) + '번 ' + esc(STEPS[i].name) + ' 선택 보기 · 양쪽 비교 크게 보기"><span class="sc-top"><span class="sc-n">' + pad2(i + 1) + '</span><span class="sc-ck" aria-hidden="true">✓</span></span><span class="sc-v">' + (state[i] === "one" ? "원" : "투") + '</span><span class="sc-l">' + SHORT_LABELS[i] + '</span>' + (isMixS ? '<span class="sc-bang" aria-hidden="true">!</span>' : '') + (cfU ? '<span class="sc-u">핵심</span>' : '') + '</button>';
     }
     strip += '</div><p class="score-hint" data-en="Tap a step tile to compare both sides side by side">칸을 누르면 양쪽 비교가 크게 열립니다</p>';
 
@@ -2072,7 +2328,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       desc = "나머지 <b>" + (6 - m) + "단계는 " + maj + " 조건</b>인데, 아래 <b>" + m + "단계만 " + min + " 조건</b>입니다. 우열이 아니라, 어느 단계가 어느 플레인 기준인지부터 맞추십시오. 서로 다른 기준이 섞이면 보상동작이 나오고, 공의 구질이 흔들리며, 스윙이 막히는 감각으로 이어집니다.";
     }
 
-    var body = counts + strip + '<p class="res-desc">' + desc + '</p>';
+    var pdfCta = '<a class="pdf-btn stamps" id="pdfUnderStamps" data-loc="under_stamps" href="./assets/8tongolf-swing-guide-4p.pdf" download="8TONGOLF_내스윙타입찾기표.pdf" target="_blank" rel="noopener">'
+      + '<span class="pdf-tag" aria-hidden="true">PDF</span>'
+      + '<span class="pdf-txt"><span data-en="📄 Save the step-by-step correction PDF <i class=&quot;pdf-nw&quot;>free</i>">📄 단계별 디테일 교정법 <i class="pdf-nw">PDF 무료 저장</i></span><small data-en="One &amp; Two plane full comparison + step-by-step corrections · <i class=&quot;pdf-nw&quot;>4-page lookbook</i>">원·투플레인 전체 비교 + 단계별 교정법 수록 · <i class="pdf-nw">4쪽 화보형</i></small></span>'
+      + '<span class="pdf-arr" aria-hidden="true">↓</span></a>';
+    var body = resSpotHtml(d) + counts + strip + pdfCta + '<p class="res-desc">' + desc + '</p>';
 
     if (d.kind === "mixed") {
       var single = d.minority.length === 1;
@@ -2084,7 +2344,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         summary = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + esc(STEPS[ix].name); }).join(" · ") + " · 두 단계가 " + PLANE[state[d.minority[0]]] + "으로 섞여 있습니다. → 보상동작 · 구질 흔들림 · 스윙 막힘";
       }
       body += '<div class="mix-wrap"><div class="mix-summary"><span class="mix-alert-k">⚠️ 주의 · 혼합 감지</span><br>' + summary + '</div><div class="mix-list">';
-      d.minority.forEach(function (ix) { body += mixedCardHtml(ix, single); });
+      d.minority.forEach(function (ix) { body += mixedCardHtml(ix, single, d); });
       body += '</div></div>';
     } else {
       var pc = d.kind === "pure-one" ? "one" : "two";
@@ -2137,6 +2397,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     renderRec(d);
     renderTools(d);
     prepResultCard(d);
+    prepResultPhotoCard(d);
 
     /* 혼합형 전용: 자주 섞이는 조합 TOP 2 */
     var mn = $("mixedNote");
@@ -2203,49 +2464,49 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       + '<div class="cmp-grid"><span class="ch">단계</span><span class="ch">나</span><span class="ch">친구</span><span class="ch">결과</span>' + rows + '</div></div>';
   }
 
-  /* 7) 타입 맞춤 1가지 드릴 */
+  /* 7) 타입 맞춤 1가지 드릴 — 2005 골프다이제스트 원전 정식 드릴 이름·내용만 */
   function drillFor(d) {
-    if (d.kind === "pure-one") {
-      return { title: "원플레인 유지 드릴 · 제자리 몸통 회전",
-        body: "어드레스를 35~45°로 깊게 숙이고 클럽을 가슴 앞에 가로로 든 채, 엉덩이가 옆으로 밀리지 않게 제자리에서 몸통만 좌우로 10회 천천히 돌립니다. 3세트." };
+    var majSide = d.kind === "pure-one" ? "one" : (d.kind === "pure-two" ? "two" : d.majority);
+    var dr = VER_DRILLS[majSide];
+    if (d.kind === "mixed") {
+      var names = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name; }).join(" · ");
+      return { title: PLANE[majSide] + " 정식 드릴 · " + dr.name,
+        body: dr.body + " 섞인 " + names + " 단계를 " + PLANE[majSide] + " 기준으로 맞춥니다." };
     }
-    if (d.kind === "pure-two") {
-      return { title: "투플레인 유지 드릴 · 왼발 딛기 스텝",
-        body: "어드레스에서 왼발을 반 보 앞으로 내디디며 팔이 몸 앞에서 수직으로 내려오는 스텝 스루 동작을 10회, 천천히 3세트 합니다." };
-    }
-    var names = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name; }).join(" · ");
-    return { title: names + " 집중 드릴",
-      body: "섞인 " + names + " 단계만 떼어 내고, 50% 속도로 10회씩 3세트 반복합니다. 나머지 단계는 그대로 두고 이 단계 하나만 바꿔 봅니다." };
+    return { title: PLANE[majSide] + " 정식 드릴 · " + dr.name, body: dr.body };
   }
 
-  /* 12) 7일 교정 체크리스트 */
+  /* 12) 7일 교정 체크리스트 — 6단계 차이점(원전 빨간 글씨) + 정식 드릴 기준 */
   function checklistItems(d) {
     if (d.kind === "pure-one") return [
-      "어드레스: 상체를 35~45° 깊게 숙이고 정면에서 척추가 수직인지 확인 (영상 1회)",
-      "테이크백: 왼팔 윗부분이 가슴을 가로질러 몸 안쪽으로 감기는지 확인",
-      "백스윙 탑: 탑이 낮고 깊으며 클럽 샤프트가 왼쪽 어깨 뒤를 가리키는지 확인",
-      "다운스윙: 엉덩이가 공 쪽으로 밀리지 않고 제자리에서 몸통 회전이 풀리는지 확인",
-      "임팩트: 손과 클럽이 몸 왼쪽 in to in 방향으로 감겨 들어오는지 확인",
-      "피니시: 배꼽이 목표를 보고 왼어깨가 목표 쪽으로 충분히 돌았는지 확인",
-      "6단계 전체 스윙을 정면 영상으로 촬영해 1회 점검 · DAY 1 영상과 나란히 비교"
+      "어드레스: " + VER_DIFF[0].one + " 확인 (영상 1회)",
+      "테이크백: " + VER_DIFF[1].one + " 확인",
+      "백스윙 탑: " + VER_DIFF[2].one + " 확인",
+      "다운스윙: " + VER_DIFF[3].one + " 확인",
+      "임팩트: " + VER_DIFF[4].one + " 확인",
+      "피니시: " + VER_DIFF[5].one + " 확인",
+      "어깨면 검사 · 손의 내부 원 연습 후 6단계 전체 스윙을 정면 영상으로 1회 점검"
     ];
     if (d.kind === "pure-two") return [
-      "어드레스: 상체를 10~20°로 세우고 척추를 우측으로 살짝 기울여 선다 (영상 1회)",
-      "테이크백: 팔이 몸 앞에서 위로 올라가고 샤프트가 신발 앞끝 위에 세로로 서는지 확인",
-      "백스윙 탑: 탑이 높고 손이 머리 위에 가까우며 클럽 샤프트가 세로로 서는지 확인",
-      "다운스윙: 골반이 목표 방향으로 옆으로 이동하며 왼골반에 벽을 세우는지 확인",
-      "임팩트: 오른팔이 왼팔 위로 회전하며 클럽을 in to out(1시 방향)으로 던지는지 확인",
-      "피니시: 피니시가 높고 손이 왼쪽 어깨 위로 올라오며 1시 방향으로 마무리하는지 확인",
-      "6단계 전체 스윙을 정면 영상으로 촬영해 1회 점검 · DAY 1 영상과 나란히 비교"
+      "어드레스: " + VER_DIFF[0].two + " 확인 (영상 1회)",
+      "테이크백: " + VER_DIFF[1].two + " 확인",
+      "백스윙 탑: " + VER_DIFF[2].two + " 확인",
+      "다운스윙: " + VER_DIFF[3].two + " 확인",
+      "임팩트: " + VER_DIFF[4].two + " 확인",
+      "피니시: " + VER_DIFF[5].two + " 확인",
+      "전완 회전 릴리스 후 6단계 전체 스윙을 정면 영상으로 1회 점검"
     ];
-    var mixLines = d.minority.map(function (ix) { var s = STEPS[ix]; return "섞인 " + s.n + "번 " + s.name + " · 3초 구분: " + s.three; }).join(" / ");
+    var majSide = d.majority;
+    var mixLines = d.minority.map(function (ix) {
+      return pad2(STEPS[ix].n) + " " + STEPS[ix].name + " → " + VER_DIFF[ix][majSide];
+    }).join(" / ");
     return [
-      mixLines + " 확인",
-      "섞인 단계만 목표로 50% 속도로 10회 반복",
+      "섞인 단계 차이점 확인: " + mixLines,
+      "옮길 방향 " + PLANE[majSide] + " 기준으로 가장 앞쪽 섞인 단계부터 맞추기",
+      "섞지 말아야 할 핵심: " + d.minority.map(function (ix) { return VER_DIFF[ix].avoid; }).join(" / "),
+      PLANE[majSide] + " 정식 드릴 · " + VER_DRILLS[majSide].name,
       "섞인 단계를 정면 또는 다운더라인 한 각도로 촬영",
-      "나머지 단계는 그대로 두고 섞인 단계 1가지만 연습",
-      "6단계 전체 연결 스윙 20회 (천천히)",
-      "DAY 3과 같은 각도로 다시 촬영해 비교",
+      "같은 각도로 다시 촬영해 비교",
       "6단계 자가진단을 다시 해서 오늘 결과와 비교"
     ];
   }
@@ -2406,10 +2667,10 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     show("result");
     if (isOwn) recordOwnResult(d);
     if (!viewingFriend) gaEv("swing_result_" + d.kind.replace(/-/g, "_"), { code: lastCode, one: d.o, two: d.t });
-    if (!viewingFriend) { try { playFxSound(d.kind); } catch (e) {} }
     try {
-      if (typeof window.__fxResult === "function") window.__fxResult(d.kind);
-      else window.__wantResultFx = d.kind;
+      var tierMeta = { tier: resultTier(d).key, minority: (d.minority || []).slice(), sound: !viewingFriend, o: d.o, t: d.t };
+      if (typeof window.__fxResult === "function") window.__fxResult(d.kind, tierMeta);
+      else window.__wantResultFx = { kind: d.kind, meta: tierMeta };
     } catch (e) {}
   }
 
@@ -2520,11 +2781,21 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   function withCardFonts(cb) {
     try {
       if (document.fonts && document.fonts.load) {
+        var ftxt = resultPhotoFontText();
         Promise.all([
           document.fonts.load('700 112px "Noto Serif KR"', '순수 원플레인 순수 투플레인 혼합형'),
           document.fonts.load('900 112px "Noto Serif KR"', '순수 원플레인 순수 투플레인 혼합형'),
           document.fonts.load('900 46px "Pretendard Variable"', '8TONGOLF 내 스윙 타입 찾기표'),
-          document.fonts.load('italic 700 30px "Playfair Display"', 'ONE PLANE vs. TWO PLANE')
+          document.fonts.load('italic 700 30px "Playfair Display"', 'ONE PLANE vs. TWO PLANE'),
+          document.fonts.load('900 40px "Pretendard Variable"', ftxt),
+          document.fonts.load('800 40px "Pretendard Variable"', ftxt),
+          document.fonts.load('700 40px "Pretendard Variable"', ftxt),
+          document.fonts.load('600 40px "Pretendard Variable"', ftxt),
+          document.fonts.load('900 90px "Noto Serif KR"', ftxt),
+          document.fonts.load('italic 900 44px "Playfair Display"', ftxt),
+          document.fonts.load('italic 800 44px "Playfair Display"', ftxt),
+          document.fonts.load('900 44px "Playfair Display"', ftxt),
+          document.fonts.ready
         ]).then(cb, cb);
         return;
       }
@@ -2721,6 +2992,1337 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       } catch (e) { toast("카드를 만들지 못했습니다. 다시 누르십시오."); }
     });
   });
+
+  /* ══════════ 결과 카드 사진 저장 v2 (4:5 · 1080×1350 · 2026-12-25 로컬 시안 · 배포 안 함) ══════════
+     Card 1 · 결과 카드 (매거진 커버)      : 스플릿 스포트라이트(compare_swing_original.jpg) + 01~06 스탬프 + 10초 요약 + 02 내 연습법 vs 쟤 연습법
+     Card 2 · 나만의 교정 처방 카드        : 섞인 단계 From → To 이동표 + 대표 연습법 / 피해야 할 반대쪽 연습법
+     모든 코칭 문구는 사용자 확정 카피 원문 그대로 · 사설 드릴 0 · 외부 인명 0 */
+  var RESULT_PHOTO_NAME = "8TONGOLF_결과카드_4x5.png";
+  var RESULT_PHOTO_NAME2 = "8TONGOLF_교정처방카드_4x5.png";
+  var resultPhotoDataUrl = "", resultPhoto2DataUrl = "";
+  var resultPhotoForCode = "";
+  var resultMarkCache = null;
+  var rpModalShareFile = null;
+  var UA_STR = navigator.userAgent || "";
+  var IS_IOS_UA = /iPhone|iPad|iPod/i.test(UA_STR) || (/Macintosh/i.test(UA_STR) && (navigator.maxTouchPoints || 0) > 1);
+
+  /* 내 연습법(O) / 쟤 연습법(X · 하면 꼬이는 길) — 2005 골프다이제스트 원전 정식 드릴 이름만 */
+  var PRACTICE_COPY = {
+    one: {
+      ok: "어깨면 검사 · 손의 내부 원 연습",
+      bad: "전완 회전 릴리스"
+    },
+    two: {
+      ok: "전완 회전 릴리스",
+      bad: "어깨면 검사 · 손의 내부 원 연습"
+    }
+  };
+  var PRACTICE_RULE = "연습법 구분 원칙: 기준 방향을 정했다면 반대쪽 연습법은 섞지 말고, 한쪽의 레슨만 받아들이며 배워 나가십시오.";
+  var MIXED_COLLIDE = "따로 쓰면 완벽 · 섞이면 충돌!";
+
+  /* 6단계 원플 ↔ 투플 차이점 — 2005 골프다이제스트 공개 원전 빨간 글씨 표 그대로 */
+  var VER_DIFF = [
+    { one: "깊은 전굴(35~45°) · 넓은 스탠스 · 양발 50:50",
+      two: "얕은 전굴(20° 이하) · 좁은 스탠스 · 오른발 60:40",
+      avoid: "발끝 오픈≠스탠스 오픈 · 체중·전굴 혼용 금지" },
+    { one: "왼팔이 가슴을 가로지름",
+      two: "팔이 몸 앞에서 상승",
+      avoid: "가슴 연결은 팔 고정 아님 · 낮은 팔 억지 혼합 금지" },
+    { one: "왼팔과 어깨면 유사 · 어깨면 경사짐",
+      two: "왼팔이 어깨면보다 높음 · 어깨면 상대적 수평",
+      avoid: "높은 탑 만들려 상체 세우거나 팔만 들지 않기" },
+    { one: "골반 미세 회전 → 몸통 회전이 팔을 이끎",
+      two: "왼골반 작은 좌측 이동 → 팔 하강·몸통 조율",
+      avoid: "팔·손목 완전 정지 오해 금지 · 팔 찍어 내리기 금지" },
+    { one: "손의 안쪽 원호 강조",
+      two: "손·손목·전완 릴리스 강조",
+      avoid: "억지 왼쪽 당기기 금지 · 과한 손목 뒤집기(훅) 금지" },
+    { one: "몸 주위를 돌아 나가는 팔",
+      two: "상대적으로 높은 팔로스루",
+      avoid: "사진 각도 강제 금지 · 허리 과젖힘 금지" }
+  ];
+  /* 원전에서 직접 이름 붙인 정식 드릴 3종 (원플 2 · 투플 1) */
+  var VER_DRILLS = {
+    one: { name: "어깨면 검사 · 손의 내부 원 연습",
+           body: "어깨에 클럽을 가로로 대고 백스윙처럼 몸통을 회전해, 어깨선 연장이 공~공 바깥 4피트(122cm) 구간을 향하는지 확인. 허리 높이 스윙에서 몸 회전에 맞춰 손이 안쪽 원호를 지나도록." },
+    two: { name: "전완 회전 릴리스",
+           body: "허리 높이(토 위)에서 천천히 내리며 오른 전완을 회전시켜, 임팩트에서 스퀘어 페이스를 확인하고 반대쪽 허리 높이까지." }
+  };
+  var STEP_BRIEF = VER_DIFF.map(function (r) { return { one: r.one, two: r.two }; });
+
+  function resultPhotoIdentity(d) {
+    if (d.kind === "pure-one") return "원플레인스윙어";
+    if (d.kind === "pure-two") return "투플레인스윙어";
+    return "혼합형 스윙어";
+  }
+  function resultPhotoPractice(d) {
+    var side = d.kind === "pure-one" ? "one" : (d.kind === "pure-two" ? "two" : d.majority);
+    return { side: side, ok: PRACTICE_COPY[side].ok, bad: PRACTICE_COPY[side].bad };
+  }
+  function resultMixedSteps(d) {
+    return (d.minority || []).slice().sort(function (a, b) { return a - b; });
+  }
+
+  /* 3단계 잠금 상태 라벨 — 6:0 최상위 완성형 / 5:1 충돌 주의 / 4:2·3:3 치명적 충돌 */
+  function resultTier(d) {
+    if (d.kind !== "mixed") return {
+      key: "top",
+      badge: "🏆 최상위 완성형 · 혼선 ZERO",
+      line: "한 길로 정렬 완료 · 그대로 밀고 가십시오"
+    };
+    var m = (d.minority || []).length;
+    if (m <= 1) return {
+      key: "warn",
+      badge: "⚠ 충돌 주의 · 딱 1곳 엇갈림",
+      line: "여기 하나 때문에 계속 흔들립니다"
+    };
+    return {
+      key: "danger",
+      badge: "🚨 치명적 충돌 · 스윙 꼬임 경보",
+      line: "이 상태론 백날 쳐도 연습할수록 꼬입니다"
+    };
+  }
+
+  function ensureResultMarks(cb) {
+    if (resultMarkCache) { cb(resultMarkCache); return; }
+    var out = { one: null, two: null, cmp: null }, left = 3, fired = false;
+    function done() { if (fired) return; fired = true; resultMarkCache = out; cb(out); }
+    function load(key, src) {
+      var im = new Image();
+      im.onload = function () { out[key] = im; if (--left === 0) done(); };
+      im.onerror = function () { if (--left === 0) done(); };
+      im.src = src;
+    }
+    load("one", "assets/mark_oneplane.png");
+    load("two", "assets/mark_twoplane.png");
+    load("cmp", "assets/compare_swing_original.jpg");
+  }
+
+  /* 어두운 쪽 반 — 회색조 + 어둡게 (픽셀 직접 처리라 브라우저 필터 지원과 무관) */
+  var dimImgCache = {};
+  function getDimImage(img, w, h) {
+    var key = w + "x" + h;
+    if (dimImgCache[key]) return dimImgCache[key];
+    var sc = 2;
+    var oc = document.createElement("canvas");
+    oc.width = w * sc; oc.height = h * sc;
+    var x = oc.getContext("2d");
+    if (!x) return null;
+    try {
+      x.drawImage(img, 0, 0, oc.width, oc.height);
+      var id = x.getImageData(0, 0, oc.width, oc.height), p = id.data, i;
+      for (i = 0; i < p.length; i += 4) {
+        var lum = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+        var v = lum * 0.50;
+        p[i] = v * 0.93; p[i + 1] = v * 0.97; p[i + 2] = Math.min(255, v * 1.06);
+      }
+      x.putImageData(id, 0, 0);
+    } catch (e) { return null; }
+    dimImgCache[key] = oc;
+    return oc;
+  }
+
+  /* 10초 요약 3줄 · 결과 화면 10-SECOND SUMMARY 와 같은 문구 */
+  function resultPhotoSummary(d) {
+    var conclusion, avoid, key;
+    if (d.kind === "pure-one") {
+      conclusion = "순수 원플레인 6/6 · 6단계 모두 몸통 회전이 이끄는 원플레인 조건";
+      avoid = "4번 다운스윙만 투플레인(골반 옆 이동)으로 섞기 → 갇힘 · 훅";
+      key = "힘은 몸통 회전에서 난다 · 클럽은 몸 왼쪽 in to in으로 감겨 들어온다";
+    } else if (d.kind === "pure-two") {
+      conclusion = "순수 투플레인 6/6 · 6단계 모두 팔이 먼저 내려오는 투플레인 조건";
+      avoid = "4번 다운스윙만 원플레인(제자리 회전)으로 섞기 → 슬라이스 · 뒤땅 · 탑볼";
+      key = "힘은 왼발 딛기와 팔 하강에서 난다 · 오른팔이 왼팔 위로 지나 1시로 던진다";
+    } else {
+      var names = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name; }).join(" · ");
+      var minPl = PLANE[d.majority === "one" ? "two" : "one"];
+      var majPl = PLANE[d.majority];
+      var misses = missTokens(d);
+      conclusion = "혼합형(원플 " + d.o + " · 투플 " + d.t + ") · " + names + "만 " + minPl + " 조건 → 보상동작 · 구질 흔들림 · 스윙 막힘";
+      avoid = names + " " + minPl + " + 나머지 " + majPl + " → " + misses.join(" · ");
+      key = mixedKeyText(d);
+    }
+    return [
+      { k: "결론 1줄", v: conclusion },
+      { k: "피할 조합 1가지", v: avoid },
+      { k: "핵심 1가지", v: key }
+    ];
+  }
+
+  /* 캔버스 폰트 선로딩용 문구 모음 (Pretendard 동적 서브셋은 글자 묶음별로 로드되므로 전부 미리 당겨 둔다) */
+  function resultPhotoFontText() {
+    var t = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 !?.,:;()[]{}~+-×/%@·→★◆‘’'\"";
+    t += " 원플레인스윙어 투플레인스윙어 혼합형 스윙어 순수 원플레인 순수 투플레인 혼합형 완벽 일치";
+    t += " 어드레스 테이크백 백스윙 탑 다운스윙 임팩트 피니시";
+    t += " 결론 1줄 피할 조합 1가지 핵심 1가지 내 6단계 선택 스탬프 진단 결과";
+    t += " 10-SECOND SUMMARY 10초 요약 스윙분석 특집 결과 카드 내 스윙 타입 찾기표 SWING FUNDAMENTALS VOL. ONE PLANE TWO PLANE MIXED";
+    t += " 1:1 무료 카톡 진단 · 링크 프로필 open.kakao.com/o/sTO6vx6e kythaha7-dotcom.github.io/8tongolf-check/ 8초 자가진단 @8tongolf 8TONGOLF";
+    t += " 숫자 색 = 내가 고른 조건 빨간 테두리 = 섞인 단계";
+    /* v2 — 내 연습법 vs 쟤 연습법 · 스플릿 스포트라이트 · 교정 처방 카드 */
+    t += " " + PRACTICE_COPY.one.ok + " " + PRACTICE_COPY.one.bad + " " + PRACTICE_COPY.two.ok + " " + PRACTICE_COPY.two.bad;
+    t += " " + PRACTICE_RULE + " " + MIXED_COLLIDE;
+    t += " 내 연습법 (O) 쟤 연습법 (X) 하면 꼬이는 길 섞지 마세요 이것만 대표 연습법";
+    t += " 섞지 말아야 할 핵심 " + VER_DRILLS.one.name + " " + VER_DRILLS.one.body + " " + VER_DRILLS.two.name + " " + VER_DRILLS.two.body;
+    VER_DIFF.forEach(function (r) { t += " " + r.one + " " + r.two + " " + r.avoid; });
+    t += " 내 스윙 반대쪽 밝은 쪽이 내 스윙 같은 스윙, 정반대 조건 왼쪽 1번 원플레인 오른쪽 2번 투플레인";
+    t += " 충돌 · 혼합 경고 원플 2 투플 4";
+    t += " 🏆 최상위 완성형 · 혼선 ZERO 한 길로 정렬 완료 · 그대로 밀고 가십시오 ⚠ 충돌 주의 · 딱 1곳 엇갈림 여기 하나 때문에 계속 흔들립니다 🚨 치명적 충돌 · 스윙 꼬임 경보 이 상태론 백날 쳐도 연습할수록 꼬입니다";
+    t += " 나만의 교정 처방 카드 CARD 02 / 02 PRESCRIPTION 이동 처방 교정 처방 옮길 방향 지금 선택 지금:";
+    t += " 내가 할 대표 연습법 피해야 할 반대쪽 연습법 (꼬이는 길) STEP BY STEP 섞인 단계만 옮기기 양쪽 비교 → 이동 방향";
+    t += " 내 6단계 한 줄 기준 내 선택한 방향 그대로 섞인 단계를 으로 6단계 모두 6/6 옮길 단계 없음 한 방향으로 이어져 있습니다";
+    t += " 3:3 동률이니 몸통 회전 특징점으로 기준 방향을 먼저 정하십시오 섞인 단계만 옮겨서 나머지 기준으로 맞춥니다";
+    t += " 모두에게 02 03 04 05 06 01 06 V S VS";
+    STEP_BRIEF.forEach(function (b) { t += " " + b.one + " " + b.two; });
+    STEPS.forEach(function (st) {
+      t += " " + st.name + " " + st.three + " " + st.q.replace(/<[^>]+>/g, " ");
+      [ "one", "two" ].forEach(function (pl) {
+        st[pl].pts.forEach(function (pt) { t += " " + pt; });
+        st.misses[pl].forEach(function (ms) { t += " " + ms; });
+      });
+      t += " " + st.mix.one + " " + st.mix.two;
+    });
+    try {
+      [ "pure-one", "pure-two" ].forEach(function (k) {
+        var dk = { kind: k, o: k === "pure-one" ? 6 : 0, t: k === "pure-two" ? 6 : 0 };
+        resultPhotoSummary(dk).forEach(function (r) { t += " " + r.k + " " + r.v; });
+      });
+    } catch (e) {}
+    return t;
+  }
+
+  /* 결과 카드 1 · 1080×1350 (4:5) — 매거진 커버 + 스플릿 스포트라이트 */
+  function drawResultPhotoCard(d, marks) {
+    var W = 1080, H = 1350, M = 60;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var c = cv.getContext("2d");
+    if (!c) throw new Error("canvas 2d unavailable");
+    var PAPER = "#FAF8F4", WHITE = "#FFFFFF", INK = "#14171A", RED = "#8F1216",
+        QUIET = "#4A4F55", LINE = "#DCD6C8", SKY = "#89CADC", CREAM = "#FEFDE1",
+        CREAM_LINE = "#DDD8A8", GOLD = "#D4A72C", GOLD_TXT = "#E3BD5B", SOFT_LINE = "#E9E3D6",
+        GREEN = "#1B6B33", GREEN_TXT = "#17632F", GREEN_BG = "#F6F9E9", GREEN_LINE = "#A6C577",
+        WRED = "#9E0B0F", XRED = "#B8141A", XTXT = "#8C4744", XBG = "#F0EDE9", XLINE = "#C8C0B6",
+        YEL = "#FFE600", GOLDB = "#DFB454";
+    var SANS = "'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+    var SERIF = "'Noto Serif KR', 'Nanum Myeongjo', serif";
+    var DISP = "'Playfair Display', Georgia, serif";
+    var CW = W - M * 2;
+    var trace = [];
+    var isMixed = d.kind === "mixed";
+    var identity = resultPhotoIdentity(d);
+    var practice = resultPhotoPractice(d);
+    var mSteps = resultMixedSteps(d);
+    var curSide = isMixed ? (d.majority === "one" ? "two" : "one") : practice.side;
+    var tgtSide = practice.side;
+    var FIGW = 384, FIGX = W - M - FIGW, FIGY = 176;
+    var FIGH = Math.round(FIGW * 1142 / 1377);
+    var CAPH = 28;
+    var FOOT_H = 158, FOOT_TOP = H - FOOT_H, LIMIT = FOOT_TOP - 14;
+    var tier = resultTier(d);
+    var TCOL = tier.key === "danger" ? { main: "#9E0B0F", seam: "#B8141A", vig: "150,8,12", cap: "#9E0B0F" }
+      : (tier.key === "warn" ? { main: "#B86E00", seam: "#C77700", vig: "150,92,0", cap: "#8A5200" }
+      : { main: "#D4A72C", seam: "#D4A72C", vig: "0,0,0", cap: "#14171A" });
+
+    function ls(px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
+    function rr(x, y, w, h, r) { rrect(c, x, y, w, h, r); }
+    function wrap(text, maxW) {
+      var out = [], cur = "", i, wi;
+      var words = String(text).split(" ");
+      for (wi = 0; wi < words.length; wi++) {
+        var wd = words[wi];
+        var test = cur ? (cur + " " + wd) : wd;
+        if (c.measureText(test).width <= maxW) { cur = test; continue; }
+        if (cur) { out.push(cur); cur = ""; }
+        if (c.measureText(wd).width > maxW) {
+          var ch = "";
+          for (i = 0; i < wd.length; i++) {
+            var nxt = ch + wd.charAt(i);
+            if (c.measureText(nxt).width > maxW && ch) { out.push(ch); ch = wd.charAt(i); }
+            else ch = nxt;
+          }
+          cur = ch;
+        } else cur = wd;
+      }
+      if (cur) out.push(cur);
+      return out;
+    }
+    function put(txt, x, y, font, color, align, maxW, tag) {
+      c.font = font; c.fillStyle = color; c.textAlign = align || "left";
+      var w = c.measureText(txt).width;
+      c.fillText(txt, x, y);
+      trace.push({ tag: tag || "", text: String(txt), x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, w: Math.round(w * 10) / 10, align: align || "left", maxW: maxW || 0 });
+      return w;
+    }
+    function wrapRuns(runs, maxW) {
+      var tokens = [];
+      runs.forEach(function (rn) {
+        var parts = String(rn.t).split(/(\s+)/).filter(function (s) { return s.length; });
+        parts.forEach(function (pt) { tokens.push({ t: pt, font: rn.font, color: rn.color }); });
+      });
+      var lines = [], line = [], lw = 0;
+      function pushLine() { if (line.length) { lines.push({ toks: line, w: lw }); line = []; lw = 0; } }
+      tokens.forEach(function (tk) {
+        c.font = tk.font;
+        var w = c.measureText(tk.t).width;
+        var isSpace = /^\s+$/.test(tk.t);
+        if (!isSpace && lw > 0 && lw + w > maxW) pushLine();
+        if (isSpace && lw === 0) return;
+        line.push({ t: tk.t, font: tk.font, color: tk.color, w: w });
+        lw += w;
+      });
+      pushLine();
+      return lines;
+    }
+    function checkDot(cx, cy, r, bg, fg) {
+      c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fillStyle = bg; c.fill();
+      c.beginPath(); c.moveTo(cx - r * 0.46, cy + r * 0.04); c.lineTo(cx - r * 0.1, cy + r * 0.42); c.lineTo(cx + r * 0.5, cy - r * 0.36);
+      c.strokeStyle = fg; c.lineWidth = Math.max(2, r * 0.3); c.lineCap = "round"; c.lineJoin = "round"; c.stroke();
+    }
+    function xDot(cx, cy, r, bg, fg) {
+      c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fillStyle = bg; c.fill();
+      c.strokeStyle = fg; c.lineWidth = Math.max(2, r * 0.32); c.lineCap = "round";
+      c.beginPath(); c.moveTo(cx - r * 0.36, cy - r * 0.36); c.lineTo(cx + r * 0.36, cy + r * 0.36); c.stroke();
+      c.beginPath(); c.moveTo(cx + r * 0.36, cy - r * 0.36); c.lineTo(cx - r * 0.36, cy + r * 0.36); c.stroke();
+    }
+    function arrowGlyph(cx, cy, len, color, lw) {
+      c.strokeStyle = color; c.lineWidth = lw; c.lineCap = "round"; c.lineJoin = "round";
+      c.beginPath(); c.moveTo(cx - len / 2, cy); c.lineTo(cx + len / 2, cy);
+      c.moveTo(cx + len / 2 - lw * 1.7, cy - lw * 1.6); c.lineTo(cx + len / 2, cy); c.lineTo(cx + len / 2 - lw * 1.7, cy + lw * 1.6);
+      c.stroke();
+    }
+    function warnTri(cx, cy, s, triColor, markColor) {
+      c.beginPath(); c.moveTo(cx, cy - s); c.lineTo(cx + s * 1.12, cy + s * 0.86); c.lineTo(cx - s * 1.12, cy + s * 0.86); c.closePath();
+      c.fillStyle = triColor; c.fill();
+      c.fillStyle = markColor; c.font = "900 " + Math.round(s * 1.45) + "px " + SANS; c.textAlign = "center";
+      c.fillText("!", cx, cy + s * 0.68);
+    }
+    function spotMark(img, cx, cy, r, which) {
+      c.save();
+      c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.closePath();
+      if (img) { c.save(); c.clip(); c.drawImage(img, cx - r, cy - r, r * 2, r * 2); c.restore(); }
+      else {
+        c.fillStyle = which === "one" ? SKY : "#FDE954"; c.fill();
+        c.fillStyle = INK; c.font = "900 " + Math.round(r * 0.95) + "px " + DISP; c.textAlign = "center"; c.textBaseline = "middle";
+        c.fillText(which === "one" ? "1" : "2", cx, cy + r * 0.05); c.textBaseline = "alphabetic";
+      }
+      c.beginPath(); c.arc(cx, cy, r + 1.5, 0, Math.PI * 2); c.strokeStyle = INK; c.lineWidth = 2.6; c.stroke();
+      c.beginPath(); c.arc(cx, cy, r + 4.5, 0, Math.PI * 2); c.strokeStyle = GOLD; c.lineWidth = 1.8; c.stroke();
+      c.restore();
+    }
+
+    /* 스플릿 스포트라이트 피겨 — 왼쪽 원플레인 / 오른쪽 투플레인 (1377×1142 원본) */
+    function drawSpotFigure(x, y, w, h, capH, d, marks) {
+      var isM = d.kind === "mixed";
+      var half = w / 2;
+      var totalH = h + capH;
+      var cmp = marks && marks.cmp ? marks.cmp : null;
+      var dimL = d.kind === "pure-two";
+      var dimR = d.kind === "pure-one";
+      var VIG = TCOL.vig, SEAM = TCOL.seam;
+
+      c.save();
+      rr(x, y, w, totalH, 12); c.clip();
+
+      if (cmp) c.drawImage(cmp, 0, 0, cmp.naturalWidth || 1377, cmp.naturalHeight || 1142, x, y, w, h);
+      else { c.fillStyle = "#232830"; c.fillRect(x, y, w, h); }
+
+      function dimHalf(px, pw) {
+        if (!cmp) return;
+        c.save();
+        c.beginPath(); c.rect(px, y, pw, h); c.clip();
+        var dim = null;
+        try { dim = getDimImage(cmp, w, h); } catch (e) { dim = null; }
+        if (dim) {
+          var sx = (px - x) * 2;
+          c.drawImage(dim, sx, 0, pw * 2, dim.height, px, y, pw, h);
+          c.fillStyle = "rgba(8,10,13,.30)"; c.fillRect(px, y, pw, h);
+        } else {
+          c.fillStyle = "rgba(8,10,13,.55)"; c.fillRect(px, y, pw, h);
+        }
+        c.restore();
+      }
+      if (dimL) dimHalf(x, half);
+      if (dimR) dimHalf(x + half, half);
+
+      /* 혼합형 — 불안한 경고 가장자리·모서리 압박 (5:1 앰버 / 4:2·3:3 크림슨) */
+      if (isM) {
+        var vg = tier.key === "danger" ? 0.55 : 0.5;
+        c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+        var e1 = c.createLinearGradient(x, 0, x + 36, 0); e1.addColorStop(0, "rgba(" + VIG + "," + vg + ")"); e1.addColorStop(1, "rgba(" + VIG + ",0)");
+        c.fillStyle = e1; c.fillRect(x, y, 36, h);
+        var e2 = c.createLinearGradient(x + w, 0, x + w - 36, 0); e2.addColorStop(0, "rgba(" + VIG + "," + vg + ")"); e2.addColorStop(1, "rgba(" + VIG + ",0)");
+        c.fillStyle = e2; c.fillRect(x + w - 36, y, 36, h);
+        var e3 = c.createLinearGradient(0, y, 0, y + 30); e3.addColorStop(0, "rgba(40,3,4,.6)"); e3.addColorStop(1, "rgba(40,3,4,0)");
+        c.fillStyle = e3; c.fillRect(x, y, w, 30);
+        var e4 = c.createLinearGradient(0, y + h, 0, y + h - 34); e4.addColorStop(0, "rgba(40,3,4,.6)"); e4.addColorStop(1, "rgba(40,3,4,0)");
+        c.fillStyle = e4; c.fillRect(x, y + h - 34, w, 34);
+        var corners = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]];
+        for (var ci = 0; ci < 4; ci++) {
+          var pt = corners[ci];
+          var rg = c.createRadialGradient(pt[0], pt[1], 4, pt[0], pt[1], 130);
+          rg.addColorStop(0, "rgba(80,4,6,.6)"); rg.addColorStop(1, "rgba(80,4,6,0)");
+          c.fillStyle = rg; c.fillRect(pt[0] - 130, pt[1] - 130, 260, 260);
+        }
+        c.restore();
+      }
+
+      /* 아래쪽 라벨용 그라디언트 */
+      var gb = c.createLinearGradient(0, y + h - 84, 0, y + h);
+      gb.addColorStop(0, "rgba(8,10,12,0)"); gb.addColorStop(1, "rgba(8,10,12,.68)");
+      c.fillStyle = gb; c.fillRect(x, y + h - 84, w, 84);
+
+      /* 단계 라벨 */
+      c.save();
+      c.shadowColor = "rgba(0,0,0,.8)"; c.shadowBlur = 6; c.shadowOffsetY = 1;
+      put("원플레인", x + 14, y + h - 14, "900 21px " + SANS, dimL ? "rgba(255,255,255,.62)" : "#FFFFFF", "left", half - 22, "spot-lab");
+      put("투플레인", x + w - 14, y + h - 14, "900 21px " + SANS, dimR ? "rgba(255,255,255,.62)" : "#FFFFFF", "right", half - 22, "spot-lab");
+      c.restore();
+
+      /* 프레임 · 심 */
+      if (isM) {
+        c.strokeStyle = SKY; c.lineWidth = 5; c.strokeRect(x + 2.5, y + 2.5, half - 2.5, h - 5);
+        c.strokeStyle = GOLDB; c.lineWidth = 5; c.strokeRect(x + half + 2.5, y + 2.5, half - 5, h - 5);
+        /* 경고 심 (앰버 / 크림슨) */
+        c.fillStyle = SEAM; c.fillRect(x + half - 3, y, 6, h);
+        c.fillStyle = "rgba(255,255,255,.92)"; c.fillRect(x + half - 4.8, y, 1.8, h); c.fillRect(x + half + 3, y, 1.8, h);
+      } else if (d.kind === "pure-one") {
+        c.strokeStyle = "rgba(20,23,26,.55)"; c.lineWidth = 2; c.strokeRect(x + half + 1, y + 1, half - 2, h - 2);
+        c.strokeStyle = SKY; c.lineWidth = 5; c.strokeRect(x + 2.5, y + 2.5, half - 2.5, h - 5);
+      } else if (d.kind === "pure-two") {
+        c.strokeStyle = "rgba(20,23,26,.55)"; c.lineWidth = 2; c.strokeRect(x + 1, y + 1, half - 1, h - 2);
+        c.strokeStyle = GOLDB; c.lineWidth = 5; c.strokeRect(x + half + 2.5, y + 2.5, half - 5, h - 5);
+      }
+
+      /* 상단 배지 */
+      function pillBadge(bx, by, txt, bg, fg, border, alignRight, icon) {
+        var fnt = "900 17px " + SANS;
+        c.font = fnt;
+        var icW = icon ? 20 : 0;
+        var pow = c.measureText(txt).width + icW + 20;
+        var px = alignRight ? bx - pow : bx;
+        var hh = 28;
+        c.fillStyle = bg; rr(px, by, pow, hh, hh / 2); c.fill();
+        c.strokeStyle = border; c.lineWidth = 2; rr(px + 1, by + 1, pow - 2, hh - 2, (hh - 2) / 2); c.stroke();
+        if (icon === "check") checkDot(px + 15, by + 14, 7.5, fg, bg);
+        if (icon === "warn") warnTri(px + 15, by + 14, 7.5, fg, bg);
+        put(txt, px + 10 + icW, by + 19.5, fnt, fg, "left", pow - icW - 16, "spot-badge");
+        return { x: px, w: pow };
+      }
+      var BY = y + 10;
+      if (d.kind === "pure-one") {
+        pillBadge(x + 10, BY, "내 스윙", SKY, INK, INK, false, "check");
+        pillBadge(x + half + 10, BY, "반대쪽", "rgba(20,23,26,.66)", "#DAD7D0", "rgba(255,255,255,.34)", false, null);
+      } else if (d.kind === "pure-two") {
+        pillBadge(x + 10, BY, "반대쪽", "rgba(20,23,26,.66)", "#DAD7D0", "rgba(255,255,255,.34)", false, null);
+        pillBadge(x + w - 10, BY, "내 스윙", YEL, INK, INK, true, "check");
+      } else {
+        pillBadge(x + 10, BY, "원플 " + d.o, SKY, INK, INK, false, null);
+        pillBadge(x + w - 10, BY, "투플 " + d.t, CREAM, INK, GOLDB, true, null);
+        /* 잠금 3단계 경고 배지 — 심 위(가운데 높이)에 얹는다 */
+        var wfnt = "900 15px " + SANS;
+        c.font = wfnt;
+        var wt = tier.badge;
+        var wpw = Math.min(w - 20, c.measureText(wt).width + 24);
+        var wpx = x + half - wpw / 2;
+        var wby = Math.round(y + h * 0.42) - 15;
+        c.fillStyle = SEAM; rr(wpx, wby, wpw, 30, 15); c.fill();
+        c.strokeStyle = "#FFFFFF"; c.lineWidth = 2.2; rr(wpx + 1.1, wby + 1.1, wpw - 2.2, 27.8, 13.9); c.stroke();
+        put(wt, x + half, wby + 20.5, wfnt, "#FFFFFF", "center", wpw - 14, "spot-warn");
+      }
+
+      /* 캡션 스트립 */
+      c.fillStyle = isM ? TCOL.cap : INK;
+      c.fillRect(x, y + h, w, capH);
+      var capTxt = isM ? MIXED_COLLIDE : "같은 스윙, 정반대 조건 · 밝은 쪽이 내 스윙";
+      var cfs = 16;
+      c.font = "900 " + cfs + "px " + SANS;
+      while (cfs > 11 && c.measureText(capTxt).width > w - 18) { cfs -= 1; c.font = "900 " + cfs + "px " + SANS; }
+      put(capTxt, x + w / 2, y + h + 19, "900 " + cfs + "px " + SANS, "#FFFFFF", "center", w - 12, "spot-cap");
+
+      c.restore();
+
+      /* 바깥 테두리 */
+      c.strokeStyle = isM ? SEAM : INK; c.lineWidth = isM ? 3 : 2;
+      rr(x + (isM ? 1.5 : 1), y + (isM ? 1.5 : 1), w - (isM ? 3 : 2), totalH - (isM ? 3 : 2), 11); c.stroke();
+      return y + totalH;
+    }
+
+    function paint(k, xg) {
+      trace = [];
+      var i, ri, si;
+      var sf = k;
+
+      /* 0 · 배경 */
+      c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
+      c.textBaseline = "alphabetic"; ls(0);
+
+      /* 1 · 마스트헤드 리본 */
+      c.fillStyle = RED; c.fillRect(0, 0, W, 82);
+      put("8TONGOLF", M, 54, "900 38px " + SANS, CREAM, "left", 0, "mast-brand");
+      var bw = c.measureText("8TONGOLF").width;
+      c.fillStyle = "rgba(254,253,225,.6)"; c.beginPath(); c.arc(M + bw + 18, 43, 3.2, 0, Math.PI * 2); c.fill();
+      put("내 스윙 타입 찾기표", M + bw + 34, 52, "800 25px " + SANS, CREAM, "left", 0, "mast-title");
+      ls(1); put("VOL. 01", W - M, 52, "italic 800 28px " + DISP, CREAM, "right", 0, "mast-vol"); ls(0);
+      c.fillStyle = INK; c.fillRect(0, 82, W, 6);
+
+      /* 2 · 서브바 + 골드 헤어라인 */
+      put("스윙분석 특집 · 결과 카드", M, 112, "800 21px " + SANS, INK, "left", 0, "sub-l");
+      ls(2); put("SWING FUNDAMENTALS · VOL. 01", W - M, 112, "800 18px " + SANS, QUIET, "right", 0, "sub-r"); ls(0);
+      c.fillStyle = GOLD; c.fillRect(M, 121, CW, 3);
+      c.fillStyle = "rgba(20,23,26,.16)"; c.fillRect(0, 124, W, 1);
+
+      /* 3 · RESULT 필 + 카드 번호 */
+      ls(2); c.font = "900 19px " + SANS;
+      var pillTxt = "RESULT · 진단 결과";
+      var pillW = c.measureText(pillTxt).width + 34;
+      c.fillStyle = RED; rr(M, 134, pillW, 34, 4); c.fill();
+      put(pillTxt, M + 17, 157, "900 19px " + SANS, "#FFFFFF", "left", pillW - 20, "pill"); ls(0);
+      ls(1); put("CARD 01 / 02", W - M, 157, "italic 800 24px " + DISP, RED, "right", 0, "card-no"); ls(0);
+
+      /* 4 · 히어로 — 왼쪽 타이틀 / 오른쪽 스플릿 스포트라이트 */
+      var leftW = FIGX - M - 24;
+      var titleKo = d.kind === "pure-one" ? "순수 원플레인" : (d.kind === "pure-two" ? "순수 투플레인" : "혼합형");
+      var scoreTxt = isMixed ? "(원플 " + d.o + " · 투플 " + d.t + ")" : "(6/6)";
+      var enTitle = d.kind === "pure-one" ? "ONE PLANE SWING" : (d.kind === "pure-two" ? "TWO PLANE SWING" : "MIXED SWING");
+      var badgeTxt = isMixed ? ("◆ 혼합형 · 원플 " + d.o + " · 투플 " + d.t) : "★ 완벽 일치 · 6/6";
+
+      var ts = 84, ss = 36, tw0 = 0, sw0 = 0;
+      while (ts > 44) {
+        c.font = "900 " + ts + "px " + SERIF; tw0 = c.measureText(titleKo).width;
+        c.font = "900 " + ss + "px " + SANS; sw0 = c.measureText(scoreTxt).width;
+        if (tw0 + 12 + sw0 <= leftW) break;
+        ts -= 4; ss = Math.max(24, Math.round(ts * 0.44));
+      }
+      put(titleKo, M, 278, "900 " + ts + "px " + SERIF, INK, "left", leftW, "hero-title");
+      put(scoreTxt, M + tw0 + 12, 278, "900 " + ss + "px " + SANS, INK, "left", leftW - tw0 - 12, "hero-score");
+
+      ls(1); put(enTitle + " · 원플 " + d.o + " · 투플 " + d.t, M, 309, "800 19px " + SANS, QUIET, "left", leftW, "hero-meta"); ls(0);
+
+      /* 4c · 3단계 잠금 상태 배지 (6:0 골드 / 5:1 앰버 / 4:2·3:3 크림슨) + 한 줄 */
+      ls(1); c.font = "900 20px " + SANS;
+      var badgeW = Math.min(leftW, c.measureText(tier.badge).width + 44), badgeY = 320, badgeH = 38;
+      var bg = c.createLinearGradient(M, 0, M + badgeW, 0);
+      if (tier.key === "danger") { bg.addColorStop(0, "#C4161C"); bg.addColorStop(0.55, "#9E0B0F"); bg.addColorStop(1, "#7C0609"); }
+      else if (tier.key === "warn") { bg.addColorStop(0, "#FFD98A"); bg.addColorStop(0.5, "#E8A21C"); bg.addColorStop(1, "#C4830A"); }
+      else { bg.addColorStop(0, "#F3DC92"); bg.addColorStop(0.52, "#D9AE38"); bg.addColorStop(1, "#BE8F1B"); }
+      c.fillStyle = bg; rr(M, badgeY, badgeW, badgeH, badgeH / 2); c.fill();
+      c.strokeStyle = tier.key === "danger" ? "#5E0508" : (tier.key === "warn" ? "#A36A00" : "#B08517"); c.lineWidth = 2; rr(M, badgeY, badgeW, badgeH, badgeH / 2); c.stroke();
+      put(tier.badge, M + 22, badgeY + 26.5, "900 20px " + SANS, tier.key === "danger" ? "#FFFFFF" : "#1A1408", "left", badgeW - 16, "tier-badge"); ls(0);
+      put(tier.line, M, badgeY + badgeH + 24, "900 21px " + SANS, tier.key === "danger" ? "#9E0B0F" : (tier.key === "warn" ? "#9A5A00" : INK), "left", leftW, "tier-line");
+
+      /* 4d · 공식 원형 엠블럼 + 정체성 배지 */
+      var mkR = 18, mkCy = badgeY + badgeH + 24 + 14 + mkR;
+      if (!isMixed) {
+        spotMark(marks ? marks[practice.side] : null, M + mkR, mkCy, mkR, practice.side);
+      } else {
+        spotMark(marks ? marks.one : null, M + mkR, mkCy, mkR, "one");
+        spotMark(marks ? marks.two : null, M + mkR + 24, mkCy, mkR, "two");
+      }
+      var idX = M + (isMixed ? 24 + mkR * 2 + 10 : mkR * 2 + 12);
+      c.font = "900 20px " + SANS;
+      var idW = c.measureText(identity).width + 36;
+      var idY = mkCy - 17;
+      c.fillStyle = INK; rr(idX, idY, idW, 34, 17); c.fill();
+      put(identity, idX + idW / 2, idY + 24, "900 20px " + SANS, CREAM, "center", idW - 14, "identity");
+
+      if (isMixed) {
+        var barW = 300, barH = 10, barX = M, barY = mkCy + mkR + 14;
+        var wOne = Math.round(barW * d.o / 6);
+        c.fillStyle = CREAM; rr(barX, barY, barW, barH, 5); c.fill();
+        c.save(); rr(barX, barY, barW, barH, 5); c.clip();
+        c.fillStyle = SKY; c.fillRect(barX, barY, wOne, barH);
+        c.restore();
+        c.strokeStyle = INK; c.lineWidth = 1.6; rr(barX, barY, barW, barH, 5); c.stroke();
+        c.fillStyle = INK; c.fillRect(barX + wOne - 1, barY - 2, 2, barH + 4);
+        put("원플 " + d.o, barX, barY + 28, "800 16px " + SANS, QUIET, "left", 120, "ratio-l");
+        put("투플 " + d.t, barX + barW, barY + 28, "800 16px " + SANS, QUIET, "right", 120, "ratio-r");
+      } else {
+        put("왼쪽 1번 원플레인 · 오른쪽 2번 투플레인", M, mkCy + mkR + 28, "800 17px " + SANS, QUIET, "left", leftW, "hero-legend");
+      }
+
+      var figBottom = drawSpotFigure(FIGX, FIGY, FIGW, FIGH, CAPH, d, marks);
+
+      /* 5 · 구분선 */
+      var divY = figBottom + 12;
+      c.fillStyle = INK; c.fillRect(M, divY, CW, 3);
+
+      /* 6 · 01~06 스탬프 */
+      var stHeadY = divY + 24;
+      put("내 6단계 선택 · STAMP 01~06", M, stHeadY, "900 20px " + SANS, INK, "left", 0, "stamp-h");
+      put(isMixed ? "빨간 테두리 = 섞인 단계" : "숫자 · 색 = 내가 고른 조건", W - M, stHeadY, "700 17px " + SANS, QUIET, "right", 0, "stamp-sub");
+      var stY = stHeadY + 10 + xg, stH = 96, stGap = 8, stW = (CW - stGap * 5) / 6;
+      var mixSet = {};
+      if (isMixed) d.minority.forEach(function (ix) { mixSet[ix] = 1; });
+      for (i = 0; i < 6; i++) {
+        var sx = M + i * (stW + stGap), isOne = state[i] === "one", isMix = !!mixSet[i];
+        c.fillStyle = isOne ? SKY : CREAM;
+        rr(sx, stY, stW, stH, 10); c.fill();
+        var bLw = isMix ? 4 : 1.6;
+        c.strokeStyle = isMix ? RED : (isOne ? "rgba(20,23,26,.30)" : CREAM_LINE);
+        c.lineWidth = bLw;
+        rr(sx + bLw / 2, stY + bLw / 2, stW - bLw, stH - bLw, 9); c.stroke();
+        put(pad2(i + 1), sx + 12, stY + 27, "900 19px " + DISP, INK, "left", 0, "stamp-num");
+        var bcx = sx + stW - 20, bcy = stY + 20;
+        c.beginPath(); c.arc(bcx, bcy, 10, 0, Math.PI * 2); c.fillStyle = RED; c.fill();
+        if (isMix) {
+          c.fillStyle = "#FFFFFF"; c.font = "900 15px " + SANS; c.textAlign = "center";
+          c.fillText("!", bcx, bcy + 5);
+        } else {
+          c.beginPath(); c.moveTo(bcx - 4.6, bcy + 0.4); c.lineTo(bcx - 1.4, bcy + 3.8); c.lineTo(bcx + 4.8, bcy - 3.2);
+          c.strokeStyle = "#FFFFFF"; c.lineWidth = 2.4; c.lineCap = "round"; c.lineJoin = "round"; c.stroke();
+        }
+        put(isOne ? "원" : "투", sx + stW / 2, stY + 67, "900 33px " + SANS, INK, "center", stW - 12, "stamp-val");
+        put(SHORT_LABELS[i], sx + stW / 2, stY + 87, "800 16px " + SANS, INK, "center", stW - 10, "stamp-lab");
+      }
+      var stampsBottom = stY + stH;
+
+      /* 7 · 10-SECOND SUMMARY 카드 */
+      var rows = resultPhotoSummary(d);
+      var sumTop = stampsBottom + 14 + xg, padX = 20;
+      var chipW = 162, chipH = 30;
+      var valX = M + padX + chipW + 14, valMaxW = CW - padX * 2 - chipW - 14;
+      var valFs = Math.round(21 * sf), valLH = Math.round(27 * sf);
+      var valFont = "800 " + valFs + "px " + SANS;
+      var rowPad = Math.round(7 * sf), sumHeadH = Math.round(40 * sf);
+      c.font = valFont;
+      var wrapped = rows.map(function (r) { return wrap(r.v, valMaxW); });
+      var rowHs = wrapped.map(function (ln) { return Math.max(chipH, ln.length * valLH) + rowPad * 2; });
+      var rowsH = 0; for (ri = 0; ri < rowHs.length; ri++) rowsH += rowHs[ri];
+      var sumH = sumHeadH + rowsH + 6;
+
+      c.fillStyle = WHITE; rr(M, sumTop, CW, sumH, 14); c.fill();
+      c.strokeStyle = LINE; c.lineWidth = 1.6; rr(M + 0.8, sumTop + 0.8, CW - 1.6, sumH - 1.6, 14); c.stroke();
+      c.save(); rr(M, sumTop, CW, sumH, 14); c.clip();
+      c.fillStyle = RED; c.fillRect(M, sumTop, CW, 6);
+      c.restore();
+      ls(1.2); put("10-SECOND SUMMARY · 10초 요약", M + padX, sumTop + Math.round(31 * sf), "900 " + Math.round(19 * sf) + "px " + SANS, RED, "left", CW - padX * 2, "sum-h"); ls(0);
+
+      var ry = sumTop + sumHeadH;
+      for (ri = 0; ri < rows.length; ri++) {
+        var rh = rowHs[ri];
+        if (ri > 0) { c.fillStyle = SOFT_LINE; c.fillRect(M + padX, ry, CW - padX * 2, 1.2); }
+        var chipY = ry + (rh - chipH) / 2;
+        c.fillStyle = CREAM; rr(M + padX, chipY, chipW, chipH, 4); c.fill();
+        c.strokeStyle = CREAM_LINE; c.lineWidth = 1.5; rr(M + padX + 0.75, chipY + 0.75, chipW - 1.5, chipH - 1.5, 4); c.stroke();
+        put(rows[ri].k, M + padX + chipW / 2, chipY + 20.5, "900 16px " + SANS, INK, "center", chipW - 12, "sum-k");
+        var linesArr = wrapped[ri];
+        var blockH = linesArr.length * valLH;
+        var blockTop = ry + (rh - blockH) / 2;
+        for (var li = 0; li < linesArr.length; li++) put(linesArr[li], valX, blockTop + Math.round(valFs * 0.94) + li * valLH, valFont, INK, "left", valMaxW, "sum-v");
+        ry += rh;
+      }
+      var sumBottom = sumTop + sumH;
+
+      /* 8 · 02 내 연습법 vs 쟤 연습법 (섞지 마세요) */
+      var pTop = sumBottom + 12 + xg;
+      var pPadX = 20;
+      var headH = Math.round(40 * sf);
+      var panelsTop = pTop + 6 + headH + 8;
+      var panelGap = 12;
+      var panelW = (CW - pPadX * 2 - panelGap) / 2;
+      var oX = M + pPadX, xX = oX + panelW + panelGap;
+      var pPadX2 = 14, pPadY = 9;
+      var lblFs = Math.round(20 * sf), bodyFs = Math.round(20 * sf), bodyLH = Math.round(25 * sf);
+      var headFs = Math.round(23 * sf);
+      c.font = "800 " + bodyFs + "px " + SANS;
+      var oLines = wrap(practice.ok, panelW - pPadX2 * 2 - 6);
+      var xLines = wrap(practice.bad, panelW - pPadX2 * 2 - 6);
+      var nb = Math.max(oLines.length, xLines.length);
+      var lblH = Math.round(26 * sf);
+      var panelH = pPadY + lblH + nb * bodyLH + pPadY;
+      var moveH = isMixed ? Math.round(38 * sf) : 0;
+      var remFs = Math.round(17.5 * sf), remLH = Math.round(22 * sf);
+      var remPadX = 14, remPadY = Math.round(9 * sf);
+      var ruleBold = "900 " + remFs + "px " + SANS, ruleReg = "700 " + remFs + "px " + SANS;
+      var ruleTail = PRACTICE_RULE.replace("연습법 구분 원칙: ", "");
+      var ruleRuns = [
+        { t: "연습법 구분 원칙: ", font: ruleBold, color: RED },
+        { t: ruleTail, font: ruleReg, color: INK }
+      ];
+      var remW = CW - pPadX * 2 - remPadX * 2 - 8;
+      var remLines = wrapRuns(ruleRuns, remW);
+      var remH = remPadY * 2 + remLines.length * remLH;
+      var pBlockH = 6 + headH + 8 + panelH + (isMixed ? 8 + moveH : 0) + 8 + remH + 10;
+
+      c.fillStyle = WHITE; rr(M, pTop, CW, pBlockH, 14); c.fill();
+      c.strokeStyle = LINE; c.lineWidth = 1.6; rr(M + 0.8, pTop + 0.8, CW - 1.6, pBlockH - 1.6, 14); c.stroke();
+      c.save(); rr(M, pTop, CW, pBlockH, 14); c.clip();
+      c.fillStyle = GOLD; c.fillRect(M, pTop, CW, 6);
+      c.restore();
+
+      /* 헤더 */
+      put("02", M + pPadX, pTop + 6 + headH - 12, "900 24px " + DISP, RED, "left", 0, "pr-h-num");
+      put("내 연습법 vs 쟤 연습법", M + pPadX + 36, pTop + 6 + headH - 13, "900 " + headFs + "px " + SANS, INK, "left", CW - pPadX * 2 - 36 - 140, "pr-h");
+      c.font = "900 " + Math.round(17 * sf) + "px " + SANS;
+      var chipT = "섞지 마세요";
+      var chipW2 = c.measureText(chipT).width + 26, chipH2 = Math.round(28 * sf);
+      var chipX = M + CW - pPadX - chipW2, chipY = pTop + 6 + (headH - chipH2) / 2 + 1;
+      c.fillStyle = RED; rr(chipX, chipY, chipW2, chipH2, 5); c.fill();
+      put(chipT, chipX + chipW2 / 2, chipY + chipH2 * 0.72, "900 " + Math.round(17 * sf) + "px " + SANS, "#FFFFFF", "center", chipW2 - 10, "pr-chip");
+      c.fillStyle = SOFT_LINE; c.fillRect(M + pPadX, pTop + 6 + headH, CW - pPadX * 2, 1.2);
+
+      /* O / X 패널 */
+      function panel(px, isOk, title, title2, lines) {
+        var bg = isOk ? GREEN_BG : XBG, br = isOk ? GOLD : XLINE, lc = isOk ? GREEN_TXT : XTXT, tc = isOk ? INK : "#6E6963";
+        c.fillStyle = bg; rr(px, panelsTop, panelW, panelH, 10); c.fill();
+        c.strokeStyle = br; c.lineWidth = isOk ? 2.4 : 2;
+        rr(px + (isOk ? 1.2 : 1), panelsTop + (isOk ? 1.2 : 1), panelW - (isOk ? 2.4 : 2), panelH - (isOk ? 2.4 : 2), 10); c.stroke();
+        c.fillStyle = isOk ? GREEN : XRED; rr(px, panelsTop + 10, 5, panelH - 20, 2.5); c.fill();
+        var cx0 = px + pPadX2 + 4, cy0 = panelsTop + pPadY + lblH - 7;
+        if (isOk) checkDot(cx0 + 10, cy0 - 6, 9.5, GREEN, "#FFFFFF");
+        else xDot(cx0 + 10, cy0 - 6, 9.5, XRED, "#FFFFFF");
+        var lf = "900 " + lblFs + "px " + SANS;
+        put(title, cx0 + 26, cy0, lf, lc, "left", 0, "pr-panel-l");
+        if (title2) {
+          c.font = lf;
+          var w1 = c.measureText(title).width;
+          put(title2, cx0 + 26 + w1 + 4, cy0, "800 " + Math.round(14.5 * sf) + "px " + SANS, "#8E8780", "left", panelW - (cx0 - px) - 26 - w1 - 12, "pr-panel-s");
+        }
+        var bf = "800 " + bodyFs + "px " + SANS;
+        for (var li2 = 0; li2 < lines.length; li2++) {
+          put(lines[li2], px + pPadX2 + 6, panelsTop + pPadY + lblH + Math.round(bodyFs * 0.92) + li2 * bodyLH, bf, tc, "left", panelW - pPadX2 * 2 - 6, "pr-panel-b");
+        }
+      }
+      panel(oX, true, "내 연습법 (O)", "", oLines);
+      panel(xX, false, "쟤 연습법 (X)", "· 하면 꼬이는 길", xLines);
+
+      /* VS 원 */
+      var vsCx = oX + panelW + panelGap / 2, vsCy = panelsTop + panelH / 2;
+      c.beginPath(); c.arc(vsCx, vsCy, 17, 0, Math.PI * 2); c.fillStyle = INK; c.fill();
+      c.strokeStyle = GOLD; c.lineWidth = 2.5; c.stroke();
+      put("VS", vsCx, vsCy + 5.5, "italic 900 15px " + DISP, CREAM, "center", 30, "pr-vs");
+
+      /* 혼합형 — 이동 방향 스트립 */
+      var mvTop = panelsTop + panelH + 8;
+      if (isMixed) {
+        c.fillStyle = INK; rr(M + pPadX, mvTop, CW - pPadX * 2, moveH, 8); c.fill();
+        var mFs = Math.round(17 * sf);
+        var curPl = PLANE[curSide], tgtPl = PLANE[tgtSide];
+        var c1t = "지금: " + curPl, c2t = "옮길 방향: " + tgtPl;
+        c.font = "900 " + mFs + "px " + SANS;
+        var c1w = c.measureText(c1t).width + 22, c2w = c.measureText(c2t).width + 22;
+        var chipH3 = Math.round(26 * sf), chipY3 = mvTop + (moveH - chipH3) / 2;
+        var x1 = M + pPadX + 10;
+        c.fillStyle = curSide === "one" ? SKY : CREAM; rr(x1, chipY3, c1w, chipH3, 4); c.fill();
+        put(c1t, x1 + 11, mvTop + moveH / 2 + 6, "900 " + mFs + "px " + SANS, INK, "left", c1w - 14, "pr-move-cur");
+        var stepTxt = mSteps.map(function (ix) { return pad2(STEPS[ix].n) + " " + STEPS[ix].name; }).join(" · ");
+        var x2 = x1 + c1w + 14;
+        var x3 = M + CW - pPadX - 10 - c2w;
+        var arrowZone = 46;
+        var stepMaxW = x3 - arrowZone - x2;
+        var sFs = Math.round(17.5 * sf);
+        c.font = "900 " + sFs + "px " + SANS;
+        while (sFs > 11 && c.measureText(stepTxt).width > stepMaxW) { sFs -= 1; c.font = "900 " + sFs + "px " + SANS; }
+        put(stepTxt, x2, mvTop + moveH / 2 + 6, "900 " + sFs + "px " + SANS, CREAM, "left", stepMaxW, "pr-move-steps");
+        arrowGlyph(x2 + stepMaxW + arrowZone / 2, mvTop + moveH / 2, 26, GOLD_TXT, 3.2);
+        var gb2 = c.createLinearGradient(x3, 0, x3 + c2w, 0);
+        gb2.addColorStop(0, "#F3DC92"); gb2.addColorStop(0.52, "#D9AE38"); gb2.addColorStop(1, "#BE8F1B");
+        c.fillStyle = gb2; rr(x3, chipY3, c2w, chipH3, 4); c.fill();
+        put(c2t, x3 + 11, mvTop + moveH / 2 + 6, "900 " + mFs + "px " + SANS, "#1A1408", "left", c2w - 14, "pr-move-tgt");
+      }
+
+      /* 연습법 구분 원칙 박스 */
+      var remTop = (isMixed ? mvTop + moveH : panelsTop + panelH) + 8;
+      c.fillStyle = CREAM; rr(M + pPadX, remTop, CW - pPadX * 2, remH, 8); c.fill();
+      c.strokeStyle = CREAM_LINE; c.lineWidth = 1.6; rr(M + pPadX + 0.8, remTop + 0.8, CW - pPadX * 2 - 1.6, remH - 1.6, 8); c.stroke();
+      c.fillStyle = GOLD; rr(M + pPadX, remTop + 8, 5, remH - 16, 2.5); c.fill();
+      for (var rli = 0; rli < remLines.length; rli++) {
+        var ln = remLines[rli];
+        var lx = M + pPadX + remPadX + 8;
+        var ly = remTop + remPadY + Math.round(remFs * 0.95) + 2 + rli * remLH;
+        var lineTxt = "";
+        for (var ti = 0; ti < ln.toks.length; ti++) {
+          var tk = ln.toks[ti];
+          c.font = tk.font; c.fillStyle = tk.color; c.textAlign = "left";
+          c.fillText(tk.t, lx, ly);
+          lx += tk.w; lineTxt += tk.t;
+        }
+        trace.push({ tag: "rule", text: lineTxt, x: M + pPadX + remPadX + 8, y: ly, w: Math.round(ln.w * 10) / 10, align: "left", maxW: remW + 2 });
+      }
+      return remTop + remH + 10;
+    }
+
+    var bottom0 = paint(1, 0);
+    var k = 1;
+    while (bottom0 > LIMIT && k > 0.76) {
+      k = Math.round((k - 0.03) * 100) / 100;
+      bottom0 = paint(k, 0);
+    }
+    var slack = LIMIT - bottom0;
+    var xg = Math.max(0, Math.min(30, slack / 3));
+    var bottom = paint(k, xg);
+
+    /* 9 · 풋터 (다크 차콜 + 레드·골드 헤어라인 + 실제 QR) */
+    c.fillStyle = INK; c.fillRect(0, FOOT_TOP, W, FOOT_H);
+    c.fillStyle = RED; c.fillRect(0, FOOT_TOP, W, 5);
+    c.fillStyle = GOLD; c.fillRect(0, FOOT_TOP + 5, W, 2);
+
+    var qm = QR_MATRICES.share;
+    var qn = qm.length, qmod = 3, qpad = 8;
+    var qbox = qn * qmod + qpad * 2;
+    var qx = W - M - qbox, qy = FOOT_TOP + 16;
+    c.fillStyle = WHITE; rr(qx, qy, qbox, qbox, 8); c.fill();
+    c.fillStyle = "#14171A";
+    for (var qyy = 0; qyy < qn; qyy++) {
+      var qrow = qm[qyy];
+      for (var qxx = 0; qxx < qn; qxx++) {
+        if (qrow.charAt(qxx) === "1") c.fillRect(qx + qpad + qxx * qmod, qy + qpad + qyy * qmod, qmod, qmod);
+      }
+    }
+    put("8초 자가진단", qx + qbox / 2, FOOT_TOP + 148, "800 15px " + SANS, GOLD_TXT, "center", qbox + 20, "foot-qr-cap");
+
+    var leftMaxW = qx - M - 22;
+    put("@8tongolf", M, FOOT_TOP + 55, "italic 900 43px " + DISP, CREAM, "left", 0, "foot-brand");
+    var ob = c.measureText("@8tongolf").width;
+    put("8TONGOLF", M + ob + 16, FOOT_TOP + 52, "900 21px " + SANS, "#B7BEC5", "left", 0, "foot-sub");
+    put("1:1 무료 카톡 진단 · 링크 프로필", M, FOOT_TOP + 92, "800 23px " + SANS, GOLD_TXT, "left", leftMaxW, "foot-cta");
+    put("open.kakao.com/o/sTO6vx6e", M, FOOT_TOP + 121, "700 20px " + SANS, "#F1EEE6", "left", leftMaxW, "foot-kakao");
+    put("kythaha7-dotcom.github.io/8tongolf-check/", M, FOOT_TOP + 148, "700 19px " + SANS, "#C9C6BF", "left", leftMaxW, "foot-url");
+
+    window.__resultPhotoCardInfo = { card: 1, w: W, h: H, kind: d.kind, o: d.o, t: d.t, identity: identity, xg: xg, k: k, bottom: bottom, footerTop: FOOT_TOP, trace: trace };
+    return cv;
+  }
+
+  /* 결과 카드 2 · 1080×1350 (4:5) — 나만의 교정 처방 카드 (섞인 단계 From → To 이동표) */
+  function drawResultPhotoCard2(d, marks) {
+    var W = 1080, H = 1350, M = 60;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var c = cv.getContext("2d");
+    if (!c) throw new Error("canvas 2d unavailable");
+    var PAPER = "#FAF8F4", WHITE = "#FFFFFF", INK = "#14171A", RED = "#8F1216",
+        QUIET = "#4A4F55", LINE = "#DCD6C8", SKY = "#89CADC", CREAM = "#FEFDE1",
+        CREAM_LINE = "#DDD8A8", GOLD = "#D4A72C", GOLD_TXT = "#E3BD5B", SOFT_LINE = "#E9E3D6",
+        GREEN = "#1B6B33", GREEN_TXT = "#17632F", GREEN_BG = "#F6F9E9",
+        XRED = "#B8141A", XTXT = "#8C4744", XBG = "#F0EDE9", XLINE = "#C8C0B6", GOLDB = "#DFB454";
+    var SANS = "'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+    var SERIF = "'Noto Serif KR', 'Nanum Myeongjo', serif";
+    var DISP = "'Playfair Display', Georgia, serif";
+    var CW = W - M * 2;
+    var trace = [];
+    var isMixed = d.kind === "mixed";
+    var mSteps = resultMixedSteps(d);
+    var practice = resultPhotoPractice(d);
+    var identity = resultPhotoIdentity(d);
+    var curSide = isMixed ? (d.majority === "one" ? "two" : "one") : practice.side;
+    var tgtSide = practice.side;
+    var FOOT_H = 158, FOOT_TOP = H - FOOT_H, LIMIT = FOOT_TOP - 14;
+
+    function ls(px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
+    function rr(x, y, w, h, r) { rrect(c, x, y, w, h, r); }
+    function wrap(text, maxW) {
+      var out = [], cur = "", i, wi;
+      var words = String(text).split(" ");
+      for (wi = 0; wi < words.length; wi++) {
+        var wd = words[wi];
+        var test = cur ? (cur + " " + wd) : wd;
+        if (c.measureText(test).width <= maxW) { cur = test; continue; }
+        if (cur) { out.push(cur); cur = ""; }
+        if (c.measureText(wd).width > maxW) {
+          var ch = "";
+          for (i = 0; i < wd.length; i++) {
+            var nxt = ch + wd.charAt(i);
+            if (c.measureText(nxt).width > maxW && ch) { out.push(ch); ch = wd.charAt(i); }
+            else ch = nxt;
+          }
+          cur = ch;
+        } else cur = wd;
+      }
+      if (cur) out.push(cur);
+      return out;
+    }
+    function put(txt, x, y, font, color, align, maxW, tag) {
+      c.font = font; c.fillStyle = color; c.textAlign = align || "left";
+      var w = c.measureText(txt).width;
+      c.fillText(txt, x, y);
+      trace.push({ tag: tag || "", text: String(txt), x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, w: Math.round(w * 10) / 10, align: align || "left", maxW: maxW || 0 });
+      return w;
+    }
+    function wrapRuns(runs, maxW) {
+      var tokens = [];
+      runs.forEach(function (rn) {
+        var parts = String(rn.t).split(/(\s+)/).filter(function (s) { return s.length; });
+        parts.forEach(function (pt) { tokens.push({ t: pt, font: rn.font, color: rn.color }); });
+      });
+      var lines = [], line = [], lw = 0;
+      function pushLine() { if (line.length) { lines.push({ toks: line, w: lw }); line = []; lw = 0; } }
+      tokens.forEach(function (tk) {
+        c.font = tk.font;
+        var w = c.measureText(tk.t).width;
+        var isSpace = /^\s+$/.test(tk.t);
+        if (!isSpace && lw > 0 && lw + w > maxW) pushLine();
+        if (isSpace && lw === 0) return;
+        line.push({ t: tk.t, font: tk.font, color: tk.color, w: w });
+        lw += w;
+      });
+      pushLine();
+      return lines;
+    }
+    function checkDot(cx, cy, r, bg, fg) {
+      c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fillStyle = bg; c.fill();
+      c.beginPath(); c.moveTo(cx - r * 0.46, cy + r * 0.04); c.lineTo(cx - r * 0.1, cy + r * 0.42); c.lineTo(cx + r * 0.5, cy - r * 0.36);
+      c.strokeStyle = fg; c.lineWidth = Math.max(2, r * 0.3); c.lineCap = "round"; c.lineJoin = "round"; c.stroke();
+    }
+    function xDot(cx, cy, r, bg, fg) {
+      c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fillStyle = bg; c.fill();
+      c.strokeStyle = fg; c.lineWidth = Math.max(2, r * 0.32); c.lineCap = "round";
+      c.beginPath(); c.moveTo(cx - r * 0.36, cy - r * 0.36); c.lineTo(cx + r * 0.36, cy + r * 0.36); c.stroke();
+      c.beginPath(); c.moveTo(cx + r * 0.36, cy - r * 0.36); c.lineTo(cx - r * 0.36, cy + r * 0.36); c.stroke();
+    }
+    function arrowGlyph(cx, cy, len, color, lw) {
+      c.strokeStyle = color; c.lineWidth = lw; c.lineCap = "round"; c.lineJoin = "round";
+      c.beginPath(); c.moveTo(cx - len / 2, cy); c.lineTo(cx + len / 2, cy);
+      c.moveTo(cx + len / 2 - lw * 1.7, cy - lw * 1.6); c.lineTo(cx + len / 2, cy); c.lineTo(cx + len / 2 - lw * 1.7, cy + lw * 1.6);
+      c.stroke();
+    }
+
+    function paint(k, xg, padEx) {
+      trace = [];
+      var i, ri;
+      var sf = k;
+      c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
+      c.textBaseline = "alphabetic"; ls(0);
+
+      /* 1 · 리본 */
+      c.fillStyle = RED; c.fillRect(0, 0, W, 82);
+      put("8TONGOLF", M, 54, "900 38px " + SANS, CREAM, "left", 0, "mast-brand");
+      var bw = c.measureText("8TONGOLF").width;
+      c.fillStyle = "rgba(254,253,225,.6)"; c.beginPath(); c.arc(M + bw + 18, 43, 3.2, 0, Math.PI * 2); c.fill();
+      put("나만의 교정 처방 카드", M + bw + 34, 52, "800 25px " + SANS, CREAM, "left", 0, "mast-title");
+      ls(1); put("CARD 02 / 02", W - M, 52, "italic 800 28px " + DISP, CREAM, "right", 0, "mast-card"); ls(0);
+      c.fillStyle = INK; c.fillRect(0, 82, W, 6);
+
+      /* 2 · 서브바 */
+      put(identity + " · 원플 " + d.o + " · 투플 " + d.t, M, 112, "800 21px " + SANS, INK, "left", 0, "sub-l");
+      ls(2); put("ONE PLANE vs. TWO PLANE", W - M, 112, "800 18px " + SANS, QUIET, "right", 0, "sub-r"); ls(0);
+      c.fillStyle = GOLD; c.fillRect(M, 121, CW, 3);
+      c.fillStyle = "rgba(20,23,26,.16)"; c.fillRect(0, 124, W, 1);
+
+      /* 3 · PRESCRIPTION 필 */
+      ls(2); c.font = "900 19px " + SANS;
+      var pillTxt = isMixed ? "PRESCRIPTION · 이동 처방" : "PRESCRIPTION · 교정 처방";
+      var pillW = c.measureText(pillTxt).width + 34;
+      c.fillStyle = RED; rr(M, 134, pillW, 34, 4); c.fill();
+      put(pillTxt, M + 17, 157, "900 19px " + SANS, "#FFFFFF", "left", pillW - 20, "pill"); ls(0);
+
+      /* 4 · 타이틀 + 부제 */
+      var majPl = PLANE[practice.side];
+      var tier2 = resultTier(d);
+      var titleTxt = isMixed ? ("섞인 " + mSteps.length + "단계를 " + majPl + "으로") : ("6단계 모두 " + majPl);
+      var ts = 64;
+      c.font = "900 " + ts + "px " + SERIF;
+      while (ts > 40 && c.measureText(titleTxt).width > CW) { ts -= 4; c.font = "900 " + ts + "px " + SERIF; }
+      put(titleTxt, M, 238, "900 " + ts + "px " + SERIF, INK, "left", CW, "hero-title");
+      /* 3단계 잠금 배지 (필 오른쪽) */
+      c.font = "900 18px " + SANS;
+      var tbTxt = tier2.badge;
+      var tbW = c.measureText(tbTxt).width + 36, tbH = 34;
+      var tbX = W - M - tbW, tbY = 134;
+      c.fillStyle = tier2.key === "danger" ? "#9E0B0F" : (tier2.key === "warn" ? "#E8A21C" : "#D9AE38");
+      rr(tbX, tbY, tbW, tbH, tbH / 2); c.fill();
+      c.strokeStyle = tier2.key === "danger" ? "#5E0508" : (tier2.key === "warn" ? "#A36A00" : "#B08517"); c.lineWidth = 2; rr(tbX + 1, tbY + 1, tbW - 2, tbH - 2, (tbH - 2) / 2); c.stroke();
+      put(tbTxt, tbX + 18, tbY + 23.5, "900 18px " + SANS, tier2.key === "danger" ? "#FFFFFF" : "#1A1408", "left", tbW - 22, "tier-badge");
+      var subTxt = tier2.line;
+      if (isMixed && d.o === 3 && d.t === 3) subTxt += " · 3:3 동률은 몸통 회전 특징점으로 기준 방향을 먼저 정하십시오";
+      var subFs = 21;
+      c.font = "900 " + subFs + "px " + SANS;
+      while (subFs > 14 && c.measureText(subTxt).width > CW) { subFs -= 1; c.font = "900 " + subFs + "px " + SANS; }
+      put(subTxt, M, 274, "900 " + subFs + "px " + SANS, tier2.key === "danger" ? "#9E0B0F" : (tier2.key === "warn" ? "#9A5A00" : INK), "left", CW, "tier-line");
+
+      /* 5 · 방향 배너 */
+      var bnY = 290, bnH = 54;
+      c.fillStyle = WHITE; rr(M, bnY, CW, bnH, 10); c.fill();
+      c.strokeStyle = INK; c.lineWidth = 2; rr(M + 1, bnY + 1, CW - 2, bnH - 2, 10); c.stroke();
+      if (isMixed) {
+        var curPl = PLANE[curSide], tgtPl = PLANE[tgtSide];
+        var bFs = 21;
+        var t1 = "지금: " + curPl, t2 = "옮길 방향: " + tgtPl;
+        c.font = "900 " + bFs + "px " + SANS;
+        var w1 = c.measureText(t1).width + 30, w2 = c.measureText(t2).width + 30;
+        var bx1 = M + 14, bx2 = M + CW - 14 - w2;
+        c.fillStyle = curSide === "one" ? SKY : CREAM; rr(bx1, bnY + 11, w1, 32, 5); c.fill();
+        c.strokeStyle = INK; c.lineWidth = 1.6; rr(bx1 + 0.8, bnY + 11.8, w1 - 1.6, 30.4, 5); c.stroke();
+        put(t1, bx1 + 15, bnY + 33, "900 " + bFs + "px " + SANS, INK, "left", w1 - 20, "dir-cur");
+        var stepTxt = mSteps.map(function (ix2) { return pad2(STEPS[ix2].n) + " " + STEPS[ix2].name; }).join(" · ");
+        var acx = bx2 - 24;
+        var sXb = bx1 + w1 + 18, sMaxW = acx - 16 - sXb;
+        var sFs = 20;
+        c.font = "900 " + sFs + "px " + SANS;
+        while (sFs > 11 && c.measureText(stepTxt).width > sMaxW) { sFs -= 1; c.font = "900 " + sFs + "px " + SANS; }
+        put(stepTxt, sXb, bnY + 33, "900 " + sFs + "px " + SANS, INK, "left", sMaxW, "dir-steps");
+        arrowGlyph(acx, bnY + 27, 24, RED, 3.4);
+        var gb3 = c.createLinearGradient(bx2, 0, bx2 + w2, 0);
+        gb3.addColorStop(0, "#F3DC92"); gb3.addColorStop(0.52, "#D9AE38"); gb3.addColorStop(1, "#BE8F1B");
+        c.fillStyle = gb3; rr(bx2, bnY + 11, w2, 32, 5); c.fill();
+        put(t2, bx2 + 15, bnY + 33, "900 " + bFs + "px " + SANS, "#1A1408", "left", w2 - 20, "dir-tgt");
+      } else {
+        var bFs2 = 21, othPl = PLANE[practice.side === "one" ? "two" : "one"];
+        var q1 = "내 스윙: " + majPl + " 6/6";
+        var wq = (c.font = "900 " + bFs2 + "px " + SANS, c.measureText(q1).width + 30);
+        var gb4 = c.createLinearGradient(M + 14, 0, M + 14 + wq, 0);
+        gb4.addColorStop(0, "#F3DC92"); gb4.addColorStop(0.52, "#D9AE38"); gb4.addColorStop(1, "#BE8F1B");
+        c.fillStyle = gb4; rr(M + 14, bnY + 11, wq, 32, 5); c.fill();
+        put(q1, M + 29, bnY + 33, "900 " + bFs2 + "px " + SANS, "#1A1408", "left", wq - 20, "dir-cur");
+        put("섞인 단계 없음 · 반대쪽(" + othPl + ") 연습법은 섞지 않습니다", M + 14 + wq + 16, bnY + 33, "800 20px " + SANS, QUIET, "left", CW - 28 - wq - 16, "dir-note");
+      }
+
+      /* 6 · 섹션 헤더 */
+      var secY = bnY + bnH + 28;
+      put(isMixed ? "STEP BY STEP · 섞인 단계만 옮기기" : "STEP BY STEP · 내 6단계 한 줄 기준", M, secY, "900 20px " + SANS, INK, "left", 0, "c2-sec-h");
+      put(isMixed ? "왼쪽 = 지금 선택 · 오른쪽 = 옮길 방향" : "내가 고른 방향 그대로", W - M, secY, "700 17px " + SANS, QUIET, "right", 0, "c2-sec-sub");
+      c.fillStyle = INK; c.fillRect(M, secY + 8, CW, 3);
+      var rowsBottom = secY + 20;
+
+      function drawStepCell(px, py, pw, ph, side, tagTxt, lines, fs2, lh) {
+        var bg = side === "one" ? "#EAF5F9" : "#FCFBE6";
+        var br = side === "one" ? "#7DBAD0" : "#D3CA80";
+        c.fillStyle = bg; rr(px, py, pw, ph, 8); c.fill();
+        c.strokeStyle = br; c.lineWidth = 1.8; rr(px + 0.9, py + 0.9, pw - 1.8, ph - 1.8, 8); c.stroke();
+        var pl = PLANE[side];
+        var plFs = Math.round(19 * sf);
+        c.font = "900 " + plFs + "px " + SANS;
+        var plW = c.measureText(pl).width;
+        put(pl, px + 12, py + 24, "900 " + plFs + "px " + SANS, INK, "left", 0, "c2-cell-pl");
+        var tFs = 13;
+        c.font = "900 " + tFs + "px " + SANS;
+        var tW = c.measureText(tagTxt).width + 16;
+        var tx = px + 12 + plW + 8;
+        var isTarget = tagTxt === "옮길 방향";
+        c.fillStyle = isTarget ? "#D9AE38" : INK; rr(tx, py + 8, tW, 20, 10); c.fill();
+        put(tagTxt, tx + tW / 2, py + 22.5, "900 " + tFs + "px " + SANS, isTarget ? "#1A1408" : CREAM, "center", tW - 8, "c2-cell-tag");
+        var bf = "700 " + fs2 + "px " + SANS;
+        for (var li3 = 0; li3 < lines.length; li3++) put(lines[li3], px + 12, py + 26 + Math.round(fs2 * 0.95) + li3 * lh, bf, INK, "left", pw - 24, "c2-cell-b");
+      }
+
+      if (isMixed) {
+        var rowX = M, rowW = CW, padR = 16, cellGap = 44;
+        var cellW = (CW - padR * 2 - cellGap) / 2;
+        var bFs = Math.round(20 * sf), bLH = Math.round(26 * sf);
+        var rY = secY + 20 + xg;
+        for (var mi = 0; mi < mSteps.length; mi++) {
+          var ix = mSteps[mi], s = STEPS[ix];
+          var curTxt = STEP_BRIEF[ix][curSide], tgtTxt = STEP_BRIEF[ix][tgtSide];
+          c.font = "700 " + bFs + "px " + SANS;
+          var cl = wrap(curTxt, cellW - 24);
+          var tl = wrap(tgtTxt, cellW - 24);
+          var nl = Math.max(cl.length, tl.length);
+          var cellH = 10 + 26 + nl * bLH + 10;
+          var avTxt = "섞지 말아야 할 핵심 · " + VER_DIFF[ix].avoid;
+          var avFs = Math.round(17.5 * sf), avLH = Math.round(22 * sf);
+          c.font = "700 " + avFs + "px " + SANS;
+          var avl = wrap(avTxt, rowW - padR * 2 - 4);
+          var avH = avl.length * avLH;
+          var rowH = 8 + 34 + 8 + cellH + 7 + avH + 7 + padEx;
+          c.fillStyle = WHITE; rr(rowX, rY, rowW, rowH, 12); c.fill();
+          c.strokeStyle = LINE; c.lineWidth = 1.6; rr(rowX + 0.8, rY + 0.8, rowW - 1.6, rowH - 1.6, 12); c.stroke();
+          var rOff = Math.round(padEx / 2);
+          c.fillStyle = RED; rr(rowX + 14, rY + 8 + rOff, 36, 30, 6); c.fill();
+          put(pad2(s.n), rowX + 32, rY + 30 + rOff, "900 20px " + DISP, "#FFFFFF", "center", 32, "c2-num");
+          put(s.name, rowX + 60, rY + 31 + rOff, "900 23px " + SANS, INK, "left", 240, "c2-name");
+          var mFs = 16;
+          var ct1 = "지금: " + curPl, ct2 = "옮길 방향: " + tgtPl;
+          c.font = "900 " + mFs + "px " + SANS;
+          var cw1 = c.measureText(ct1).width + 18, cw2 = c.measureText(ct2).width + 18;
+          var cy2 = rY + 10 + rOff;
+          var cx2 = rowX + rowW - 14 - cw2;
+          var gb5 = c.createLinearGradient(cx2, 0, cx2 + cw2, 0);
+          gb5.addColorStop(0, "#F3DC92"); gb5.addColorStop(0.52, "#D9AE38"); gb5.addColorStop(1, "#BE8F1B");
+          c.fillStyle = gb5; rr(cx2, cy2, cw2, 26, 4); c.fill();
+          put(ct2, cx2 + 9, cy2 + 18, "900 " + mFs + "px " + SANS, "#1A1408", "left", cw2 - 12, "c2-chip-tgt");
+          arrowGlyph(cx2 - 16, cy2 + 13, 18, RED, 2.6);
+          var cx1 = cx2 - 32 - cw1;
+          c.fillStyle = curSide === "one" ? SKY : CREAM; rr(cx1, cy2, cw1, 26, 4); c.fill();
+          c.strokeStyle = INK; c.lineWidth = 1.4; rr(cx1 + 0.7, cy2 + 0.7, cw1 - 1.4, 24.6, 4); c.stroke();
+          put(ct1, cx1 + 9, cy2 + 18, "900 " + mFs + "px " + SANS, INK, "left", cw1 - 12, "c2-chip-cur");
+          var bodyY = rY + 8 + 34 + 8 + Math.round(padEx / 2);
+          drawStepCell(rowX + padR, bodyY, cellW, cellH, curSide, "지금 선택", cl, bFs, bLH);
+          drawStepCell(rowX + padR + cellW + cellGap, bodyY, cellW, cellH, tgtSide, "옮길 방향", tl, bFs, bLH);
+          var acx2 = rowX + padR + cellW + cellGap / 2, acy2 = bodyY + cellH / 2;
+          c.beginPath(); c.arc(acx2, acy2, 17, 0, Math.PI * 2); c.fillStyle = GOLD; c.fill();
+          arrowGlyph(acx2, acy2, 18, "#FFFFFF", 3.2);
+          var avY0 = bodyY + cellH + 7 + Math.round(padEx / 2);
+          for (var ai = 0; ai < avl.length; ai++) put(avl[ai], rowX + padR, avY0 + Math.round(avFs * 0.95) + ai * avLH, "700 " + avFs + "px " + SANS, "#6A4B00", "left", rowW - padR * 2 - 4, "c2-avoid");
+          rY += rowH + 10 + xg;
+        }
+        rowsBottom = mSteps.length ? rY - (10 + xg) : secY + 20;
+      } else {
+        var pFs2 = Math.round(20 * sf), pLH = Math.round(26 * sf);
+        var avFs2 = Math.round(16.5 * sf), avLH2 = Math.round(21 * sf);
+        var py = secY + 20 + xg;
+        for (var pi = 0; pi < 6; pi++) {
+          var ps = STEPS[pi], side = practice.side;
+          c.font = "700 " + pFs2 + "px " + SANS;
+          var bl = wrap(STEP_BRIEF[pi][side], CW - 16 - 262 - 16);
+          c.font = "700 " + avFs2 + "px " + SANS;
+          var avl2 = wrap("섞지 말아야 할 핵심 · " + VER_DIFF[pi].avoid, CW - 16 - 262 - 16);
+          var brH = bl.length * pLH, avH2 = avl2.length * avLH2;
+          var rh = 10 + Math.max(30, brH + 3 + avH2) + 10 + padEx;
+          var pOff = Math.round(padEx / 2);
+          c.fillStyle = WHITE; rr(M, py, CW, rh, 10); c.fill();
+          c.strokeStyle = LINE; c.lineWidth = 1.6; rr(M + 0.8, py + 0.8, CW - 1.6, rh - 1.6, 10); c.stroke();
+          c.fillStyle = RED; rr(M + 12, py + 9 + pOff, 34, 28, 5); c.fill();
+          put(pad2(ps.n), M + 29, py + 30 + pOff, "900 19px " + DISP, "#FFFFFF", "center", 30, "c2-num");
+          c.font = "900 21px " + SANS;
+          var nmW = c.measureText(ps.name).width;
+          put(ps.name, M + 56, py + 31 + pOff, "900 21px " + SANS, INK, "left", 200, "c2-name");
+          c.font = "900 15px " + SANS;
+          var ptxt = PLANE[side], pw2 = c.measureText(ptxt).width + 18;
+          var pcx = M + 56 + nmW + 10;
+          c.fillStyle = side === "one" ? SKY : CREAM; rr(pcx, py + 10, pw2, 24, 4); c.fill();
+          c.strokeStyle = side === "one" ? "rgba(20,23,26,.45)" : CREAM_LINE; c.lineWidth = 1.4; rr(pcx + 0.7, py + 10.7, pw2 - 1.4, 22.6, 4); c.stroke();
+          put(ptxt, pcx + pw2 / 2, py + 27, "900 15px " + SANS, INK, "center", pw2 - 8, "c2-plane");
+          for (var bi2 = 0; bi2 < bl.length; bi2++) put(bl[bi2], M + 16 + 262, py + 30 + pOff + bi2 * pLH, "700 " + pFs2 + "px " + SANS, INK, "left", CW - 16 - 262 - 16, "c2-brief");
+          for (var ai2 = 0; ai2 < avl2.length; ai2++) put(avl2[ai2], M + 16 + 262, py + 30 + pOff + brH + 3 + Math.round(avFs2 * 0.95) + ai2 * avLH2, "700 " + avFs2 + "px " + SANS, "#6A4B00", "left", CW - 16 - 262 - 16, "c2-avoid");
+          py += rh + 8 + xg;
+        }
+        rowsBottom = py - (8 + xg);
+      }
+
+      /* 7 · 연습법 구분 원칙 박스 */
+      var remFs = Math.round(17.5 * sf), remLH = Math.round(22 * sf);
+      var remPadX = 14, remPadY = Math.round(9 * sf);
+      var ruleBold = "900 " + remFs + "px " + SANS, ruleReg = "700 " + remFs + "px " + SANS;
+      var ruleTail = PRACTICE_RULE.replace("연습법 구분 원칙: ", "");
+      var ruleRuns = [
+        { t: "연습법 구분 원칙: ", font: ruleBold, color: RED },
+        { t: ruleTail, font: ruleReg, color: INK }
+      ];
+      var remW = CW - 28 - remPadX * 2 - 8;
+      var remLines = wrapRuns(ruleRuns, remW);
+      var remH = remPadY * 2 + remLines.length * remLH;
+      var remTop = rowsBottom + 12 + xg;
+      c.fillStyle = CREAM; rr(M + 14, remTop, CW - 28, remH, 8); c.fill();
+      c.strokeStyle = CREAM_LINE; c.lineWidth = 1.6; rr(M + 14.8, remTop + 0.8, CW - 29.6, remH - 1.6, 8); c.stroke();
+      c.fillStyle = GOLD; rr(M + 14, remTop + 8, 5, remH - 16, 2.5); c.fill();
+      for (var rli = 0; rli < remLines.length; rli++) {
+        var ln = remLines[rli];
+        var lx = M + 14 + remPadX + 8;
+        var ly = remTop + remPadY + Math.round(remFs * 0.95) + 2 + rli * remLH;
+        var lineTxt = "";
+        for (var ti = 0; ti < ln.toks.length; ti++) {
+          var tk = ln.toks[ti];
+          c.font = tk.font; c.fillStyle = tk.color; c.textAlign = "left";
+          c.fillText(tk.t, lx, ly);
+          lx += tk.w; lineTxt += tk.t;
+        }
+        trace.push({ tag: "rule", text: lineTxt, x: M + 14 + remPadX + 8, y: ly, w: Math.round(ln.w * 10) / 10, align: "left", maxW: remW + 2 });
+      }
+
+      /* 8 · 하단 듀얼 박스 — 내가 할 대표 연습법 vs 피해야 할 반대쪽 연습법 (꼬이는 길) */
+      var dualTop = remTop + remH + 12 + xg;
+      var dualGap = 12, dualW = (CW - dualGap) / 2;
+      var dFs = Math.round(20 * sf), dLH = Math.round(26 * sf);
+      c.font = "800 " + dFs + "px " + SANS;
+      var okLines = wrap(practice.ok, dualW - 30);
+      var badLines = wrap(practice.bad, dualW - 30);
+      var dnl = Math.max(okLines.length, badLines.length);
+      var dualH = 12 + 30 + dnl * dLH + 10 + padEx;
+
+      function drawDual(px, py2, pw, ph, isOk, label, lines) {
+        c.fillStyle = isOk ? GREEN_BG : XBG; rr(px, py2, pw, ph, 12); c.fill();
+        c.strokeStyle = isOk ? GOLD : XLINE; c.lineWidth = isOk ? 2.6 : 2;
+        rr(px + (isOk ? 1.3 : 1), py2 + (isOk ? 1.3 : 1), pw - (isOk ? 2.6 : 2), ph - (isOk ? 2.6 : 2), 12); c.stroke();
+        var icW = 26, lfs = 19;
+        c.font = "900 " + lfs + "px " + SANS;
+        while (lfs > 12 && c.measureText(label).width > pw - 32 - icW) { lfs -= 1; c.font = "900 " + lfs + "px " + SANS; }
+        if (isOk) checkDot(px + 16 + 10, py2 + 12 + 14, 10.5, GREEN, "#FFFFFF");
+        else xDot(px + 16 + 10, py2 + 12 + 14, 10.5, XRED, "#FFFFFF");
+        put(label, px + 16 + icW, py2 + 12 + 21, "900 " + lfs + "px " + SANS, isOk ? GREEN_TXT : XTXT, "left", pw - 32 - icW, "c2-dual-l");
+        var bf2 = "800 " + dFs + "px " + SANS;
+        for (var i3 = 0; i3 < lines.length; i3++) put(lines[i3], px + 16, py2 + 12 + 30 + Math.round(dFs * 0.92) + i3 * dLH, bf2, isOk ? INK : "#5E5A55", "left", pw - 30, "c2-dual-b");
+      }
+      drawDual(M, dualTop, dualW, dualH, true, "내가 할 대표 연습법", okLines);
+      drawDual(M + dualW + dualGap, dualTop, dualW, dualH, false, "피해야 할 반대쪽 연습법 (꼬이는 길)", badLines);
+      return dualTop + dualH;
+    }
+
+    var bottom0 = paint(1, 0, 0);
+    var k = 1;
+    while (bottom0 > LIMIT && k > 0.80) {
+      k = Math.round((k - 0.03) * 100) / 100;
+      bottom0 = paint(k, 0, 0);
+    }
+    /* 여유가 있으면 글자를 살짝 키우고 간격을 늘려 카드를 꽉 채운다 */
+    while (k < 1.14) {
+      var nk = Math.round((k + 0.02) * 100) / 100;
+      var bk = paint(nk, 0, 0);
+      if (bk > LIMIT) break;
+      k = nk; bottom0 = bk;
+    }
+    var slack = LIMIT - bottom0;
+    var xgDiv = isMixed ? (mSteps.length + 2) : 8;
+    var xg = Math.max(0, Math.min(56, slack / xgDiv));
+    var afterXg = paint(k, xg, 0);
+    var remain = LIMIT - afterXg;
+    var padEx = 0;
+    if (remain > 24) padEx = Math.round(Math.min(54, remain / (isMixed ? mSteps.length + 1 : 7)));
+    var bottom = paint(k, xg, padEx);
+
+    /* 9 · 풋터 — @8tongolf · 1:1 무료 카톡 진단 + QR */
+    c.fillStyle = INK; c.fillRect(0, FOOT_TOP, W, FOOT_H);
+    c.fillStyle = RED; c.fillRect(0, FOOT_TOP, W, 5);
+    c.fillStyle = GOLD; c.fillRect(0, FOOT_TOP + 5, W, 2);
+
+    var qm = QR_MATRICES.share;
+    var qn = qm.length, qmod = 3, qpad = 8;
+    var qbox = qn * qmod + qpad * 2;
+    var qx = W - M - qbox, qy = FOOT_TOP + 16;
+    c.fillStyle = WHITE; rr(qx, qy, qbox, qbox, 8); c.fill();
+    c.fillStyle = "#14171A";
+    for (var qyy = 0; qyy < qn; qyy++) {
+      var qrow = qm[qyy];
+      for (var qxx = 0; qxx < qn; qxx++) {
+        if (qrow.charAt(qxx) === "1") c.fillRect(qx + qpad + qxx * qmod, qy + qpad + qyy * qmod, qmod, qmod);
+      }
+    }
+    put("8초 자가진단", qx + qbox / 2, FOOT_TOP + 148, "800 15px " + SANS, GOLD_TXT, "center", qbox + 20, "foot-qr-cap");
+
+    var leftMaxW = qx - M - 22;
+    put("@8tongolf", M, FOOT_TOP + 52, "italic 900 40px " + DISP, CREAM, "left", 0, "foot-brand");
+    var ob = c.measureText("@8tongolf").width;
+    put("· 1:1 무료 카톡 진단", M + ob + 12, FOOT_TOP + 50, "900 25px " + SANS, GOLD_TXT, "left", leftMaxW - ob - 12, "foot-cta");
+    put("open.kakao.com/o/sTO6vx6e", M, FOOT_TOP + 86, "700 21px " + SANS, "#F1EEE6", "left", leftMaxW, "foot-kakao");
+    put("kythaha7-dotcom.github.io/8tongolf-check/", M, FOOT_TOP + 114, "700 19px " + SANS, "#C9C6BF", "left", leftMaxW, "foot-url");
+    put("무료 배포 · 기획·분석 김윤택 프로 · 8TONGOLF", M, FOOT_TOP + 143, "700 17px " + SANS, "#9AA1A8", "left", leftMaxW, "foot-credit");
+
+    window.__resultPhotoCard2Info = { card: 2, w: W, h: H, kind: d.kind, o: d.o, t: d.t, identity: identity, xg: xg, k: k, padEx: padEx, bottom: bottom, footerTop: FOOT_TOP, trace: trace };
+    return cv;
+  }
+
+  function paintResultPhotoThumb(d) {
+    var im1 = $("resultPhotoThumb"), im2 = $("resultPhotoThumb2");
+    var col1 = $("resultPhotoCol1"), col2 = $("resultPhotoCol2");
+    if (im1 && resultPhotoDataUrl) {
+      if (im1.getAttribute("src") !== resultPhotoDataUrl) im1.src = resultPhotoDataUrl;
+      im1.hidden = false;
+      if (col1) col1.classList.remove("is-loading");
+    }
+    if (im2 && resultPhoto2DataUrl) {
+      if (im2.getAttribute("src") !== resultPhoto2DataUrl) im2.src = resultPhoto2DataUrl;
+      im2.hidden = false;
+      if (col2) col2.classList.remove("is-loading");
+    }
+    var one = $("resultPhotoMarkOne"), two = $("resultPhotoMarkTwo");
+    var showOne = d.kind === "pure-one" || d.kind === "mixed";
+    var showTwo = d.kind === "pure-two" || d.kind === "mixed";
+    if (one) one.hidden = !showOne;
+    if (two) two.hidden = !showTwo;
+    var idEl = $("resultPhotoIdentity");
+    if (idEl) idEl.textContent = resultPhotoIdentity(d);
+    var b1 = $("resultPhotoSaveBtn"), b2 = $("resultPhotoSaveBtn2");
+    if (b1) b1.setAttribute("aria-label", resultPhotoIdentity(d) + " 결과 카드 01 사진으로 저장");
+    if (b2) b2.setAttribute("aria-label", resultPhotoIdentity(d) + " 교정 처방 카드 02 사진으로 저장");
+  }
+
+  function prepResultPhotoCard(d) {
+    var codeAt = codeOf();
+    if (resultPhotoDataUrl && resultPhoto2DataUrl && resultPhotoForCode === codeAt) { paintResultPhotoThumb(d); return; }
+    var col1 = $("resultPhotoCol1"), col2 = $("resultPhotoCol2");
+    if (col1) col1.classList.add("is-loading");
+    if (col2) col2.classList.add("is-loading");
+    if ($("resultPhotoThumb")) $("resultPhotoThumb").hidden = true;
+    if ($("resultPhotoThumb2")) $("resultPhotoThumb2").hidden = true;
+    if ($("resultPhotoThumbPh")) $("resultPhotoThumbPh").hidden = false;
+    if ($("resultPhotoThumbPh2")) $("resultPhotoThumbPh2").hidden = false;
+    ensureResultMarks(function (marks) {
+      withCardFonts(function () {
+        var url1 = "", url2 = "";
+        try { url1 = drawResultPhotoCard(d, marks).toDataURL("image/png"); }
+        catch (e) { try { url1 = drawResultPhotoCard(d, null).toDataURL("image/png"); } catch (e2) { url1 = ""; } }
+        try { url2 = drawResultPhotoCard2(d, marks).toDataURL("image/png"); }
+        catch (e) { try { url2 = drawResultPhotoCard2(d, null).toDataURL("image/png"); } catch (e2) { url2 = ""; } }
+        if (codeOf() !== codeAt) return;
+        if (url1) resultPhotoDataUrl = url1;
+        if (url2) resultPhoto2DataUrl = url2;
+        resultPhotoForCode = codeAt;
+        paintResultPhotoThumb(d);
+      });
+    });
+  }
+
+  function canShareResultPhoto(file) {
+    try { return !!(navigator.canShare && navigator.share && file && navigator.canShare({ files: [file] })); }
+    catch (e) { return false; }
+  }
+
+  /* iOS · 인스타 · 카톡 인앱: 공유 시트 팝업을 강제하지 않고 큰 이미지 + 한 줄 안내 오버레이만 */
+  function openResultPhotoModal(dataUrl, d, which) {
+    var modal = $("resultPhotoModal");
+    if (!modal) return;
+    var fname = which === 2 ? RESULT_PHOTO_NAME2 : RESULT_PHOTO_NAME;
+    $("rpHeading").textContent = resultPhotoIdentity(d) + " · " + (which === 2 ? "교정 처방 카드 02" : "결과 카드 01") + " · 1080×1350";
+    $("rpPreview").src = dataUrl;
+    $("rpGuide").textContent = "사진을 꾹 눌러 '사진에 추가'하세요!";
+    var file = null;
+    try { file = dataUrlToPngFile(dataUrl, fname); } catch (e) { file = null; }
+    var canShare = canShareResultPhoto(file);
+    $("rpShareBtn").hidden = !canShare;
+    rpModalShareFile = canShare ? file : null;
+    modal.hidden = false;
+  }
+
+  /* 바탕화면·안드로이드·일반 브라우저: 탭 즉시 PNG 파일 저장 · 토스트 "저장 완료!" */
+  function deliverResultPhoto(dataUrl, d, which) {
+    var fname = which === 2 ? RESULT_PHOTO_NAME2 : RESULT_PHOTO_NAME;
+    if (IN_APP || IS_IOS_UA) { openResultPhotoModal(dataUrl, d, which); return; }
+    try {
+      var a = document.createElement("a");
+      a.href = dataUrl; a.download = fname; a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { document.body.removeChild(a); } catch (e) {} }, 80);
+      toast("저장 완료!");
+      gaEv("result_image_download", { page: "check", type: resultTypeKey(d), variant: which === 2 ? "4x5_card2" : "4x5_card1" });
+    } catch (e) {
+      openResultPhotoModal(dataUrl, d, which);
+    }
+  }
+
+  function saveResultPhotoCard(which) {
+    which = which === 2 ? 2 : 1;
+    if (!allAnswered()) return;
+    var d = diagnose();
+    var codeAt = codeOf();
+    gaEv("result_image_save", { page: "check", type: resultTypeKey(d), variant: which === 2 ? "4x5_card2" : "4x5_card1", in_app: IN_APP ? 1 : 0 });
+    var cached = which === 2 ? resultPhoto2DataUrl : resultPhotoDataUrl;
+    if (cached && resultPhotoForCode === codeAt) { deliverResultPhoto(cached, d, which); return; }
+    ensureResultMarks(function (marks) {
+      withCardFonts(function () {
+        var url = "";
+        try { url = (which === 2 ? drawResultPhotoCard2(d, marks) : drawResultPhotoCard(d, marks)).toDataURL("image/png"); }
+        catch (e) {
+          try { url = (which === 2 ? drawResultPhotoCard2(d, null) : drawResultPhotoCard(d, null)).toDataURL("image/png"); } catch (e2) { url = ""; }
+        }
+        if (!url) { toast("카드를 만들지 못했습니다. 다시 눌러 주십시오."); return; }
+        if (which === 2) resultPhoto2DataUrl = url; else resultPhotoDataUrl = url;
+        resultPhotoForCode = codeAt;
+        paintResultPhotoThumb(d);
+        deliverResultPhoto(url, d, which);
+      });
+    });
+  }
+
+  function bindResultPhotoCard() {
+    if ($("resultPhotoSaveBtn")) $("resultPhotoSaveBtn").addEventListener("click", function () { saveResultPhotoCard(1); });
+    if ($("resultPhotoThumbBtn")) $("resultPhotoThumbBtn").addEventListener("click", function () { saveResultPhotoCard(1); });
+    if ($("resultPhotoSaveBtn2")) $("resultPhotoSaveBtn2").addEventListener("click", function () { saveResultPhotoCard(2); });
+    if ($("resultPhotoThumbBtn2")) $("resultPhotoThumbBtn2").addEventListener("click", function () { saveResultPhotoCard(2); });
+    if ($("rpCloseBtn")) $("rpCloseBtn").addEventListener("click", function () { $("resultPhotoModal").hidden = true; });
+    if ($("resultPhotoModal")) $("resultPhotoModal").addEventListener("click", function (ev) { if (ev.target === $("resultPhotoModal")) $("resultPhotoModal").hidden = true; });
+    if ($("rpShareBtn")) $("rpShareBtn").addEventListener("click", function () {
+      if (!rpModalShareFile || !navigator.share) return;
+      try {
+        var p = navigator.share({ files: [rpModalShareFile], title: "8TONGOLF 내 스윙 결과 카드", text: "8TONGOLF 내 스윙 타입 결과 카드" });
+        if (p && p.catch) p.catch(function (err) {
+          if (err && err.name === "AbortError") return;
+          toast("공유가 안 되면 이미지를 길게 눌러 ‘사진에 추가’ 하십시오.");
+        });
+      } catch (e) { toast("공유가 안 되면 이미지를 길게 눌러 ‘사진에 추가’ 하십시오."); }
+    });
+  }
+  bindResultPhotoCard();
+  ensureResultMarks(function () {});
 
   /* 11·3) 배경형 라운드 사각형 헬퍼 */
   function rrect(c, x, y, w, h, r) {
@@ -3159,11 +4761,15 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   $("cardCloseBtn").addEventListener("click", function () { $("cardModal").hidden = true; });
   $("cardModal").addEventListener("click", function (ev) { if (ev.target === $("cardModal")) $("cardModal").hidden = true; });
 
-  /* 13) 선택 사항: 소리·진동 (기본 OFF · localStorage 저장 · iOS는 try/catch로 안전하게) */
+  /* 13) 선택 사항: 소리·진동 (기본 OFF · localStorage 저장 · iOS는 try/catch로 안전하게)
+     카드팩 개봉 리빌: 6:0 = 가벼운 승리 소리 + 짧은 진동 1회 / 5:1 = 가벼운 주의음 / 4:2·3:3 = 묵직한 이중 경고음 + 이중 진동 */
   var soundOn = lsGet("8tg_fx_sound", "0") === "1";
-  function playFxSound(kind) {
+  function playFxSound(kind, tierKey) {
     if (!soundOn) return;
-    try { if (navigator.vibrate) navigator.vibrate(kind === "mixed" ? [45, 60, 45] : [18, 40, 18]); } catch (e) {}
+    var tier = tierKey || (kind === "mixed" ? "danger" : "top");
+    try {
+      if (navigator.vibrate) navigator.vibrate(tier === "top" ? [18] : (tier === "warn" ? [22] : [60, 50, 80]));
+    } catch (e) {}
     try {
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
@@ -3180,17 +4786,23 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         o.connect(g); g.connect(ac.destination);
         o.start(t0 + t); o.stop(t0 + t + dur + 0.03);
       }
-      if (kind === "mixed") {
-        tone(120, 0, 0.22, "triangle", 0.16);
-        tone(70, 0.16, 0.32, "sine", 0.2);
+      if (tier === "top") {
+        tone(523.25, 0, 0.26, "sine", 0.12);
+        tone(659.25, 0.1, 0.28, "sine", 0.12);
+        tone(783.99, 0.2, 0.4, "sine", 0.12);
+      } else if (tier === "warn") {
+        tone(392, 0, 0.16, "triangle", 0.1);
+        tone(330, 0.13, 0.24, "triangle", 0.12);
       } else {
-        tone(523.25, 0, 0.28, "sine", 0.12);
-        tone(659.25, 0.11, 0.3, "sine", 0.12);
-        tone(783.99, 0.22, 0.42, "sine", 0.12);
+        tone(120, 0, 0.22, "triangle", 0.16);
+        tone(70, 0.16, 0.3, "sine", 0.2);
+        tone(120, 0.5, 0.22, "triangle", 0.14);
+        tone(62, 0.66, 0.4, "sine", 0.2);
       }
-      setTimeout(function () { try { ac.close(); } catch (e) {} }, 1400);
+      setTimeout(function () { try { ac.close(); } catch (e) {} }, 1600);
     } catch (e) {}
   }
+  window.__playResultSound = function (kind, tierKey) { try { playFxSound(kind, tierKey); } catch (e) {} };
   function updateFxToggle() {
     var b = $("fxToggle"); if (!b) return;
     b.setAttribute("aria-pressed", soundOn ? "true" : "false");
@@ -3213,6 +4825,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     if (ev.key === "Escape") {
       if ($("angleModal") && !$("angleModal").hidden) $("angleModal").hidden = true;
       if ($("cardModal") && !$("cardModal").hidden) $("cardModal").hidden = true;
+      if ($("resultPhotoModal") && !$("resultPhotoModal").hidden) $("resultPhotoModal").hidden = true;
     }
   });
 
@@ -3442,6 +5055,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       + (on ? '<span class="sc-cmp-mine">' + stagePickLabel() + ' ✓</span>' : '')
       + '</div>'
       + '<div class="sc-cmp-shot"><img src="' + o.img + '" alt="' + lab + ' ' + esc(s.name) + ' ' + T("실제 동작 사진", "step photo") + '"></div>'
+      + '<p class="sc-cmp-diff">' + esc(VER_DIFF[idx][key]) + '</p>'
       + '</div>';
   }
   function renderStageCompare(idx) {
@@ -3449,6 +5063,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     $("stageModalTitle").textContent = pad2(s.n) + " · " + s.name;
     $("stageCmpGrid").innerHTML = stageCardHtml(idx, "one") + stageCardHtml(idx, "two");
     $("stageCmpCue").textContent = T(stagePickLabel() + " " + PLANE[pl] + " · 3초 구분: " + s.three, stagePickLabel() + " " + PLANE[pl] + " · Quick cue: " + s.three);
+    var avoidEl = $("stageCmpAvoid");
+    if (avoidEl) avoidEl.innerHTML = '<b>섞지 말아야 할 핵심</b> · ' + esc(VER_DIFF[idx].avoid);
     $("stageModalPts").innerHTML = s[pl].pts.map(function (p) { return '<span class="sp-it">' + esc(p) + '</span>'; }).join("");
     $("stageCmpCount").textContent = pad2(idx + 1) + " / 06";
   }
@@ -4049,146 +5665,103 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 })();
 </script>
 <script id="result-fx">
-/* 결과 화면 엔트런스 이펙트 (2026-12-23) · 순수: 골드·스카이 축하 / 혼합: 번개·경고 (OS 모션 설정과 무관하게 상시 ON) */
+/* 결과 화면 '카드팩 개봉' 리빌 모션 (2026-12-25)
+   · 0.8초: 01→06 스탬프 110ms 간격 순차 팝 → 티어 공개(클라이맥스)
+   · 6:0: 가벼운 컨페티(골드+하늘/아이보리) + 배지 광택 스윕 + 승리쪽 하이라이트 호흡
+   · 5:1: 엇갈린 스탬프 앰버 펄스 링 + 가벼운 경고 넛지
+   · 4:2·3:3: 크림슨 비네트 플래시 + 미세 화면 흔들림 + 빨간 ! 맥박 + 충돌선 펄스
+   · 1.2초: 📥 01 결과 카드 저장 골드 실크 스윕
+   · prefers-reduced-motion: 애니메이션 없이 최종 상태만 · 소리·진동은 기존 토글 ON일 때만 */
 (function () {
   "use strict";
-  var GOLD = "#D4A72C", SKY = "#89CADC", CREAM = "#FEFDE1", WHITE = "#FFFFFF";
+  var GOLD = "#DFB454", SKY = "#89CADC", CREAM = "#FEFDE1", IVORY = "#FFF8DC";
   var timers = [], rafs = [];
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var STAMP_GAP = 110;   /* 01→06 스탬프 간격 ms */
+  var CLIMAX_MS = 800;   /* 0.8초 개봉 직후 티어 클라이맥스 */
+  var CTA_MS = 1200;     /* 1.2초 저장 버튼 실크 스윕 */
 
   function $(id) { return document.getElementById(id); }
   function addTimer(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
   function addRaf(fn) { var id = requestAnimationFrame(fn); rafs.push(id); return id; }
   function rnd(a, b) { return a + Math.random() * (b - a); }
+  function reduced() { return !!(mq && mq.matches); }
 
   function clearAll() {
     for (var i = 0; i < timers.length; i++) clearTimeout(timers[i]);
     for (var j = 0; j < rafs.length; j++) cancelAnimationFrame(rafs[j]);
     timers = []; rafs = [];
-    var cv = $("celebCanvas"); if (cv && cv.parentNode) cv.parentNode.removeChild(cv);
-    var ov = $("mixFxOverlay"); if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+    var cv = $("packConfettiCanvas"); if (cv && cv.parentNode) cv.parentNode.removeChild(cv);
+    var vg = $("packVignette"); if (vg && vg.parentNode) vg.parentNode.removeChild(vg);
     var sr = $("screen-result");
-    if (sr) sr.classList.remove("fx-pure", "fx-pure-one", "fx-pure-two", "fx-mix", "fx-shake");
-    var rt = $("resTitle");
-    if (rt) rt.classList.remove("fx-pop");
-    var cr = $("fxCrest");
-    if (cr && cr.parentNode) cr.parentNode.removeChild(cr);
+    if (sr) sr.classList.remove("pack-open", "fx-pack-top", "fx-pack-warn", "fx-pack-danger", "fx-pack-shake", "fx-pure", "fx-pure-one", "fx-pure-two");
+    var tb = $("tierBanner"); if (tb) tb.classList.remove("pack-pending", "pack-reveal");
+    var bd = $("tierBadge"); if (bd) bd.classList.remove("fx-badge-sheen");
+    var sf = $("resSpotFig"); if (sf) sf.classList.remove("fx-breathe");
+    var stamps = document.querySelectorAll("#resBody .score-strip .sc");
+    for (var s = 0; s < stamps.length; s++) { stamps[s].classList.remove("pack-stamp"); stamps[s].style.removeProperty("--pack-delay"); }
+    var btn = $("resultPhotoSaveBtn"); if (btn) btn.classList.remove("fx-cta-sheen");
+    var rt = $("resTitle"); if (rt) rt.classList.remove("fx-pop");
   }
 
-  /* 골드 크레스트 배지 · 결과가 순수일 때만 (reduced-motion에서도 정적으로 표시) */
-  function setCrest(kind) {
-    var rt = $("resTitle");
-    if (!rt) return;
-    var old = $("fxCrest");
-    if (old && old.parentNode) old.parentNode.removeChild(old);
-    if (kind !== "pure-one" && kind !== "pure-two") return;
-    var b = document.createElement("div");
-    b.id = "fxCrest";
-    b.className = "fx-crest " + (kind === "pure-one" ? "one" : "two");
-    b.innerHTML = '<span class="fx-crest-star" aria-hidden="true">★</span><span>완벽 일치 · 6/6</span>';
-    if (rt.insertAdjacentElement) rt.insertAdjacentElement("afterend", b);
-    else if (rt.parentNode) rt.parentNode.insertBefore(b, rt.nextSibling);
+  function playSound(kind, tier) {
+    try { if (typeof window.__playResultSound === "function") window.__playResultSound(kind, tier); } catch (e) {}
   }
 
-  /* ── 순수 결과: 골드·스카이·크림 리본 + 스파클 컨페티 (3연발 · 약 2.8초) ── */
-  function playPure(kind) {
-    var W = window.innerWidth, H = window.innerHeight;
+  /* ── 6:0 순수: 가벼운 캔버스 컨페티 (골드 + 스카이/아이보리) ── */
+  function playTopConfetti(kind) {
+    var W = window.innerWidth || 390, H = window.innerHeight || 844;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var cv = document.createElement("canvas");
-    cv.id = "celebCanvas";
+    cv.id = "packConfettiCanvas";
     cv.width = Math.max(1, Math.round(W * dpr));
     cv.height = Math.max(1, Math.round(H * dpr));
     cv.style.width = W + "px"; cv.style.height = H + "px";
     document.body.appendChild(cv);
     var ctx = cv.getContext("2d");
+    if (!ctx) { if (cv.parentNode) cv.parentNode.removeChild(cv); return; }
     ctx.scale(dpr, dpr);
-
     var pal = kind === "pure-one"
-      ? [SKY, SKY, GOLD, GOLD, CREAM, WHITE]
-      : [GOLD, GOLD, CREAM, CREAM, WHITE, SKY];
+      ? [SKY, SKY, GOLD, GOLD, CREAM, IVORY]
+      : [GOLD, GOLD, CREAM, IVORY, SKY, GOLD];
     var parts = [];
-
-    function burst(x, y, n, a0, a1, spMin, spMax, spread, delay) {
-      for (var i = 0; i < n; i++) {
-        var ang = a0 + (a1 - a0) * Math.random();
-        var sp = spMin + Math.random() * (spMax - spMin);
-        var spark = Math.random() < 0.34;
-        parts.push({
-          x: x + (Math.random() - 0.5) * spread,
-          y: y + (Math.random() - 0.5) * spread * 0.5,
-          vx: Math.cos(ang) * sp,
-          vy: Math.sin(ang) * sp,
-          w: spark ? 3.2 + Math.random() * 2.6 : 5 + Math.random() * 5.5,
-          h: spark ? 3.2 + Math.random() * 2.6 : 10 + Math.random() * 9,
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 9.5,
-          sway: Math.random() * Math.PI * 2,
-          swayAmp: 18 + Math.random() * 42,
-          spark: spark,
-          col: pal[i % pal.length],
-          delay: delay,
-          life: 2.1 + Math.random() * 0.6
-        });
-      }
+    var ox = W * 0.5, oy = H * 0.4;
+    for (var i = 0; i < 96; i++) {
+      var ang = -Math.PI * rnd(0.1, 0.9);
+      var sp = rnd(240, 720);
+      parts.push({
+        x: ox + rnd(-40, 40), y: oy + rnd(-24, 18),
+        vx: Math.cos(ang) * sp * rnd(0.6, 1.1), vy: Math.sin(ang) * sp * rnd(0.85, 1.15) - 60,
+        w: rnd(4.5, 9), h: rnd(7, 15),
+        rot: rnd(0, Math.PI * 2), vr: rnd(-6.5, 6.5),
+        sway: rnd(0, Math.PI * 2), swayAmp: rnd(8, 22),
+        col: pal[i % pal.length], life: rnd(1.0, 1.5)
+      });
     }
-
-    /* 1차: 타이틀 위 중앙 폭발 / 2·3차: 좌우 사이드 캐논 */
-    burst(W * 0.5, H * 0.23, 62, -Math.PI * 0.96, -Math.PI * 0.04, 230, 640, 76, 0);
-    burst(W * 0.5, H * 0.2, 16, -Math.PI, Math.PI, 90, 220, 30, 0.05);
-    burst(-8, H * 0.66, 28, -Math.PI * 0.36, -Math.PI * 0.14, 520, 900, 10, 0.3);
-    burst(W + 8, H * 0.66, 28, -Math.PI * 0.86, -Math.PI * 0.64, 520, 900, 10, 0.56);
-
-    var DUR = 2800;
-    var t0 = performance.now();
-    var last = t0;
-    var done = false;
-
+    var DUR = 1500, T0 = performance.now(), last = T0, done = false;
     function frame(now) {
       if (done) return;
-      var t = now - t0;
-      var dt = Math.min(0.034, Math.max(0, (now - last) / 1000));
+      var t = now - T0, dt = Math.min(0.034, Math.max(0, (now - last) / 1000));
       last = now;
       ctx.clearRect(0, 0, W, H);
-      var fade = Math.min(1, Math.max(0, (DUR - t) / 460));
+      var fade = Math.max(0, Math.min(1, (DUR - t) / 380));
       for (var i = 0; i < parts.length; i++) {
-        var p = parts[i];
-        var age = t / 1000 - p.delay;
-        if (age < 0 || age > p.life) continue;
-        var hDrag = Math.pow(0.15, dt);
-        var vDrag = Math.pow(0.42, dt);
-        p.vx *= hDrag;
-        p.vy = p.vy * vDrag + 640 * dt;
-        p.x += (p.vx + Math.cos(p.sway + age * 5.2) * p.swayAmp) * dt;
+        var p = parts[i], age = t / 1000;
+        if (age > p.life) continue;
+        p.vx *= Math.pow(0.2, dt);
+        p.vy = p.vy * Math.pow(0.5, dt) + 420 * dt;
+        p.x += (p.vx + Math.cos(p.sway + age * 6) * p.swayAmp) * dt;
         p.y += p.vy * dt;
         p.rot += p.vr * dt;
-        var a = fade * Math.min(1, age / 0.06) * Math.min(1, Math.max(0, (p.life - age) / 0.55));
-        if (a <= 0) continue;
+        var a = fade * Math.min(1, age / 0.05) * Math.min(1, Math.max(0, (p.life - age) / 0.4));
+        if (a <= 0 || p.y > H + 30) continue;
         ctx.save();
         ctx.globalAlpha = a;
         ctx.translate(p.x, p.y);
-        if (p.spark) {
-          var gl = p.w * (0.78 + 0.3 * Math.sin(age * 9 + p.sway));
-          ctx.rotate(p.rot * 0.35);
-          ctx.fillStyle = p.col;
-          ctx.shadowColor = p.col;
-          ctx.shadowBlur = 9;
-          ctx.beginPath();
-          ctx.moveTo(0, -gl * 2.1); ctx.lineTo(gl * 0.42, -gl * 0.42);
-          ctx.lineTo(gl * 2.1, 0); ctx.lineTo(gl * 0.42, gl * 0.42);
-          ctx.lineTo(0, gl * 2.1); ctx.lineTo(-gl * 0.42, gl * 0.42);
-          ctx.lineTo(-gl * 2.1, 0); ctx.lineTo(-gl * 0.42, -gl * 0.42);
-          ctx.closePath(); ctx.fill();
-        } else {
-          var flip = Math.cos(p.rot * 1.6 + p.sway);
-          ctx.rotate(p.rot * 0.32);
-          ctx.scale(Math.max(0.22, Math.abs(flip)), 1);
-          ctx.fillStyle = p.col;
-          ctx.shadowColor = p.col === WHITE ? "rgba(212,167,44,.85)" : "rgba(212,167,44,.55)";
-          ctx.shadowBlur = 6;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.shadowBlur = 0;
-          ctx.fillStyle = "rgba(255,255,255,.55)";
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w * 0.34, p.h);
-        }
+        ctx.rotate(p.rot);
+        ctx.scale(Math.max(0.25, Math.abs(Math.cos(p.rot * 1.4 + p.sway))), 1);
+        ctx.fillStyle = p.col;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
         ctx.restore();
       }
       if (t < DUR) addRaf(frame);
@@ -4197,181 +5770,83 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     addRaf(frame);
   }
 
-  /* ── 혼합 결과: 번개 줄기 3연속 + 스톰 스트로브 + 붉은 경고 ── */
-  function jagPoints(x0, y0, x1, y1, segs, jit) {
-    var dx = x1 - x0, dy = y1 - y0, len = Math.sqrt(dx * dx + dy * dy) || 1;
-    var nx = -dy / len, ny = dx / len;
-    var pts = [[x0, y0]];
-    for (var i = 1; i < segs; i++) {
-      var t = i / segs;
-      var off = (Math.random() - 0.5) * 2 * jit * Math.sin(Math.PI * t);
-      pts.push([x0 + dx * t + nx * off, y0 + dy * t + ny * off]);
-    }
-    pts.push([x1, y1]);
-    return pts;
-  }
-  function ptsToD(pts) {
-    var out = "";
-    for (var i = 0; i < pts.length; i++) out += (i ? "L" : "M") + pts[i][0].toFixed(1) + " " + pts[i][1].toFixed(1);
-    return out;
-  }
-  function branchD(pts, frac, len, sign) {
-    var i0 = Math.max(1, Math.round(pts.length * frac));
-    var p0 = pts[i0] || pts[pts.length - 2];
-    var p1 = pts[i0 + 1] || pts[pts.length - 1];
-    var base = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) + sign * rnd(0.42, 0.95);
-    var ex = p0[0] + Math.cos(base) * len, ey = p0[1] + Math.sin(base) * len;
-    return ptsToD(jagPoints(p0[0], p0[1], ex, ey, 4, len * 0.2));
-  }
-  function boltMarkup(spec) {
-    var main = jagPoints(spec.x0, spec.y0, spec.x1, spec.y1, spec.segs, spec.jit);
-    var d = ptsToD(main);
-    var d2 = d + " " + branchD(main, 0.34, spec.branch, 1) + " " + branchD(main, 0.58, spec.branch * 0.72, -1);
-    return '<g class="fx-bolt">'
-      + '<path d="' + d2 + '" fill="none" stroke="#8F1216" stroke-width="20" stroke-linejoin="miter" stroke-linecap="round" filter="url(#fxBoltRed)" opacity=".96"/>'
-      + '<path d="' + d2 + '" fill="none" stroke="#D94848" stroke-width="12" stroke-linejoin="miter" stroke-linecap="round" filter="url(#fxBoltGold)" opacity=".96"/>'
-      + '<path d="' + d2 + '" fill="none" stroke="#FACC15" stroke-width="6.4" stroke-linejoin="round" filter="url(#fxBoltGold)"/>'
-      + '<path d="' + d2 + '" fill="none" stroke="#8F1216" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>'
-      + '<path d="' + d2 + '" fill="none" stroke="#FFFDF2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
-      + '</g>';
+  /* ── 4:2·3:3 치명적 충돌: 크림슨 비네트 플래시 ── */
+  function playVignette() {
+    var old = $("packVignette"); if (old && old.parentNode) old.parentNode.removeChild(old);
+    var vg = document.createElement("div");
+    vg.id = "packVignette";
+    vg.setAttribute("aria-hidden", "true");
+    document.body.appendChild(vg);
+    addTimer(function () { if (vg.parentNode) vg.parentNode.removeChild(vg); }, 700);
   }
 
-  function playMixed() {
-    var W = Math.max(1, window.innerWidth), H = Math.max(1, window.innerHeight);
-    var ov = document.createElement("div");
-    ov.id = "mixFxOverlay";
-    ov.setAttribute("aria-hidden", "true");
-
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var cv = document.createElement("canvas");
-    cv.className = "fx-mspark";
-    cv.width = Math.max(1, Math.round(W * dpr));
-    cv.height = Math.max(1, Math.round(H * dpr));
-    cv.style.width = W + "px"; cv.style.height = H + "px";
-    ov.appendChild(cv);
-
-    var specs = [
-      { x0: 334, y0: -24, x1: 122, y1: 556, segs: 11, jit: 40, branch: 96 },
-      { x0: 46, y0: -18, x1: 270, y1: 436, segs: 10, jit: 34, branch: 84 },
-      { x0: 404, y0: 92, x1: 196, y1: 620, segs: 12, jit: 42, branch: 104 }
-    ];
-    var wrap = document.createElement("div");
-    wrap.innerHTML = '<div class="fx-flash"></div>'
-      + '<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
-      + '<defs>'
-      + '<filter id="fxBoltRed" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>'
-      + '<filter id="fxBoltGold" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>'
-      + '</defs>'
-      + specs.map(boltMarkup).join("")
-      + '</svg>';
-    while (wrap.firstChild) ov.appendChild(wrap.firstChild);
-    document.body.appendChild(ov);
-
-    var flash = ov.querySelector(".fx-flash");
-    var boltEls = ov.querySelectorAll(".fx-bolt");
-    var schedule = [
-      [[0.0, 0.24], [0.28, 0.50]],
-      [[0.22, 0.46], [0.50, 0.72]],
-      [[0.46, 0.70], [0.74, 0.98]]
-    ];
-    function pulseEnv(t, pulses) {
-      var env = 0;
-      for (var i = 0; i < pulses.length; i++) {
-        var s = pulses[i][0], e = pulses[i][1];
-        if (t >= s && t <= e) {
-          var p = (t - s) / (e - s);
-          var v = p < 0.14 ? p / 0.14 : (p < 0.62 ? 1 : Math.max(0, (1 - p) / 0.38));
-          if (v > env) env = v;
-        }
-      }
-      return env;
-    }
-
-    /* 낙하 불꽃 스파크 */
-    var cctx = cv.getContext("2d");
-    cctx.scale(dpr, dpr);
-    var sxk = W / 390, syk = H / 844;
-    var sparks = [];
-    for (var i = 0; i < 46; i++) {
-      var src = specs[i % 3];
-      sparks.push({
-        x: (src.x0 + (src.x1 - src.x0) * rnd(0.05, 0.72)) * sxk,
-        y: (src.y0 + (src.y1 - src.y0) * rnd(0.05, 0.6)) * syk,
-        vx: rnd(-80, 80), vy: rnd(70, 280),
-        len: rnd(7, 20), w: rnd(1.2, 2.6),
-        col: i % 3 === 0 ? "#FACC15" : (i % 3 === 1 ? "#FFF8D6" : "#D94848"),
-        delay: rnd(0.02, 0.62), life: rnd(0.28, 0.6)
-      });
-    }
-
-    var T0 = performance.now();
-    var last = T0;
-    var DUR = 1.22;
-    var done = false;
-    function frame(now) {
-      if (done) return;
-      var t = (now - T0) / 1000;
-      var dt = Math.min(0.034, Math.max(0, (now - last) / 1000));
-      last = now;
-      var maxEnv = 0;
-      for (var b = 0; b < boltEls.length; b++) {
-        var env = pulseEnv(t, schedule[b]);
-        boltEls[b].style.opacity = env.toFixed(3);
-        if (env > maxEnv) maxEnv = env;
-      }
-      flash.style.opacity = ((t < 1.1 ? maxEnv : 0) * 0.92).toFixed(3);
-      cctx.clearRect(0, 0, W, H);
-      for (var s = 0; s < sparks.length; s++) {
-        var sp = sparks[s];
-        var age = t - sp.delay;
-        if (age < 0 || age > sp.life) continue;
-        sp.vy += 520 * dt;
-        sp.x += sp.vx * dt;
-        sp.y += sp.vy * dt;
-        var a = Math.min(1, age / 0.05) * Math.max(0, 1 - age / sp.life);
-        cctx.globalAlpha = a * 0.9;
-        cctx.strokeStyle = sp.col;
-        cctx.lineWidth = sp.w;
-        cctx.lineCap = "round";
-        cctx.beginPath();
-        cctx.moveTo(sp.x, sp.y);
-        cctx.lineTo(sp.x - sp.vx * 0.02, sp.y - sp.vy * 0.02 - sp.len * 0.25);
-        cctx.stroke();
-      }
-      cctx.globalAlpha = 1;
-      if (t < DUR) addRaf(frame);
-      else { done = true; if (ov.parentNode) ov.parentNode.removeChild(ov); }
-    }
-    addRaf(frame);
+  function ctaSheen() {
+    var b = $("resultPhotoSaveBtn"); if (!b) return;
+    b.classList.remove("fx-cta-sheen");
+    void b.offsetWidth;
+    b.classList.add("fx-cta-sheen");
+    addTimer(function () { b.classList.remove("fx-cta-sheen"); }, 1250);
   }
 
-  window.__fxResult = function (kind) {
-    try { clearAll(); } catch (e) {}
-    try { void document.body.offsetWidth; } catch (e) {}
+  function climax(kind, tier, meta) {
     var sr = $("screen-result");
+    var tb = $("tierBanner");
+    if (tb) { tb.classList.remove("pack-pending"); tb.classList.add("pack-reveal"); }
+    if (sr) sr.classList.add("fx-pack-" + tier);
+    if (meta.sound !== false) playSound(kind, tier);
     var rt = $("resTitle");
-    setCrest(kind);
-    if (kind === "pure-one" || kind === "pure-two") {
+    if (tier === "top") {
+      var bd = $("tierBadge");
+      var sf = $("resSpotFig");
       if (sr) sr.classList.add("fx-pure", kind === "pure-one" ? "fx-pure-one" : "fx-pure-two");
       if (rt) rt.classList.add("fx-pop");
-      playPure(kind);
-      addTimer(function () {
-        if (sr) sr.classList.remove("fx-pure", "fx-pure-one", "fx-pure-two");
-        if (rt) rt.classList.remove("fx-pop");
-      }, 2800);
-    } else if (kind === "mixed") {
-      if (sr) sr.classList.add("fx-mix", "fx-shake");
-      playMixed();
-      addTimer(function () {
-        if (sr) sr.classList.remove("fx-mix", "fx-shake");
-      }, 2700);
+      if (bd) { bd.classList.remove("fx-badge-sheen"); void bd.offsetWidth; bd.classList.add("fx-badge-sheen"); }
+      if (sf) sf.classList.add("fx-breathe");
+      playTopConfetti(kind);
+    } else if (tier === "warn") {
+      /* 앰버 펄스 링은 CSS(#screen-result.fx-pack-warn .sc.mix-step::after), 넛지는 .tier-badge 가 처리 */
+    } else {
+      if (sr) { sr.classList.remove("fx-pack-shake"); void sr.offsetWidth; sr.classList.add("fx-pack-shake"); }
+      playVignette();
     }
+    addTimer(function () {
+      if (sr) sr.classList.remove("fx-pure", "fx-pure-one", "fx-pure-two", "fx-pack-shake", "fx-pack-top", "fx-pack-warn", "fx-pack-danger");
+      if (rt) rt.classList.remove("fx-pop");
+      var bd2 = $("tierBadge"); if (bd2) bd2.classList.remove("fx-badge-sheen");
+      var sf2 = $("resSpotFig"); if (sf2) sf2.classList.remove("fx-breathe");
+    }, 3600);
+  }
+
+  window.__fxResult = function (kind, meta) {
+    meta = meta || {};
+    var tier = meta.tier || (kind === "mixed" ? "danger" : "top");
+    try { clearAll(); } catch (e) {}
+    try { void document.body.offsetWidth; } catch (e) {}
+    if (reduced()) {
+      /* 모션 최소화: 최종 상태만 · 사운드는 토글 ON일 때만 */
+      if (meta.sound !== false) playSound(kind, tier);
+      return;
+    }
+    var stamps = document.querySelectorAll("#resBody .score-strip .sc");
+    for (var i = 0; i < stamps.length; i++) {
+      stamps[i].style.setProperty("--pack-delay", (i * STAMP_GAP) + "ms");
+      stamps[i].classList.add("pack-stamp");
+    }
+    var sr = $("screen-result");
+    if (sr) sr.classList.add("pack-open");
+    var tb = $("tierBanner");
+    if (tb) tb.classList.add("pack-pending");
+    addTimer(function () { climax(kind, tier, meta); }, CLIMAX_MS);
+    addTimer(function () { ctaSheen(); }, CTA_MS);
   };
 
   if (window.__wantResultFx) {
     var pending = window.__wantResultFx;
     window.__wantResultFx = null;
-    try { window.__fxResult(pending); } catch (e) {}
+    try {
+      if (typeof pending === "string") window.__fxResult(pending, { tier: pending === "mixed" ? "danger" : "top" });
+      else if (pending && pending.kind) window.__fxResult(pending.kind, pending.meta || {});
+    } catch (e) {}
   }
 })();
 </script>
