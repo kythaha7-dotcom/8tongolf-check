@@ -473,11 +473,12 @@ img{border:0}
 #screen-result.fx-shake{animation:fxShake .45s cubic-bezier(.36,.07,.19,.97) both}
 #screen-result.fx-mix .mix-summary{animation:fxSumFlash 2.4s ease-out both}
 #screen-result.fx-mix .mix-wrap{animation:fxWrapEdge 1.5s ease-out both}
-#mixFxOverlay{position:fixed;inset:0;z-index:118;pointer-events:none;overflow:hidden}
+#mixFxOverlay{position:fixed;inset:0;z-index:118;pointer-events:none;overflow:hidden;contain:strict;will-change:transform,opacity;transform:translate3d(0,0,0)}
 #mixFxOverlay .fx-mspark{position:absolute;inset:0;pointer-events:none}
-#mixFxOverlay .fx-flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse 90% 52% at 50% 10%,rgba(255,246,196,.70) 0%,rgba(250,204,21,.28) 30%,rgba(143,18,22,0) 62%),radial-gradient(ellipse at 50% 50%,rgba(143,18,22,0) 42%,rgba(143,18,22,.60) 78%,rgba(143,18,22,.86) 100%)}
-#mixFxOverlay svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#mixFxOverlay .fx-bolt{opacity:0}
+#mixFxOverlay .fx-flash{position:absolute;inset:0;pointer-events:none;opacity:0;will-change:opacity;background:radial-gradient(ellipse 90% 52% at 50% 10%,rgba(255,246,196,.70) 0%,rgba(250,204,21,.28) 30%,rgba(143,18,22,0) 62%),radial-gradient(ellipse at 50% 50%,rgba(143,18,22,0) 42%,rgba(143,18,22,.60) 78%,rgba(143,18,22,.86) 100%)}
+#mixFxOverlay svg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;will-change:transform,opacity;transform:translate3d(0,0,0)}
+/* 2026-12-25 60fps · SVG feGaussianBlur 제거 → 반투명 벡터 스트로크 레이어로 발광(블러 0개 · GPU 합성) */
+#mixFxOverlay .fx-bolt{opacity:0;will-change:opacity,transform;transform:translate3d(0,0,0);pointer-events:none;shape-rendering:geometricPrecision}
 #celebCanvas{position:fixed;inset:0;z-index:116;pointer-events:none}
 @keyframes fxHalo{0%{opacity:0;transform:scale(.72)}18%{opacity:1;transform:scale(1.06)}42%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
 @keyframes fxSweep{0%{transform:translateX(-120%) skewX(-14deg);opacity:0}15%{opacity:1}100%{transform:translateX(120%) skewX(-14deg);opacity:0}}
@@ -1205,6 +1206,61 @@ html.dark .c-chip{background:#1A1F25 !important;color:#F1EEE6 !important;border-
 html.dark .c-chip[data-is-mix="1"]{background:#2B2818 !important;border-color:#7A3034 !important}
 html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 </style>
+<style id="ux-20261225">
+/* ══ 2026-12-25 지시 반영 (IMG_6799 · 6798 · 6800 · 6801 · 6803) ══ */
+/* 1) 상단 유틸 버튼 5개는 기능 그대로 두고 화면에서만 숨김 (IMG_6799) */
+#langToggle,#textSizeToggle,#darkToggle,#pwaBtn,#fxToggle{display:none !important}
+.util-bar{padding:4px 10px}
+/* 2) 결과 화면 HERO — 왼쪽 제목·등급·타입칩·게이지 / 오른쪽 반반 비교 사진 (IMG_6798) */
+.res-hero{display:flex;align-items:flex-start;gap:10px}
+.res-hero-l{flex:1 1 auto;min-width:0}
+.res-hero-r{flex:0 0 156px;width:156px;min-width:156px}
+.res-hero .res-kicker{font-size:10.5px;padding:4px 8px;letter-spacing:.08em}
+.res-hero .res-title{font-size:31px;margin:7px 0 0;line-height:1.06}
+.res-hero .res-title .res-score{font-size:13px;margin-left:4px}
+.res-hero .tier-banner{margin:7px 0 3px;gap:4px}
+.res-hero .tier-badge{font-size:11.5px;padding:5px 9px;gap:3px;line-height:1.25;border-width:1.5px;max-width:100%;box-sizing:border-box}
+.res-hero .tier-banner .tier-line{font-size:12.5px;line-height:1.32}
+.res-idbox{margin-top:6px;display:flex;flex-direction:column;gap:5px;align-items:flex-start;width:100%}
+.rid-chip{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--ink);color:var(--cream);font-size:11.5px;font-weight:900;letter-spacing:-.01em;line-height:1.4;white-space:nowrap}
+.rid-bar{position:relative;width:100%;height:9px;border:1.5px solid var(--ink);border-radius:5px;background:var(--cream);overflow:hidden;box-sizing:border-box}
+.rid-bar .rid-fill{display:block;height:100%;background:var(--sky);border-right:2px solid var(--ink);box-sizing:border-box}
+.rid-nums{display:flex;justify-content:space-between;width:100%;font-size:10.5px;font-weight:800;color:var(--quiet);line-height:1;letter-spacing:-.01em}
+/* HERO 안 반반 비교 사진: 좁은 폭(156px)에 맞춰 배지·캡션 축소 */
+.res-hero-r .spot-fig{margin:0;border-width:2px;border-radius:10px;cursor:zoom-in}
+.res-hero-r .spot-pl{font-size:11.5px;left:5px;bottom:5px}
+.res-hero-r .spot-pl.r{left:auto;right:5px}
+.res-hero-r .spot-badge{top:5px;padding:3px 7px;font-size:10px;gap:2px;border-width:1.2px}
+.res-hero-r .spot-badge.mine.one,.res-hero-r .spot-badge.count.one,.res-hero-r .spot-badge.other.l{left:5px}
+.res-hero-r .spot-badge.mine.two,.res-hero-r .spot-badge.count.two,.res-hero-r .spot-badge.other.r{right:5px}
+.res-hero-r .spot-warn{top:36%;font-size:9.5px;padding:4px 7px;white-space:normal;line-height:1.2;border-width:1.5px;max-width:94%}
+.res-hero-r .spot-cap{font-size:10.5px;padding:5px 6px;line-height:1.22}
+.res-hero-r .spot-seam{width:4px;margin-left:-2px}
+#resStamps .score-strip{margin-top:10px}
+#resStamps .score-strip .sc{min-height:74px;padding:8px 2px 8px}
+/* 3) 인트로 중복 슬라이드 박스 숨김 + 3개 모드 카드 시선 집중 (IMG_6800) */
+#previewStrip{display:none !important}
+.mode-guide{display:flex;align-items:center;gap:8px;margin:13px 0 6px;font-size:11.5px;font-weight:900;letter-spacing:.01em;color:#8F1216;line-height:1.2}
+.mode-guide::before,.mode-guide::after{content:"";flex:1 1 auto;height:1px;background:#D9B7B9}
+.mode-guide .mg-badge{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border:1px solid #8F1216;border-radius:999px;background:#FFF6F4;white-space:nowrap}
+.mode-toggle{gap:7px}
+.mode-opt{border:1.5px solid #B9B3A6;border-radius:9px;padding:7px 7px 8px;background:var(--card);transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
+.mode-opt::after{content:"";position:absolute;top:6px;right:6px;width:19px;height:19px;border-radius:50%;border:2px solid #A8A296;background:#FFFFFF;box-sizing:border-box;z-index:2}
+.mode-opt[aria-checked="true"]{background:#FFF6F4;border:2.5px solid #8F1216;box-shadow:0 5px 16px rgba(143,18,22,.24),inset 0 0 0 1px rgba(255,255,255,.7);transform:scale(1.02);z-index:1}
+.mode-opt[aria-checked="true"]::after{content:"✓";display:flex;align-items:center;justify-content:center;border-color:#8F1216;background:#8F1216;color:#FFFFFF;font-size:12px;font-weight:900;line-height:1}
+.mode-opt[aria-checked="true"] .mo-t{color:#8F1216}
+.mode-opt .mo-top{padding-right:20px}
+.mode-opt:active{transform:scale(.985)}
+.mode-opt[aria-checked="true"]:active{transform:scale(1.0)}
+/* 4) 인트로 하단 스크롤 유도 플로팅 알약 (IMG_6801) */
+#introScrollPill{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%) translateY(14px);z-index:105;display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border-radius:999px;background:rgba(20,23,26,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#FFF6E0;border:1px solid #DFB454;font-size:13.5px;font-weight:900;letter-spacing:-.01em;line-height:1.1;white-space:nowrap;box-shadow:0 8px 24px rgba(20,23,26,.35);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;-webkit-tap-highlight-color:transparent}
+#introScrollPill.on{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+#introScrollPill .isp-arr{display:inline-block;font-size:15px;color:#DFB454;animation:ispBob 1.05s ease-in-out infinite}
+@keyframes ispBob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){#introScrollPill .isp-arr{animation:none}}
+html.dark .mode-opt[aria-checked="true"]{background:#2B1B1C;border-color:#FF9AA0}
+html.dark .mode-guide{color:#FF9AA0}
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -1256,6 +1312,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         <figcaption class="fig-cap"><b>같은 스윙, 정반대 조건.</b> 왼쪽 <b>1번 원플레인</b> · 오른쪽 <b>2번 투플레인</b> · 단계마다 같은 장면을 나란히 놓고 비교했습니다.</figcaption>
       </figure>
       <div style="margin:14px 0 6px;padding:7px 10px;background:#FFFFFF;border:1px solid #DCD6C8;border-radius:6px;box-shadow:0 2px 12px rgba(20,23,26,.06);font-size:13px;font-weight:900;color:#8F1216;text-align:center;" data-en="Free for now · will move to paid membership later">현재 무료 공개 중 · 추후 유료 멤버십 전용으로 전환 예정</div>
+      <div class="mode-guide" id="modeGuide"><span class="mg-badge" data-en="Pick 1 check method below">진단 방식 선택 · 1가지를 누르세요</span></div>
       <div class="mode-toggle" id="modeToggle" role="radiogroup" aria-label="진단 모드 선택">
         <button type="button" class="mode-opt" id="modeBlind" role="radio" aria-checked="true" data-mode="blind"><span class="mo-top"><span class="mo-rec" data-en="BEST">추천</span><span class="mo-diff mid" data-en="Med">보통</span></span><span class="mo-t" data-en="Blind check">블라인드 진단</span><span class="mo-s" data-en="Hide A·B names">A·B 정체 숨김</span></button>
         <button type="button" class="mode-opt" id="modePhoto" role="radio" aria-checked="false" data-mode="photo"><span class="mo-top"><span class="mo-diff hard" data-en="Hard">어려움</span></span><span class="mo-t" data-en="Photo only">사진만 진단</span><span class="mo-s" data-en="Compare photos">사진으로만 비교</span></button>
@@ -1308,6 +1365,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         <div class="ff-copy">© 2026 8TONGOLF · SWING TEXTBOOK VOL. 01</div>
         <p style="margin:8px 0 0;font-size:11px;font-weight:700;color:#A9A69E;text-align:center;">여러분의 스윙을 찾아 드리고자 무료로 제작·배포합니다 · 기획·분석 김윤택 프로 (8TONGOLF · @8tongolf)</p>
   </footer>
+      <button type="button" id="introScrollPill" aria-label="내려서 8초 진단 시작"><span class="isp-arr" aria-hidden="true">↓</span><span>내려서 8초 진단 시작</span></button>
     </section>
 
     <!-- ══════════ STEP ══════════ -->
@@ -1361,11 +1419,20 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         <span class="sb-pill" data-en="8TONGOLF STUDIO CHECK MODE">8TONGOLF 레슨실 진단 모드</span>
         <a class="sb-kakao" href="https://open.kakao.com/o/sTO6vx6e?utm_source=check_studio&utm_medium=banner" target="_blank" rel="noopener" data-en="💬 Kakao OpenChat">💬 카카오 오픈채팅 바로 문의</a>
       </div>
-      <span class="res-kicker">RESULT · 진단 결과</span>
-      <h2 class="res-title" id="resTitle">진단 결과</h2>
-      <div id="tierBanner" class="tier-banner" hidden></div>
-      <div id="mixWarnChip" class="mix-warn-chip" hidden></div>
+      <!-- HERO: 왼쪽 제목·등급·타입칩·게이지 / 오른쪽 반반 비교 사진 (CARD 01 상단과 같은 위계 · 2026-12-25 IMG_6798) -->
+      <div class="res-hero" id="resHero">
+        <div class="res-hero-l">
+          <span class="res-kicker">RESULT · 진단 결과</span>
+          <h2 class="res-title" id="resTitle">진단 결과</h2>
+          <div id="tierBanner" class="tier-banner" hidden></div>
+          <div id="resIdentity" class="res-idbox" hidden></div>
+        </div>
+        <div class="res-hero-r" id="resHeroFig"></div>
+      </div>
+
+      <div id="resStamps"></div>
       <div id="quickSummary" class="quick-summary" hidden></div>
+      <div id="resPdfSlot"></div>
 
       <div class="rc-photo" id="resultPhotoCard">
         <div class="rc-photo-head">
@@ -1388,8 +1455,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
             </button>
           </div>
           <div class="rc-card-col is-loading" id="resultPhotoCol2">
-            <span class="rc-card-lab"><b>02</b> 교정 사진</span>
-            <button type="button" class="rc-thumb-btn" id="resultPhotoThumbBtn2" aria-label="교정 사진(카드 02)을 사진 앨범에 저장">
+            <span class="rc-card-lab"><b>02</b> 교정 방법</span>
+            <button type="button" class="rc-thumb-btn" id="resultPhotoThumbBtn2" aria-label="교정 방법(카드 02)을 사진 앨범에 저장">
               <span class="rc-thumb-ph" id="resultPhotoThumbPh2">처방 카드 만드는 중…</span>
               <img class="rc-thumb" id="resultPhotoThumb2" alt="나만의 교정 처방 카드 미리보기" width="1080" height="1350" decoding="async" hidden>
             </button>
@@ -1397,7 +1464,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         </div>
         <div class="rc-btn-row">
           <button type="button" class="rc-save-btn" id="resultPhotoSaveBtn" data-en="📥 Save summary photo">📥 요약 사진 저장</button>
-          <button type="button" class="rc-save-btn alt" id="resultPhotoSaveBtn2" data-en="📥 Save correction photo">📥 교정 사진 저장</button>
+          <button type="button" class="rc-save-btn alt" id="resultPhotoSaveBtn2" data-en="📥 Save correction guide">📥 교정 방법 저장</button>
         </div>
         <p class="rc-photo-sub" data-en="Saves only the clean image card to your photo album · no webpage, ads or text">사진만 저장됩니다 · 웹페이지·광고·글이 섞이지 않는 깔끔한 이미지</p>
       </div>
@@ -1408,9 +1475,10 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       </div>
 
       <div id="resTopExtra"></div>
+      <div id="mixWarnChip" class="mix-warn-chip" hidden></div>
       <div id="resBody"></div>
 
-      <a class="pdf-btn result" id="pdfResult" data-loc="result" href="./assets/8tongolf-swing-guide-4p.pdf" download="8TONGOLF_내스윙타입찾기표.pdf" target="_blank" rel="noopener"><span class="pdf-tag" aria-hidden="true">PDF</span><span class="pdf-txt"><span data-en="Save the 4-page lookbook PDF (free)">4쪽 화보형 PDF 무료 저장</span><small data-en="My Swing Type Guide · 4 pages · 1.9MB">내 스윙 타입 찾기표 · 4쪽 화보형 · 1.9MB</small></span><span class="pdf-arr" aria-hidden="true">↓</span></a>
+      <a class="pdf-btn result" id="pdfResult" data-loc="result" href="https://kythaha7-dotcom.github.io/8tongolf-bio/pdf.html"><span class="pdf-tag" aria-hidden="true">PDF</span><span class="pdf-txt"><span data-en="Save the 4-page lookbook PDF (free)">4쪽 화보형 PDF 무료 저장</span><small data-en="My Swing Type Guide · 4 pages · view &amp; save">내 스윙 타입 찾기표 · 4쪽 화보형 · 바로 보기·저장</small></span><span class="pdf-arr" aria-hidden="true">↓</span></a>
       <p style="margin:4px 0 8px;font-size:12.5px;font-weight:800;color:#8F1216;text-align:center;" data-en="※ Save it now while it is free (paid membership later)">※ 무료로 열려 있을 때 미리 저장해 두십시오 (추후 유료 전환 예정)</p>
 
       <button type="button" class="save-card-btn" id="saveCardBtn"><span class="scb-tag" aria-hidden="true">PNG</span><span class="scb-txt"><span data-en="Save my result card (Kakao·Story)">내 결과 카드 저장 (카톡·스토리용)</span><small data-en="1080×1080 result card image · tap to save">1080×1080 결과 카드 이미지 · 탭하면 저장</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
@@ -1719,7 +1787,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       },
       two: {
         metaphor: "", img: "assets/step4_side_tp.jpg", altImg: "assets/step4_front_tp.jpg",
-        pts: ["골반이 목표 방향으로 옆으로 이동하며 왼골반에 벽을 세우는 느낌이다", "왼쪽으로 크게 체중 이동시키며 왼발을 딛고 팔이 수직 하강으로 내려온 뒤 1시로 던지는 감각이다", "손이 높은 탑에서 골반 왼쪽 벽을 세우고 친다", "힘이 왼발 딛기와 팔 하강에서 나온다 · 다운스윙 몸감각이 엘리베이터 · 왼발 딛기 · 도끼에 가깝다"]
+        pts: ["골반이 목표 방향으로 옆으로 이동하며 왼골반에 벽을 세우는 느낌이다", "왼쪽으로 크게 체중 이동시키며 왼발을 딛고 팔이 수직으로 툭 떨어진 뒤 1시로 던지는 감각이다", "손이 높은 탑에서 골반 왼쪽 벽을 세우고 친다", "왼발을 디디며 팔을 툭 떨어뜨릴 때 힘이 실린다 · 다운스윙 몸감각이 엘리베이터 · 왼발 딛기 · 도끼에 가깝다"]
       },
       misses: { one: ["슬라이스", "뒤땅 · 탑볼"], two: ["갇힘", "훅"] },
       mix: {
@@ -2337,11 +2405,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       desc = "나머지 <b>" + (6 - m) + "단계는 " + maj + " 조건</b>인데, 아래 <b>" + m + "단계만 " + min + " 조건</b>입니다. 우열이 아니라, 어느 단계가 어느 플레인 기준인지부터 맞추십시오. 서로 다른 기준이 섞이면 보상동작이 나오고, 공의 구질이 흔들리며, 스윙이 막히는 감각으로 이어집니다.";
     }
 
-    var pdfCta = '<a class="pdf-btn stamps" id="pdfUnderStamps" data-loc="under_stamps" href="./assets/8tongolf-swing-guide-4p.pdf" download="8TONGOLF_내스윙타입찾기표.pdf" target="_blank" rel="noopener">'
+    var pdfCta = '<a class="pdf-btn stamps" id="pdfUnderStamps" data-loc="under_stamps" href="https://kythaha7-dotcom.github.io/8tongolf-bio/pdf.html">'
       + '<span class="pdf-tag" aria-hidden="true">PDF</span>'
       + '<span class="pdf-txt"><span data-en="📄 Save the step-by-step correction PDF <i class=&quot;pdf-nw&quot;>free</i>">📄 단계별 디테일 교정법 <i class="pdf-nw">PDF 무료 저장</i></span><small data-en="One &amp; Two plane full comparison + step-by-step corrections · <i class=&quot;pdf-nw&quot;>4-page lookbook</i>">원·투플레인 전체 비교 + 단계별 교정법 수록 · <i class="pdf-nw">4쪽 화보형</i></small></span>'
       + '<span class="pdf-arr" aria-hidden="true">↓</span></a>';
-    var body = resSpotHtml(d) + counts + strip + pdfCta + '<p class="res-desc">' + desc + '</p>';
+    var body = '';
 
     if (d.kind === "mixed") {
       var single = d.minority.length === 1;
@@ -2365,7 +2433,30 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         + '<p class="pure-hint">단, 한 단계만 정반대 조건이 섞여도 미스가 따라옵니다. 아래 ‘내 6단계 선택’을 눌러 헷갈렸던 단계가 없는지 한 번 더 확인하십시오.</p>'
         + '</div>';
     }
+    /* 2026-12-25 IMG_6798 순서·배치: Hero(제목+반반 사진) → 01~06 도장 → 10초 요약 → PDF+설명 → 사진 카드 → (아래) 보기 토글·지난번 대비·혼합 카드·단계 카드 */
+    $("resHeroFig").innerHTML = resSpotHtml(d);
+    $("resStamps").innerHTML = strip;
+    $("resPdfSlot").innerHTML = pdfCta + '<p class="res-desc">' + desc + '</p>';
     $("resBody").innerHTML = body;
+
+    /* Hero 왼쪽: 타입 칩 + 게이지 바 (CARD 01 상단과 같은 위계) */
+    var idBox = $("resIdentity");
+    if (idBox) {
+      var pctOne = Math.round(d.o / 6 * 100);
+      idBox.innerHTML = '<span class="rid-chip">' + esc(resultPhotoIdentity(d)) + '</span>'
+        + '<div class="rid-bar" aria-hidden="true"><span class="rid-fill one" style="width:' + pctOne + '%"></span></div>'
+        + '<div class="rid-nums"><span>원플 ' + d.o + '</span><span>투플 ' + d.t + '</span></div>';
+      idBox.hidden = false;
+    }
+    /* Hero 반반 비교 사진 클릭 → 라이트박스로 크게 보기 */
+    var sfEl = $("resSpotFig");
+    if (sfEl) {
+      sfEl.setAttribute("role", "button");
+      sfEl.setAttribute("tabindex", "0");
+      sfEl.setAttribute("aria-label", "원플레인 · 투플레인 비교 사진 크게 보기");
+      sfEl.addEventListener("click", function () { openCompareLightbox(); });
+      sfEl.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openCompareLightbox(); } });
+    }
 
     /* 결과 상단 추가: 지난번 대비 배지 · 친구 결과 배너 · 나 vs 친구 비교 · 핵심 확인 구간 */
     var topExtra = '';
@@ -2661,6 +2752,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   /* 5) GA4 이벤트 + 결과 공개 본체 */
   function realShowResult(opts) {
     opts = opts || {};
+    window.__restoredNoFx = false;
     var d = diagnose();
     lastCode = codeOf();
     setUrlCode(lastCode);
@@ -3014,17 +3106,19 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   var resultPhotoOk = false;          /* 카드 01 스플릿 사진이 실제로 그려졌는지 (빈칸 여부) */
   var resultMarkBase = null;          /* { one, two, cmp } — 실제로 그려지는 Image 만 */
   var resultStepImgs = {};            /* { "2_one": Image, ... } — CARD 02 단계 비교 사진 */
+  var resultSealImgs = { one: null, two: null }; /* 2026-12-25 순수 6/6 공식 8TONGOLF 인증 씰 (CARD 01 전용) */
 
   var rpModalShareFile = null;
   var rpModalWhich = 1, rpModalDataUrl = "", rpModalFileName = RESULT_PHOTO_NAME;
   var UA_STR = navigator.userAgent || "";
   var IS_IOS_UA = /iPhone|iPad|iPod/i.test(UA_STR) || (/Macintosh/i.test(UA_STR) && (navigator.maxTouchPoints || 0) > 1);
 
-  /* 연습법 — 눈에 그려지는 쉬운 말 (2026-12-25 사용자 지시: 암호 같은 드릴 이름 금지 · 책 표현 금지) */
+  /* 연습법 — 2026-12-25 사용자 확정(IMG_6789 원문 복구): 오타 '재'→'쟤'만 고치고 문구는 그대로 · 줄임말 서브 문구 없음 */
   var PRACTICE_PLANE = {
-    one: { title: "원플레인스윙어", main: "in to in 몸통 회전 · 양팔에 공 끼고 바디 연습", sub: "어깨면 맞추기 · 손 안쪽 원 유지" },
-    two: { title: "투플레인스윙어", main: "등지고 1시로 던지는 연습 · 팔/손목 회전 릴리스", sub: "전완 회전으로 헤드 던지기" }
+    one: { title: "원플레인스윙어", main: "in to in 몸의 회전이 나타나는 운동법 · 양팔에 공을 끼고 바디 연습", sub: "" },
+    two: { title: "투플레인스윙어", main: "등지고 1시로 던지는 투플레인 연습 (한쪽 레슨만 받아들이기)", sub: "" }
   };
+  var PRACTICE_LABEL = { ok: "✔ 내 연습법 (O)", bad: "✖ 쟤 연습법 (X) · 하면 꼬이는 길" };
   var PRACTICE_COPY = {
     one: { ok: PRACTICE_PLANE.one.main, bad: PRACTICE_PLANE.two.main },
     two: { ok: PRACTICE_PLANE.two.main, bad: PRACTICE_PLANE.one.main }
@@ -3037,21 +3131,36 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     { one: "깊은 전굴(35~45°) · 넓은 스탠스 · 양발 50:50",
       two: "얕은 전굴(20° 이하) · 좁은 스탠스 · 오른발 60:40",
       avoid: "발끝 오픈≠스탠스 오픈 · 체중·전굴 혼용 금지" },
-    { one: "왼팔이 가슴을 가로지름",
+    { one: "왼팔이 가슴 앞을 가로질러 감",
       two: "팔이 몸 앞에서 상승",
       avoid: "가슴 연결은 팔 고정 아님 · 낮은 팔 억지 혼합 금지" },
-    { one: "왼팔과 어깨면 유사 · 어깨면 경사짐",
-      two: "왼팔이 어깨면보다 높음 · 어깨면 상대적 수평",
+    { one: "왼팔이 어깨선과 나란히 · 어깨가 기울어짐",
+      two: "왼팔이 어깨선보다 높음 · 어깨는 비교적 수평",
       avoid: "높은 탑 만들려 상체 세우거나 팔만 들지 않기" },
     { one: "골반 미세 회전 → 몸통 회전이 팔을 이끎",
-      two: "왼골반 작은 좌측 이동 → 팔 하강·몸통 조율",
+      two: "왼골반 살짝 왼쪽 이동 → 팔이 내려오며 몸통과 맞물림",
       avoid: "팔·손목 완전 정지 오해 금지 · 팔 찍어 내리기 금지" },
     { one: "손의 안쪽 원호 강조",
       two: "손·손목·전완 릴리스 강조",
       avoid: "억지 왼쪽 당기기 금지 · 과한 손목 뒤집기(훅) 금지" },
     { one: "몸 주위를 돌아 나가는 팔",
-      two: "상대적으로 높은 팔로스루",
+      two: "높이 뻗어 올라가는 팔로스루",
       avoid: "사진 각도 강제 금지 · 허리 과젖힘 금지" }
+  ];
+  /* 6단계 3줄 상세 — CARD 02 사진 옆 빈칸: 동작 · 체크 · 주의 (2026-12-25 사용자 승인 구조) */
+  var VER_3L = [
+    { one: { act: "깊은 전굴(35~45°) · 넓은 스탠스 · 양발 50:50", chk: "팔이 어깨 아래로 자연스럽게 떨어짐", cau: "발끝 오픈≠스탠스 오픈 · 체중 혼용 금지" },
+      two: { act: "얕은 전굴(20° 이하) · 좁은 스탠스 · 오른발 60:40", chk: "상체가 서 있고 손이 몸 가까이에 위치", cau: "억지 50:50이나 깊은 숙임 섞지 않기" } },
+    { one: { act: "왼팔이 가슴 앞을 가로질러 감", chk: "손이 가슴 앞을 따라 안쪽으로 회전", cau: "팔을 억지로 낮추거나 고정하지 않기" },
+      two: { act: "팔이 몸 앞에서 상승", chk: "어깨 회전보다 팔이 먼저 위로 올라감", cau: "안쪽으로 깊게 빼려고 누르지 않기" } },
+    { one: { act: "왼팔이 어깨선과 나란히 · 어깨가 기울어짐", chk: "양팔이 몸통과 같은 평면에서 높지 않게 위치", cau: "높은 탑 만들려고 상체 세우지 않기" },
+      two: { act: "왼팔이 어깨선보다 높음 · 어깨는 비교적 수평", chk: "손이 오른쪽 어깨 위 높은 위치에 자리", cau: "낮은 탑 만들려고 팔만 뒤로 깔지 않기" } },
+    { one: { act: "골반 미세 회전 → 몸통 회전이 팔을 이끎", chk: "상체·팔이 한 덩어리로 같이 회전", cau: "팔·손목 완전 고정 오해 금지" },
+      two: { act: "왼골반 살짝 왼쪽 이동 → 팔이 내려오며 몸통과 맞물림", chk: "팔이 수직으로 떨어지며 공간 확보", cau: "팔을 공 쪽으로 찍어 내리지 않기" } },
+    { one: { act: "손의 안쪽 원호 강조", chk: "몸통이 열리며 클럽이 낮은 안쪽 궤도로 통과", cau: "억지로 왼쪽으로 당겨 치지 않기" },
+      two: { act: "손·손목·전완 릴리스 강조", chk: "임팩트 구간에서 헤드가 빠르게 풀림", cau: "과한 손목 뒤집기(훅) 금지" } },
+    { one: { act: "몸 주위를 돌아 나가는 팔", chk: "클럽이 왼쪽 어깨 아래·주위로 낮게 감김", cau: "높은 피니시 만들려 허리 젖히지 않기" },
+      two: { act: "높이 뻗어 올라가는 팔로스루", chk: "두 손이 왼쪽 귀 위쪽으로 높이 올라감", cau: "사진 각도 맞추려 몸통 굳히지 않기" } }
   ];
   /* 원전에서 직접 이름 붙인 정식 드릴 3종 (원플 2 · 투플 1) */
   var VER_DRILLS = {
@@ -3185,9 +3294,19 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     for (var i = 0; i < needStep.length; i++) { if (!stepImgDrawable(resultStepImgs[needStep[i].key])) return false; }
     return true;
   }
-  function snapshotMarks() {
+  function sealImgDrawable(im) {
+    return !!(im && im.complete && im.naturalWidth > 0 && probeDrawable(im));
+  }
+  function sealSideFor(d) {
+    if (!d) return null;
+    if (d.kind === "pure-one") return "one";
+    if (d.kind === "pure-two") return "two";
+    return null; /* 혼합형에는 절대 그리지 않는다 */
+  }
+  function snapshotMarks(d) {
     var b = resultMarkBase || {};
-    return { one: b.one || null, two: b.two || null, cmp: b.cmp || null, steps: resultStepImgs };
+    var ss = sealSideFor(d);
+    return { one: b.one || null, two: b.two || null, cmp: b.cmp || null, steps: resultStepImgs, seal: ss ? (resultSealImgs[ss] || null) : null };
   }
 
   /* 스플릿 사진 · 단계 사진 · 원형 마크를 모두 ‘실제로 그려지는 상태’로 보장한 뒤 cb(marks)
@@ -3202,9 +3321,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   }
   function ensureResultMarksInner(d, opts) {
     var needStep = stepPhotosNeeded(d);
+    var needSeal = sealSideFor(d);
     var baseOk = !opts.fresh && baseMarksDrawable();
     var stepsOk = !opts.fresh && stepImgsReady(needStep);
-    if (baseOk && stepsOk) return Promise.resolve(snapshotMarks());
+    var sealOk = !needSeal || (!opts.fresh && sealImgDrawable(resultSealImgs[needSeal]));
+    if (baseOk && stepsOk && sealOk) return Promise.resolve(snapshotMarks(d));
     var jobs = [];
     if (baseOk) {
       jobs.push(Promise.resolve(["base", resultMarkBase]));
@@ -3219,6 +3340,9 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       if (!opts.fresh && stepImgDrawable(resultStepImgs[sp.key])) return;
       jobs.push(loadDrawableImage(sp.src, { probe: true, bust: !!opts.fresh }).then(function (im) { return ["step:" + sp.key, im]; }));
     });
+    if (needSeal && !sealOk) {
+      jobs.push(loadDrawableImage("assets/seal_pure_" + needSeal + ".png", { probe: true, bust: !!opts.fresh }).then(function (im) { return ["seal:" + needSeal, im]; }));
+    }
     return Promise.all(jobs).then(function (res) {
       res.forEach(function (r) {
         if (r[0] === "base") {
@@ -3230,6 +3354,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
           }
         } else if (r[0].indexOf("step:") === 0) {
           if (r[1] && stepImgDrawable(r[1])) resultStepImgs[r[0].slice(5)] = r[1];
+        } else if (r[0].indexOf("seal:") === 0) {
+          if (r[1] && sealImgDrawable(r[1])) resultSealImgs[r[0].slice(5)] = r[1];
         }
       });
       window.__resultMarksInfo = {
@@ -3237,10 +3363,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         oneOk: !!(resultMarkBase && resultMarkBase.one), twoOk: !!(resultMarkBase && resultMarkBase.two),
         stepsNeeded: needStep.map(function (x) { return x.key; }),
         stepsOk: needStep.filter(function (x) { return stepImgDrawable(resultStepImgs[x.key]); }).length,
+        sealNeeded: needSeal || "", sealOk: !!(needSeal && sealImgDrawable(resultSealImgs[needSeal])),
         fresh: !!opts.fresh, at: Date.now()
       };
-      return snapshotMarks();
-    }, function () { return snapshotMarks(); });
+      return snapshotMarks(d);
+    }, function () { return snapshotMarks(d); });
   }
 
   /* 카드 01 스플릿 사진 영역(636,176,384,319)에 실제 사진 픽셀이 있는지 픽셀 검사 — 하얀 빈칸이면 false */
@@ -3296,11 +3423,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     if (d.kind === "pure-one") {
       conclusion = "순수 원플레인 6/6 · 6단계 모두 몸통 회전이 이끄는 원플레인 조건";
       avoid = "4번 다운스윙만 투플레인(골반 옆 이동)으로 섞기 → 갇힘 · 훅";
-      key = "힘은 몸통 회전에서 난다 · 클럽은 몸 왼쪽 in to in으로 감겨 들어온다";
+      key = "몸통을 돌릴 때 힘이 실린다 · 클럽은 몸 왼쪽 in to in으로 감겨 들어온다";
     } else if (d.kind === "pure-two") {
       conclusion = "순수 투플레인 6/6 · 6단계 모두 팔이 먼저 내려오는 투플레인 조건";
       avoid = "4번 다운스윙만 원플레인(제자리 회전)으로 섞기 → 슬라이스 · 뒤땅 · 탑볼";
-      key = "힘은 왼발 딛기와 팔 하강에서 난다 · 오른팔이 왼팔 위로 지나 1시로 던진다";
+      key = "왼발을 디디며 팔을 툭 떨어뜨릴 때 힘이 실린다 · 오른팔이 왼팔 위로 지나 1시로 던진다";
     } else {
       var names = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name; }).join(" · ");
       var minPl = PLANE[d.majority === "one" ? "two" : "one"];
@@ -3324,12 +3451,14 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     t += " 어드레스 테이크백 백스윙 탑 다운스윙 임팩트 피니시";
     t += " 결론 1줄 피할 조합 1가지 핵심 1가지 내 6단계 선택 스탬프 진단 결과";
     t += " 10-SECOND SUMMARY 10초 요약 스윙분석 특집 결과 카드 내 스윙 타입 찾기표 SWING FUNDAMENTALS VOL. ONE PLANE TWO PLANE MIXED";
-    t += " 8초 자가진단 @8tongolf 8TONGOLF 기획 · 분석 김윤택 프로 사진만 깔끔하게 저장 요약 사진 저장 교정 사진 저장 사진 저장하기 버튼이 막힌 인앱 앱에선 위 사진을 꾹 눌러 '사진에 추가'하세요.";
+    t += " 8초 자가진단 @8tongolf 8TONGOLF 기획 · 분석 김윤택 프로 사진만 깔끔하게 저장 요약 사진 저장 교정 방법 저장 사진 저장하기 버튼이 막힌 인앱 앱에선 위 사진을 꾹 눌러 '사진에 추가'하세요.";
     t += " 숫자 색 = 내가 고른 조건 빨간 테두리 = 섞인 단계";
     /* v2 — 내 연습법 vs 쟤 연습법 · 스플릿 스포트라이트 · 교정 처방 카드 */
     t += " " + PRACTICE_COPY.one.ok + " " + PRACTICE_COPY.one.bad + " " + PRACTICE_COPY.two.ok + " " + PRACTICE_COPY.two.bad;
     t += " " + PRACTICE_RULE + " " + MIXED_COLLIDE;
-    t += " 내 연습법 (O) 쟤 연습법 (X) 하면 꼬이는 길 섞지 마세요 이것만 대표 연습법 피해야 할 연습법 (X) " + PRACTICE_PLANE.one.sub + " " + PRACTICE_PLANE.two.sub + " 원플레인스윙어 투플레인스윙어";
+    t += " 내 연습법 (O) 쟤 연습법 (X) 하면 꼬이는 길 섞지 마세요 이것만 대표 연습법 " + PRACTICE_PLANE.one.sub + " " + PRACTICE_PLANE.two.sub + " 원플레인스윙어 투플레인스윙어";
+    t += " 동작 체크 주의";
+    VER_3L.forEach(function (r) { t += " " + r.one.act + " " + r.one.chk + " " + r.one.cau + " " + r.two.act + " " + r.two.chk + " " + r.two.cau; });
     t += " 섞지 말아야 할 핵심 " + VER_DRILLS.one.name + " " + VER_DRILLS.one.body + " " + VER_DRILLS.two.name + " " + VER_DRILLS.two.body;
     VER_DIFF.forEach(function (r) { t += " " + r.one + " " + r.two + " " + r.avoid; });
     t += " 내 스윙 반대쪽 밝은 쪽이 내 스윙 같은 스윙, 정반대 조건 왼쪽 1번 원플레인 오른쪽 2번 투플레인";
@@ -3705,8 +3834,16 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         c.fillStyle = INK; c.fillRect(barX + wOne - 1, barY - 2, 2, barH + 4);
         put("원플 " + d.o, barX, barY + 28, "800 16px " + SANS, QUIET, "left", 120, "ratio-l");
         put("투플 " + d.t, barX + barW, barY + 28, "800 16px " + SANS, QUIET, "right", 120, "ratio-r");
+        window.__resultSealInfo = { kind: d.kind, drawn: false, reason: "mixed" }; /* 씰은 순수 6/6 전용 */
       } else {
         put("왼쪽 1번 원플레인 · 오른쪽 2번 투플레인", M, mkCy + mkR + 28, "800 17px " + SANS, QUIET, "left", leftW, "hero-legend");
+        /* 2026-12-25 순수 6/6: 공식 8TONGOLF 럭셔리 인증 씰 — 좌측 빈 공간(412,302,200,200) · 혼합형에는 절대 그리지 않음 */
+        var sealImg = (d.kind === "pure-one" || d.kind === "pure-two") && marks ? marks.seal : null;
+        if (sealImg && sealImg.complete && sealImg.naturalWidth > 0) {
+          try { c.drawImage(sealImg, 412, 302, 200, 200); window.__resultSealInfo = { kind: d.kind, drawn: true, x: 412, y: 302, w: 200, h: 200 }; } catch (e) { window.__resultSealInfo = { kind: d.kind, drawn: false, error: String(e) }; }
+        } else {
+          window.__resultSealInfo = { kind: d.kind, drawn: false, reason: "no-seal-img" };
+        }
       }
 
       var figBottom = drawSpotFigure(FIGX, FIGY, FIGW, FIGH, CAPH, d, marks);
@@ -3799,7 +3936,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       var nb = Math.max(oLines.length, xLines.length);
       var lblH = Math.round(26 * sf);
       var subFs = Math.max(11, Math.round(14 * sf)), subLH = Math.round(subFs * 1.25) + 4;
-      var panelH = pPadY + lblH + nb * bodyLH + subLH + pPadY;
+      var hasPSub = !!(practice.okSub || practice.badSub);
+      var panelH = pPadY + lblH + nb * bodyLH + (hasPSub ? subLH : 0) + pPadY;
       var moveH = isMixed ? Math.round(38 * sf) : 0;
       var remFs = Math.round(17.5 * sf), remLH = Math.round(22 * sf);
       var remPadX = 14, remPadY = Math.round(9 * sf);
@@ -3846,7 +3984,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         if (title2) {
           c.font = lf;
           var w1 = c.measureText(title).width;
-          put(title2, cx0 + 26 + w1 + 8, cy0, "800 " + Math.round(14.5 * sf) + "px " + SANS, isOk ? GREEN : XRED, "left", panelW - (cx0 - px) - 26 - w1 - 16, "pr-panel-s");
+          var t2fs = Math.round(14.5 * sf), t2maxW = panelW - (cx0 - px) - 26 - w1 - 16;
+          c.font = "800 " + t2fs + "px " + SANS;
+          var w2 = c.measureText(title2).width;
+          while (t2fs > 10 && w2 > t2maxW) { t2fs -= 1; c.font = "800 " + t2fs + "px " + SANS; w2 = c.measureText(title2).width; }
+          put(title2, cx0 + 26 + w1 + 8, cy0, "800 " + t2fs + "px " + SANS, isOk ? GREEN : XRED, "left", t2maxW, "pr-panel-s");
         }
         var bf = "800 " + bodyFs + "px " + SANS;
         var bY0 = panelsTop + pPadY + lblH + Math.round(bodyFs * 0.92);
@@ -3855,8 +3997,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         }
         if (subTxt) put(subTxt, px + pPadX2 + 6, panelsTop + pPadY + lblH + nb * bodyLH + Math.round(subFs * 0.9) + 1, "700 " + subFs + "px " + SANS, isOk ? "#5E7A46" : "#8A7A6E", "left", panelW - pPadX2 * 2 - 6, "pr-panel-sub");
       }
-      panel(oX, true, practice.okTitle, "✔ 내 연습법 (O)", oLines, practice.okSub);
-      panel(xX, false, practice.badTitle, "✖ 피해야 할 연습법 (X)", xLines, practice.badSub);
+      panel(oX, true, practice.okTitle, PRACTICE_LABEL.ok, oLines, practice.okSub);
+      panel(xX, false, practice.badTitle, PRACTICE_LABEL.bad, xLines, practice.badSub);
 
       /* VS 원 */
       var vsCx = oX + panelW + panelGap / 2, vsCy = panelsTop + panelH / 2;
@@ -4164,7 +4306,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         photoTrace.push({ tag: metaTag, ok: ok, x: Math.round(px), y: Math.round(py), w: Math.round(pw), h: Math.round(ph) });
       }
 
-      function drawStepCell(px, py, pw, ph, side, tagTxt, lines, fs2, lh, photoImg, photoH, photoTag) {
+      /* 단계 샐 — 사진 오른쪽에 3줄 상세(동작 · 체크 · 주의)를 라벨 필과 함께 그린다 */
+      function drawStepCell(px, py, pw, ph, side, tagTxt, blocks, fs2, lh, blkGap, labFs, pillW, pillH, photoImg, photoH, photoTag) {
         var bg = side === "one" ? "#EAF5F9" : "#FCFBE6";
         var br = side === "one" ? "#7DBAD0" : "#D3CA80";
         c.fillStyle = bg; rr(px, py, pw, ph, 8); c.fill();
@@ -4181,33 +4324,59 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         var isTarget = tagTxt === "옮길 방향";
         c.fillStyle = isTarget ? "#D9AE38" : INK; rr(tx, py + 8, tW, 20, 10); c.fill();
         put(tagTxt, tx + tW / 2, py + 22.5, "900 " + tFs + "px " + SANS, isTarget ? "#1A1408" : CREAM, "center", tW - 8, "c2-cell-tag");
-        /* 실제 동작 사진 (지금 선택 → 옮길 방향) + 그 오른쪽에 한 줄 설명 */
+        /* 실제 동작 사진 (지금 선택 → 옮길 방향) + 그 오른쪽에 3줄 상세 (동작 · 체크 · 주의) */
         var imgW = Math.round(photoH * 0.8);
         drawPhotoTile(photoImg, px + 12, py + 32, imgW, photoH, 6, photoTag);
         var textX = px + 12 + imgW + 10;
-        var textW = px + pw - 12 - textX;
-        var bf = "700 " + fs2 + "px " + SANS;
-        for (var li3 = 0; li3 < lines.length; li3++) put(lines[li3], textX, py + 32 + Math.round(fs2 * 0.98) + li3 * lh, bf, INK, "left", textW, "c2-cell-b");
+        var tX = textX + pillW + 6;
+        var tW2 = px + pw - 12 - tX;
+        var y = py + 32;
+        var labFont = "900 " + labFs + "px " + SANS, bodyFont = "700 " + fs2 + "px " + SANS;
+        for (var bi = 0; bi < blocks.length; bi++) {
+          var b = blocks[bi];
+          var byy = y + Math.round((lh - pillH) / 2);
+          c.fillStyle = b.bg; rr(textX, byy, pillW, pillH, 4); c.fill();
+          put(b.lab, textX + pillW / 2, byy + Math.round(pillH * 0.5 + labFs * 0.36), labFont, "#FFFFFF", "center", pillW - 2, "c2-3l-k");
+          c.font = bodyFont;
+          for (var li3 = 0; li3 < b.lines.length; li3++) put(b.lines[li3], tX, y + Math.round(fs2 * 0.98) + li3 * lh, bodyFont, b.fg, "left", tW2, "c2-cell-b");
+          y += b.lines.length * lh + blkGap;
+        }
       }
 
       if (isMixed) {
         var rowX = M, rowW = CW, padR = 16, cellGap = 44;
         var cellW = (CW - padR * 2 - cellGap) / 2;
-        var bFs = Math.round(20 * sf), bLH = Math.round(26 * sf);
+        var nStep = mSteps.length;
+        /* 3줄 상세(동작 · 체크 · 주의)에 맞춘 단계별 타이포: 1개는 크게 · 2개는 중간 · 3개는 컴팩트 */
+        var bFs = Math.round((nStep <= 1 ? 20 : (nStep === 2 ? 19 : 14.5)) * sf);
+        var bLH = Math.round((nStep <= 1 ? 25 : (nStep === 2 ? 23 : 18)) * sf);
+        var blkGap = Math.max(2, Math.round((nStep <= 1 ? 7 : (nStep === 2 ? 5 : 3)) * sf));
+        var labFs = Math.max(9, Math.round((nStep <= 1 ? 13.5 : (nStep === 2 ? 12.5 : 10)) * sf));
         /* 섞인 단계 수에 맞춰 사진 높이 스케일: 1개는 크게 · 3개까지 깔끔하게 축소 */
-        var photoBase = mSteps.length <= 1 ? 206 : (mSteps.length === 2 ? 142 : 96);
+        var photoBase = nStep <= 1 ? 168 : (nStep === 2 ? 130 : 78);
         var photoH = Math.max(40, Math.round(photoBase * sf));
         var photoW = Math.round(photoH * 0.8);
         var textMaxW = Math.max(120, cellW - 24 - photoW - 10);
+        /* 라벨 필 폭: 동작 · 체크 · 주의 중 가장 넓은 글자 + 좌우 여백 */
+        c.font = "900 " + labFs + "px " + SANS;
+        var pillW = Math.max(24, Math.round(Math.max(c.measureText("동작").width, c.measureText("체크").width, c.measureText("주의").width)) + 10);
+        var pillH = Math.round(labFs * 1.62);
+        var bodyMaxW = Math.max(80, textMaxW - pillW - 6);
+        function mkBlocks(v3) {
+          c.font = "700 " + bFs + "px " + SANS;
+          return [
+            { lab: "동작", bg: INK, fg: INK, lines: wrap(v3.act, bodyMaxW) },
+            { lab: "체크", bg: "#1B6B33", fg: INK, lines: wrap(v3.chk, bodyMaxW) },
+            { lab: "주의", bg: "#9E0B0F", fg: INK, lines: wrap(v3.cau, bodyMaxW) }
+          ];
+        }
+        function blocksH(bs) { var n = 0; for (var bi2 = 0; bi2 < bs.length; bi2++) n += bs[bi2].lines.length; return n * bLH + (bs.length - 1) * blkGap; }
         var rY = secY + 20 + xg;
         for (var mi = 0; mi < mSteps.length; mi++) {
           var ix = mSteps[mi], s = STEPS[ix];
-          var curTxt = STEP_BRIEF[ix][curSide], tgtTxt = STEP_BRIEF[ix][tgtSide];
-          c.font = "700 " + bFs + "px " + SANS;
-          var cl = wrap(curTxt, textMaxW);
-          var tl = wrap(tgtTxt, textMaxW);
-          var nl = Math.max(cl.length, tl.length);
-          var cellH = 32 + Math.max(photoH, nl * bLH + 8) + 10;
+          var bCur = mkBlocks(VER_3L[ix][curSide]), bTgt = mkBlocks(VER_3L[ix][tgtSide]);
+          var nl = Math.max(blocksH(bCur), blocksH(bTgt));
+          var cellH = 32 + Math.max(photoH, nl + 8) + 10;
           var avTxt = "섞지 말아야 할 핵심 · " + VER_DIFF[ix].avoid;
           var avFs = Math.round(17.5 * sf), avLH = Math.round(22 * sf);
           c.font = "700 " + avFs + "px " + SANS;
@@ -4238,8 +4407,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
           var bodyY = rY + 8 + 34 + 8 + Math.round(padEx / 2);
           var imgCur = marks && marks.steps ? marks.steps[ix + "_" + curSide] : null;
           var imgTgt = marks && marks.steps ? marks.steps[ix + "_" + tgtSide] : null;
-          drawStepCell(rowX + padR, bodyY, cellW, cellH, curSide, "지금 선택", cl, bFs, bLH, imgCur, photoH, pad2(s.n) + "_" + curSide);
-          drawStepCell(rowX + padR + cellW + cellGap, bodyY, cellW, cellH, tgtSide, "옮길 방향", tl, bFs, bLH, imgTgt, photoH, pad2(s.n) + "_" + tgtSide);
+          drawStepCell(rowX + padR, bodyY, cellW, cellH, curSide, "지금 선택", bCur, bFs, bLH, blkGap, labFs, pillW, pillH, imgCur, photoH, pad2(s.n) + "_" + curSide);
+          drawStepCell(rowX + padR + cellW + cellGap, bodyY, cellW, cellH, tgtSide, "옮길 방향", bTgt, bFs, bLH, blkGap, labFs, pillW, pillH, imgTgt, photoH, pad2(s.n) + "_" + tgtSide);
           var acx2 = rowX + padR + cellW + cellGap / 2, acy2 = bodyY + cellH / 2;
           c.beginPath(); c.arc(acx2, acy2, 17, 0, Math.PI * 2); c.fillStyle = GOLD; c.fill();
           arrowGlyph(acx2, acy2, 18, "#FFFFFF", 3.2);
@@ -4251,13 +4420,20 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       } else {
         var pFs2 = Math.round(20 * sf), pLH = Math.round(26 * sf);
         var avFs2 = Math.round(16.5 * sf), avLH2 = Math.round(21 * sf);
+        /* 순수 6:6 6줄 표 — 모든 열 고정 X좌표로 칼 정렬 (번호 · 단계명 · 배지 · 본문/보조줄 시작점 동일) */
+        var P_NAME_X = M + 56;
+        var P_NAME_W = 160;                       /* 가장 긴 '임팩트·팔로스루' 기준 고정 폭 */
+        var P_BADGE_X = P_NAME_X + P_NAME_W + 8;
+        var P_BADGE_W = 80;                        /* '원플레인/투플레인' 배지 고정 폭 */
+        var P_TEXT_X = P_BADGE_X + P_BADGE_W + 12;
+        var P_TEXT_W = CW - (P_TEXT_X - M) - 16;
         var py = secY + 20 + xg;
         for (var pi = 0; pi < 6; pi++) {
           var ps = STEPS[pi], side = practice.side;
           c.font = "700 " + pFs2 + "px " + SANS;
-          var bl = wrap(STEP_BRIEF[pi][side], CW - 16 - 262 - 16);
+          var bl = wrap(STEP_BRIEF[pi][side], P_TEXT_W);
           c.font = "700 " + avFs2 + "px " + SANS;
-          var avl2 = wrap("섞지 말아야 할 핵심 · " + VER_DIFF[pi].avoid, CW - 16 - 262 - 16);
+          var avl2 = wrap("섞지 말아야 할 핵심 · " + VER_DIFF[pi].avoid, P_TEXT_W);
           var brH = bl.length * pLH, avH2 = avl2.length * avLH2;
           var rh = 10 + Math.max(30, brH + 3 + avH2) + 10 + padEx;
           var pOff = Math.round(padEx / 2);
@@ -4265,17 +4441,16 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
           c.strokeStyle = LINE; c.lineWidth = 1.6; rr(M + 0.8, py + 0.8, CW - 1.6, rh - 1.6, 10); c.stroke();
           c.fillStyle = RED; rr(M + 12, py + 9 + pOff, 34, 28, 5); c.fill();
           put(pad2(ps.n), M + 29, py + 30 + pOff, "900 19px " + DISP, "#FFFFFF", "center", 30, "c2-num");
-          c.font = "900 21px " + SANS;
-          var nmW = c.measureText(ps.name).width;
-          put(ps.name, M + 56, py + 31 + pOff, "900 21px " + SANS, INK, "left", 200, "c2-name");
-          c.font = "900 15px " + SANS;
-          var ptxt = PLANE[side], pw2 = c.measureText(ptxt).width + 18;
-          var pcx = M + 56 + nmW + 10;
-          c.fillStyle = side === "one" ? SKY : CREAM; rr(pcx, py + 10, pw2, 24, 4); c.fill();
-          c.strokeStyle = side === "one" ? "rgba(20,23,26,.45)" : CREAM_LINE; c.lineWidth = 1.4; rr(pcx + 0.7, py + 10.7, pw2 - 1.4, 22.6, 4); c.stroke();
-          put(ptxt, pcx + pw2 / 2, py + 27, "900 15px " + SANS, INK, "center", pw2 - 8, "c2-plane");
-          for (var bi2 = 0; bi2 < bl.length; bi2++) put(bl[bi2], M + 16 + 262, py + 30 + pOff + bi2 * pLH, "700 " + pFs2 + "px " + SANS, INK, "left", CW - 16 - 262 - 16, "c2-brief");
-          for (var ai2 = 0; ai2 < avl2.length; ai2++) put(avl2[ai2], M + 16 + 262, py + 30 + pOff + brH + 3 + Math.round(avFs2 * 0.95) + ai2 * avLH2, "700 " + avFs2 + "px " + SANS, "#6A4B00", "left", CW - 16 - 262 - 16, "c2-avoid");
+          var nameFs = 21;
+          c.font = "900 " + nameFs + "px " + SANS;
+          while (nameFs > 15 && c.measureText(ps.name).width > P_NAME_W) { nameFs -= 1; c.font = "900 " + nameFs + "px " + SANS; }
+          put(ps.name, P_NAME_X, py + 31 + pOff, "900 " + nameFs + "px " + SANS, INK, "left", P_NAME_W, "c2-name");
+          var ptxt = PLANE[side];
+          c.fillStyle = side === "one" ? SKY : CREAM; rr(P_BADGE_X, py + 10, P_BADGE_W, 24, 4); c.fill();
+          c.strokeStyle = side === "one" ? "rgba(20,23,26,.45)" : CREAM_LINE; c.lineWidth = 1.4; rr(P_BADGE_X + 0.7, py + 10.7, P_BADGE_W - 1.4, 22.6, 4); c.stroke();
+          put(ptxt, P_BADGE_X + P_BADGE_W / 2, py + 27, "900 15px " + SANS, INK, "center", P_BADGE_W - 8, "c2-plane");
+          for (var bi2 = 0; bi2 < bl.length; bi2++) put(bl[bi2], P_TEXT_X, py + 30 + pOff + bi2 * pLH, "700 " + pFs2 + "px " + SANS, INK, "left", P_TEXT_W, "c2-brief");
+          for (var ai2 = 0; ai2 < avl2.length; ai2++) put(avl2[ai2], P_TEXT_X, py + 30 + pOff + brH + 3 + Math.round(avFs2 * 0.95) + ai2 * avLH2, "700 " + avFs2 + "px " + SANS, "#6A4B00", "left", P_TEXT_W, "c2-avoid");
           py += rh + 8 + xg;
         }
         rowsBottom = py - (8 + xg);
@@ -4320,7 +4495,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       var badLines = wrap(practice.bad, dualW - 30);
       var dnl = Math.max(okLines.length, badLines.length);
       var dSubFs = Math.max(11, Math.round(14 * sf)), dSubLH = Math.round(dSubFs * 1.3) + 4;
-      var dualH = 12 + 30 + dnl * dLH + dSubLH + 10 + padEx;
+      var hasDSub = !!(practice.okSub || practice.badSub);
+      var dualH = 12 + 30 + dnl * dLH + (hasDSub ? dSubLH : 0) + 10 + padEx;
 
       function drawDual(px, py2, pw, ph, isOk, title, tag, lines, subTxt) {
         c.fillStyle = isOk ? GREEN_BG : XBG; rr(px, py2, pw, ph, 12); c.fill();
@@ -4343,8 +4519,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         for (var i3 = 0; i3 < lines.length; i3++) put(lines[i3], px + 16, bY0 + i3 * dLH, bf2, isOk ? INK : "#5E5A55", "left", pw - 30, "c2-dual-b");
         if (subTxt) put(subTxt, px + 16, py2 + 12 + 30 + dnl * dLH + Math.round(dSubFs * 0.9) + 2, "700 " + dSubFs + "px " + SANS, isOk ? "#5E7A46" : "#8A7A6E", "left", pw - 30, "c2-dual-sub");
       }
-      drawDual(M, dualTop, dualW, dualH, true, practice.okTitle, "✔ 내 연습법 (O)", okLines, practice.okSub);
-      drawDual(M + dualW + dualGap, dualTop, dualW, dualH, false, practice.badTitle, "✖ 피해야 할 연습법 (X)", badLines, practice.badSub);
+      drawDual(M, dualTop, dualW, dualH, true, practice.okTitle, PRACTICE_LABEL.ok, okLines, practice.okSub);
+      drawDual(M + dualW + dualGap, dualTop, dualW, dualH, false, practice.badTitle, PRACTICE_LABEL.bad, badLines, practice.badSub);
       return dualTop + dualH;
     }
 
@@ -4419,7 +4595,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     if (idEl) idEl.textContent = resultPhotoIdentity(d);
     var b1 = $("resultPhotoSaveBtn"), b2 = $("resultPhotoSaveBtn2");
     if (b1) b1.setAttribute("aria-label", resultPhotoIdentity(d) + " 요약 사진(카드 01)을 사진 앨범에 저장");
-    if (b2) b2.setAttribute("aria-label", resultPhotoIdentity(d) + " 교정 사진(카드 02)을 사진 앨범에 저장");
+    if (b2) b2.setAttribute("aria-label", resultPhotoIdentity(d) + " 교정 방법(카드 02)을 사진 앨범에 저장");
     /* 저장 모달이 이미 열려 있으면 최신 카드로 자동 갱신 */
     var modal = $("resultPhotoModal");
     if (modal && !modal.hidden && $("rpPreview")) {
@@ -4466,6 +4642,10 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     go(!!opts.fresh);
   }
 
+  /* 2026-12-25 60fps 최적화: 번개·개봉 연출이 끝난 뒤로 카드 생성을 지연 → 연출 중 메인스레드 점유 0 */
+  var RESULT_PHOTO_DELAY_MS = 1150;      /* 순수: 클라이맥스(0.8s) 직후 ~1.15s */
+  var RESULT_PHOTO_DELAY_MIXED_MS = 1750; /* 혼합: 번개 0.86s 가 끝난 뒤(0.8 + 0.86 + 여유) */
+  var resultPhotoTimer = 0;
   function prepResultPhotoCard(d) {
     var codeAt = codeOf();
     if (resultPhotoDataUrl && resultPhoto2DataUrl && resultPhotoForCode === codeAt) { paintResultPhotoThumb(d); return; }
@@ -4476,14 +4656,21 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     if ($("resultPhotoThumb2")) $("resultPhotoThumb2").hidden = true;
     if ($("resultPhotoThumbPh")) { $("resultPhotoThumbPh").hidden = false; $("resultPhotoThumbPh").textContent = "카드 만드는 중…"; }
     if ($("resultPhotoThumbPh2")) { $("resultPhotoThumbPh2").hidden = false; $("resultPhotoThumbPh2").textContent = "카드 만드는 중…"; }
-    buildResultPhotoCards(d, function (r) {
-      if (codeOf() !== codeAt) return;
-      if (r.url1) resultPhotoDataUrl = r.url1;
-      if (r.url2) resultPhoto2DataUrl = r.url2;
-      resultPhotoForCode = codeAt;
-      resultPhotoOk = !!r.photoOk;
-      paintResultPhotoThumb(d);
-    });
+    var run = function () {
+      resultPhotoTimer = 0;
+      buildResultPhotoCards(d, function (r) {
+        if (codeOf() !== codeAt) return;
+        if (r.url1) resultPhotoDataUrl = r.url1;
+        if (r.url2) resultPhoto2DataUrl = r.url2;
+        resultPhotoForCode = codeAt;
+        resultPhotoOk = !!r.photoOk;
+        paintResultPhotoThumb(d);
+      });
+    };
+    if (resultPhotoTimer) { clearTimeout(resultPhotoTimer); resultPhotoTimer = 0; }
+    var delay = (REDUCE_MOTION || window.__restoredNoFx) ? 0 : (d && d.kind === "mixed" ? RESULT_PHOTO_DELAY_MIXED_MS : RESULT_PHOTO_DELAY_MS);
+    if (delay > 0) resultPhotoTimer = setTimeout(run, delay);
+    else run();
   }
 
   function canShareResultPhoto(file) {
@@ -4734,11 +4921,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       if (d.kind === "pure-one") {
         conclusion = "순수 원플레인 6/6 · 6단계 모두 몸통 회전이 이끄는 원플레인 조건";
         avoid = "4번 다운스윙만 투플레인(골반 옆 이동)으로 섞기 → 갇힘 · 훅";
-        keyTxt = "힘은 몸통 회전에서 난다 · 클럽은 몸 왼쪽 in to in으로 감겨 들어온다";
+        keyTxt = "몸통을 돌릴 때 힘이 실린다 · 클럽은 몸 왼쪽 in to in으로 감겨 들어온다";
       } else if (d.kind === "pure-two") {
         conclusion = "순수 투플레인 6/6 · 6단계 모두 팔이 먼저 내려오는 투플레인 조건";
         avoid = "4번 다운스윙만 원플레인(제자리 회전)으로 섞기 → 슬라이스 · 뒤땅 · 탑볼";
-        keyTxt = "힘은 왼발 딛기와 팔 하강에서 난다 · 오른팔이 왼팔 위로 지나 1시로 던진다";
+        keyTxt = "왼발을 디디며 팔을 툭 떨어뜨릴 때 힘이 실린다 · 오른팔이 왼팔 위로 지나 1시로 던진다";
       } else {
         var mNames = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name; }).join(" · ");
         var minPl = PLANE[d.majority === "one" ? "two" : "one"];
@@ -5322,6 +5509,16 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     gaEv("photo_zoom", { step: s ? s.n : 0 });
   }
   function closeLightbox() { var m = $("lightboxModal"); if (m) m.hidden = true; }
+  /* Hero 반반 비교 사진 클릭 → 크게 보기 */
+  function openCompareLightbox() {
+    var im = $("lightboxImg"); if (!im) return;
+    im.src = "assets/compare_swing_original.jpg";
+    im.alt = "원플레인 · 투플레인 비교 사진 크게 보기";
+    var cap = $("lightboxCap");
+    if (cap) cap.textContent = T("원플레인 · 투플레인 비교 사진 · 바깥을 누르면 닫힙니다", "One plane · Two plane comparison · tap outside to close");
+    $("lightboxModal").hidden = false;
+    gaEv("photo_zoom", { step: 0 });
+  }
 
   /* #26 결과 점수표 단계 비교 모달 (양쪽 사진 나란히 · 내 선택 강조 · 이전/다음) */
   var stageCmpIdx = 0;
@@ -5496,11 +5693,11 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     if (d.kind === "pure-one") {
       conclusion = T("순수 원플레인 6/6 · 6단계 모두 몸통 회전이 이끄는 원플레인 조건", "Pure One-plane 6/6 · all six steps follow the one-plane body turn");
       avoid = T("4번 다운스윙만 투플레인(골반 옆 이동)으로 섞기 → 갇힘 · 훅", "Step 4 only switched to two-plane (hip slide) → stuck · hook");
-      key = T("힘은 몸통 회전에서 난다 · 클럽은 몸 왼쪽 in to in으로 감겨 들어온다", "Power from the body turn · club exits in-to-in on the left");
+      key = T("몸통을 돌릴 때 힘이 실린다 · 클럽은 몸 왼쪽 in to in으로 감겨 들어온다", "Power from the body turn · club exits in-to-in on the left");
     } else if (d.kind === "pure-two") {
       conclusion = T("순수 투플레인 6/6 · 6단계 모두 팔이 먼저 내려오는 투플레인 조건", "Pure Two-plane 6/6 · all six steps follow the two-plane arm drop");
       avoid = T("4번 다운스윙만 원플레인(제자리 회전)으로 섞기 → 슬라이스 · 뒤땅 · 탑볼", "Step 4 only switched to one-plane → slice · fat · thin");
-      key = T("힘은 왼발 딛기와 팔 하강에서 난다 · 오른팔이 왼팔 위로 지나 1시로 던진다", "Power from the lead-foot plant & arm drop · throw to 1 o'clock");
+      key = T("왼발을 디디며 팔을 툭 떨어뜨릴 때 힘이 실린다 · 오른팔이 왼팔 위로 지나 1시로 던진다", "Power from the lead-foot plant & arm drop · throw to 1 o'clock");
     } else {
       var names = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + STEPS[ix].name; }).join(" · ");
       var minPl = PLANE[d.majority === "one" ? "two" : "one"];
@@ -5652,8 +5849,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     });
     if ($("qrModalClose")) $("qrModalClose").addEventListener("click", function () { $("qrModal").hidden = true; });
     if ($("qrModal")) $("qrModal").addEventListener("click", function (ev) { if (ev.target === $("qrModal")) $("qrModal").hidden = true; });
-    /* #26 단계 팝업 · #33 라이트박스 */
-    if ($("resBody")) $("resBody").addEventListener("click", function (ev) {
+    /* #26 단계 팝업 · #33 라이트박스 — 도장은 #resStamps(hero 아래)로 이동해 #screen-result 위임으로 받는다 */
+    if ($("screen-result")) $("screen-result").addEventListener("click", function (ev) {
       var sc = ev.target && ev.target.closest ? ev.target.closest(".score-strip .sc[data-stage]") : null;
       if (!sc) return;
       openStageModal(parseInt(sc.getAttribute("data-stage"), 10));
@@ -5836,10 +6033,13 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       lsSet(SAVED_STATE_KEY, JSON.stringify(payload));
     } catch (e) {}
   }
+  var SAVED_STATE_TTL_MS = 30 * 60 * 1000; /* 2026-12-25 사용자 지시: 30분 만료 — 잠깐 나갔다 온 것만 이어하기 */
   function loadSavedState() {
     try {
       var o = JSON.parse(lsGet(SAVED_STATE_KEY, "null"));
       if (!o || o.v !== 1) return null;
+      /* 30분이 지났거나 ts 가 없으면 저장값 삭제 후 인트로부터 새로 시작 */
+      if (typeof o.ts !== "number" || (Date.now() - o.ts) > SAVED_STATE_TTL_MS) { clearSavedState(); return null; }
       if (!o.state || o.state.length !== 6) return null;
       if (o.screen !== "step" && o.screen !== "result") return null;
       var filled = 0;
@@ -5880,6 +6080,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
   function restoreSavedResult(o) {
     applySavedState(o);
     cur = 5; sessionRecorded = true; /* 복원은 기록·사운드·번개 없이 조용히 */
+    window.__restoredNoFx = true;
     var d = diagnose();
     lastCode = codeOf();
     try { setUrlCode(lastCode); } catch (e) {}
@@ -6094,7 +6295,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var tb = $("tierBanner"); if (tb) tb.classList.remove("pack-pending", "pack-reveal");
     var bd = $("tierBadge"); if (bd) bd.classList.remove("fx-badge-sheen");
     var sf = $("resSpotFig"); if (sf) sf.classList.remove("fx-breathe");
-    var stamps = document.querySelectorAll("#resBody .score-strip .sc");
+    var stamps = document.querySelectorAll("#screen-result .score-strip .sc");
     for (var s = 0; s < stamps.length; s++) { stamps[s].classList.remove("pack-stamp"); stamps[s].style.removeProperty("--pack-delay"); }
     var btn = $("resultPhotoSaveBtn"); if (btn) btn.classList.remove("fx-cta-sheen");
     var rt = $("resTitle"); if (rt) rt.classList.remove("fx-pop");
@@ -6258,12 +6459,12 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var main = jagPoints(spec.x0, spec.y0, spec.x1, spec.y1, spec.segs, spec.jit);
     var d = ptsToD(main);
     var d2 = d + " " + branchD(main, 0.34, spec.branch, 1) + " " + branchD(main, 0.58, spec.branch * 0.72, -1);
+    /* 2026-12-25 60fps: feGaussianBlur 필터 제거 → 다중 반투명 벡터 스트로크 레이어로 동일한 발광(블러 0개) */
     return '<g class="fx-bolt">'
-      + '<path d="' + d2 + '" fill="none" stroke="#8F1216" stroke-width="20" stroke-linejoin="miter" stroke-linecap="round" filter="url(#fxBoltRed)" opacity=".96"/>'
-      + '<path d="' + d2 + '" fill="none" stroke="#D94848" stroke-width="12" stroke-linejoin="miter" stroke-linecap="round" filter="url(#fxBoltGold)" opacity=".96"/>'
-      + '<path d="' + d2 + '" fill="none" stroke="#FACC15" stroke-width="6.4" stroke-linejoin="round" filter="url(#fxBoltGold)"/>'
-      + '<path d="' + d2 + '" fill="none" stroke="#8F1216" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/>'
-      + '<path d="' + d2 + '" fill="none" stroke="#FFFDF2" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
+      + '<path d="' + d2 + '" fill="none" stroke="#8F1216" stroke-width="26" stroke-linejoin="miter" stroke-linecap="round" opacity=".22"/>'
+      + '<path d="' + d2 + '" fill="none" stroke="#D94848" stroke-width="15" stroke-linejoin="miter" stroke-linecap="round" opacity=".45"/>'
+      + '<path d="' + d2 + '" fill="none" stroke="#FACC15" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round" opacity=".95"/>'
+      + '<path d="' + d2 + '" fill="none" stroke="#FFF9DB" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'
       + '</g>';
   }
   function pulseEnv(t, pulses) {
@@ -6272,7 +6473,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       var s = pulses[i][0], e = pulses[i][1];
       if (t >= s && t <= e) {
         var p = (t - s) / (e - s);
-        var v = p < 0.14 ? p / 0.14 : (p < 0.62 ? 1 : Math.max(0, (1 - p) / 0.38));
+        /* 날렵하게: 8% 만에 번쩍 → 42% 까지 유지 → 빠르게 사라짐 */
+        var v = p < 0.08 ? p / 0.08 : (p < 0.42 ? 1 : Math.max(0, (1 - p) / 0.58));
         if (v > env) env = v;
       }
     }
@@ -6301,21 +6503,18 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     var wrap = document.createElement("div");
     wrap.innerHTML = '<div class="fx-flash"></div>'
       + '<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'
-      + '<defs>'
-      + '<filter id="fxBoltRed" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>'
-      + '<filter id="fxBoltGold" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>'
-      + '</defs>'
-      + specs.map(boltMarkup).join("")
+      + specs.map(boltMarkup).join("") + ""
       + '</svg>';
     while (wrap.firstChild) ov.appendChild(wrap.firstChild);
     document.body.appendChild(ov);
 
     var flash = ov.querySelector(".fx-flash");
     var boltEls = ov.querySelectorAll(".fx-bolt");
+    /* 2026-12-25: 번개 애니메이션을 더 날렵하게 (짧은 번쩍 → 빠른 소멸) */
     var schedule = [
-      [[0.0, 0.24], [0.28, 0.50]],
-      [[0.22, 0.46], [0.50, 0.72]],
-      [[0.46, 0.70], [0.74, 0.98]]
+      [[0.0, 0.16], [0.19, 0.34]],
+      [[0.14, 0.30], [0.33, 0.48]],
+      [[0.31, 0.47], [0.50, 0.66]]
     ];
 
     /* 낙하 불꽃 스파크 */
@@ -6324,7 +6523,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     cctx.scale(dpr, dpr);
     var sxk = W / 390, syk = H / 844;
     var sparks = [];
-    for (var i = 0; i < 46; i++) {
+    for (var i = 0; i < 34; i++) {
       var src = specs[i % 3];
       sparks.push({
         x: (src.x0 + (src.x1 - src.x0) * rnd(0.05, 0.72)) * sxk,
@@ -6338,7 +6537,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 
     var T0 = performance.now();
     var last = T0;
-    var DUR = 1.22;
+    var DUR = 0.86;
     var done = false;
     function frame(now) {
       if (done) return;
@@ -6351,7 +6550,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
         boltEls[b].style.opacity = env.toFixed(3);
         if (env > maxEnv) maxEnv = env;
       }
-      flash.style.opacity = ((t < 1.1 ? maxEnv : 0) * 0.92).toFixed(3);
+      flash.style.opacity = ((t < 0.78 ? maxEnv : 0) * 0.92).toFixed(3);
       cctx.clearRect(0, 0, W, H);
       for (var s = 0; s < sparks.length; s++) {
         var sp = sparks[s];
@@ -6478,7 +6677,8 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     } else if (tier === "warn") {
       /* 앰버 펄스 링은 CSS(#screen-result.fx-pack-warn .sc.mix-step::after), 넛지는 .tier-badge 가 처리 */
     } else {
-      if (sr) { sr.classList.remove("fx-pack-shake"); void sr.offsetWidth; sr.classList.add("fx-pack-shake"); }
+      /* 60fps 최적화: 4:2·3:3(danger)은 모두 혼합형 → 흔들림은 아래 fx-shake 하나로 단일화 (pack-shake 와 이중 흔들림 금지) */
+      if (kind !== "mixed") { if (sr) { sr.classList.remove("fx-pack-shake"); void sr.offsetWidth; sr.classList.add("fx-pack-shake"); } }
       playVignette();
     }
     /* 2026-12-23 원본 혼합 이펙트 복원 — 혼합형(5:1·4:2·3:3) 모두: 번개 3연속 + 스톰 스트로브 + 붉은 경고 + fx-mix/fx-shake */
@@ -6506,7 +6706,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
       if (meta.sound !== false) playSound(kind, tier);
       return;
     }
-    var stamps = document.querySelectorAll("#resBody .score-strip .sc");
+    var stamps = document.querySelectorAll("#screen-result .score-strip .sc");
     for (var i = 0; i < stamps.length; i++) {
       stamps[i].style.setProperty("--pack-delay", (i * STAMP_GAP) + "ms");
       stamps[i].classList.add("pack-stamp");
@@ -6542,7 +6742,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     if(!href) return;
     var recCoach = el.getAttribute('data-rec-coach');
     if(recCoach) ev('rec_video_click', { page: 'check', type: el.getAttribute('data-rec-type') || '', coach: recCoach });
-    if(href.indexOf('8tongolf-swing-guide-4p.pdf') > -1) ev('pdf_download', { page: 'check', loc: el.getAttribute('data-loc') || 'top' });
+    if(href.indexOf('8tongolf-swing-guide-4p.pdf') > -1 || href.indexOf('8tongolf-bio/pdf.html') > -1) ev('pdf_download', { page: 'check', loc: el.getAttribute('data-loc') || 'top' });
     else if(href.indexOf('open.kakao.com') > -1) ev('lesson_kakao', { page: 'check' });
     else if(href.indexOf('youtube.com') > -1) ev('youtube', { page: 'check' });
     else if(href.indexOf('instagram.com') > -1) ev('social_instagram', { page: 'check' });
@@ -6783,6 +6983,42 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
     });
   }
   setInterval(tick, 2400);
+})();
+</script>
+<script id="intro-scroll-pill-script">
+/* 2026-12-25 IMG_6801: 인트로 첫 화면에서 3모드·시작 버튼이 안 보일 때만 하단 스크롤 유도 알약을 띄운다.
+   시작 버튼이 뷰포트에 들어오면 자동으로 사라짐(opacity 0 · pointer-events none). 인트로 밖에선 항상 숨김. */
+(function(){
+  var pill = document.getElementById('introScrollPill');
+  var intro = document.getElementById('screen-intro');
+  var startBtn = document.getElementById('startBtn');
+  var modeGuide = document.getElementById('modeGuide');
+  if(!pill || !intro) return;
+  function sync(){
+    if(intro.hidden){ pill.classList.remove('on'); return; }
+    var vh = window.innerHeight || document.documentElement.clientHeight || 844;
+    var show = true;
+    if(startBtn){
+      var r = startBtn.getBoundingClientRect();
+      if(r.top < vh - 70 && r.bottom > 0) show = false;  /* 시작 버튼이 화면에 보이면 숨김 */
+    }
+    pill.classList.toggle('on', show);
+  }
+  pill.addEventListener('click', function(){
+    var target = modeGuide || startBtn || intro;
+    try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    catch(e){ try { target.scrollIntoView(); } catch(e2){} }
+  });
+  window.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  if(window.IntersectionObserver && startBtn){
+    try { new IntersectionObserver(function(){ sync(); }, { threshold: 0.08 }).observe(startBtn); } catch(e){}
+  }
+  if(window.MutationObserver){
+    try { new MutationObserver(sync).observe(intro, { attributes: true, attributeFilter: ['hidden'] }); } catch(e){}
+  }
+  setTimeout(sync, 60);
+  window.addEventListener('load', function(){ setTimeout(sync, 120); });
 })();
 </script>
 </body>
