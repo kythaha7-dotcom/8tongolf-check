@@ -246,6 +246,9 @@ img{border:0}
 .mix-wrap{margin-top:16px}
 .mix-summary{margin:0 0 12px;padding:15px 16px;background:var(--red);color:#fff;border:1px solid var(--red);border-radius:8px;font-size:19px;font-weight:900;line-height:1.4;letter-spacing:-.025em;word-break:keep-all;box-shadow:0 2px 12px rgba(20,23,26,.10)}
 .mix-summary .mix-alert-k{display:inline-block;margin-bottom:6px;padding:2px 8px;background:var(--cream);color:var(--ink);border:1px solid var(--cream-line);border-radius:3px;font-size:12px;font-weight:900;letter-spacing:.02em}
+.tie-reason{margin:0 0 12px;padding:14px 16px;background:#FBF7E9;border:1px solid var(--cream-line);border-left:5px solid #D4A72C;border-radius:8px}
+.tie-reason .tie-k{display:inline-block;margin-bottom:6px;padding:2px 8px;background:var(--ink);color:#FEFDE1;border-radius:3px;font-size:12px;font-weight:900;letter-spacing:.02em}
+.tie-reason .tie-p{margin:0;font-size:14.5px;font-weight:800;line-height:1.6;color:var(--ink);word-break:keep-all}
 .mix-list{display:flex;flex-direction:column;gap:12px}
 .mix-card{border:1px solid var(--line);border-top:4px solid var(--red);border-radius:8px;box-shadow:var(--soft);padding:12px 12px 14px;background:var(--card)}
 .mix-head{display:flex;align-items:center;gap:10px}
@@ -1717,6 +1720,8 @@ html.dark .mode-guide{color:#FF9AA0}
     kakao: "https://open.kakao.com/o/sTO6vx6e",
     linktree: "https://kythaha7-dotcom.github.io/8tongolf-bio/"
   };
+  /* 카드 하단 구석 초소형 빌드 각인 — 다음 업데이트 때 숫자만 바꿔 준다 (2026-12-25 사용자 #107635·#107644·#107655·#107658) */
+  var CARD_BUILD_TAG = "r261225";
   var PLANE = { one: "원플레인", two: "투플레인" };
   var PLANE_KEY = { one: "1번", two: "2번" };
   var PLANE_EN = { one: "One", two: "Two" };
@@ -2200,14 +2205,58 @@ html.dark .mode-guide{color:#FF9AA0}
     show("step");
   });
 
-  /* ── 혼합형 핵심 1가지 문구 (원인 단계 우선 · 3:3 동률은 몸통 회전 특징점) ── */
+  /* ── 혼합형 핵심 1가지 문구 (원인 단계 우선 · 3:3 동률은 03 탑 높이 1순위 / 06 피니시 2순위) ── */
   function addJosa(word, withBatchim, withoutBatchim) {
     var c = word.charCodeAt(word.length - 1);
     if (c >= 0xAC00 && c <= 0xD7A3) return word + (((c - 0xAC00) % 28) ? withBatchim : withoutBatchim);
     return word + withoutBatchim;
   }
+  /* 2026-12-25 사용자 #107580·#107592·#107608 — 프로님 실전 2단계 기준
+     1순위 03 백스윙 탑 높이(state[2]): '1'=낮은 탑(올리기 어려움) → 원플레인 / '2'=높은 탑(낮추기 어려움) → 투플레인
+     2순위 06 피니시 높이(state[5]): '1'=인투인 릴리스(왼쪽 회전 많음 · 손 낮음) / '2'=인아웃(왼쪽 회전 덜함 · 손 높음) */
+  function mixedTieBreakInfo(d) {
+    var topCode = state[2] === "one" ? "1" : "2";
+    var finCode = state[5] === "one" ? "1" : "2";
+    var topSide = topCode === "1" ? "one" : "two";
+    return {
+      topCode: topCode, finCode: finCode, topSide: topSide, finSide: finCode === "1" ? "one" : "two",
+      target: PLANE[topSide],
+      topLabel: topCode === "1" ? "낮은 탑" : "높은 탑",
+      topDesc: topCode === "1" ? "낮은 탑(올리기 어려움)" : "높은 탑(낮추기 어려움)",
+      finLabel: finCode === "1" ? "손 낮음·인투인(회전 많음)" : "손 높음·인아웃(회전 덜함)",
+      finDesc: finCode === "1" ? "인투인 릴리스라 왼쪽 회전이 많고 손이 낮게 빠지는 성향" : "인아웃으로 던져 왼쪽 회전이 덜 나오고 손이 높게 빠지는 성향",
+      same: topCode === finCode
+    };
+  }
+  /* 3:3 동률 상단 근거 문장 (2~3문장을 그대로 문단 단위로 반환 · CARD 02 와 웹 #resBody 공용) */
+  function mixedTieReasonLines(d) {
+    var ti = mixedTieBreakInfo(d);
+    if (ti.same) return [
+      "3:3 동률은 우열이 아닌 기준 선택입니다. 1순위 03 백스윙 탑이 " + ti.topDesc + "이라 이 감각을 억지로 바꾸기 어렵고,",
+      "2순위 06 피니시도 " + ti.finDesc + "입니다.",
+      "가지고 있는 스윙을 최대한 살려 " + ti.target + "으로 나머지 3단계만 맞추면 가장 편하게 완성됩니다."
+    ];
+    return [
+      "3:3 동률은 우열이 아닌 기준 선택입니다. 1순위 03 백스윙 탑이 " + ti.topDesc + "이라 가장 바꾸기 어려운 감각입니다.",
+      "2순위 06 피니시는 " + ti.finDesc + "이지만, 탑 높이를 우선 살려 " + ti.target + "으로 3단계를 맞추는 쪽이 몸에 잘 붙습니다."
+    ];
+  }
+  /* 4:2 · 5:1 다수 쪽 통일 근거 1줄 (+ 03 탑 높이가 목표와 같으면 짧게 덧붙임) */
+  function mixedReasonLine(d) {
+    var tgt = PLANE[d.majority];
+    var majN = Math.max(d.o, d.t), minN = Math.min(d.o, d.t);
+    var r = "근거 · 6단계 중 " + majN + "단계가 이미 " + tgt + " · " + minN + "단계만 맞추는 게 가장 빠른 길";
+    if ((state[2] === "one" && d.majority === "one") || (state[2] === "two" && d.majority === "two")) {
+      r += " · 03 탑(" + (state[2] === "one" ? "낮은 탑" : "높은 탑") + ")도 일치";
+    }
+    return r;
+  }
   function mixedKeyText(d) {
-    if (d.o === 3 && d.t === 3) return "3:3 동률이면 몸통 회전 특징점을 먼저 본다 · 왼쪽이 많이 열리는 스타일은 원플레인, 왼쪽이 닫히는 스타일은 투플레인 기준으로 맞춘다";
+    if (d.o === 3 && d.t === 3) {
+      var ti = mixedTieBreakInfo(d);
+      if (ti.same) return "3:3 동률이면 03 백스윙 탑 높이(1순위)와 06 피니시 높이(2순위)가 모두 " + ti.target + " · 타고난 감각을 살려 " + ti.target + " 기준으로 맞춘다";
+      return "3:3 동률이면 03 백스윙 탑 높이(1순위, " + ti.topLabel + ") 기준 " + ti.target + " 우선 · 06 피니시(" + ti.finLabel + ")는 2순위 기준으로 삼는다";
+    }
     var idx = d.minority.slice().sort(function (a, b) { return a - b; });
     var minIsTwo = d.majority === "one";
     var minLabel = minIsTwo ? "투플 구간" : "원플 구간";
@@ -2218,7 +2267,12 @@ html.dark .mode-guide{color:#FF9AA0}
     return "가장 앞쪽 " + minLabel + "인 " + first + "부터 " + majLabel + " 기준으로 맞춘다 · 뒤쪽 " + addJosa(rest, "은", "는") + " 따라온다";
   }
   function mixedKeyTextEn(d) {
-    if (d.o === 3 && d.t === 3) return "At 3:3, check the torso rotation first · open on the left = one-plane, closed on the left = two-plane";
+    if (d.o === 3 && d.t === 3) {
+      var ti = mixedTieBreakInfo(d);
+      var tgtEn = ti.topSide === "one" ? "one-plane" : "two-plane";
+      if (ti.same) return "At 3:3, Step 03 backswing top height (1st) and Step 06 finish height (2nd) both point to " + tgtEn + " · keep your natural feel";
+      return "At 3:3, Step 03 backswing top height (1st, " + (ti.topCode === "1" ? "low top" : "high top") + ") puts " + tgtEn + " first · Step 06 finish height is the 2nd check";
+    }
     var idx = d.minority.slice().sort(function (a, b) { return a - b; });
     var minIsTwo = d.majority === "one";
     var first = STEPS[idx[0]].n + " " + STEPS[idx[0]].name;
@@ -2237,6 +2291,8 @@ html.dark .mode-guide{color:#FF9AA0}
     if (t === 0) return { kind: "pure-one", o: o, t: t, one: one, two: two };
     if (o === 0) return { kind: "pure-two", o: o, t: t, one: one, two: two };
     var majority = o > t ? "one" : "two";
+    /* 3:3 동률은 1순위 03 백스윙 탑 높이(state[2]) 기준으로 추천 방향을 정한다 · '1'(낮은 탑)=원플레인, '2'(높은 탑)=투플레인 */
+    if (o === 3 && t === 3) majority = state[2] === "one" ? "one" : "two";
     return {
       kind: "mixed", o: o, t: t, one: one, two: two, majority: majority,
       minority: majority === "one" ? two : one
@@ -2399,6 +2455,10 @@ html.dark .mode-guide{color:#FF9AA0}
       desc = "힘은 몸통 회전에서 나옵니다. <b>‘몸통을 적극적으로 돌려라’</b>가 기준이고, 클럽은 몸 왼쪽 in to in 방향으로 감겨 들어갑니다. 6단계 모두 원플레인 조건으로 이어져 있습니다.";
     } else if (d.kind === "pure-two") {
       desc = "힘은 왼발을 딛는 것과 팔이 내려오는 데서 나옵니다. <b>‘팔을 위로 크게 들어라’</b>가 조건이고, 오른팔이 왼팔 위로 교차하며 클럽을 던집니다. 6단계 모두 투플레인 조건으로 이어져 있습니다.";
+    } else if (d.o === 3 && d.t === 3) {
+      /* 2026-12-25 #107580·#107592·#107608 — 3:3 동률은 우열이 아닌 기준 선택: 03 탑 높이 1순위 · 06 피니시 2순위 */
+      var ti3 = mixedTieBreakInfo(d);
+      desc = "<b>3:3 동률은 우열이 아닌 기준 선택입니다.</b> 1순위 <b>03 백스윙 탑 높이</b>가 " + esc(ti3.topDesc) + "이라 이 감각을 기준으로 <b>" + ti3.target + "</b> 방향을 추천합니다. 2순위 06 피니시는 " + esc(ti3.finDesc) + "입니다. 가지고 있는 스윙을 최대한 살려 " + ti3.target + "으로 나머지 3단계만 맞추면 가장 편하게 완성됩니다.";
     } else {
       var maj = PLANE[d.majority], min = PLANE[d.majority === "one" ? "two" : "one"];
       var m = d.minority.length;
@@ -2413,14 +2473,23 @@ html.dark .mode-guide{color:#FF9AA0}
 
     if (d.kind === "mixed") {
       var single = d.minority.length === 1;
+      var isTie3 = d.o === 3 && d.t === 3;
       var summary;
-      if (single) {
+      if (isTie3) {
+        var tiH = mixedTieBreakInfo(d);
+        summary = "3:3 동률 · 1순위 03 백스윙 탑 높이(" + esc(tiH.topDesc) + ") 기준 <b>" + tiH.target + "</b> 추천 → 나머지 3단계만 맞추기";
+      } else if (single) {
         var si = d.minority[0], ss = STEPS[si], sv = state[si];
         summary = "지금 " + ss.n + "번 " + esc(ss.name) + " 단계만 " + PLANE[sv] + "이 섞여 있습니다. → 보상동작 · 구질 흔들림 · 스윙 막힘";
       } else {
-        summary = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + esc(STEPS[ix].name); }).join(" · ") + " · 두 단계가 " + PLANE[state[d.minority[0]]] + "으로 섞여 있습니다. → 보상동작 · 구질 흔들림 · 스윙 막힘";
+        summary = d.minority.map(function (ix) { return STEPS[ix].n + "번 " + esc(STEPS[ix].name); }).join(" · ") + " · " + d.minority.length + "단계가 " + PLANE[state[d.minority[0]]] + "으로 섞여 있습니다. → 보상동작 · 구질 흔들림 · 스윙 막힘";
       }
-      body += '<div class="mix-wrap"><div class="mix-summary"><span class="mix-alert-k">⚠️ 주의 · 혼합 감지</span><br>' + summary + '</div><div class="mix-list">';
+      body += '<div class="mix-wrap">';
+      if (isTie3) {
+        var tieLines = mixedTieReasonLines(d);
+        body += '<div class="tie-reason" id="tieReason"><span class="tie-k">3:3 기준 안내</span><p class="tie-p">' + tieLines.map(function (ln) { return esc(ln); }).join("<br>") + '</p></div>';
+      }
+      body += '<div class="mix-summary"><span class="mix-alert-k">' + (isTie3 ? "3:3 동률 · 기준 안내" : "⚠️ 주의 · 혼합 감지") + '</span><br>' + summary + '</div><div class="mix-list">';
       d.minority.forEach(function (ix) { body += mixedCardHtml(ix, single, d); });
       body += '</div></div>';
     } else {
@@ -3467,7 +3536,8 @@ html.dark .mode-guide{color:#FF9AA0}
     t += " 나만의 교정 처방 카드 CARD 02 / 02 PRESCRIPTION 이동 처방 교정 처방 옮길 방향 지금 선택 지금:";
     t += " 내가 할 대표 연습법 피해야 할 반대쪽 연습법 (꼬이는 길) STEP BY STEP 섞인 단계만 옮기기 양쪽 비교 → 이동 방향";
     t += " 내 6단계 한 줄 기준 내 선택한 방향 그대로 섞인 단계를 으로 6단계 모두 6/6 옮길 단계 없음 한 방향으로 이어져 있습니다";
-    t += " 3:3 동률이니 몸통 회전 특징점으로 기준 방향을 먼저 정하십시오 섞인 단계만 옮겨서 나머지 기준으로 맞춥니다";
+    t += " 3:3 동률이면 기준 선택입니다 섞인 단계만 옮겨서 나머지 기준으로 맞춥니다";
+    t += " 중 이미 함 순수 6/6 인증 근거 가장 빠른 길 우열이 아닌 기준 선택입니다 03 백스윙 탑 높이 낮은 탑 올리기 어려움 높은 탑 낮추기 어려움 인투인 릴리스라 왼쪽 회전이 많고 손이 낮게 빠지는 성향 인아웃으로 던져 회전이 덜 나오고 손이 높게 빠지는 성향 억지로 바꾸기 어렵고 가장 바꾸기 어려운 감각입니다 탑 높이를 우선 살려 나머지 3단계만 맞추면 가장 편하게 완성됩니다 쪽이 몸에 잘 붙습니다 06 피니시도 1순위 2순위 03 탑 도 일치 기준 안내 추천";
     t += " 모두에게 02 03 04 05 06 01 06 V S VS";
     STEP_BRIEF.forEach(function (b) { t += " " + b.one + " " + b.two; });
     STEPS.forEach(function (st) {
@@ -3835,14 +3905,33 @@ html.dark .mode-guide{color:#FF9AA0}
         put("원플 " + d.o, barX, barY + 28, "800 16px " + SANS, QUIET, "left", 120, "ratio-l");
         put("투플 " + d.t, barX + barW, barY + 28, "800 16px " + SANS, QUIET, "right", 120, "ratio-r");
         window.__resultSealInfo = { kind: d.kind, drawn: false, reason: "mixed" }; /* 씰은 순수 6/6 전용 */
+        window.__resultSealTagInfo = { kind: d.kind, drawn: false, reason: "mixed" }; /* 미니 인증 태그도 혼합형엔 절대 안 그림 */
       } else {
         put("왼쪽 1번 원플레인 · 오른쪽 2번 투플레인", M, mkCy + mkR + 28, "800 17px " + SANS, QUIET, "left", leftW, "hero-legend");
         /* 2026-12-25 순수 6/6: 공식 8TONGOLF 럭셔리 인증 씰 — 좌측 빈 공간(412,302,200,200) · 혼합형에는 절대 그리지 않음 */
         var sealImg = (d.kind === "pure-one" || d.kind === "pure-two") && marks ? marks.seal : null;
         if (sealImg && sealImg.complete && sealImg.naturalWidth > 0) {
           try { c.drawImage(sealImg, 412, 302, 200, 200); window.__resultSealInfo = { kind: d.kind, drawn: true, x: 412, y: 302, w: 200, h: 200 }; } catch (e) { window.__resultSealInfo = { kind: d.kind, drawn: false, error: String(e) }; }
+          /* 2026-12-25 사용자 #107554: 인장 스티커처럼 씰 바로 아래 중앙에 미니 인증 태그 — 순수 6/6 전용, 혼합형은 절대 안 그림 */
+          try {
+            var tagTxt = "순수 6/6 인증";
+            var tagFs = 15, tagH = 25, tagPadX = 13;
+            c.font = "900 " + tagFs + "px " + SANS;
+            var tagW = Math.ceil(c.measureText(tagTxt).width) + tagPadX * 2;
+            var tagCx = 412 + 100, tagX = Math.round(tagCx - tagW / 2), tagY = 503; /* drawImage(412,302,200,200) 바로 아래(502) · 구분선(534) 위 */
+            var tagBg = d.kind === "pure-one" ? "#1E5F72" : "#B8A054";
+            var tagFg = d.kind === "pure-one" ? "#F8E094" : "#221D10";
+            c.save();
+            c.shadowColor = "rgba(20,23,26,.22)"; c.shadowBlur = 4; c.shadowOffsetY = 1.5;
+            c.fillStyle = tagBg; rr(tagX, tagY, tagW, tagH, tagH / 2); c.fill();
+            c.restore();
+            c.strokeStyle = tagFg; c.lineWidth = 1.6; rr(tagX + 0.8, tagY + 0.8, tagW - 1.6, tagH - 1.6, (tagH - 1.6) / 2); c.stroke();
+            put(tagTxt, tagCx, tagY + 17.4, "900 " + tagFs + "px " + SANS, tagFg, "center", tagW - 8, "seal-tag");
+            window.__resultSealTagInfo = { kind: d.kind, drawn: true, text: tagTxt, x: tagX, y: tagY, w: tagW, h: tagH, cx: tagCx, bg: tagBg, fg: tagFg, sealDrawBottom: 502, dividerY: FIGY + FIGH + CAPH + 12 };
+          } catch (e2) { window.__resultSealTagInfo = { kind: d.kind, drawn: false, error: String(e2) }; }
         } else {
           window.__resultSealInfo = { kind: d.kind, drawn: false, reason: "no-seal-img" };
+          window.__resultSealTagInfo = { kind: d.kind, drawn: false, reason: "no-seal-img" };
         }
       }
 
@@ -4088,8 +4177,16 @@ html.dark .mode-guide{color:#FF9AA0}
     var leftMaxW = qx - M - 22;
     put("@8tongolf", M, FOOT_TOP + 72, "italic 900 48px " + DISP, CREAM, "left", 0, "foot-brand");
     put("기획 · 분석 김윤택 프로", M, FOOT_TOP + 114, "700 21px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
+    /* 2026-12-25 — 프로님만 확대해서 보는 초소형 빌드 각인 (맨 왼쪽 아래 구석 · 평소엔 안 보임) */
+    c.save();
+    c.font = "500 8px " + SANS; c.fillStyle = "rgba(255,255,255,0.22)"; c.textAlign = "left";
+    c.fillText(CARD_BUILD_TAG, 6, H - 6);
+    var btagW = Math.round(c.measureText(CARD_BUILD_TAG).width * 10) / 10;
+    c.restore();
+    trace.push({ tag: "build-tag", text: CARD_BUILD_TAG, x: 6, y: H - 6, w: btagW, align: "left", maxW: 40 });
+    window.__resultBuildTagInfo = { card: 1, text: CARD_BUILD_TAG, x: 6, y: H - 6, fs: 8, color: "rgba(255,255,255,0.22)" };
 
-    window.__resultPhotoCardInfo = { card: 1, w: W, h: H, kind: d.kind, o: d.o, t: d.t, identity: identity, xg: xg, k: k, bottom: bottom, footerTop: FOOT_TOP, trace: trace };
+    window.__resultPhotoCardInfo = { card: 1, w: W, h: H, kind: d.kind, o: d.o, t: d.t, identity: identity, xg: xg, k: k, bottom: bottom, footerTop: FOOT_TOP, trace: trace, buildTag: CARD_BUILD_TAG };
     return cv;
   }
 
@@ -4234,7 +4331,7 @@ html.dark .mode-guide{color:#FF9AA0}
       c.strokeStyle = tier2.key === "danger" ? "#5E0508" : (tier2.key === "warn" ? "#A36A00" : "#B08517"); c.lineWidth = 2; rr(tbX + 1, tbY + 1, tbW - 2, tbH - 2, (tbH - 2) / 2); c.stroke();
       put(tbTxt, tbX + 18, tbY + 23.5, "900 18px " + SANS, tier2.key === "danger" ? "#FFFFFF" : "#1A1408", "left", tbW - 22, "tier-badge");
       var subTxt = tier2.line;
-      if (isMixed && d.o === 3 && d.t === 3) subTxt += " · 3:3 동률은 몸통 회전 특징점으로 기준 방향을 먼저 정하십시오";
+      if (isMixed && d.o === 3 && d.t === 3) subTxt += " · 3:3 동률은 03 탑 높이(1순위) 기준 " + PLANE[d.majority] + " 추천";
       var subFs = 21;
       c.font = "900 " + subFs + "px " + SANS;
       while (subFs > 14 && c.measureText(subTxt).width > CW) { subFs -= 1; c.font = "900 " + subFs + "px " + SANS; }
@@ -4277,8 +4374,53 @@ html.dark .mode-guide{color:#FF9AA0}
         put("섞인 단계 없음 · 반대쪽(" + othPl + ") 연습법은 섞지 않습니다", M + 14 + wq + 16, bnY + 33, "800 20px " + SANS, QUIET, "left", CW - 28 - wq - 16, "dir-note");
       }
 
+      /* 5b · 혼합형 상단 근거 박스 — 요약 바 바로 아래 (2026-12-25 #107580·#107592·#107608)
+         4:2·5:1 → 1줄 · 3:3 → 03 탑(1순위)/06 피니시(2순위) 기준을 2~3문장으로 풀어 2~4줄 */
+      var reasonBottom = bnY + bnH;
+      window.__resultCard02Reason = { drawn: false, kind: d.kind };
+      if (isMixed) {
+        var rTie = d.o === 3 && d.t === 3;
+        var rParas = rTie ? mixedTieReasonLines(d) : [mixedReasonLine(d)];
+        var rBoxX = M, rBoxW = CW, rBoxTop = bnY + bnH + 8;
+        var rPadX = 18, rPadY = rTie ? 8 : 10;
+        var rMaxW = rBoxW - rPadX * 2 - 2;
+        function wrapReason(fs) {
+          var fnt = "800 " + fs + "px " + SANS; c.font = fnt;
+          var out = [];
+          rParas.forEach(function (para) {
+            var words = String(para).split(" ");
+            var line = "";
+            for (var wi2 = 0; wi2 < words.length; wi2++) {
+              var cand = line ? (line + " " + words[wi2]) : words[wi2];
+              if (c.measureText(cand).width <= rMaxW || !line) line = cand;
+              else { out.push(line); line = words[wi2]; }
+            }
+            if (line) out.push(line);
+          });
+          return out;
+        }
+        var rFs = rTie ? 15 : 17;
+        var rLines = wrapReason(rFs);
+        if (rTie) {
+          /* 3:3은 2~3줄(경우에 따라 4줄)로 컴팩트하게 · 넘침 0 우선 */
+          while (rLines.length > 4 && rFs > 12) { rFs -= 1; rLines = wrapReason(rFs); }
+        } else {
+          while (rLines.length > 2 && rFs > 13) { rFs -= 1; rLines = wrapReason(rFs); }
+        }
+        var rLH = Math.round(rFs * (rTie ? 1.42 : 1.5));
+        var rBoxH = rPadY * 2 + (rLines.length - 1) * rLH + Math.round(rFs * 1.16);
+        c.fillStyle = "#FBF7E9"; rr(rBoxX, rBoxTop, rBoxW, rBoxH, 10); c.fill();
+        c.strokeStyle = "#DDD8A8"; c.lineWidth = 1.6; rr(rBoxX + 0.8, rBoxTop + 0.8, rBoxW - 1.6, rBoxH - 1.6, 10); c.stroke();
+        c.fillStyle = GOLD; rr(rBoxX, rBoxTop + 8, 5, rBoxH - 16, 2.5); c.fill();
+        for (var rli = 0; rli < rLines.length; rli++) {
+          put(rLines[rli], rBoxX + rPadX, rBoxTop + rPadY + Math.round(rFs * 0.9) + rli * rLH, "800 " + rFs + "px " + SANS, INK, "left", rMaxW, "dir-reason");
+        }
+        reasonBottom = rBoxTop + rBoxH;
+        window.__resultCard02Reason = { drawn: true, kind: d.kind, tie: rTie, lines: rLines, fullText: rLines.join(" "), box: { x: rBoxX, y: rBoxTop, w: rBoxW, h: rBoxH }, fs: rFs, lh: rLH, target: PLANE[d.majority] };
+      }
+
       /* 6 · 섹션 헤더 */
-      var secY = bnY + bnH + 28;
+      var secY = reasonBottom + (isMixed ? 26 : 28);
       put(isMixed ? "STEP BY STEP · 섞인 단계만 옮기기" : "STEP BY STEP · 내 6단계 한 줄 기준", M, secY, "900 20px " + SANS, INK, "left", 0, "c2-sec-h");
       put(isMixed ? "왼쪽 = 지금 선택 · 오른쪽 = 옮길 방향" : "내가 고른 방향 그대로", W - M, secY, "700 17px " + SANS, QUIET, "right", 0, "c2-sec-sub");
       c.fillStyle = INK; c.fillRect(M, secY + 8, CW, 3);
@@ -4526,7 +4668,7 @@ html.dark .mode-guide{color:#FF9AA0}
 
     var bottom0 = paint(1, 0, 0);
     var k = 1;
-    while (bottom0 > LIMIT && k > 0.80) {
+    while (bottom0 > LIMIT && k > 0.73) {
       k = Math.round((k - 0.03) * 100) / 100;
       bottom0 = paint(k, 0, 0);
     }
@@ -4568,8 +4710,16 @@ html.dark .mode-guide{color:#FF9AA0}
     var leftMaxW = qx - M - 22;
     put("@8tongolf", M, FOOT_TOP + 72, "italic 900 48px " + DISP, CREAM, "left", 0, "foot-brand");
     put("기획 · 분석 김윤택 프로", M, FOOT_TOP + 114, "700 21px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
+    /* 2026-12-25 — 프로님만 확대해서 보는 초소형 빌드 각인 (맨 왼쪽 아래 구석 · 평소엔 안 보임) */
+    c.save();
+    c.font = "500 8px " + SANS; c.fillStyle = "rgba(255,255,255,0.22)"; c.textAlign = "left";
+    c.fillText(CARD_BUILD_TAG, 6, H - 6);
+    var btagW = Math.round(c.measureText(CARD_BUILD_TAG).width * 10) / 10;
+    c.restore();
+    trace.push({ tag: "build-tag", text: CARD_BUILD_TAG, x: 6, y: H - 6, w: btagW, align: "left", maxW: 40 });
+    window.__resultBuildTagInfo = { card: 2, text: CARD_BUILD_TAG, x: 6, y: H - 6, fs: 8, color: "rgba(255,255,255,0.22)" };
 
-    window.__resultPhotoCard2Info = { card: 2, w: W, h: H, kind: d.kind, o: d.o, t: d.t, identity: identity, xg: xg, k: k, padEx: padEx, bottom: bottom, footerTop: FOOT_TOP, trace: trace, photos: photoTrace };
+    window.__resultPhotoCard2Info = { card: 2, w: W, h: H, kind: d.kind, o: d.o, t: d.t, identity: identity, xg: xg, k: k, padEx: padEx, bottom: bottom, footerTop: FOOT_TOP, trace: trace, photos: photoTrace, buildTag: CARD_BUILD_TAG };
     return cv;
   }
 
