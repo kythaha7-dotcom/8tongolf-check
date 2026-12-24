@@ -574,13 +574,68 @@ html.dark .sc-cmp-avoid{background:#2B2818;border-color:#7A5F1E;color:#F2DFA8}
   .app{overflow-x:clip}
 }
 </style>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6W2BTEYMS4"></script>
+<!-- Google tag (gtag.js) · G-6W2BTEYMS4 · 2026-12-25 GA4 13항목(?notrack=1 · 봇 차단 · 공통 매개변수) -->
 <script>
+(function(){
+  var PAGE = "check";
+  var GA_ID = "G-6W2BTEYMS4";
+  var NOTRACK_KEY = "8ton_notrack";
+  /* 자동화 봇(Playwright·HeadlessChrome)·크롤러·미리보기 UA */
+  var BOT_UA = /HeadlessChrome|Playwright|Puppeteer|bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap|preview/i;
+  /* 1) ?notrack=1 → 이 브라우저 측정 제외(프로님 폰·내부 QA) / ?notrack=0 → 해제 */
+  try {
+    var qs = window.location.search || "";
+    if (/[?&]notrack=1(?:&|$)/.test(qs)) localStorage.setItem(NOTRACK_KEY, "1");
+    else if (/[?&]notrack=0(?:&|$)/.test(qs)) localStorage.removeItem(NOTRACK_KEY);
+  } catch (e) {}
+  /* 2) 제외 대상이면 gtag.js 자체를 불러오지 않음 → g/collect 전송 0 · 로그 0 */
+  var BLOCKED = false;
+  try {
+    if (localStorage.getItem(NOTRACK_KEY) === "1") BLOCKED = true;
+    if (navigator.webdriver === true) BLOCKED = true;
+    if (BOT_UA.test(navigator.userAgent || "")) BLOCKED = true;
+  } catch (e) {}
+  /* 3) 방문 횟수 — 페이지별, 이번 로드에서 1회 증가 후 세션 동안 유지 */
+  var visitCount = 1;
+  try {
+    var vk = "8ton_visit_" + PAGE;
+    var prev = parseInt(localStorage.getItem(vk) || "0", 10) || 0;
+    visitCount = prev + 1;
+    localStorage.setItem(vk, String(visitCount));
+  } catch (e) {}
+  /* 4) 인앱/브라우저 종류 */
+  var ua = navigator.userAgent || "";
+  var BROWSER = /Instagram/i.test(ua) ? "instagram"
+    : /KAKAOTALK/i.test(ua) ? "kakaotalk"
+    : /NAVER/i.test(ua) ? "naver"
+    : /CriOS|Chrome|Chromium/i.test(ua) ? "chrome"
+    : /Safari/i.test(ua) ? "safari"
+    : "other";
+  /* 5) 공통 매개변수 — 모든 이벤트에 자동 병합 (build_tag 는 check 가 window.__8tBuildTag 설정 시) */
+  var SHARED = { is_returning: visitCount > 1, visit_count: visitCount, in_app_browser_type: BROWSER };
+  window.__8tGa = { page: PAGE, blocked: BLOCKED, visit_count: visitCount, is_returning: visitCount > 1, in_app_browser_type: BROWSER, shared: SHARED };
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6W2BTEYMS4');
+  window.gtag = function gtag(){ if (!BLOCKED) window.dataLayer.push(arguments); };
+  window.__8tEv = function(name, params){
+    if (BLOCKED || typeof window.gtag !== "function") return;
+    var p = {};
+    if (params && typeof params === "object") { for (var k in params) p[k] = params[k]; }
+    for (var s in SHARED) { if (!(s in p)) p[s] = SHARED[s]; }
+    if (window.__8tBuildTag && !("build_tag" in p)) p.build_tag = window.__8tBuildTag;
+    try { window.gtag("event", name, p); } catch (e) {}
+  };
+  if (BLOCKED) return;
+  var sc = document.createElement("script");
+  sc.async = true;
+  sc.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  (document.head || document.documentElement).appendChild(sc);
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID);
+  /* 6) in_app_browser_type — 페이지 로드 1회 (DOMContentLoaded 후 build_tag 확정 시점) */
+  document.addEventListener("DOMContentLoaded", function(){
+    window.__8tEv("in_app_browser_type", { page: PAGE, browser: BROWSER });
+  });
+})();
 </script>
 
 <style id="equal-tap-height-fix">
@@ -1722,6 +1777,7 @@ html.dark .mode-guide{color:#FF9AA0}
   };
   /* 카드 하단 구석 초소형 빌드 각인 — 다음 업데이트 때 숫자만 바꿔 준다 (2026-12-25 사용자 #107635·#107644·#107655·#107658) */
   var CARD_BUILD_TAG = "r261225";
+  try { window.__8tBuildTag = CARD_BUILD_TAG; } catch (e) {}
   var PLANE = { one: "원플레인", two: "투플레인" };
   var PLANE_KEY = { one: "1번", two: "2번" };
   var PLANE_EN = { one: "One", two: "Two" };
@@ -1868,7 +1924,7 @@ html.dark .mode-guide{color:#FF9AA0}
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function paramOf(name) { var m = new RegExp("[?&]" + name + "=([^&#]*)").exec(window.location.search || ""); return m ? decodeURIComponent(m[1]) : null; }
-  function gaEv(name, params) { try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {} }
+  function gaEv(name, params) { try { if (typeof window.__8tEv === "function") window.__8tEv(name, params); else if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {} }
   function kindShort(kind, o, t) {
     if (kind === "pure-one") return "순수 원플 6/6";
     if (kind === "pure-two") return "순수 투플 6/6";
@@ -1883,6 +1939,30 @@ html.dark .mode-guide{color:#FF9AA0}
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+  /* ── GA4 · result_dwell_bucket (2026-12-25): 결과 화면 체류 10s/30s/60s/120s+ · 결과 타입(oneplane/twoplane/mixed) ── */
+  var dwellTimers = [], dwellCode = "", dwellFired = {};
+  function clearResultDwell() {
+    for (var i = 0; i < dwellTimers.length; i++) { try { clearTimeout(dwellTimers[i]); } catch (e) {} }
+    dwellTimers = [];
+  }
+  function startResultDwell() {
+    clearResultDwell();
+    if (viewingFriend) return;
+    var dd = diagnose();
+    var dtype = resultTypeKey(dd);
+    var dcode = codeOf();
+    if (dwellCode !== dcode) { dwellCode = dcode; dwellFired = {}; }
+    var marks = [[10000, "10s"], [30000, "30s"], [60000, "60s"], [120000, "120s+"]];
+    for (var mi = 0; mi < marks.length; mi++) {
+      (function (bucket, ms) {
+        dwellTimers.push(setTimeout(function () {
+          if (dwellFired[bucket]) return;
+          dwellFired[bucket] = 1;
+          gaEv("result_dwell_bucket", { bucket: bucket, type: dtype });
+        }, ms));
+      })(marks[mi][1], marks[mi][0]);
+    }
+  }
   function show(name) {
     scrIntro.hidden = name !== "intro";
     scrStep.hidden = name !== "step";
@@ -1893,6 +1973,7 @@ html.dark .mode-guide{color:#FF9AA0}
       document.body.classList.toggle("on-result", name === "result");
     } catch (e) {}
     if (name === "intro") { try { showResumeBanner(); } catch (e) {} }
+    try { if (name === "result") startResultDwell(); else clearResultDwell(); } catch (e) {}
     try { saveState(); } catch (e) {}
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -3152,7 +3233,7 @@ html.dark .mode-guide{color:#FF9AA0}
     if (!allAnswered()) return;
     var d = diagnose();
     var type = resultTypeKey(d);
-    try { if (typeof gtag === "function") gtag("event", "result_card_save", { page: "check", type: type, variant: "1x1" }); } catch (e) {}
+    try { gaEv("result_card_save", { page: "check", type: type, variant: "1x1" }); } catch (e) {}
     var code = codeOf();
     if (cardDataUrl && cardForCode === code) { openCardSheet(cardDataUrl, { heading: "내 결과 카드 · 1080×1080 PNG", filename: "8TONGOLF_내스윙결과.png", w: 1080, h: 1080 }); return; }
     cardForCode = code;
@@ -4723,6 +4804,7 @@ html.dark .mode-guide{color:#FF9AA0}
     return cv;
   }
 
+  var sealImpressionCode = "";
   function paintResultPhotoThumb(d) {
     var im1 = $("resultPhotoThumb"), im2 = $("resultPhotoThumb2");
     var col1 = $("resultPhotoCol1"), col2 = $("resultPhotoCol2");
@@ -4730,6 +4812,11 @@ html.dark .mode-guide{color:#FF9AA0}
       if (im1.getAttribute("src") !== resultPhotoDataUrl) im1.src = resultPhotoDataUrl;
       im1.hidden = false;
       if (col1) col1.classList.remove("is-loading");
+      /* GA4 · pure_seal_impression: 순수 6/6 마블 왁스 씰이 들어간 결과 카드 01 미리보기가 실제로 그려진 순간 (결과 코드당 1회) */
+      if ((d.kind === "pure-one" || d.kind === "pure-two") && sealImpressionCode !== codeOf()) {
+        sealImpressionCode = codeOf();
+        gaEv("pure_seal_impression", { plane: d.kind === "pure-one" ? "one" : "two" });
+      }
     }
     if (im2 && resultPhoto2DataUrl) {
       if (im2.getAttribute("src") !== resultPhoto2DataUrl) im2.src = resultPhoto2DataUrl;
@@ -6189,7 +6276,10 @@ html.dark .mode-guide{color:#FF9AA0}
       var o = JSON.parse(lsGet(SAVED_STATE_KEY, "null"));
       if (!o || o.v !== 1) return null;
       /* 30분이 지났거나 ts 가 없으면 저장값 삭제 후 인트로부터 새로 시작 */
-      if (typeof o.ts !== "number" || (Date.now() - o.ts) > SAVED_STATE_TTL_MS) { clearSavedState(); return null; }
+      if (typeof o.ts !== "number" || (Date.now() - o.ts) > SAVED_STATE_TTL_MS) {
+        try { if (o.screen === "step" || o.screen === "result") window.__gaTtlExpired = { screen: o.screen, step: (typeof o.cur === "number" && o.cur >= 0 && o.cur <= 5) ? o.cur + 1 : 1 }; } catch (e) {}
+        clearSavedState(); return null;
+      }
       if (!o.state || o.state.length !== 6) return null;
       if (o.screen !== "step" && o.screen !== "result") return null;
       var filled = 0;
@@ -6226,6 +6316,7 @@ html.dark .mode-guide{color:#FF9AA0}
     renderStep();
     show("step");
     window.__restoredState = "step";
+    gaEv("ttl_restore_hit", { screen: "step", step: cur + 1 });
   }
   function restoreSavedResult(o) {
     applySavedState(o);
@@ -6239,6 +6330,7 @@ html.dark .mode-guide{color:#FF9AA0}
     show("result");
     window.__restoredState = "result";
     window.__restoredNoFx = true;
+    gaEv("ttl_restore_hit", { screen: "result", step: 6, type: resultTypeKey(d) });
   }
 
   /* ── boot: 저장 상태 복원 + shared result deep-link (?r=121121) + 친구 코드 (?f=) + ?reset=1 ── */
@@ -6257,6 +6349,10 @@ html.dark .mode-guide{color:#FF9AA0}
     }
     var m = /[?&]r=([12]{6})(?:&|$)/.exec(window.location.search || "");
     var saved = loadSavedState();
+    if (!saved && window.__gaTtlExpired) {
+      try { gaEv("ttl_expired_reset", { screen: window.__gaTtlExpired.screen, step: window.__gaTtlExpired.step }); } catch (e) {}
+      window.__gaTtlExpired = null;
+    }
     if (saved && saved.screen === "result") {
       var ownCode = savedCodeOf(saved);
       if (!m || m[1] === ownCode) {
@@ -6282,6 +6378,25 @@ html.dark .mode-guide{color:#FF9AA0}
     show("intro");
     window.__bootDone = true;
   }
+  /* ── GA4 · check_step_dropoff (2026-12-25): pagehide / visibilitychange(hidden) 시점에 진단 미완료면 현재 단계(1~6) 전송 ── */
+  var dropoffLastAt = 0, dropoffLastStep = 0;
+  function sendStepDropoff() {
+    try {
+      if (viewingFriend) return;
+      if (allAnswered()) return;
+      if (scrResult && !scrResult.hidden) return;
+      var any = false;
+      for (var di = 0; di < 6; di++) { if (state[di] === "one" || state[di] === "two") any = true; }
+      if (!any) return; /* 인트로에서 시작도 안 한 방문은 이탈 단계가 없음 */
+      var dstep = (cur >= 0 && cur <= 5) ? (cur + 1) : 1;
+      var dnow = Date.now();
+      if (dstep === dropoffLastStep && (dnow - dropoffLastAt) < 1500) return;
+      dropoffLastStep = dstep; dropoffLastAt = dnow;
+      gaEv("check_step_dropoff", { step: dstep });
+    } catch (e) {}
+  }
+  window.addEventListener("pagehide", sendStepDropoff);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") sendStepDropoff(); });
   boot();
 })();
 </script>
@@ -6882,7 +6997,7 @@ html.dark .mode-guide{color:#FF9AA0}
 <script>
 (function(){
   function ev(name, params){
-    try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch(e){}
+    try { if (typeof window.__8tEv === 'function') window.__8tEv(name, params); else if (typeof gtag === 'function') gtag('event', name, params || {}); } catch(e){}
   }
   document.addEventListener('click', function(e){
     var el = e.target.closest('a,button');
@@ -7154,7 +7269,9 @@ html.dark .mode-guide{color:#FF9AA0}
     }
     pill.classList.toggle('on', show);
   }
+  var pillClicked = false;
   pill.addEventListener('click', function(){
+    if (!pillClicked) { pillClicked = true; try { if (window.__8tEv) window.__8tEv('intro_scroll_pill_click', { page: 'check' }); } catch (e) {} }
     var target = modeGuide || startBtn || intro;
     try { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
     catch(e){ try { target.scrollIntoView(); } catch(e2){} }
