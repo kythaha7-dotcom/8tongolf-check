@@ -1322,7 +1322,7 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 html.dark .mode-opt[aria-checked="true"]{background:#2B1B1C;border-color:#FF9AA0}
 html.dark .mode-guide{color:#FF9AA0}
 /* ══ 2026-12-25 스케일업 핀셋 (양식·색·폰트 불변) ══ */
-/* 1) 공식 정본 워드마크(순백) — 상단 리본 · 어두운 푸터 */
+/* 1) 공식 정본 워드마크(순백) · 상단 리본 · 어두운 푸터 */
 .ribbon .rb1{display:inline-flex;align-items:center;height:16px;flex:0 0 auto}
 .ribbon .rb1 .rb-wm{display:block;height:15px;width:auto;object-fit:contain;object-position:left center}
 @media (max-width:379px){.ribbon .rb1 .rb-wm{height:12px}}
@@ -3094,7 +3094,7 @@ html.dark .mode-guide{color:#FF9AA0}
 
   /* 공식 정본 벡터 워드마크(순백) · 캔버스 마스트 공용 (2026-12-25 통일)
      loadDrawableImage(onload + img.decode() + 12×12 실제 픽셀 프로브)로 ‘실제로 그려지는 Image’만 사용.
-     실패하면 기존 텍스트("8TONGOLF")로 자동 폴백 — 카드가 비거나 깨지지 않는다. */
+     실패하면 기존 텍스트("8TONGOLF")로 자동 폴백 · 카드가 비거나 깨지지 않는다. */
   var WM_WHITE = null, wmLoading = null;
   function withWordmark(cb) {
     if (WM_WHITE) { cb(WM_WHITE); return; }
