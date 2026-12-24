@@ -1321,13 +1321,38 @@ html.dark .qr-wrap,html.dark .qr-share-row .qr-box{background:#FFFFFF}
 @media (prefers-reduced-motion:reduce){#introScrollPill .isp-arr{animation:none}}
 html.dark .mode-opt[aria-checked="true"]{background:#2B1B1C;border-color:#FF9AA0}
 html.dark .mode-guide{color:#FF9AA0}
+/* ══ 2026-12-25 스케일업 핀셋 (양식·색·폰트 불변) ══ */
+/* 1) 공식 정본 워드마크(순백) — 상단 리본 · 어두운 푸터 */
+.ribbon .rb1{display:inline-flex;align-items:center;height:16px;flex:0 0 auto}
+.ribbon .rb1 .rb-wm{display:block;height:15px;width:auto;object-fit:contain;object-position:left center}
+@media (max-width:379px){.ribbon .rb1 .rb-wm{height:12px}}
+.ff-top .ff-wm{display:inline-block;height:13px;width:auto;vertical-align:-2px;margin-right:2px}
+/* 2) 터치 타깃 최소 44px */
+#introScrollPill{min-height:44px}
+.conf-btn{min-height:44px}
+#confuseChips .c-chip{min-height:44px}
+
+.zoom-btn{width:44px;height:44px;top:0;right:0;border:0;border-radius:0;background:transparent}
+.zoom-btn::before{content:"";position:absolute;inset:7px;z-index:-1;border-radius:50%;background:rgba(20,23,26,.74);border:1px solid rgba(255,255,255,.36)}
+.ff-links{gap:0 14px;margin-top:4px}
+.ff-links a{display:inline-flex;align-items:center;min-height:44px;border-bottom:0;text-decoration:underline;text-decoration-color:#89CADC;text-decoration-thickness:1px;text-underline-offset:4px}
+.res-more-head .jump-pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+.res-more-head .vt-btn{min-height:44px}
+.fav-row{min-height:44px}
+.g-modal-x,.rp-modal-x,.card-modal-x{min-height:44px}
+.lb-x{min-height:44px}
+.sc-cmp-pts summary{display:flex;align-items:center;min-height:44px}
+.card-open{display:flex;align-items:center;justify-content:center;min-height:44px;width:max-content;max-width:100%;margin:4px auto 0;padding:0 6px}
+.cta-sub a{display:inline-block;padding:3px 0;margin:-3px 0}
+.chk-item{min-height:44px}
+.chk-item input{width:22px;height:22px}
 </style>
 </head>
 <body>
 <div class="app" id="app">
 
   <header class="mast">
-    <div class="ribbon"><span class="rb1">8TONGOLF</span><span class="rb2">내 스윙 타입 찾기표</span><span class="vol">VOL. 01</span></div>
+    <div class="ribbon"><span class="rb1"><img class="rb-wm" src="assets/logo_wordmark_white.png" width="2400" height="243" alt="8TONGOLF"></span><span class="rb2">내 스윙 타입 찾기표</span><span class="vol">VOL. 01</span></div>
     <div class="mast-sub"><span data-en="SWING ANALYSIS SPECIAL">스윙분석 특집</span><span class="ms-r">SWING FUNDAMENTALS · VOL. 01</span></div>
     <div class="util-bar" id="utilBar">
       <span class="offline-badge on" id="offlineBadge" role="status" aria-live="polite">● 온라인</span>
@@ -1414,7 +1439,7 @@ html.dark .mode-guide{color:#FF9AA0}
       </ol>
 
       <footer class="site-foot">
-        <div class="ff-top"><b>8TONGOLF</b> · 원플·투플 내 스윙 타입 찾기표 · 6단계 자가 진단</div>
+        <div class="ff-top"><img class="ff-wm" src="assets/logo_wordmark_white.png" width="2400" height="243" alt="8TONGOLF"> · 원플·투플 내 스윙 타입 찾기표 · 6단계 자가 진단</div>
         <div class="ff-links">
           <a href="https://www.youtube.com/@8TonGolf/join" target="_blank" rel="noopener" data-en="YouTube Membership">유튜브 멤버십</a>
           <a href="https://www.instagram.com/8tongolf/" target="_blank" rel="noopener" data-en="Instagram">인스타그램</a>
@@ -1659,7 +1684,7 @@ html.dark .mode-guide{color:#FF9AA0}
       </div>
 
       <footer class="site-foot">
-        <div class="ff-top"><b>8TONGOLF</b> · 원플·투플 내 스윙 타입 찾기표 · 6단계 자가 진단</div>
+        <div class="ff-top"><img class="ff-wm" src="assets/logo_wordmark_white.png" width="2400" height="243" alt="8TONGOLF"> · 원플·투플 내 스윙 타입 찾기표 · 6단계 자가 진단</div>
         <div class="ff-links">
           <a href="https://www.youtube.com/@8TonGolf/join" target="_blank" rel="noopener">유튜브 멤버십</a>
           <a href="https://www.instagram.com/8tongolf/" target="_blank" rel="noopener">인스타그램</a>
@@ -3068,6 +3093,30 @@ html.dark .mode-guide{color:#FF9AA0}
     return s;
   }
 
+  /* 공식 정본 벡터 워드마크(순백) · 캔버스 마스트 공용 (2026-12-25 통일)
+     loadDrawableImage(onload + img.decode() + 12×12 실제 픽셀 프로브)로 ‘실제로 그려지는 Image’만 사용.
+     실패하면 기존 텍스트("8TONGOLF")로 자동 폴백 — 카드가 비거나 깨지지 않는다. */
+  var WM_WHITE = null, wmLoading = null;
+  function withWordmark(cb) {
+    if (WM_WHITE) { cb(WM_WHITE); return; }
+    if (!wmLoading) {
+      wmLoading = loadDrawableImage("assets/logo_wordmark_white.png", { probe: true, timeout: 4000 }).then(function (im) {
+        if (im && im.naturalWidth > 0) WM_WHITE = im;
+        return WM_WHITE;
+      }, function () { return null; });
+    }
+    wmLoading.then(function (wm) {
+      if (!wm) wmLoading = null;
+      try { cb(wm); } catch (e) {}
+    }, function () { wmLoading = null; try { cb(null); } catch (e) {} });
+  }
+  /* 워드마크를 (x, 세로중심 cy, 높이 h)에 그린다 · 성공 시 실제 폭(px), 실패 시 0 반환 */
+  function wmDraw(c, wm, x, cy, h) {
+    if (!wm || !wm.complete || !(wm.naturalWidth > 0)) return 0;
+    var w = h * (wm.naturalWidth / wm.naturalHeight);
+    try { c.drawImage(wm, x, cy - h / 2, w, h); return w; } catch (e) { return 0; }
+  }
+
   function drawResultCard(d) {
     var W = 1080, H = 1080, M = 64;
     var cv = document.createElement("canvas");
@@ -3087,7 +3136,7 @@ html.dark .mode-guide{color:#FF9AA0}
     /* 상단 마스트 · 레드 바 + ONE PLANE vs. TWO PLANE */
     c.fillStyle = RED; c.fillRect(0, 0, W, 92);
     c.fillStyle = WHITE; c.textAlign = "left"; c.font = "900 46px " + SANS;
-    c.fillText("8TONGOLF", M, 62);
+    if (!wmDraw(c, WM_WHITE, M, 47, 36)) c.fillText("8TONGOLF", M, 62);
     c.textAlign = "right"; c.font = "italic 700 30px " + DISP;
     c.fillText("ONE PLANE vs. TWO PLANE", W - M, 60);
     c.fillStyle = INK; c.fillRect(0, 92, W, 6);
@@ -3174,12 +3223,12 @@ html.dark .mode-guide{color:#FF9AA0}
     cardDataUrl = "";
     cardForCode = codeOf();
     var codeAt = cardForCode;
-    withCardFonts(function () {
+    withWordmark(function () { withCardFonts(function () {
       try {
         var cv = drawResultCard(d);
         if (codeOf() === codeAt) cardDataUrl = cv.toDataURL("image/png");
       } catch (e) { cardDataUrl = ""; }
-    });
+    }); });
   }
 
   function dataUrlToPngFile(dataUrl, name) {
@@ -3240,12 +3289,12 @@ html.dark .mode-guide{color:#FF9AA0}
     var code = codeOf();
     if (cardDataUrl && cardForCode === code) { openCardSheet(cardDataUrl, { heading: "내 결과 카드 · 1080×1080 PNG", filename: "8TONGOLF_내스윙결과.png", w: 1080, h: 1080 }); return; }
     cardForCode = code;
-    withCardFonts(function () {
+    withWordmark(function () { withCardFonts(function () {
       try {
         cardDataUrl = drawResultCard(d).toDataURL("image/png");
         openCardSheet(cardDataUrl, { heading: "내 결과 카드 · 1080×1080 PNG", filename: "8TONGOLF_내스윙결과.png", w: 1080, h: 1080 });
       } catch (e) { toast("카드를 만들지 못했습니다. 다시 누르십시오."); }
-    });
+    }); });
   });
 
   /* ══════════ 결과 카드 사진 저장 v2 (4:5 · 1080×1350 · 2026-12-25 로컬 시안 · 배포 안 함) ══════════
@@ -3459,7 +3508,7 @@ html.dark .mode-guide{color:#FF9AA0}
   function snapshotMarks(d) {
     var b = resultMarkBase || {};
     var ss = sealSideFor(d);
-    return { one: b.one || null, two: b.two || null, cmp: b.cmp || null, steps: resultStepImgs, seal: ss ? (resultSealImgs[ss] || null) : null };
+    return { one: b.one || null, two: b.two || null, cmp: b.cmp || null, steps: resultStepImgs, seal: ss ? (resultSealImgs[ss] || null) : null, wm: WM_WHITE || null };
   }
 
   /* 스플릿 사진 · 단계 사진 · 원형 마크를 모두 ‘실제로 그려지는 상태’로 보장한 뒤 cb(marks)
@@ -3496,6 +3545,9 @@ html.dark .mode-guide{color:#FF9AA0}
     if (needSeal && !sealOk) {
       jobs.push(loadDrawableImage("assets/seal_pure_" + needSeal + ".png", { probe: true, bust: !!opts.fresh }).then(function (im) { return ["seal:" + needSeal, im]; }));
     }
+    if (!WM_WHITE) {
+      jobs.push(loadDrawableImage("assets/logo_wordmark_white.png", { probe: true, timeout: 4000 }).then(function (im) { return ["wm", im]; }, function () { return ["wm", null]; }));
+    }
     return Promise.all(jobs).then(function (res) {
       res.forEach(function (r) {
         if (r[0] === "base") {
@@ -3509,6 +3561,8 @@ html.dark .mode-guide{color:#FF9AA0}
           if (r[1] && stepImgDrawable(r[1])) resultStepImgs[r[0].slice(5)] = r[1];
         } else if (r[0].indexOf("seal:") === 0) {
           if (r[1] && sealImgDrawable(r[1])) resultSealImgs[r[0].slice(5)] = r[1];
+        } else if (r[0] === "wm") {
+          if (r[1] && r[1].naturalWidth > 0 && r[1].complete) WM_WHITE = r[1];
         }
       });
       window.__resultMarksInfo = {
@@ -3910,8 +3964,9 @@ html.dark .mode-guide{color:#FF9AA0}
 
       /* 1 · 마스트헤드 리본 */
       c.fillStyle = RED; c.fillRect(0, 0, W, 82);
-      put("8TONGOLF", M, 54, "900 38px " + SANS, CREAM, "left", 0, "mast-brand");
-      var bw = c.measureText("8TONGOLF").width;
+      var bw = wmDraw(c, (marks && marks.wm) || WM_WHITE, M, 43, 30);
+      if (bw > 0) { trace.push({ tag: "mast-brand", text: "8TONGOLF", x: M, y: 43, w: Math.round(bw * 10) / 10, align: "left", maxW: 0, img: true }); }
+      else { put("8TONGOLF", M, 54, "900 38px " + SANS, CREAM, "left", 0, "mast-brand"); bw = c.measureText("8TONGOLF").width; }
       c.fillStyle = "rgba(254,253,225,.6)"; c.beginPath(); c.arc(M + bw + 18, 43, 3.2, 0, Math.PI * 2); c.fill();
       put("내 스윙 타입 찾기표", M + bw + 34, 52, "800 25px " + SANS, CREAM, "left", 0, "mast-title");
       ls(1); put("VOL. 01", W - M, 52, "italic 800 28px " + DISP, CREAM, "right", 0, "mast-vol"); ls(0);
@@ -4377,8 +4432,9 @@ html.dark .mode-guide{color:#FF9AA0}
 
       /* 1 · 리본 */
       c.fillStyle = RED; c.fillRect(0, 0, W, 82);
-      put("8TONGOLF", M, 54, "900 38px " + SANS, CREAM, "left", 0, "mast-brand");
-      var bw = c.measureText("8TONGOLF").width;
+      var bw = wmDraw(c, (marks && marks.wm) || WM_WHITE, M, 43, 30);
+      if (bw > 0) { trace.push({ tag: "mast-brand", text: "8TONGOLF", x: M, y: 43, w: Math.round(bw * 10) / 10, align: "left", maxW: 0, img: true }); }
+      else { put("8TONGOLF", M, 54, "900 38px " + SANS, CREAM, "left", 0, "mast-brand"); bw = c.measureText("8TONGOLF").width; }
       c.fillStyle = "rgba(254,253,225,.6)"; c.beginPath(); c.arc(M + bw + 18, 43, 3.2, 0, Math.PI * 2); c.fill();
       put("나만의 교정 처방 카드", M + bw + 34, 52, "800 25px " + SANS, CREAM, "left", 0, "mast-title");
       ls(1); put("CARD 02 / 02", W - M, 52, "italic 800 28px " + DISP, CREAM, "right", 0, "mast-card"); ls(0);
@@ -5103,9 +5159,8 @@ html.dark .mode-guide{color:#FF9AA0}
       /* 상단 마스트헤드 · 딥레드 바 (8TONGOLF 내 스윙 타입 찾기표 · italic VOL. 01) */
       c.fillStyle = RED; c.fillRect(0, 0, W, 88);
       c.textAlign = "left"; c.fillStyle = FOOT_CREAM; c.font = "900 29px " + SANS; ls("0.5px");
-      var brand = "8TONGOLF";
-      c.fillText(brand, M, 55);
-      var brandW = c.measureText(brand).width;
+      var brandW = wmDraw(c, WM_WHITE, M, 44, 30);
+      if (brandW <= 0) { c.fillText("8TONGOLF", M, 55); brandW = c.measureText("8TONGOLF").width; }
       c.fillStyle = "rgba(254,253,225,0.55)"; c.fillRect(M + brandW + 16, 34, 2, 24);
       c.fillStyle = FOOT_CREAM; c.font = "800 24px " + SANS; ls("0px");
       c.fillText("내 스윙 타입 찾기표", M + brandW + 34, 54);
@@ -5441,14 +5496,14 @@ html.dark .mode-guide{color:#FF9AA0}
     if (!allAnswered()) return;
     var d = diagnose();
     gaEv("result_card_save", { page: "check", type: resultTypeKey(d), variant: kind });
-    withCardFonts(function () {
+    withWordmark(function () { withCardFonts(function () {
       try {
         var cv = kind === "story" ? drawStoryCard(d) : drawWallCard(d);
         var url = cv.toDataURL("image/png");
         if (kind === "story") openCardSheet(url, { heading: "스토리용 세로 카드 · 1080×1920 PNG", filename: "8TONGOLF_스토리카드.png", w: 1080, h: 1920 });
         else openCardSheet(url, { heading: "연습장 1장 요약 · 1080×1920 PNG", filename: "8TONGOLF_연습장요약.png", w: 1080, h: 1920 });
       } catch (e) { toast("카드를 만들지 못했습니다. 다시 눌러 주십시오."); }
-    });
+    }); });
   }
   if ($("saveStoryBtn")) $("saveStoryBtn").addEventListener("click", function () { saveAuxCard("story"); });
   if ($("saveWallBtn")) $("saveWallBtn").addEventListener("click", function () { saveAuxCard("wall"); });
