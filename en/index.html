@@ -1442,6 +1442,73 @@ body{letter-spacing:-.005em}
 .score-strip .sc .sc-l{font-size:8.5px !important;letter-spacing:-.05em !important;white-space:nowrap}
 .res-hero-r .spot-badge{font-size:8.5px !important;padding:2px 5px !important;letter-spacing:-.02em !important}
 </style>
+<style id="defect-fix-20261225">
+/* ══════════════════════════════════════════════════════════════════
+   VS mark — a bold, slanted VS in the spirit of the 8TONGOLF wordmark (2026-12-25)
+   Replaces the old thin serif italic "vs." Colour: approved crimson #8F1216.
+   - SVG path: Pretendard Bold V · S glyph outlines + stroke (weight) + skew -12° + width scale 0.84
+   - Box width (1.2443em) matched to the old "vs." em box → mobile wrap / height shift 0
+   ══════════════════════════════════════════════════════════════════ */
+.cover-h1 em.vs-mark{
+  display:inline-block;
+  font-family:inherit; font-style:normal; font-weight:400;
+  font-size:inherit; line-height:1; letter-spacing:0; padding:0;
+  color:#8F1216; vertical-align:baseline; white-space:nowrap;
+  width:1.2443em; height:.83em;
+}
+.cover-h1 em.vs-mark .vs-svg{display:block; width:100%; height:100%; overflow:visible;}
+
+/* ══ Live-use defect fixes (mobile · desktop common) ══
+   #2 Gold wax seal on Pure 6/6 web result — v3: full-width certification banner (gold left accent · cream tint) */
+.rid-bar .rid-fill.two{background:#D4A72C;}
+.pure-seal-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;width:100%;box-sizing:border-box;padding:8px 12px 8px 10px;border:1px solid #DDD8A8;border-left:4px solid #D4A72C;border-radius:8px;background:#FEFDE1;}
+.pure-seal-img{width:58px;height:58px;flex:0 0 auto;display:block;filter:drop-shadow(0 2px 4px rgba(20,23,26,.22));}
+.pure-seal-txt{display:flex;flex-direction:column;gap:1px;line-height:1.2;min-width:0;flex:1 1 80px;}
+.pure-seal-txt b{font-size:12.5px;font-weight:900;letter-spacing:.01em;color:#8F1216;}
+.pure-seal-txt span{font-size:10.5px;font-weight:800;color:#4A4F55;letter-spacing:.02em;}
+@media (max-width:560px){.pure-seal-row{padding:7px 10px 7px 8px;gap:6px 8px;}.pure-seal-img{width:48px;height:48px;}.pure-seal-row .pure-seal-stamp{display:none;}}
+.pure-seal-stamp{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;padding:3px 8px;border-radius:999px;background:#D4A72C;color:#14171A;font-size:10px;font-weight:900;letter-spacing:.02em;line-height:1.2;white-space:nowrap;text-transform:uppercase;}
+
+/* ══ v3: save-guide pill → crimson primary button (same position · height kept · motion respects reduced-motion) ══ */
+.save-jump{position:relative;overflow:hidden;background:#8F1216 !important;border:1px solid #7A0E12 !important;border-left:4px solid #D4A72C !important;color:#FFFFFF !important;border-radius:10px !important;box-shadow:0 8px 22px rgba(143,18,22,.30),0 2px 5px rgba(143,18,22,.20) !important;transition:transform .12s ease,background-color .12s ease;}
+.save-jump .sj-ar{background:#FFFFFF !important;color:#8F1216 !important;box-shadow:inset 0 0 0 1px rgba(143,18,22,.18);}
+.save-jump .sj-tx{color:#FFFFFF !important;text-shadow:0 1px 2px rgba(60,4,6,.35);}
+.save-jump .sj-tx b{color:#FEFDE1 !important;}
+.save-jump .sj-sub{color:rgba(255,255,255,.82) !important;}
+.save-jump .sj-go{color:#FFFFFF !important;}
+.save-jump:active{transform:scale(.985);background:#7A0E12 !important;}
+.save-jump::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:42%;pointer-events:none;background:linear-gradient(100deg,transparent 0%,rgba(255,248,225,.34) 40%,rgba(255,248,225,.52) 50%,rgba(255,248,225,.34) 60%,transparent 100%);transform:translateX(-140%) skewX(-16deg);}
+@media (prefers-reduced-motion:no-preference){
+  .save-jump::after{animation:sjSheen 3.2s cubic-bezier(.4,0,.2,1) infinite;}
+  .save-jump .sj-ar{animation:sjBob 1.35s ease-in-out infinite;}
+  @keyframes sjSheen{0%{transform:translateX(-140%) skewX(-16deg);}55%,100%{transform:translateX(340%) skewX(-16deg);}}
+  @keyframes sjBob{0%,100%{transform:translateY(0);}50%{transform:translateY(3px);}}
+}
+html.dark .save-jump{background:#8F1216 !important;border-color:#7A0E12 !important;border-left-color:#D4A72C !important;color:#FFFFFF !important;}
+html.dark .save-jump .sj-ar{background:#FFFFFF !important;color:#8F1216 !important;}
+html.dark .save-jump .sj-tx b{color:#FEFDE1 !important;}
+html.dark .save-jump .sj-sub{color:rgba(255,255,255,.82) !important;}
+html.dark .save-jump .sj-go{color:#FFFFFF !important;}
+
+/* ══ EN live-use defect fixes ══
+   #1 Hero comparison thumbnail labels: bottom pill background + smaller → zero overlap with golfer's feet
+   #3 03 Backswing Top tile: label wrap allowed + left/right padding */
+.res-hero-r .spot-pl{left:5px;bottom:5px;padding:2px 6px;border-radius:4px;background:rgba(20,23,26,.80);font-size:10px;line-height:1.15;letter-spacing:-.01em;text-shadow:none;white-space:nowrap;}
+.res-hero-r .spot-pl.r{left:auto;right:5px;}
+.res-hero-r .spot-half .spot-pl{max-width:calc(100% - 10px);overflow:hidden;text-overflow:ellipsis;}
+.score-strip .sc .sc-l{white-space:normal !important;line-height:1.06 !important;padding:0 2px;text-align:center;letter-spacing:-.04em !important;}
+#resStamps .score-strip .sc{min-height:78px;}
+/* v3: ✓ My swing yellow chip — nudged up/right, smaller height · padding → minimises overlap with golfer's club · hand */
+.res-hero-r .spot-badge.mine{top:4px !important;padding:1px 4px !important;font-size:8px !important;line-height:1.05 !important;border-width:1px !important;}
+.res-hero-r .spot-badge.mine.one{left:4px !important;}
+.res-hero-r .spot-badge.mine.two{right:4px !important;}
+
+</style>
+<script type="application/ld+json" id="jsonld-20261225">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://check.8tongolf.com/en/#app", "name": "8TONGOLF One Plane vs. Two Plane · 8-Second Swing Type Self-Check", "url": "https://check.8tongolf.com/en/", "applicationCategory": "SportsApplication", "operatingSystem": "Web", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "Tap through six steps in about 8 seconds and find your swing type — One Plane or Two Plane. 8TONGOLF.", "author": {"@type": "Person", "name": "Coach Yuntaek Kim", "alternateName": "Yuntaek Kim", "url": "https://8tongolf.com/"}, "publisher": {"@type": "Organization", "name": "8TONGOLF", "url": "https://8tongolf.com/"}}]}
+</script>
+<meta name="apple-mobile-web-app-title" content="8TONGOLF Swing Type">
+<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div class="app" id="app">
@@ -1476,7 +1543,7 @@ body{letter-spacing:-.005em}
           <button type="button" class="rb-btn" id="resumeFreshBtn">Start over</button>
         </div>
       </div>
-      <h1 class="cover-h1" id="coverH1">One Plane <em>vs.</em> Two Plane<br><span class="h1b">Swing Type Finder</span></h1>
+      <h1 class="cover-h1" id="coverH1">One Plane <em class="vs-mark" aria-label="vs."><svg class="vs-svg" viewBox="427 13 2315 1544" aria-hidden="true" focusable="false"><g transform="translate(0 1500) skewX(-26) scale(0.86 -1)"><path d="M728 344H742L1096 1448H1428L928 0H542L40 1448H376Z" fill="#8F1216" stroke="#8F1216" stroke-width="58" stroke-linejoin="round"/><path d="M658 1216Q583 1216 529.5 1194.5Q476 1173 448.0 1135.0Q420 1097 420 1048Q420 978 483.0 936.0Q546 894 652 870L782 838Q983 793 1099.5 689.5Q1216 586 1216 414Q1216 281 1149.0 183.5Q1082 86 956.0 33.0Q830 -20 656 -20Q480 -20 350.5 34.0Q221 88 149.5 193.5Q78 299 74 452H366Q373 345 450.5 288.5Q528 232 652 232Q730 232 789.0 255.0Q848 278 880.0 319.0Q912 360 912 414Q912 484 851.5 525.0Q791 566 664 598L506 636Q112 733 112 1030Q112 1160 182.5 1259.5Q253 1359 378.0 1413.5Q503 1468 660 1468Q818 1468 939.0 1413.0Q1060 1358 1127.0 1259.5Q1194 1161 1196 1034H908Q899 1120 833.0 1168.0Q767 1216 658 1216Z" transform="translate(1300 0)" fill="#8F1216" stroke="#8F1216" stroke-width="58" stroke-linejoin="round"/></g></svg></em> Two Plane<br><span class="h1b">Swing Type Finder</span></h1>
       <p class="cover-deck">Find which swing fundamentals match your feel: compare the two swings at each step and tap the closer one in <mark>8 seconds</mark>. It is not about which is better; each step simply follows its own condition.</p>
 
       <p class="start-sub">No sign-up · 8-second check · result right after step 6</p>
@@ -1977,7 +2044,7 @@ body{letter-spacing:-.005em}
       },
       two: {
         metaphor: "", img: "../assets/step4_side_tp.jpg", altImg: "../assets/step4_front_tp.jpg",
-        pts: ["The pelvis slides toward the target and the left hip builds a wall", "Weight moves well left, the left foot plants, the arms drop straight down and throw toward 1 o’clock", "From the high top, the left hip wall is set before the hands come through", "Power loads as the left foot plants and the arms drop · the downswing feels like an elevator, a lead-foot plant, an axe", "The left shoulder stays closed · the swing travels in-to-out through the space on the right"]
+        pts: ["The pelvis slides toward the target and the left hip builds a wall", "Weight moves well left, the left foot plants, the arms drop straight down and throw toward 1 o’clock", "From the high top, the left hip wall is set before the hands come through", "Power loads as the left foot plants and the arms drop · the downswing feels like an elevator, a lead-foot plant, an axe", "The left shoulder stays closed · the swing travels in-to-out through the space on the right"]
       },
       misses: { one: ["slice", "fat · thin"], two: ["stuck", "hook"] },
       mix: {
@@ -1995,7 +2062,7 @@ body{letter-spacing:-.005em}
       },
       two: {
         metaphor: "", img: "../assets/step5_side_tp.jpg", altImg: "../assets/step5_front_tp.jpg",
-        pts: ["The arms come down and extend past the front of the body, letting the club through", "The right arm rolls over the left and throws the club in-to-out (toward 1 o’clock)", "Wrist rotation and the opening and closing of the face are used freely", "It feels like hitting a draw", "The arms are thrown and the body turns", "A wall is set on the left, and the club is thrown toward 1 o’clock"]
+        pts: ["The arms come down and extend past the front of the body, letting the club through", "The right arm rolls over the left and throws the club in-to-out (toward 1 o’clock)", "Wrist rotation and the opening and closing of the face are used freely", "It feels like hitting a draw", "The arms are thrown and the body turns", "A wall is set on the left, and the club is thrown toward 1 o’clock"]
       },
       misses: { one: ["stuck", "scoop", "shank"], two: ["scoop", "fat · thin"] },
       mix: {
@@ -2013,7 +2080,7 @@ body{letter-spacing:-.005em}
       },
       two: {
         metaphor: "", img: "../assets/step6_side_tp.jpg", altImg: "../assets/step6_front_tp.jpg",
-        pts: ["The finish tilts to the right", "The finish is high and the hands come up above the left shoulder", "The right arm rolls over the left to finish", "The eyes stay on the ball longer; it feels like throwing toward 1 o’clock"]
+        pts: ["The finish tilts to the right", "The finish is high and the hands come up above the left shoulder", "The right arm rolls over the left to finish", "The eyes stay on the ball longer; it feels like throwing toward 1 o’clock"]
       },
       misses: { one: ["chicken wing", "hook · fat"], two: ["scoop", "fat"] },
       mix: {
@@ -2471,7 +2538,7 @@ body{letter-spacing:-.005em}
     var first = stepLabel(idx[0]);
     if (idx.length === 1) return "Align the one " + (minIsTwo ? "two-plane" : "one-plane") + " step, " + first + ", to the " + (minIsTwo ? "one-plane" : "two-plane") + " standard · the rest connects smoothly";
     var rest = idx.slice(1).map(function (ix) { return stepLabel(ix); }).join(" · ");
-    return "Start with the front " + (minIsTwo ? "two-plane" : "one-plane") + " step, " + first + ", and align it to the " + (minIsTwo ? "one-plane" : "two-plane") + " standard · the later " + rest + " come next";
+    return "Start with the front " + (minIsTwo ? "two-plane" : "one-plane") + " step, " + first + ", and align it to the " + (minIsTwo ? "one-plane" : "two-plane") + " standard · the later steps (" + rest + ") come next";
   }
   /* ── diagnosis ── */
   function diagnose() {
@@ -2674,7 +2741,7 @@ body{letter-spacing:-.005em}
       var isMixS = !!mixSetStrip[i];
       strip += '<button type="button" class="sc ' + state[i] + (cfU ? " unsure" : "") + (isMixS ? " mix-step" : "") + '" data-stage="' + i + '" aria-label="' + stepLabel(i) + ' · select · compare both sides"><span class="sc-top"><span class="sc-n">' + pad2(i + 1) + '</span><span class="sc-ck" aria-hidden="true">✓</span></span><span class="sc-v">' + (state[i] === "one" ? "One" : "Two") + '</span><span class="sc-l">' + SHORT_LABELS[i] + '</span>' + (isMixS ? '<span class="sc-bang" aria-hidden="true">!</span>' : '') + (cfU ? '<span class="sc-u">Key</span>' : '') + '</button>';
     }
-    strip += '</div><p class="score-hint">Tap a step tile to compare both sides side by side</p>';
+    strip += '</div><p class="score-hint">Tap any step to compare both swings</p>';
 
     var counts = '<div class="res-counts"><span class="cnt one"><span>One Plane</span><b>' + d.o + '</b></span><span class="cnt two"><span>Two Plane</span><b>' + d.t + '</b></span></div>';
 
@@ -2738,9 +2805,15 @@ body{letter-spacing:-.005em}
     var idBox = $("resIdentity");
     if (idBox) {
       var pctOne = Math.round(d.o / 6 * 100);
+      var dkTwoSide = d.t > d.o;
+      var dkFillPct = dkTwoSide ? (100 - pctOne) : pctOne;
+      var dkSealHtml = (d.kind === "pure-one" || d.kind === "pure-two")
+        ? '<div class="pure-seal-row"><img class="pure-seal-img" src="../assets/seal_pure_' + (d.kind === "pure-one" ? "one" : "two") + '.png" alt="Pure 6/6 certified seal" width="512" height="512" loading="eager" decoding="async"><span class="pure-seal-txt"><b>Pure 6/6 certified</b><span>NO MIX · ALIGNED</span></span><span class="pure-seal-stamp">100% ' + (d.kind === "pure-one" ? "One Plane" : "Two Plane") + '</span></div>'
+        : "";
       idBox.innerHTML = '<span class="rid-chip">' + esc(resultPhotoIdentity(d)) + '</span>'
-        + '<div class="rid-bar" aria-hidden="true"><span class="rid-fill one" style="width:' + pctOne + '%"></span></div>'
-        + '<div class="rid-nums"><span>One Plane ' + d.o + '</span><span>Two Plane ' + d.t + '</span></div>';
+        + '<div class="rid-bar" aria-hidden="true"><span class="rid-fill ' + (dkTwoSide ? "two" : "one") + '" style="width:' + dkFillPct + '%"></span></div>'
+        + '<div class="rid-nums"><span>One Plane ' + d.o + '</span><span>Two Plane ' + d.t + '</span></div>'
+        + dkSealHtml;
       idBox.hidden = false;
     }
      
@@ -3430,7 +3503,7 @@ body{letter-spacing:-.005em}
    
   var PRACTICE_PLANE = {
     one: { title: "One Plane Swinger", main: "in-to-in body rotation drill · keep a ball between the arms and turn the body", sub: "" },
-    two: { title: "Two Plane Swinger", main: "Throw toward 1 o’clock with your back turned · two-plane practice (take lessons from one side only)", sub: "" }
+    two: { title: "Two Plane Swinger", main: "Throw toward 1 o’clock with your back turned · two-plane practice (take lessons from one side only)", sub: "" }
   };
   var PRACTICE_LABEL = { ok: "✔ My practice (O)", bad: "✖ Their practice (X) · tangles" };
   var PRACTICE_COPY = {
@@ -3743,7 +3816,7 @@ body{letter-spacing:-.005em}
     } else if (d.kind === "pure-two") {
       conclusion = "Pure Two Plane 6/6 · all 6 steps follow the Two Plane condition with the arms dropping first";
       avoid = "Only Step 04 Downswing mixed with One Plane (turn in place) → slice · fat · thin";
-      key = "Power comes as the left foot plants and the arms drop · the right arm passes over the left and throws toward 1 o’clock";
+      key = "Power comes as the left foot plants and the arms drop · the right arm passes over the left and throws toward 1 o’clock";
     } else {
       var names = d.minority.map(function (ix) { return stepLabel(ix); }).join(" · ");
       var minPl = PLANE[d.majority === "one" ? "two" : "one"];
@@ -3831,7 +3904,7 @@ body{letter-spacing:-.005em}
     var FIGW = 384, FIGX = W - M - FIGW, FIGY = 176;
     var FIGH = Math.round(FIGW * 1142 / 1377);
     var CAPH = 28;
-    var FOOT_H = 158, FOOT_TOP = H - FOOT_H, LIMIT = FOOT_TOP - 14;
+    var FOOT_H = 172, FOOT_TOP = H - FOOT_H, LIMIT = FOOT_TOP - 14;
     var tier = resultTier(d);
     var TCOL = tier.key === "danger" ? { main: "#9E0B0F", seam: "#B8141A", vig: "150,8,12", cap: "#9E0B0F" }
       : (tier.key === "warn" ? { main: "#B86E00", seam: "#C77700", vig: "150,92,0", cap: "#8A5200" }
@@ -4009,27 +4082,28 @@ body{letter-spacing:-.005em}
       }
 
        
-      function pillBadge(bx, by, txt, bg, fg, border, alignRight, icon) {
-        var fnt = "900 17px " + SANS;
+      function pillBadge(bx, by, txt, bg, fg, border, alignRight, icon, compact) {
+        var fnt = "900 " + (compact ? 14 : 17) + "px " + SANS;
         c.font = fnt;
-        var icW = icon ? 20 : 0;
-        var pow = c.measureText(txt).width + icW + 20;
+        var icW = icon ? (compact ? 12 : 20) : 0;
+        var padL = compact ? 5 : 10, padR = compact ? 5 : 10;
+        var pow = c.measureText(txt).width + icW + padL + padR;
         var px = alignRight ? bx - pow : bx;
-        var hh = 28;
+        var hh = compact ? 22 : 28;
         c.fillStyle = bg; rr(px, by, pow, hh, hh / 2); c.fill();
         c.strokeStyle = border; c.lineWidth = 2; rr(px + 1, by + 1, pow - 2, hh - 2, (hh - 2) / 2); c.stroke();
-        if (icon === "check") checkDot(px + 15, by + 14, 7.5, fg, bg);
-        if (icon === "warn") warnTri(px + 15, by + 14, 7.5, fg, bg);
-        put(txt, px + 10 + icW, by + 19.5, fnt, fg, "left", pow - icW - 16, "spot-badge");
+        if (icon === "check") checkDot(px + padL + icW / 2, by + hh / 2, compact ? 5.6 : 7.5, fg, bg);
+        if (icon === "warn") warnTri(px + padL + icW / 2, by + hh / 2, compact ? 5.6 : 7.5, fg, bg);
+        put(txt, px + padL + icW, by + hh * 0.7, fnt, fg, "left", pow - icW - padL - 2, "spot-badge");
         return { x: px, w: pow };
       }
-      var BY = y + 10;
+      var BY = y + 10, BYC = y + 8;
       if (d.kind === "pure-one") {
-        pillBadge(x + 10, BY, "My swing", SKY, INK, INK, false, "check");
-        pillBadge(x + half + 10, BY, "Other side", "rgba(20,23,26,.66)", "#DAD7D0", "rgba(255,255,255,.34)", false, null);
+        pillBadge(x + 10, BYC, "My swing", SKY, INK, INK, false, "check", true);
+        pillBadge(x + half + 10, BYC, "Other side", "rgba(20,23,26,.66)", "#DAD7D0", "rgba(255,255,255,.34)", false, null, true);
       } else if (d.kind === "pure-two") {
-        pillBadge(x + 10, BY, "Other side", "rgba(20,23,26,.66)", "#DAD7D0", "rgba(255,255,255,.34)", false, null);
-        pillBadge(x + w - 10, BY, "My swing", YEL, INK, INK, true, "check");
+        pillBadge(x + 10, BYC, "Other side", "rgba(20,23,26,.66)", "#DAD7D0", "rgba(255,255,255,.34)", false, null, true);
+        pillBadge(x + w - 5, BYC, "My swing", YEL, INK, INK, true, "check", true);
       } else {
         pillBadge(x + 10, BY, "One Plane " + d.o, SKY, INK, INK, false, null);
         pillBadge(x + w - 10, BY, "Two Plane " + d.t, CREAM, INK, GOLDB, true, null);
@@ -4078,12 +4152,10 @@ body{letter-spacing:-.005em}
       else { put("8TONGOLF", M, 54, "900 38px " + SANS, CREAM, "left", 0, "mast-brand"); bw = c.measureText("8TONGOLF").width; }
       c.fillStyle = "rgba(254,253,225,.6)"; c.beginPath(); c.arc(M + bw + 18, 43, 3.2, 0, Math.PI * 2); c.fill();
       put("Swing Type Finder", M + bw + 34, 52, "800 25px " + SANS, CREAM, "left", 0, "mast-title");
-      ls(1); put("VOL. 01", W - M, 52, "italic 800 28px " + DISP, CREAM, "right", 0, "mast-vol"); ls(0);
       c.fillStyle = INK; c.fillRect(0, 82, W, 6);
 
        
       put("Swing Analysis Special · Result card", M, 112, "800 21px " + SANS, INK, "left", 0, "sub-l");
-      ls(2); put("SWING FUNDAMENTALS · VOL. 01", W - M, 112, "800 18px " + SANS, QUIET, "right", 0, "sub-r"); ls(0);
       c.fillStyle = GOLD; c.fillRect(M, 121, CW, 3);
       c.fillStyle = "rgba(20,23,26,.16)"; c.fillRect(0, 124, W, 1);
 
@@ -4096,7 +4168,9 @@ body{letter-spacing:-.005em}
       ls(1); put("CARD 01 / 02", W - M, 157, "italic 800 24px " + DISP, RED, "right", 0, "card-no"); ls(0);
 
        
-      var leftW = FIGX - M - 24;
+      var dkPureSeal = (d.kind === "pure-one" || d.kind === "pure-two");
+      var dkSealSize = 150, dkSealX = FIGX - 12 - dkSealSize, dkSealY = 314;
+      var leftW = dkPureSeal ? (dkSealX - M - 14) : (FIGX - M - 24);
       var titleKo = d.kind === "pure-one" ? "Pure One Plane" : (d.kind === "pure-two" ? "Pure Two Plane" : "Mixed");
       var scoreTxt = isMixed ? "(One Plane " + d.o + " · Two Plane " + d.t + ")" : "(6/6)";
       var enTitle = d.kind === "pure-one" ? "ONE PLANE SWING" : (d.kind === "pure-two" ? "TWO PLANE SWING" : "MIXED SWING");
@@ -4112,10 +4186,13 @@ body{letter-spacing:-.005em}
       put(titleKo, M, 278, "900 " + ts + "px " + SERIF, INK, "left", leftW, "hero-title");
       put(scoreTxt, M + tw0 + 12, 278, "900 " + ss + "px " + SANS, INK, "left", leftW - tw0 - 12, "hero-score");
 
-      ls(1); put(enTitle + " · One Plane " + d.o + " · Two Plane " + d.t, M, 309, "800 19px " + SANS, QUIET, "left", leftW, "hero-meta"); ls(0);
+      ls(1); var dkMfs = 19; var dkMTxt = enTitle + " · One Plane " + d.o + " · Two Plane " + d.t; c.font = "800 " + dkMfs + "px " + SANS;
+      while (dkMfs > 12 && c.measureText(dkMTxt).width > leftW) { dkMfs -= 1; c.font = "800 " + dkMfs + "px " + SANS; }
+      put(dkMTxt, M, 309, "800 " + dkMfs + "px " + SANS, QUIET, "left", leftW, "hero-meta"); ls(0);
 
        
-      ls(1); c.font = "900 20px " + SANS;
+      ls(1); var dkBfs = 20; c.font = "900 " + dkBfs + "px " + SANS;
+      while (dkBfs > 13 && c.measureText(tier.badge).width + 44 > leftW) { dkBfs -= 1; c.font = "900 " + dkBfs + "px " + SANS; }
       var badgeW = Math.min(leftW, c.measureText(tier.badge).width + 44), badgeY = 320, badgeH = 38;
       var bg = c.createLinearGradient(M, 0, M + badgeW, 0);
       if (tier.key === "danger") { bg.addColorStop(0, "#C4161C"); bg.addColorStop(0.55, "#9E0B0F"); bg.addColorStop(1, "#7C0609"); }
@@ -4123,7 +4200,7 @@ body{letter-spacing:-.005em}
       else { bg.addColorStop(0, "#F3DC92"); bg.addColorStop(0.52, "#D9AE38"); bg.addColorStop(1, "#BE8F1B"); }
       c.fillStyle = bg; rr(M, badgeY, badgeW, badgeH, badgeH / 2); c.fill();
       c.strokeStyle = tier.key === "danger" ? "#5E0508" : (tier.key === "warn" ? "#A36A00" : "#B08517"); c.lineWidth = 2; rr(M, badgeY, badgeW, badgeH, badgeH / 2); c.stroke();
-      put(tier.badge, M + 22, badgeY + 26.5, "900 20px " + SANS, tier.key === "danger" ? "#FFFFFF" : "#1A1408", "left", badgeW - 16, "tier-badge"); ls(0);
+      put(tier.badge, M + 22, badgeY + 26.5, "900 " + dkBfs + "px " + SANS, tier.key === "danger" ? "#FFFFFF" : "#1A1408", "left", badgeW - 16, "tier-badge"); ls(0);
       var tlFs = 21; c.font = "900 " + tlFs + "px " + SANS;
       while (tlFs > 13 && c.measureText(tier.line).width > leftW) { tlFs -= 1; c.font = "900 " + tlFs + "px " + SANS; }
       put(tier.line, M, badgeY + badgeH + 24, "900 " + tlFs + "px " + SANS, tier.key === "danger" ? "#9E0B0F" : (tier.key === "warn" ? "#9A5A00" : INK), "left", leftW, "tier-line");
@@ -4157,18 +4234,20 @@ body{letter-spacing:-.005em}
         window.__resultSealInfo = { kind: d.kind, drawn: false, reason: "mixed" };  
         window.__resultSealTagInfo = { kind: d.kind, drawn: false, reason: "mixed" };  
       } else {
-        put("Left No. 1 One Plane · Right No. 2 Two Plane", M, mkCy + mkR + 28, "800 17px " + SANS, QUIET, "left", leftW, "hero-legend");
+        var dkLfs = 17, dkLTxt = "Left: One Plane · Right: Two Plane"; c.font = "800 " + dkLfs + "px " + SANS;
+        while (dkLfs > 11 && c.measureText(dkLTxt).width > leftW) { dkLfs -= 1; c.font = "800 " + dkLfs + "px " + SANS; }
+        put(dkLTxt, M, mkCy + mkR + 28, "800 " + dkLfs + "px " + SANS, QUIET, "left", leftW, "hero-legend");
          
         var sealImg = (d.kind === "pure-one" || d.kind === "pure-two") && marks ? marks.seal : null;
         if (sealImg && sealImg.complete && sealImg.naturalWidth > 0) {
-          try { c.drawImage(sealImg, 412, 302, 200, 200); window.__resultSealInfo = { kind: d.kind, drawn: true, x: 412, y: 302, w: 200, h: 200 }; } catch (e) { window.__resultSealInfo = { kind: d.kind, drawn: false, error: String(e) }; }
+          try { c.drawImage(sealImg, dkSealX, dkSealY, dkSealSize, dkSealSize); window.__resultSealInfo = { kind: d.kind, drawn: true, x: dkSealX, y: dkSealY, w: dkSealSize, h: dkSealSize }; } catch (e) { window.__resultSealInfo = { kind: d.kind, drawn: false, error: String(e) }; }
            
           try {
             var tagTxt = "Pure 6/6 certified";
             var tagFs = 15, tagH = 25, tagPadX = 13;
             c.font = "900 " + tagFs + "px " + SANS;
             var tagW = Math.ceil(c.measureText(tagTxt).width) + tagPadX * 2;
-            var tagCx = 412 + 100, tagX = Math.round(tagCx - tagW / 2), tagY = 503;  
+            var tagCx = dkSealX + dkSealSize / 2, tagX = Math.round(tagCx - tagW / 2), tagY = dkSealY + dkSealSize + 2;  
             var tagBg = d.kind === "pure-one" ? "#1E5F72" : "#B8A054";
             var tagFg = d.kind === "pure-one" ? "#F8E094" : "#221D10";
             c.save();
@@ -4177,7 +4256,7 @@ body{letter-spacing:-.005em}
             c.restore();
             c.strokeStyle = tagFg; c.lineWidth = 1.6; rr(tagX + 0.8, tagY + 0.8, tagW - 1.6, tagH - 1.6, (tagH - 1.6) / 2); c.stroke();
             put(tagTxt, tagCx, tagY + 17.4, "900 " + tagFs + "px " + SANS, tagFg, "center", tagW - 8, "seal-tag");
-            window.__resultSealTagInfo = { kind: d.kind, drawn: true, text: tagTxt, x: tagX, y: tagY, w: tagW, h: tagH, cx: tagCx, bg: tagBg, fg: tagFg, sealDrawBottom: 502, dividerY: FIGY + FIGH + CAPH + 12 };
+            window.__resultSealTagInfo = { kind: d.kind, drawn: true, text: tagTxt, x: tagX, y: tagY, w: tagW, h: tagH, cx: tagCx, bg: tagBg, fg: tagFg, sealDrawBottom: dkSealY + dkSealSize, dividerY: FIGY + FIGH + CAPH + 12 };
           } catch (e2) { window.__resultSealTagInfo = { kind: d.kind, drawn: false, error: String(e2) }; }
         } else {
           window.__resultSealInfo = { kind: d.kind, drawn: false, reason: "no-seal-img" };
@@ -4422,27 +4501,18 @@ body{letter-spacing:-.005em}
         if (qrow.charAt(qxx) === "1") c.fillRect(qx + qpad + qxx * qmod, qy + qpad + qyy * qmod, qmod, qmod);
       }
     }
-    put("8-sec check", qx + qbox / 2, FOOT_TOP + 148, "800 13px " + SANS, GOLD_TXT, "center", qbox + 44, "foot-qr-cap");
+    put("8-sec check", qx + qbox / 2, FOOT_TOP + 154, "800 13px " + SANS, GOLD_TXT, "center", qbox + 44, "foot-qr-cap");
 
     var leftMaxW = qx - M - 22;
      
-    var fwm = wmDraw(c, (marks && marks.wm) || WM_WHITE, M, FOOT_TOP + 45, 40);
+    var fwm = wmDraw(c, (marks && marks.wm) || WM_WHITE, M, FOOT_TOP + 42, 42);
     if (fwm > 0) {
-      trace.push({ tag: "foot-brand", text: "8TONGOLF", x: M, y: FOOT_TOP + 45, w: Math.round(fwm * 10) / 10, align: "left", maxW: 0, img: true });
-      c.fillStyle = "rgba(254,253,225,.55)"; c.beginPath(); c.arc(M + fwm + 22, FOOT_TOP + 45, 3.2, 0, Math.PI * 2); c.fill();
-      put("@8tongolf", M + fwm + 40, FOOT_TOP + 54, "800 27px " + SANS, CREAM, "left", 0, "foot-handle");
+      trace.push({ tag: "foot-brand", text: "8TONGOLF", x: M, y: FOOT_TOP + 42, w: Math.round(fwm * 10) / 10, align: "left", maxW: 0, img: true });
+      put("Coach Yuntaek Kim · @8tongolf", M, FOOT_TOP + 98, "700 22px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
     } else {
-      put("@8tongolf", M, FOOT_TOP + 72, "italic 900 48px " + DISP, CREAM, "left", 0, "foot-brand");
+      put("8TONGOLF · Coach Yuntaek Kim · @8tongolf", M, FOOT_TOP + 90, "700 22px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
     }
-    put("Concept & analysis · Coach Yuntaek Kim", M, FOOT_TOP + 114, "700 21px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
-     
-    c.save();
-    c.font = "500 8px " + SANS; c.fillStyle = "rgba(255,255,255,0.22)"; c.textAlign = "left";
-    c.fillText(CARD_BUILD_TAG, 6, H - 6);
-    var btagW = Math.round(c.measureText(CARD_BUILD_TAG).width * 10) / 10;
-    c.restore();
-    trace.push({ tag: "build-tag", text: CARD_BUILD_TAG, x: 6, y: H - 6, w: btagW, align: "left", maxW: 40 });
-    window.__resultBuildTagInfo = { card: 1, text: CARD_BUILD_TAG, x: 6, y: H - 6, fs: 8, color: "rgba(255,255,255,0.22)" };
+    window.__resultBuildTagInfo = { card: 1, text: CARD_BUILD_TAG, drawn: false };
 
     window.__resultPhotoCardInfo = { card: 1, w: W, h: H, kind: d.kind, o: d.o, t: d.t, identity: identity, xg: xg, k: k, bottom: bottom, footerTop: FOOT_TOP, trace: trace, buildTag: CARD_BUILD_TAG };
     return cv;
@@ -4472,7 +4542,7 @@ body{letter-spacing:-.005em}
     var identity = resultPhotoIdentity(d);
     var curSide = isMixed ? (d.majority === "one" ? "two" : "one") : practice.side;
     var tgtSide = practice.side;
-    var FOOT_H = 158, FOOT_TOP = H - FOOT_H, LIMIT = FOOT_TOP - 14;
+    var FOOT_H = 172, FOOT_TOP = H - FOOT_H, LIMIT = FOOT_TOP - 14;
 
     function ls(px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
     function rr(x, y, w, h, r) { rrect(c, x, y, w, h, r); }
@@ -4963,27 +5033,18 @@ body{letter-spacing:-.005em}
         if (qrow.charAt(qxx) === "1") c.fillRect(qx + qpad + qxx * qmod, qy + qpad + qyy * qmod, qmod, qmod);
       }
     }
-    put("8-sec check", qx + qbox / 2, FOOT_TOP + 148, "800 13px " + SANS, GOLD_TXT, "center", qbox + 44, "foot-qr-cap");
+    put("8-sec check", qx + qbox / 2, FOOT_TOP + 154, "800 13px " + SANS, GOLD_TXT, "center", qbox + 44, "foot-qr-cap");
 
     var leftMaxW = qx - M - 22;
      
-    var fwm = wmDraw(c, (marks && marks.wm) || WM_WHITE, M, FOOT_TOP + 45, 40);
+    var fwm = wmDraw(c, (marks && marks.wm) || WM_WHITE, M, FOOT_TOP + 42, 42);
     if (fwm > 0) {
-      trace.push({ tag: "foot-brand", text: "8TONGOLF", x: M, y: FOOT_TOP + 45, w: Math.round(fwm * 10) / 10, align: "left", maxW: 0, img: true });
-      c.fillStyle = "rgba(254,253,225,.55)"; c.beginPath(); c.arc(M + fwm + 22, FOOT_TOP + 45, 3.2, 0, Math.PI * 2); c.fill();
-      put("@8tongolf", M + fwm + 40, FOOT_TOP + 54, "800 27px " + SANS, CREAM, "left", 0, "foot-handle");
+      trace.push({ tag: "foot-brand", text: "8TONGOLF", x: M, y: FOOT_TOP + 42, w: Math.round(fwm * 10) / 10, align: "left", maxW: 0, img: true });
+      put("Coach Yuntaek Kim · @8tongolf", M, FOOT_TOP + 98, "700 22px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
     } else {
-      put("@8tongolf", M, FOOT_TOP + 72, "italic 900 48px " + DISP, CREAM, "left", 0, "foot-brand");
+      put("8TONGOLF · Coach Yuntaek Kim · @8tongolf", M, FOOT_TOP + 90, "700 22px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
     }
-    put("Concept & analysis · Coach Yuntaek Kim", M, FOOT_TOP + 114, "700 21px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
-     
-    c.save();
-    c.font = "500 8px " + SANS; c.fillStyle = "rgba(255,255,255,0.22)"; c.textAlign = "left";
-    c.fillText(CARD_BUILD_TAG, 6, H - 6);
-    var btagW = Math.round(c.measureText(CARD_BUILD_TAG).width * 10) / 10;
-    c.restore();
-    trace.push({ tag: "build-tag", text: CARD_BUILD_TAG, x: 6, y: H - 6, w: btagW, align: "left", maxW: 40 });
-    window.__resultBuildTagInfo = { card: 2, text: CARD_BUILD_TAG, x: 6, y: H - 6, fs: 8, color: "rgba(255,255,255,0.22)" };
+    window.__resultBuildTagInfo = { card: 2, text: CARD_BUILD_TAG, drawn: false };
 
     window.__resultPhotoCard2Info = { card: 2, w: W, h: H, kind: d.kind, o: d.o, t: d.t, identity: identity, xg: xg, k: k, padEx: padEx, bottom: bottom, footerTop: FOOT_TOP, trace: trace, photos: photoTrace, buildTag: CARD_BUILD_TAG };
     return cv;
@@ -5407,7 +5468,7 @@ body{letter-spacing:-.005em}
       } else if (d.kind === "pure-two") {
         conclusion = "Pure Two Plane 6/6 · all 6 steps follow the Two Plane condition with the arms dropping first";
         avoid = "Only Step 04 Downswing mixed with One Plane (turn in place) → slice · fat · thin";
-        keyTxt = "Power comes as the left foot plants and the arms drop · the right arm passes over the left and throws toward 1 o’clock";
+        keyTxt = "Power comes as the left foot plants and the arms drop · the right arm passes over the left and throws toward 1 o’clock";
       } else {
         var mNames = d.minority.map(function (ix) { return stepLabel(ix); }).join(" · ");
         var minPl = PLANE[d.majority === "one" ? "two" : "one"];
@@ -6177,7 +6238,7 @@ body{letter-spacing:-.005em}
     } else if (d.kind === "pure-two") {
       conclusion = T("Pure Two Plane 6/6 · all 6 steps follow the Two Plane condition with the arms dropping first", "Pure Two-plane 6/6 · all six steps follow the two-plane arm drop");
       avoid = T("Only Step 04 Downswing mixed with One Plane (turn in place) → slice · fat · thin", "Step 4 only switched to one-plane → slice · fat · thin");
-      key = T("Power comes as the left foot plants and the arms drop · the right arm passes over the left and throws toward 1 o’clock", "Power from the lead-foot plant & arm drop · throw to 1 o'clock");
+      key = T("Power comes as the left foot plants and the arms drop · the right arm passes over the left and throws toward 1 o’clock", "Power from the lead-foot plant & arm drop · throw to 1 o’clock");
     } else {
       var names = d.minority.map(function (ix) { return stepLabel(ix); }).join(" · ");
       var minPl = PLANE[d.majority === "one" ? "two" : "one"];
@@ -7473,6 +7534,23 @@ body{letter-spacing:-.005em}
   }
   setTimeout(sync, 60);
   window.addEventListener('load', function(){ setTimeout(sync, 120); });
+})();
+</script>
+<script id="ga4-exception-20261225">
+/* #19 Lightweight client error monitor — GA4 G-6W2BTEYMS4 exception events (zero visual · layout impact) */
+(function(){
+  function _ex(desc){
+    try { if (typeof window.gtag === "function") window.gtag("event", "exception", { description: String(desc).slice(0,140), fatal: false }); } catch (e) {}
+  }
+  window.addEventListener("error", function(e){
+    if (!e) return;
+    var file = String(e.filename || "").split("/").pop();
+    _ex((e.message || "script error") + (file ? " @ " + file + ":" + (e.lineno || 0) : ""));
+  });
+  window.addEventListener("unhandledrejection", function(e){
+    var r = e && e.reason;
+    _ex("unhandledrejection: " + ((r && r.message) || r || ""));
+  });
 })();
 </script>
 </body>

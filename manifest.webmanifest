@@ -1,0 +1,20 @@
+{
+ "name": "8TONGOLF 내 스윙 타입 찾기표",
+ "short_name": "스윙타입 찾기",
+ "start_url": "/",
+ "display": "standalone",
+ "background_color": "#FAF8F4",
+ "theme_color": "#8F1216",
+ "icons": [
+  {
+   "src": "assets/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/mark_oneplane.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
