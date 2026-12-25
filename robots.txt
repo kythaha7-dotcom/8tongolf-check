@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://check.8tongolf.com/sitemap.xml
