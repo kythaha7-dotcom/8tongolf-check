@@ -10,6 +10,9 @@
 <title>내 스윙 타입 찾기표 | 8TONGOLF 원플레인 vs. 투플레인 6단계 자가 진단</title>
 <meta name="description" content="여섯 단계를 톡톡 눌러 8초 만에 내 스윙 타입을 찾으십시오. 섞인 단계와 주의할 미스까지 콕 집어 드립니다. 8TONGOLF.">
 <link rel="canonical" href="https://check.8tongolf.com/">
+<link rel="alternate" hreflang="ko" href="https://check.8tongolf.com/">
+<link rel="alternate" hreflang="en" href="https://check.8tongolf.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://check.8tongolf.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="8TONGOLF">
 <meta property="og:title" content="내 스윙 타입 찾기표 · 원플레인 vs. 투플레인 6단계 자가 진단">
@@ -1413,6 +1416,15 @@ html.dark .mode-guide{color:#FF9AA0}
   #stepCards .pts{order:2}
 }
 </style>
+<style id="rec-v10-en-switch">
+.rec-sub{margin:5px 0 0;font-size:12.5px;font-weight:700;color:var(--mute);line-height:1.45;letter-spacing:-.01em;word-break:keep-all}
+.rec-btn.next{background:var(--card);color:var(--ink);border:1px dashed var(--line);font-size:13px;min-height:44px}
+.rec-foot{margin-top:10px;display:flex;flex-direction:column;gap:7px}
+.rec-line{margin:0;padding:7px 9px;border-radius:6px;background:var(--cream);border:1px solid var(--cream-line);font-size:12.5px;font-weight:800;line-height:1.45;color:var(--ink);word-break:keep-all}
+.rec-all{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:9px 11px;border:1px solid var(--ink);border-radius:6px;background:var(--ink);color:#FFFFFF;font-size:13px;font-weight:900;line-height:1.3;text-decoration:none;letter-spacing:-.01em}
+.rec-all .arr{flex:0 0 auto;font-size:17px;line-height:1}
+.util-btn.en-link{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;letter-spacing:.06em;font-weight:800}
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -1424,6 +1436,7 @@ html.dark .mode-guide{color:#FF9AA0}
       <span class="offline-badge on" id="offlineBadge" role="status" aria-live="polite">● 온라인</span>
       <span class="util-sp" aria-hidden="true"></span>
       <button type="button" class="util-btn" id="langToggle" aria-pressed="false" aria-label="언어 바꾸기 KR / EN">KR | EN</button>
+      <a class="util-btn en-link" id="enSwitch" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
       <button type="button" class="util-btn" id="textSizeToggle" aria-pressed="false" aria-label="글자 크기 보통 / 크게">보통 | 크게</button>
       <button type="button" class="util-btn" id="darkToggle" aria-pressed="false" aria-label="야간 모드">🌙 야간</button>
       <button type="button" class="util-btn" id="pwaBtn" aria-label="홈 화면에 추가 안내">📲 홈화면</button>
@@ -1511,7 +1524,7 @@ html.dark .mode-guide{color:#FF9AA0}
           <a href="https://www.instagram.com/8tongolf/" target="_blank" rel="noopener" data-en="Instagram">인스타그램</a>
 
       <a href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener" data-en="1:1 Lesson OpenChat">1:1 레슨 오픈채팅</a>
-          <a href="https://kythaha7-dotcom.github.io/8tongolf-bio/" target="_blank" rel="noopener">8TONGOLF 허브</a>
+          <a href="https://8tongolf.com/" target="_blank" rel="noopener">8TONGOLF 허브</a>
         </div>
         <p class="fine">※ 상체 숙임 각도는 Jim Hardy 원문(원플레인 35~45°·투플레인 20° 이내)을 바탕으로 8TONGOLF가 레슨에 채택한 범위입니다. 절대 기준이 아니라 몸에 맞게 조정하는 제안값입니다. 원문 참고: Jim Hardy, The Plane Truth for Golfers / Golf Digest, MAY 2005.</p>
         <div class="ff-copy">© 2026 8TONGOLF · SWING TEXTBOOK VOL. 01</div>
@@ -1639,7 +1652,7 @@ html.dark .mode-guide{color:#FF9AA0}
       <div id="mixWarnChip" class="mix-warn-chip" hidden></div>
       <div id="resBody"></div>
 
-      <a class="pdf-btn result" id="pdfResult" data-loc="result" href="https://kythaha7-dotcom.github.io/8tongolf-bio/pdf.html"><span class="pdf-tag" aria-hidden="true">PDF</span><span class="pdf-txt"><span data-en="Save the 4-page lookbook PDF (free)">4쪽 화보형 PDF 무료 저장</span><small data-en="My Swing Type Guide · 4 pages · view &amp; save">내 스윙 타입 찾기표 · 4쪽 화보형 · 바로 보기·저장</small></span><span class="pdf-arr" aria-hidden="true">↓</span></a>
+      <a class="pdf-btn result" id="pdfResult" data-loc="result" href="https://8tongolf.com/pdf.html"><span class="pdf-tag" aria-hidden="true">PDF</span><span class="pdf-txt"><span data-en="Save the 4-page lookbook PDF (free)">4쪽 화보형 PDF 무료 저장</span><small data-en="My Swing Type Guide · 4 pages · view &amp; save">내 스윙 타입 찾기표 · 4쪽 화보형 · 바로 보기·저장</small></span><span class="pdf-arr" aria-hidden="true">↓</span></a>
       <p style="margin:4px 0 8px;font-size:12.5px;font-weight:800;color:#8F1216;text-align:center;" data-en="※ Save it now while it is free (paid membership later)">※ 무료로 열려 있을 때 미리 저장해 두십시오 (추후 유료 전환 예정)</p>
 
       <button type="button" class="save-card-btn" id="saveCardBtn"><span class="scb-tag" aria-hidden="true">PNG</span><span class="scb-txt"><span data-en="Save my result card (Kakao·Story)">내 결과 카드 저장 (카톡·스토리용)</span><small data-en="1080×1080 result card image · tap to save">1080×1080 결과 카드 이미지 · 탭하면 저장</small></span><span class="scb-arr" aria-hidden="true">↓</span></button>
@@ -1728,9 +1741,9 @@ html.dark .mode-guide{color:#FF9AA0}
 
         <div class="tool-card qr-share-card" id="qrShareCard">
           <div class="tool-head"><span class="boxhd" data-en="RECOMMEND">친구 추천</span><span data-en="Copy blurb + QR card">문구 복사 + QR 카드</span></div>
-          <p class="tool-body" id="recBlurb">8초 만에 내 스윙이 원플레인인지 투플레인인지 알려주는 무료 자가진단 해보세요 → https://kythaha7-dotcom.github.io/8tongolf-check/</p>
+          <p class="tool-body" id="recBlurb">8초 만에 내 스윙이 원플레인인지 투플레인인지 알려주는 무료 자가진단 해보세요 → https://check.8tongolf.com/</p>
           <div class="qr-share-row">
-            <div class="qr-box" id="qrShareBox" data-url="https://kythaha7-dotcom.github.io/8tongolf-check/"></div>
+            <div class="qr-box" id="qrShareBox" data-url="https://check.8tongolf.com/"></div>
             <div class="qr-side">
               <button type="button" class="tool-btn" id="recCopyBtn"><span data-en="📋 Copy recommendation">📋 추천 문구 복사</span><span aria-hidden="true">→</span></button>
               <span class="qr-cap" data-en="QR for studio · group chat · stories">매장·레슨실·단체방 게시용 QR</span>
@@ -1764,7 +1777,7 @@ html.dark .mode-guide{color:#FF9AA0}
           <a href="https://www.youtube.com/@8TonGolf/join" target="_blank" rel="noopener">유튜브 멤버십</a>
           <a href="https://www.instagram.com/8tongolf/" target="_blank" rel="noopener">인스타그램</a>
           <a href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener">1:1 레슨 오픈채팅</a>
-          <a href="https://kythaha7-dotcom.github.io/8tongolf-bio/" target="_blank" rel="noopener">8TONGOLF 허브</a>
+          <a href="https://8tongolf.com/" target="_blank" rel="noopener">8TONGOLF 허브</a>
         </div>
         <p class="fine">※ 상체 숙임 각도는 Jim Hardy 원문(원플레인 35~45°·투플레인 20° 이내)을 바탕으로 8TONGOLF가 레슨에 채택한 범위입니다. 절대 기준이 아니라 몸에 맞게 조정하는 제안값입니다. '왼발을 연다'는 말은 발뒤꿈치를 기준으로 발끝을 돌린다는 뜻입니다. 원문 참고: Jim Hardy, The Plane Truth for Golfers / Golf Digest, MAY 2005.</p>
         <div class="ff-copy">© 2026 8TONGOLF · SWING TEXTBOOK VOL. 01</div>
@@ -1808,8 +1821,8 @@ html.dark .mode-guide{color:#FF9AA0}
 <div class="g-modal" id="qrModal" hidden role="dialog" aria-modal="true" aria-labelledby="qrModalH">
   <div class="g-modal-in">
     <div class="g-modal-top"><span class="g-modal-h" id="qrModalH" data-en="Studio / Range QR">연습장·레슨실 QR</span><button type="button" class="g-modal-x" id="qrModalClose" data-en="Close ✕">닫기 ✕</button></div>
-    <div class="qr-wrap" id="qrBox" data-url="https://kythaha7-dotcom.github.io/8tongolf-check/?ref=studio"></div>
-    <p class="qr-url" id="qrUrlText">kythaha7-dotcom.github.io/8tongolf-check/?ref=studio</p>
+    <div class="qr-wrap" id="qrBox" data-url="https://8tongolf.com/go/check?ref=studio"></div>
+    <p class="qr-url" id="qrUrlText">check.8tongolf.com/?ref=studio</p>
     <p class="g-note" data-en="Scan with a phone camera to open Studio Check Mode (?ref=studio) right away. Show it on the coach's phone or print it.">학생이 폰 카메라로 스캔하면 레슨실 진단 모드(?ref=studio)로 바로 열립니다. 강사 폰 화면을 보여 주거나 인쇄해 붙여 두십시오.</p>
   </div>
 </div>
@@ -1871,12 +1884,12 @@ html.dark .mode-guide{color:#FF9AA0}
   "use strict";
 
   /* 외부 공개용 정적 페이지 · 서버·개인정보 없음 */
-  var SITE_URL = "https://kythaha7-dotcom.github.io/8tongolf-check/";
+  var SITE_URL = "https://check.8tongolf.com/";
   var LINKS = {
     yt: "https://www.youtube.com/@8TonGolf/join",
     ig: "https://www.instagram.com/8tongolf/",
     kakao: "https://open.kakao.com/o/sTO6vx6e",
-    linktree: "https://kythaha7-dotcom.github.io/8tongolf-bio/"
+    linktree: "https://8tongolf.com/"
   };
   /* 카드 하단 구석 초소형 빌드 각인 — 다음 업데이트 때 숫자만 바꿔 준다 (2026-12-25 사용자 #107635·#107644·#107655·#107658) */
   var CARD_BUILD_TAG = "r261225";
@@ -2528,48 +2541,83 @@ html.dark .mode-guide{color:#FF9AA0}
       + '</article>';
   }
 
-  /* ── 타입별 추천 카드 (결과 화면) ── */
+  /* ── 타입별 추천 카드 (결과 화면 · 유료 멤버십 v10 6편 연결 · 2026-12-25) ── */
   function resultTypeKey(d) {
     if (d.kind === "pure-one") return "oneplane";
     if (d.kind === "pure-two") return "twoplane";
     return "mixed";
   }
 
-  function recCardHtml(d, type, coach) {
-    var isEric = coach === "eric";
-    var cls = isEric ? "one" : "two";
-    var who = d.kind === "mixed"
-      ? (isEric ? "원플레인 편" : "투플레인 편")
-      : (isEric ? "원플레인 우세" : "투플레인 우세");
-    var coachName = isEric ? "에릭 코고노" : "마이크 말라스카";
-    var title = isEric ? "업라이트 vs 플랫 백스윙" : "투플레인 1편";
-    var mark = isEric ? "assets/mark_oneplane.png" : "assets/mark_twoplane.png";
-    return '<article class="rec-card ' + cls + '" data-rec-card="' + coach + '">'
-      + '<div class="rec-top"><span class="rec-who">' + who + '</span><img class="rec-mark" src="' + mark + '" alt="" width="24" height="24" decoding="async"></div>'
-      + '<div class="rec-coach">' + coachName + '</div>'
-      + '<div class="rec-ttl"><span>' + title + '</span><span class="rec-badge">유료 1편</span></div>'
+  var MEM_EP = {
+    "01": { id: "ix-4oFIGyAQ", len: "12:50" },
+    "02": { id: "Pvf5dfWWjGg", len: "17:44" },
+    "03": { id: "clkK3N8nvYw", len: "18:51" },
+    "04": { id: "lEortxY0ZrU", len: "18:22" },
+    "05": { id: "LaQm0W6_SyM", len: "14:15" },
+    "06": { id: "7_lsG6QtVqg", len: "9:03" }
+  };
+  function memVideoUrl(ep, content) {
+    return "https://www.youtube.com/watch?v=" + MEM_EP[ep].id + "&utm_source=check_result&utm_medium=rec_card&utm_content=" + content;
+  }
+  var MEM_ALL_URL = LINKS.yt + "?utm_source=check_result&utm_medium=rec_all";
+
+  function recCardHtml(c) {
+    return '<article class="rec-card ' + c.cls + '" data-rec-card="' + c.coach + '">'
+      + '<div class="rec-top"><span class="rec-who">' + esc(c.eyebrow) + '</span><img class="rec-mark" src="' + c.mark + '" alt="" width="24" height="24" decoding="async"></div>'
+      + '<div class="rec-coach">' + esc(c.coachName) + '</div>'
+      + '<div class="rec-ttl"><span>' + esc(c.title) + '</span><span class="rec-badge">유료 멤버십 · 1편</span></div>'
+      + '<p class="rec-sub">' + esc(c.sub) + '</p>'
       + '<div class="rec-actions">'
-      + '<a class="rec-btn yt" href="' + LINKS.yt + '" target="_blank" rel="noopener" data-rec-type="' + type + '" data-rec-coach="' + coach + '"><span>▶ 유튜브 멤버십에서 보기</span><span class="arr">→</span></a>'
-      + '<a class="rec-btn ig" href="' + LINKS.ig + '" target="_blank" rel="noopener" data-rec-type="' + type + '" data-rec-coach="' + coach + '"><span>◎ 인스타 구독</span><span class="arr">→</span></a>'
+      + '<a class="rec-btn yt" href="' + memVideoUrl(c.ep, c.content) + '" target="_blank" rel="noopener" data-rec-type="' + c.type + '" data-rec-coach="' + c.coach + '" data-rec-ep="' + c.ep + '"><span>' + esc(c.label) + '</span><span class="arr">→</span></a>'
+      + (c.nextEp ? '<a class="rec-btn next" href="' + memVideoUrl(c.nextEp, c.nextContent) + '" target="_blank" rel="noopener" data-rec-type="' + c.type + '" data-rec-coach="' + c.coach + '" data-rec-ep="' + c.nextEp + '"><span>' + esc(c.nextLabel) + '</span><span class="arr">→</span></a>' : '')
+      + '<a class="rec-btn ig" href="' + LINKS.ig + '" target="_blank" rel="noopener" data-rec-type="' + c.type + '" data-rec-coach="' + c.coach + '"><span>◎ 인스타 구독</span><span class="arr">→</span></a>'
       + '</div></article>';
   }
 
   function renderRec(d) {
     var type = resultTypeKey(d);
-    var cards, guide = "";
+    var cards, guide = "", line = "";
     if (type === "oneplane") {
-      cards = recCardHtml(d, type, "eric");
+      cards = recCardHtml({
+        cls: "one", eyebrow: "원플레인 맞춤", coach: "eric", coachName: "에릭 코고노 ①",
+        title: "업라이트 vs 플랫 백스윙", sub: "내 백스윙 높이에 맞는 릴리스 찾기 · 12:50",
+        ep: "01", content: "oneplane_ep01", label: "▶ [01] 내 백스윙에 맞는 릴리스 보기",
+        nextEp: "04", nextContent: "oneplane_ep04", nextLabel: "다음 · [04] 인투인 릴리스 패턴 보기",
+        mark: "assets/mark_oneplane.png", type: type
+      });
     } else if (type === "twoplane") {
-      cards = recCardHtml(d, type, "malaska");
+      cards = recCardHtml({
+        cls: "two", eyebrow: "투플레인 맞춤", coach: "eric", coachName: "에릭 코고노 ①",
+        title: "업라이트 vs 플랫 백스윙", sub: "업라이트 백스윙 · 팔이 먼저, 몸은 나중 · 12:50",
+        ep: "01", content: "twoplane_ep01", label: "▶ [01] 업라이트 백스윙과 릴리스 보기",
+        nextEp: "02", nextContent: "twoplane_ep02", nextLabel: "다음 · [02] 트위스트 릴리스 보기",
+        mark: "assets/mark_twoplane.png", type: type
+      });
     } else {
-      cards = recCardHtml(d, type, "eric") + recCardHtml(d, type, "malaska");
+      var m2 = d.majority === "two";
+      cards = recCardHtml({
+        cls: "one", eyebrow: "혼합형 · 원플레인 편 기준", coach: "eric", coachName: "에릭 코고노 ①",
+        title: "업라이트 vs 플랫 백스윙", sub: "업라이트 vs 플랫 백스윙 · 12:50",
+        ep: "01", content: m2 ? "mixed_two_ep01" : "mixed_ep01",
+        label: m2 ? "▶ [01] 낮은 탑과 높은 어깨턴 정리하기" : "▶ [01] 섞인 백스윙·탑부터 맞추기",
+        mark: "assets/mark_oneplane.png", type: type
+      }) + recCardHtml({
+        cls: "two", eyebrow: "혼합형 · 투플레인 편 기준", coach: "malaska", coachName: "마이크 말라스카 ①",
+        title: "전환 구간 샬로잉", sub: "“빠르게”가 아니라 “더 이르게” · 14:15",
+        ep: "05", content: m2 ? "mixed_two_ep05" : "mixed_ep05",
+        label: m2 ? "▶ [05] 전환 구간 샬로잉 보기" : "▶ [05] 전환 구간 교정 보기",
+        mark: "assets/mark_twoplane.png", type: type
+      });
       guide = '<p class="rec-guide">섞인 단계부터 먼저 맞추십시오</p>';
+      line = '<p class="rec-line">섞인 단계부터 먼저 맞추십시오 · 3:3 동률은 03 백스윙 탑 높이 기준</p>';
     }
     var gridCls = type === "mixed" ? "rec-grid two" : "rec-grid";
     var wrap = $("recWrap");
     wrap.innerHTML = '<div class="kicker"><span class="chip">내 타입 맞춤 1편 추천</span><span class="kline"></span><span class="kright">유료 멤버십 · 1편</span></div>'
       + guide
-      + '<div class="' + gridCls + '">' + cards + '</div>';
+      + '<div class="' + gridCls + '">' + cards + '</div>'
+      + '<div class="rec-foot">' + line
+      + '<a class="rec-all" href="' + MEM_ALL_URL + '" target="_blank" rel="noopener" data-rec-type="' + type + '" data-rec-all="1"><span>▶ 유튜브 멤버십에서 6편 전체 보기</span><span class="arr">→</span></a></div>';
     wrap.hidden = false;
   }
 
@@ -2649,7 +2697,7 @@ html.dark .mode-guide{color:#FF9AA0}
       desc = "나머지 <b>" + (6 - m) + "단계는 " + maj + " 조건</b>인데, 아래 <b>" + m + "단계만 " + min + " 조건</b>입니다. 우열이 아니라, 어느 단계가 어느 플레인 기준인지부터 맞추십시오. 서로 다른 기준이 섞이면 보상동작이 나오고, 공의 구질이 흔들리며, 스윙이 막히는 감각으로 이어집니다.";
     }
 
-    var pdfCta = '<a class="pdf-btn stamps" id="pdfUnderStamps" data-loc="under_stamps" href="https://kythaha7-dotcom.github.io/8tongolf-bio/pdf.html">'
+    var pdfCta = '<a class="pdf-btn stamps" id="pdfUnderStamps" data-loc="under_stamps" href="https://8tongolf.com/pdf.html">'
       + '<span class="pdf-tag" aria-hidden="true">PDF</span>'
       + '<span class="pdf-txt"><span data-en="📄 Save the step-by-step correction PDF <i class=&quot;pdf-nw&quot;>free</i>">📄 단계별 디테일 교정법 <i class="pdf-nw">PDF 무료 저장</i></span><small data-en="One &amp; Two plane full comparison + step-by-step corrections · <i class=&quot;pdf-nw&quot;>4-page lookbook</i>">원·투플레인 전체 비교 + 단계별 교정법 수록 · <i class="pdf-nw">4쪽 화보형</i></small></span>'
       + '<span class="pdf-arr" aria-hidden="true">↓</span></a>';
@@ -3280,7 +3328,7 @@ html.dark .mode-guide{color:#FF9AA0}
     c.fillStyle = INK; c.fillRect(0, 946, W, 134);
     c.textAlign = "left";
     var lead = "8초 자가진단 → ";
-    var url = "kythaha7-dotcom.github.io/8tongolf-check/";
+    var url = "check.8tongolf.com/";
     var bfs = 28;
     c.font = "900 " + bfs + "px " + SANS;
     while (bfs > 18 && c.measureText(lead).width + c.measureText(url).width > W - M * 2 - 2) {
@@ -5577,7 +5625,7 @@ html.dark .mode-guide{color:#FF9AA0}
     c.fillStyle = "#E3BD5B"; c.font = "800 27px " + SANS;
     c.fillText("8초 자가진단 · 무료", M, footTop + 134);
     c.fillStyle = "#F1EEE6"; c.font = "700 22px " + SANS;
-    c.fillText("kythaha7-dotcom.github.io/8tongolf-check/", M, footTop + 174);
+    c.fillText("check.8tongolf.com/", M, footTop + 174);
     c.fillStyle = FOOT_SUB; c.font = "700 21px " + SANS;
     c.fillText("기획·분석 김윤택 프로 · 8TONGOLF", M, footTop + 210);
 
@@ -5640,7 +5688,7 @@ html.dark .mode-guide{color:#FF9AA0}
     c.fillStyle = QUIET; c.font = "700 26px " + SANS;
     c.fillText("연습장에서 1장 요약 · 정면·다운더라인 영상과 함께 보십시오", W / 2, 1728);
     c.fillStyle = RED; c.font = "800 26px " + SANS;
-    c.fillText("kythaha7-dotcom.github.io/8tongolf-check/", W / 2, 1774);
+    c.fillText("check.8tongolf.com/", W / 2, 1774);
     return cv;
   }
 
@@ -5755,12 +5803,68 @@ html.dark .mode-guide{color:#FF9AA0}
   var RESUME_KEY = "8tg_resume";
 
   var QR_URLS = {
-    studio: "https://kythaha7-dotcom.github.io/8tongolf-check/?ref=studio",
-    share: "https://kythaha7-dotcom.github.io/8tongolf-check/"
+    studio: "https://8tongolf.com/go/check?ref=studio",
+    share: "https://check.8tongolf.com/"
   };
   var QR_MATRICES = {
-    studio: ["111111100000010010111001001111111", "100000100110011111001100001000001", "101110101011110110110100101011101", "101110101000101101100010101011101", "101110101110100101011001001011101", "100000101010010111001100001000001", "111111101010101010101010101111111", "000000001111000010001101100000000", "101111100111010011000010101111100", "100000011001000011111101001101101", "001101111101000100000110110010100", "011001001001101100001110111011111", "001011100000000001000011110111011", "110001010101111011011101001001011", "000100111000001110000100011111010", "110100011101110100010110011010100", "000100111110011001101001110111001", "000001001110010010111111001101101", "000010101000001101101000111110110", "001100011010001110011110011111110", "100111110001000101011010110111001", "111101001000001011011101101000001", "101111110001100101001010101010110", "101010011100100110111111011011100", "101001101000100111010000111111011", "000000001101101010111001100010101", "111111100111110110000001101010110", "100000101110000100101111100011101", "101110101011100001001000111111011", "101110101001110010010001110011111", "101110101000010111001110011100100", "100000100010111110011110011011100", "111111101111100101010011100100010"],
-    share: ["111111100111100010111001001111111", "100000100110100110101100001000001", "101110101101101110010100101011101", "101110101010100100100010101011101", "101110101100101111001001001011101", "100000101110010001010100001000001", "111111101010101010101010101111111", "000000001000000010011101100000000", "101111100010110011010010101111100", "110100011001110011111101001101101", "111000101111111101000110110010100", "101000011111110101101110111011111", "011010101000101010001011110111011", "110110010000110101100101001001011", "101111100101011110001100011111010", "011110001110000100000110011010100", "101000101011110101101001110111001", "010111001001101010111111001101101", "000111110101101100101000111110110", "011100000010001110011110011111110", "101110110011011100110010110111001", "111011010011100111001101101000001", "100110100111011001010010101010110", "101111000111000010111111011011110", "101010100000001011010000111111000", "000000001000010011111001100010101", "111111100010111111000001101010110", "100000101000100101101111100011101", "101110101111111010000000111111011", "101110101110110100100001110011111", "101110101101011111001110011100100", "100000100010010100011110011011100", "111111101111011101010011100100010"]
+    studio: [
+      "11111110001010101111101111111",
+      "10000010101000110100101000001",
+      "10111010000010111001101011101",
+      "10111010111011111110001011101",
+      "10111010010000001111101011101",
+      "10000010110110111100101000001",
+      "11111110101010101010101111111",
+      "00000000011100000001100000000",
+      "11111011110101111101010101010",
+      "01000101101011001011011110001",
+      "10100111101000011110100000000",
+      "11100100000010111000101101010",
+      "00100111011011101101000001100",
+      "00111101100001000111111110001",
+      "11111110000111110010101101100",
+      "01111001110100101011101100010",
+      "10100011100100010101000001100",
+      "10000001110011001011111110101",
+      "10110111000001111000101010100",
+      "10000000100011011001010110010",
+      "10111111001010110100111110111",
+      "00000000101000001010100011111",
+      "11111110100110010111101011100",
+      "10000010011100100001100010010",
+      "10111010101100011100111110111",
+      "10111010110011101110100101111",
+      "10111010111001111111111111110",
+      "10000010100011001000100010010",
+      "11111110111010101110011001100"
+    ],
+    share: [
+      "1111111001101011001111111",
+      "1000001010011101101000001",
+      "1011101011101011001011101",
+      "1011101001100010001011101",
+      "1011101010010011001011101",
+      "1000001011001001001000001",
+      "1111111010101010101111111",
+      "0000000011000010000000000",
+      "1101001100111110101110110",
+      "0010100000101000101000001",
+      "1100001011100100011110011",
+      "0000110110001101100100000",
+      "0001011100001111111101011",
+      "0000110111101100011001101",
+      "1011001110011110000110101",
+      "0100010111010110101010010",
+      "1111111000011001111111100",
+      "0000000011111111100011001",
+      "1111111011100101101011011",
+      "1000001000000010100011100",
+      "1011101001111110111111000",
+      "1011101011001000100111100",
+      "1011101000000001000110101",
+      "1000001011011101111001000",
+      "1111111010011111100100011"
+    ]
   };
 
   function T(ko, en) { return LANG === "en" ? en : ko; }
@@ -6189,7 +6293,7 @@ html.dark .mode-guide{color:#FF9AA0}
       + '<div class="pr-rows"><p><b>상담 코드:</b> ' + esc("8TG-" + (lastCode || codeOf())) + '</p>' + mixLine
       + '<p><b>오늘의 1가지 드릴:</b> ' + esc(drill.title) + ' · ' + esc(drill.body) + '</p></div>'
       + '<table class="pr-tbl"><thead><tr><th>단계</th><th>이름</th><th>내 선택</th><th>3초 구분</th></tr></thead><tbody>' + rows + '</tbody></table>'
-      + '<div class="pr-foot"><span>무료 배포 · 기획·분석 김윤택 프로 · 8TONGOLF (@8tongolf)</span><span>kythaha7-dotcom.github.io/8tongolf-check/</span></div>';
+      + '<div class="pr-foot"><span>무료 배포 · 기획·분석 김윤택 프로 · 8TONGOLF (@8tongolf)</span><span>check.8tongolf.com/</span></div>';
   }
   function buildIcsText() {
     var d = diagnose();
@@ -7216,7 +7320,7 @@ html.dark .mode-guide{color:#FF9AA0}
     var href = el.getAttribute('href') || '';
     if(!href) return;
     var recCoach = el.getAttribute('data-rec-coach');
-    if(recCoach) ev('rec_video_click', { page: 'check', type: el.getAttribute('data-rec-type') || '', coach: recCoach });
+    if(recCoach) ev('rec_video_click', { page: 'check', type: el.getAttribute('data-rec-type') || '', coach: recCoach, ep: el.getAttribute('data-rec-ep') || '' });
     if(href.indexOf('8tongolf-swing-guide-4p.pdf') > -1 || href.indexOf('8tongolf-bio/pdf.html') > -1) ev('pdf_download', { page: 'check', loc: el.getAttribute('data-loc') || 'top' });
     else if(href.indexOf('open.kakao.com') > -1) ev('lesson_kakao', { page: 'check' });
     else if(href.indexOf('youtube.com') > -1) ev('youtube', { page: 'check' });
@@ -7337,7 +7441,7 @@ html.dark .mode-guide{color:#FF9AA0}
                   ' 정확한 스윙 타입 구분 1:1 레슨 문의드립니다.';
         if (rs.code) {
           var kpage = /^1{6}$/.test(rs.code) ? 'r/pure-one.html' : (/^2{6}$/.test(rs.code) ? 'r/pure-two.html' : 'r/mixed.html');
-          kaMsg += '\n결과지 보기: https://kythaha7-dotcom.github.io/8tongolf-check/' + kpage + '?r=' + rs.code;
+          kaMsg += '\n결과지 보기: https://check.8tongolf.com/' + kpage + '?r=' + rs.code;
         }
       } catch(err){}
       try { e.preventDefault(); } catch (errP) {}
@@ -7389,7 +7493,7 @@ html.dark .mode-guide{color:#FF9AA0}
       }
       var myKind = (myRes.indexOf('혼합') !== -1) ? 'mixed' : ((myRes.indexOf('투플') !== -1) ? 'pure-two' : 'pure-one');
       var myPage = myKind === 'pure-one' ? 'r/pure-one.html' : (myKind === 'pure-two' ? 'r/pure-two.html' : 'r/mixed.html');
-      var shareUrl = 'https://kythaha7-dotcom.github.io/8tongolf-check/' + myPage + (myCode ? '?r=' + myCode + '&' : '?') + 'utm_source=kakao_share&utm_medium=referral';
+      var shareUrl = 'https://check.8tongolf.com/' + myPage + (myCode ? '?r=' + myCode + '&' : '?') + 'utm_source=kakao_share&utm_medium=referral';
       var shareTxt = '야, 나는 ' + myRes + ' 나왔는데 너는 원플이야 투플이야? 바로 공유가능!\n' + shareUrl;
       if(navigator.share){
         /* iOS 카카오톡 중복 OG 카드 방지 · url 필드를 빼고 shareTxt 안의 링크 1개만 전달 */
