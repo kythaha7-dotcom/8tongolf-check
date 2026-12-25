@@ -48,13 +48,14 @@
   --disp:'Playfair Display',Georgia,serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden}
 body{
   margin:0;background:var(--paper);color:var(--ink);
   font-family:var(--sans);font-size:15px;line-height:1.5;font-weight:400;
   word-break:keep-all;overflow-wrap:break-word;
   -webkit-tap-highlight-color:transparent;
   font-variant-numeric:tabular-nums;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;
 }
 [hidden]{display:none !important}
 button{font:inherit;color:inherit;margin:0}
@@ -67,20 +68,21 @@ img{border:0}
 
 /* ── masthead ── */
 .mast{background:var(--paper)}
-.ribbon{display:flex;align-items:flex-end;gap:6px;height:46px;background:var(--red);padding:0 12px 7px;line-height:1;overflow:hidden}
-.ribbon .rb1{color:#FEFDE1;font-weight:900;font-size:16px;letter-spacing:-.015em;white-space:nowrap}
-.ribbon .rb2{color:#FFFFFF;font-weight:900;font-size:16px;letter-spacing:-.015em;white-space:nowrap}
-.ribbon .vol{margin-left:auto;color:#FEFDE1;font-family:var(--disp);font-weight:700;font-style:italic;font-size:12px;letter-spacing:.04em;padding-bottom:1px}
-.mast-sub{display:flex;justify-content:space-between;align-items:center;gap:8px;height:26px;padding:0 12px;border-bottom:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:-.01em}
-.mast-sub .ms-r{letter-spacing:.13em;white-space:nowrap}
+.ribbon{display:flex;flex-wrap:wrap;align-items:flex-end;gap:3px 6px;min-height:46px;height:auto;background:var(--red);padding:0 12px 7px;line-height:1;overflow:hidden}
+.ribbon .rb1{flex:0 0 auto;min-width:0;max-width:100%;color:#FEFDE1;font-weight:900;font-size:16px;letter-spacing:-.015em;white-space:nowrap}
+.ribbon .rb2{flex:0 1 auto;min-width:0;max-width:100%;color:#FFFFFF;font-weight:900;font-size:16px;letter-spacing:-.015em;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.ribbon .vol{flex:0 0 auto;margin-left:auto;white-space:nowrap;color:#FEFDE1;font-family:var(--disp);font-weight:700;font-style:italic;font-size:12px;letter-spacing:.04em;padding-bottom:1px}
+.mast-sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 8px;min-height:26px;height:auto;padding:0 12px;border-bottom:1px solid var(--line);font-size:10px;font-weight:800;letter-spacing:-.01em}
+.mast-sub > span{min-width:0;max-width:100%;white-space:nowrap}
+.mast-sub .ms-r{letter-spacing:.13em;white-space:normal;overflow-wrap:anywhere;margin-left:auto;text-align:right}
 
 .main{padding:14px 16px 0}
 
 /* ── intro ── */
-.kicker{display:flex;align-items:center;gap:8px}
-.chip{display:inline-block;background:var(--red);color:#FFFFFF;font-weight:900;font-size:11px;letter-spacing:.08em;padding:4px 7px;line-height:1.1;white-space:nowrap;border-radius:2px}
-.kline{flex:1;height:1px;background:var(--line);opacity:1}
-.kright{font-weight:700;font-size:10.5px;letter-spacing:.08em;color:var(--quiet);white-space:nowrap}
+.kicker{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.chip{display:inline-block;max-width:100%;background:var(--red);color:#FFFFFF;font-weight:900;font-size:11px;letter-spacing:.08em;padding:4px 7px;line-height:1.1;white-space:normal;overflow-wrap:anywhere;border-radius:2px}
+.kline{flex:1;height:1px;min-width:12px;background:var(--line);opacity:1}
+.kright{margin-left:auto;font-weight:700;font-size:10.5px;letter-spacing:.08em;color:var(--quiet);white-space:nowrap}
 .cover-h1{margin:12px 0 0;font-family:var(--serif);font-weight:400;font-size:35px;line-height:1.07;letter-spacing:-.045em;color:var(--ink)}
 .cover-h1 em{font-family:var(--disp);font-style:italic;font-weight:900;color:var(--red);font-size:.92em;padding:0 1px;letter-spacing:-.02em}
 .cover-h1 .h1b{display:inline-block;font-size:.8em;font-weight:400;letter-spacing:-.05em;margin-top:2px}
@@ -892,6 +894,18 @@ html.dark .sc-cmp-avoid{background:#2B2818;border-color:#7A5F1E;color:#F2DFA8}
 .rc-save-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:58px;margin-top:11px;padding:12px 14px;background:var(--red);color:#FFFFFF;border:1px solid var(--red);border-radius:8px;box-shadow:0 2px 12px rgba(20,23,26,.10);font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.2;text-align:center;cursor:pointer}
 .rc-save-btn:active{transform:scale(.985);background:var(--ink);color:var(--cream)}
 .rc-photo-sub{margin:8px 0 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--quiet);letter-spacing:-.01em;line-height:1.45}
+/* ── 2026-12-25: 상단 저장 안내 필 · 2장 한 번에 저장 (기존 배치·순서 변경 없이 추가) ── */
+.save-jump{display:flex;align-items:center;gap:9px;width:100%;min-height:46px;margin:10px 0 0;padding:8px 12px 8px 9px;border:1px solid #D4A72C;border-left:4px solid var(--red);border-radius:8px;background:var(--cream);color:var(--ink);box-shadow:var(--soft);font-family:inherit;font-size:13.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.save-jump .sj-ar{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#FFFFFF;font-size:13px;font-weight:900;line-height:1}
+.save-jump .sj-tx{flex:1 1 auto;min-width:0;word-break:keep-all}
+.save-jump .sj-tx b{color:var(--red);font-weight:900}
+.save-jump .sj-sub{font-size:11.5px;font-weight:800;color:var(--quiet)}
+.save-jump .sj-go{flex:0 0 auto;font-size:18px;font-weight:900;color:var(--red);line-height:1}
+.save-jump:active{transform:scale(.99);background:#F6F0C8}
+.rc-save-both{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:50px;margin:8px 0 0;padding:11px 12px;border:1.5px solid #D4A72C;border-radius:8px;background:var(--cream);color:var(--ink);box-shadow:0 2px 10px rgba(20,23,26,.08);font-family:inherit;font-size:15.5px;font-weight:900;letter-spacing:-.02em;line-height:1.25;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rc-save-both b{color:var(--red);font-weight:900}
+.rc-save-both .rsb-s{font-size:13px;font-weight:800;color:var(--quiet)}
+.rc-save-both:active{transform:scale(.985);background:#F6F0C8}
 html.dark .rc-save-btn.alt{background:#FEFDE1;border-color:#FEFDE1;color:#14171A}
 html.dark .rc-card-lab b{color:#FF9AA0}
 /* ── 결과 화면 스플릿 스포트라이트 (One plane | Two plane) ── */
@@ -971,6 +985,14 @@ html.dark .rc-photo-id{background:#FEFDE1;color:#14171A}
 html.dark .rc-photo-meta{color:#B9C0C7}
 html.dark .rc-thumb-btn{background:#12171C}
 html.dark .rc-save-btn{background:#A5161C;border-color:#A5161C}
+html.dark .save-jump{background:#2B2818;border-color:#D4A72C;border-left-color:#C7363D;color:#F1EEE6}
+html.dark .save-jump .sj-ar{background:#A5161C}
+html.dark .save-jump .sj-tx b{color:#FF9AA0}
+html.dark .save-jump .sj-sub{color:#B9C0C7}
+html.dark .save-jump .sj-go{color:#FF9AA0}
+html.dark .rc-save-both{background:#2B2818;border-color:#D4A72C;color:#F1EEE6}
+html.dark .rc-save-both b{color:#FF9AA0}
+html.dark .rc-save-both .rsb-s{color:#B9C0C7}
 html.dark .rp-modal-in{background:#1B2128;border-color:#3A434C}
 html.dark .rp-modal-guide{color:#B9C0C7}
 html.dark .rp-save-btn{background:linear-gradient(180deg,#3B381E 0%,#2E2C18 100%);border-color:#7A5F1E;color:#FEFDE1}
@@ -1515,6 +1537,13 @@ html.dark .mode-guide{color:#FF9AA0}
         <div class="res-hero-r" id="resHeroFig"></div>
       </div>
 
+      <!-- 2026-12-25: 아래 결과 사진 2장 저장 안내 (상단 필 · 누르면 #resultPhotoCard로 이동, 기존 섹션 위치 그대로) -->
+      <button type="button" class="save-jump" id="resultSaveJump" aria-controls="resultPhotoCard" aria-label="아래 결과 사진 2장 저장 위치로 내려가기">
+        <span class="sj-ar" aria-hidden="true">↓</span>
+        <span class="sj-tx" data-en="Go down to save your 2 result photos (summary · fix)">아래에서 내 결과 사진 <b>2장</b> 저장 <span class="sj-sub">(요약 · 교정법)</span></span>
+        <span class="sj-go" aria-hidden="true">›</span>
+      </button>
+
       <div id="resStamps"></div>
       <div id="quickSummary" class="quick-summary" hidden></div>
       <div id="resPdfSlot"></div>
@@ -1551,6 +1580,7 @@ html.dark .mode-guide{color:#FF9AA0}
           <button type="button" class="rc-save-btn" id="resultPhotoSaveBtn" data-en="📥 Save summary photo">📥 요약 사진 저장</button>
           <button type="button" class="rc-save-btn alt" id="resultPhotoSaveBtn2" data-en="📥 Save correction guide">📥 교정 방법 저장</button>
         </div>
+        <button type="button" class="rc-save-both" id="resultPhotoSaveBothBtn" data-en="⬇ Save both (summary + fix)"><span aria-hidden="true">⬇</span> <b>2장 한 번에 저장</b> <span class="rsb-s">(요약 + 교정법)</span></button>
         <p class="rc-photo-sub" data-en="Saves only the clean image card to your photo album · no webpage, ads or text">사진만 저장됩니다 · 웹페이지·광고·글이 섞이지 않는 깔끔한 이미지</p>
       </div>
 
@@ -5073,11 +5103,72 @@ html.dark .mode-guide{color:#FF9AA0}
     });
   }
 
+  /* 2026-12-25: 2장 한 번에 저장 · iOS·안드로이드 공유 시트(파일 2장) 우선, 안 되면 450ms 간격 연속 다운로드 */
+  function saveBothResultPhotoCards() {
+    if (!allAnswered()) return;
+    var d = diagnose();
+    var codeAt = codeOf();
+    try { gaEv("result_card_save_both", { page: "check", type: resultTypeKey(d), in_app: IN_APP ? 1 : 0 }); } catch (e) {}
+    var deliver = function (url1, url2) {
+      if (!url1 || !url2) { toast("카드를 만들지 못했습니다. 다시 눌러 주십시오."); return; }
+      var f1 = null, f2 = null;
+      try { f1 = dataUrlToPngFile(url1, RESULT_PHOTO_NAME); } catch (e) { f1 = null; }
+      try { f2 = dataUrlToPngFile(url2, RESULT_PHOTO_NAME2); } catch (e) { f2 = null; }
+      /* 1) iOS Safari · Chrome 모바일: 공유 시트에 파일 2장 → 한 번에 사진 앨범 저장 */
+      try {
+        if (f1 && f2 && navigator.share && navigator.canShare && navigator.canShare({ files: [f1, f2] })) {
+          var p = navigator.share({ files: [f1, f2], title: "8TONGOLF 스윙 진단 결과 카드" });
+          if (p && p.then) {
+            p.then(function () { try { gaEv("result_image_share", { which: "both" }); } catch (e) {} },
+              function (err) { if (err && err.name === "AbortError") return; toast("저장이 안 되면 각 카드를 길게 눌러 ‘사진에 추가’ 하십시오."); });
+          }
+          return;
+        }
+      } catch (e) { /* 아래 연속 다운로드로 폴백 */ }
+      /* 2) 데스크톱 · 공유 시트가 막힌 인앱: 카드 01 → 450ms 뒤 카드 02 연속 다운로드 */
+      toast("1/2 요약 저장 → 2/2 교정법 저장");
+      var ok1 = downloadDataUrlAsFile(url1, RESULT_PHOTO_NAME);
+      setTimeout(function () {
+        var ok2 = downloadDataUrlAsFile(url2, RESULT_PHOTO_NAME2);
+        setTimeout(function () {
+          if (IN_APP || !ok1 || !ok2) toast("안 내려가면 각 카드 길게 눌러 저장");
+          else toast("2장 저장 완료!");
+        }, 650);
+      }, 450);
+      try { gaEv("result_image_download", { page: "check", type: resultTypeKey(d), variant: "4x5_both" }); } catch (e) {}
+    };
+    var cached1 = resultPhotoDataUrl, cached2 = resultPhoto2DataUrl;
+    if (cached1 && cached2 && resultPhotoForCode === codeAt && resultPhotoOk) { deliver(cached1, cached2); return; }
+    buildResultPhotoCards(d, function (r) {
+      if (codeOf() !== codeAt) return;
+      if (r.url1) resultPhotoDataUrl = r.url1;
+      if (r.url2) resultPhoto2DataUrl = r.url2;
+      resultPhotoForCode = codeAt;
+      resultPhotoOk = !!r.photoOk;
+      paintResultPhotoThumb(d);
+      deliver(r.url1 || resultPhotoDataUrl, r.url2 || resultPhoto2DataUrl);
+    });
+  }
+
   function bindResultPhotoCard() {
     if ($("resultPhotoSaveBtn")) $("resultPhotoSaveBtn").addEventListener("click", function () { saveResultPhotoCard(1); });
     if ($("resultPhotoThumbBtn")) $("resultPhotoThumbBtn").addEventListener("click", function () { saveResultPhotoCard(1); });
     if ($("resultPhotoSaveBtn2")) $("resultPhotoSaveBtn2").addEventListener("click", function () { saveResultPhotoCard(2); });
     if ($("resultPhotoThumbBtn2")) $("resultPhotoThumbBtn2").addEventListener("click", function () { saveResultPhotoCard(2); });
+    if ($("resultPhotoSaveBothBtn")) $("resultPhotoSaveBothBtn").addEventListener("click", saveBothResultPhotoCards);
+    /* 상단 저장 안내 필 → 결과 사진 카드로 부드럽게 이동 + 기존 골드 펄스 */
+    if ($("resultSaveJump")) $("resultSaveJump").addEventListener("click", function () {
+      try { gaEv("result_save_jump_click", { page: "check" }); } catch (e) {}
+      var el = $("resultPhotoCard");
+      if (!el) return;
+      try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+      try {
+        el.classList.remove("jump-pulse");
+        void el.offsetWidth;
+        el.classList.add("jump-pulse");
+        setTimeout(function () { el.classList.remove("jump-pulse"); }, 950);
+      } catch (e) {}
+    });
     if ($("rpCloseBtn")) $("rpCloseBtn").addEventListener("click", function () { $("resultPhotoModal").hidden = true; });
     if ($("resultPhotoModal")) $("resultPhotoModal").addEventListener("click", function (ev) { if (ev.target === $("resultPhotoModal")) $("resultPhotoModal").hidden = true; });
     if ($("rpSaveBtn")) $("rpSaveBtn").addEventListener("click", saveFromResultPhotoModal);
