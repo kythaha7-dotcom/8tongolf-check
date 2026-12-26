@@ -1595,6 +1595,11 @@ html.dark .save-jump .sj-go{color:#FFFFFF !important;}
   #screen-step > .s-q{grid-area:q;}
   #screen-step > .s-cards{grid-area:cards;}
   #screen-step > .s-rest{grid-area:rest; align-self:start;}
+  #screen-step > .site-foot{
+    grid-column:1 / -1;
+    margin-left:calc(-1 * var(--px)); margin-right:calc(-1 * var(--px));
+    padding-left:var(--px); padding-right:var(--px);
+  }
 
   #screen-step #stepGuide{position:static; margin:0 0 clamp(12px,1vw,18px); padding:clamp(9px,.8vw,14px) clamp(12px,1.1vw,20px); font-size:clamp(14px,1.1vw,19px); border-radius:8px;}
   #screen-step #stepGuide .tg-ico{font-size:clamp(16px,1.3vw,22px);}
@@ -1662,12 +1667,15 @@ html.dark .save-jump .sj-go{color:#FFFFFF !important;}
   #screen-result:not(.dk-cols) > .r-body{grid-area:body;}
   #screen-result:not(.dk-cols) > .r-save{grid-area:save;}
   #screen-result:not(.dk-cols) > .r-foot{grid-area:foot;}
-  /* v2 : 데스크톱에서 JS 가 만든 두 컬럼 래퍼 (r-col-l = 진단 흐름 · r-col-r = 저장 카드 sticky) */
-  #screen-result.dk-cols > .r-col-l{grid-column:1; grid-row:1; display:block; min-width:0; container-type:inline-size; container-name:resleft;}
+  /* v2 : 데스크톱에서 JS 가 만든 두 컬럼 래퍼 (r-cols 안의 r-col-l = 진단 흐름 · r-col-r = 저장 카드 sticky)
+     r-cols 래퍼 높이 = 두 컬럼 중 더 긴 쪽 → sticky 컬럼은 r-cols 밖(푸터)을 절대 침범하지 않는다 */
+  #screen-result.dk-cols{display:block;}
+  #screen-result.dk-cols > .r-cols{display:grid; grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr); column-gap:var(--gap); align-items:start;}
+  #screen-result.dk-cols > .r-cols > .r-col-l{grid-column:1; grid-row:1; display:block; min-width:0; container-type:inline-size; container-name:resleft;}
   /* #2 결과 화면 오른쪽 저장 컬럼 sticky — 왼쪽 진단 해석을 내려 읽어도 저장 2장 카드가 화면에 고정 */
-  #screen-result.dk-cols > .r-col-r{grid-column:2; grid-row:1; display:block; min-width:0; position:sticky; top:20px; align-self:start; container-type:inline-size; container-name:resright;}
+  #screen-result.dk-cols > .r-cols > .r-col-r{grid-column:2; grid-row:1; display:block; min-width:0; position:sticky; top:20px; align-self:start; container-type:inline-size; container-name:resright;}
   #screen-result > .site-foot{
-    grid-column:1 / -1; grid-row:2;
+    grid-column:1 / -1; grid-row:auto; clear:both; position:relative; height:auto;
     margin-left:calc(-1 * var(--px)); margin-right:calc(-1 * var(--px));
     padding-left:var(--px); padding-right:var(--px);
   }
@@ -2046,6 +2054,7 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
 .mast{background-color:#14171A !important;background-image:linear-gradient(to bottom,#8F1216 0 4px,#D4A72C 4px 6px) !important;background-repeat:no-repeat !important;background-size:100% 6px !important;background-position:bottom !important;border-top:0 !important;border-bottom:0 !important}
 .ribbon{background:#14171A !important;border-bottom:0 !important;min-height:52px !important;padding:0 12px !important;align-items:center !important;justify-content:flex-start !important;gap:8px}
 .ribbon .rb1{display:inline-flex;align-items:center;height:auto !important;flex:0 0 auto}
+.ribbon .rb1>a.rb-home{display:inline-flex;align-items:center;height:auto;margin:0;padding:0;text-decoration:none;color:inherit;cursor:pointer}
 .ribbon .rb1::after{display:none !important;content:none !important}
 .ribbon .rb1 .rb-wm{display:block;height:19px !important;width:auto !important;object-fit:contain;object-position:left center}
 .ribbon .rb2,.ribbon .vol,.mast-sub{display:none !important}
@@ -2080,7 +2089,7 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
 <div class="app" id="app">
 
   <header class="mast">
-    <div class="ribbon"><span class="rb1"><img class="rb-wm" src="assets/logo_wordmark_white.png" width="2400" height="243" alt="8TONGOLF"></span><a class="util-btn en-link ribbon-lang" id="enSwitch" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a></div>
+    <div class="ribbon"><span class="rb1"><a class="rb-home" href="https://8tongolf.com/" aria-label="8TONGOLF 홈으로 이동"><img class="rb-wm" src="assets/logo_wordmark_white.png" width="2400" height="243" alt="8TONGOLF"></a></span><a class="util-btn en-link ribbon-lang" id="enSwitch" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a></div>
     <div class="mast-sub"><span data-en="SWING ANALYSIS SPECIAL">스윙분석 특집</span><span class="ms-r">SWING FUNDAMENTALS · VOL. 01</span></div>
     <div class="util-bar" id="utilBar">
       <span class="offline-badge on" id="offlineBadge" role="status" aria-live="polite">● 온라인</span>
@@ -2246,6 +2255,28 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
         <button type="button" class="tb-btn tb-opt" id="thumbOptB" data-plane="two">B 선택</button>
       </div>
       </div>
+      <footer class="site-foot foot">
+        <div class="foot-main">
+          <div class="foot-brand"><img class="foot-logo" src="assets/logo_wordmark_white.png" width="2400" height="243" alt="8TONGOLF"></div>
+          <div class="foot-tag">ONE PLANE SWING SPECIALIST</div>
+          <div class="foot-line">프리미엄 원플레인 바디스윙 레슨 | 월 15명 한정</div>
+          <div class="foot-meta">SWING FUNDAMENTALS · VOL. 01 · OFFICIAL LINKS</div>
+          <nav class="foot-links" aria-label="8TONGOLF 바로가기">
+            <a href="https://www.youtube.com/@8TonGolf/join" target="_blank" rel="noopener" data-en="YouTube Membership">유튜브 멤버십</a>
+            <a href="https://www.instagram.com/8tongolf/" target="_blank" rel="noopener" data-en="Instagram">인스타그램</a>
+            <a href="https://open.kakao.com/o/sTO6vx6e" target="_blank" rel="noopener" data-en="1:1 Lesson OpenChat">1:1 레슨 오픈채팅</a>
+            <a href="https://8tongolf.com/" target="_blank" rel="noopener" data-en="8TONGOLF Hub">8TONGOLF 허브</a>
+          </nav>
+          <p class="fine">※ 상체 숙임 각도는 Jim Hardy 원문(원플레인 35~45°·투플레인 20° 이내)을 바탕으로 8TONGOLF가 레슨에 채택한 범위입니다. '왼발을 연다'는 말은 발뒤꿈치를 기준으로 발끝을 돌린다는 뜻입니다. 절대 기준이 아니라 몸에 맞게 조정하는 제안값입니다. 원문 참고: Jim Hardy, The Plane Truth for Golfers / Golf Digest, MAY 2005.</p>
+          <div class="foot-copy">© 2026 8TONGOLF · SWING TEXTBOOK · VOL. 01</div>
+          <p class="foot-credit">여러분의 스윙을 찾아 드리고자 제작했습니다 · 기획·분석 김윤택 프로 (8TONGOLF · @8tongolf)</p>
+          <a class="foot-legal" href="https://8tongolf.com/privacy.html">개인정보 처리방침</a>
+        </div>
+        <div class="foot-qr">
+          <a class="foot-qr-card" href="https://check.8tongolf.com/" aria-label="8초 자가진단 QR — check.8tongolf.com"><svg viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="25" height="25" fill="#FFFFFF"/><path d="M0 0h7v1h-7zM9 0h2v1h-2zM12 0h1v1h-1zM14 0h2v1h-2zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h3v1h-3zM15 1h2v1h-2zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h3v1h-3zM12 2h1v1h-1zM14 2h2v1h-2zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM9 3h2v1h-2zM14 3h1v1h-1zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM14 4h2v1h-2zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h2v1h-2zM12 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h2v1h-2zM14 7h1v1h-1zM0 8h2v1h-2zM3 8h1v1h-1zM6 8h2v1h-2zM10 8h5v1h-5zM16 8h1v1h-1zM18 8h3v1h-3zM22 8h2v1h-2zM2 9h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM24 9h1v1h-1zM0 10h2v1h-2zM6 10h1v1h-1zM8 10h3v1h-3zM13 10h1v1h-1zM17 10h4v1h-4zM23 10h2v1h-2zM4 11h2v1h-2zM7 11h2v1h-2zM12 11h2v1h-2zM15 11h2v1h-2zM19 11h1v1h-1zM3 12h1v1h-1zM5 12h3v1h-3zM12 12h8v1h-8zM21 12h1v1h-1zM23 12h2v1h-2zM4 13h2v1h-2zM7 13h4v1h-4zM12 13h2v1h-2zM17 13h2v1h-2zM21 13h2v1h-2zM24 13h1v1h-1zM0 14h1v1h-1zM2 14h2v1h-2zM6 14h3v1h-3zM11 14h4v1h-4zM19 14h2v1h-2zM22 14h1v1h-1zM24 14h1v1h-1zM1 15h1v1h-1zM5 15h1v1h-1zM7 15h3v1h-3zM11 15h1v1h-1zM13 15h2v1h-2zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h1v1h-1zM0 16h7v1h-7zM11 16h2v1h-2zM15 16h8v1h-8zM8 17h9v1h-9zM20 17h2v1h-2zM24 17h1v1h-1zM0 18h7v1h-7zM8 18h3v1h-3zM13 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM20 18h2v1h-2zM23 18h2v1h-2zM0 19h1v1h-1zM6 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM20 19h3v1h-3zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM9 20h6v1h-6zM16 20h6v1h-6zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h2v1h-2zM12 21h1v1h-1zM16 21h1v1h-1zM19 21h4v1h-4zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM15 22h1v1h-1zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h2v1h-2zM11 23h3v1h-3zM15 23h4v1h-4zM21 23h1v1h-1zM0 24h7v1h-7zM8 24h1v1h-1zM11 24h6v1h-6zM19 24h1v1h-1zM23 24h2v1h-2z" fill="#14171A"/></svg></a>
+          <span class="foot-qr-cap">8초 자가진단</span>
+        </div>
+      </footer>
     </section>
 
     <!-- ══════════ RESULT ══════════ -->
@@ -8742,9 +8773,10 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
       var dk = isDk();
       var has = sec.classList.contains("dk-cols");
       if (dk && !has) {
-        if (!sec.querySelector(".r-col-l")) {
-          var colL = make("r-col-l"), colR = make("r-col-r"), sf = footEl();
-          sec.insertBefore(colL, sf); sec.insertBefore(colR, sf);
+        if (!sec.querySelector(".r-cols")) {
+          var cols = make("r-cols"), colL = make("r-col-l"), colR = make("r-col-r"), sf = footEl();
+          cols.appendChild(colL); cols.appendChild(colR);
+          sec.insertBefore(cols, sf);
           ["r-top", "r-sum", "r-body", "r-foot"].forEach(function (c) { var el = sec.querySelector(":scope > ." + c); if (el) colL.appendChild(el); });
           ["r-photo", "r-save"].forEach(function (c) { var el = sec.querySelector(":scope > ." + c); if (el) colR.appendChild(el); });
         }
@@ -8755,9 +8787,13 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
           var el = sec.querySelector("." + c);
           if (el) sec.insertBefore(el, sf2);
         });
-        var cl = sec.querySelector(".r-col-l"), cr = sec.querySelector(".r-col-r");
-        if (cl) cl.remove();
-        if (cr) cr.remove();
+        var cw = sec.querySelector(".r-cols");
+        if (cw) cw.remove();
+        else {
+          var cl = sec.querySelector(".r-col-l"), cr = sec.querySelector(".r-col-r");
+          if (cl) cl.remove();
+          if (cr) cr.remove();
+        }
         sec.classList.remove("dk-cols");
       }
     }
