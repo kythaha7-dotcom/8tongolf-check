@@ -2062,6 +2062,16 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
   #resHero .res-hero-c .seal-img{width:clamp(72px,7.4vw,128px) !important;height:clamp(72px,7.4vw,128px) !important}
   #resHero .res-hero-c .seal-tag{font-size:clamp(10px,.8vw,16px) !important;padding:2px 11px !important}
 }
+/* EN mobile only — shrink chips/badges so they never overlap the enlarged seal (72px) in the narrow column */
+@media (max-width:959.98px){
+  html[lang="en"] #resHero .rid-chip{font-size:9px !important;padding:2px 7px !important;letter-spacing:-.02em !important}
+  html[lang="en"] #resHero .rid-row{gap:4px !important}
+  html[lang="en"] #resHero .rid-mark{width:18px !important;height:18px !important}
+  html[lang="en"] #resHero .res-hero-r .spot-badge{font-size:7.2px !important;padding:1px 4px !important;gap:1px !important}
+  html[lang="en"] #resHero .res-hero-r .spot-pl{font-size:8px !important;padding:1px 3px !important;left:4px !important;bottom:4px !important}
+  html[lang="en"] #resHero .res-hero-r .spot-pl.r{left:auto !important;right:4px !important}
+  html[lang="en"] #resHero .res-hero-r .spot-half .spot-pl{max-width:calc(100% - 6px) !important;font-size:7.6px !important}
+}
 </style>
 </head>
 <body>
