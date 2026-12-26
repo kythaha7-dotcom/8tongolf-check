@@ -691,6 +691,8 @@ html.dark .sc-cmp-avoid{background:#2B2818;border-color:#7A5F1E;color:#F2DFA8}
   justify-content: center !important;
   text-align: center !important;
 }
+/* 2026-12-26 selected card shows only ✓ Selected (.pick) — hide duplicate "Tap to select" (.tap) */
+.cards .card.chosen .tap { display: none !important; }
 
 /* === AMBIENT BLUR FILL FOR .card-shot (ZERO CROP + NO EMPTY BANDS) === */
 .cards .card-shot {
@@ -3042,7 +3044,7 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
         + '<div class="rid-nums"><span>One Plane ' + d.o + '</span><span>Two Plane ' + d.t + '</span></div>';
       var pureLegend = '<div class="rid-legend">Left: One Plane · Right: Two Plane</div>';
       idBox.innerHTML = '<div class="rid-row"><img class="rid-mark" src="../assets/mark_' + (dkSide === "one" ? "oneplane" : "twoplane") + '.png" alt="" width="44" height="44" decoding="async"><span class="rid-chip">' + esc(resultPhotoIdentity(d)) + '</span></div>'
-        + (d.kind === "mixed" ? mixGauge : "");
+        + mixGauge;
       idBox.hidden = false;
     }
      
@@ -3607,14 +3609,14 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
       c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
       c.textBaseline = "alphabetic"; ls(0);
 
-      /* 1 · Masthead — matte black + white wordmark + crimson 4px / gold 2px double rule */
-      c.fillStyle = INK; c.fillRect(0, 0, W, 82);
-      var mw = (WM_WHITE && WM_WHITE.naturalWidth > 0) ? 30 * (WM_WHITE.naturalWidth / WM_WHITE.naturalHeight) : 0;
-      var bw = wmDraw(c, WM_WHITE, (W - mw) / 2, 41, 30);
-      if (bw > 0) trace.push({ tag: "mast-brand", text: "8TONGOLF", x: Math.round((W - bw) / 2), y: 41, w: Math.round(bw * 10) / 10, align: "center", maxW: 0, img: true });
-      else put("8TONGOLF", W / 2, 54, "900 38px " + SANS, "#FFFFFF", "center", 0, "mast-brand");
-      c.fillStyle = RED; c.fillRect(0, 82, W, 4);
-      c.fillStyle = GOLD; c.fillRect(0, 86, W, 2);
+      /* 1 · Masthead — crimson red + left '8TONGOLF · Swing Type Finder' + gold 2px bottom rule (2026-12-26 red banner) */
+      c.fillStyle = RED; c.fillRect(0, 0, W, 82);
+      var bw = wmDraw(c, WM_WHITE, M, 43, 30);
+      if (bw > 0) trace.push({ tag: "mast-brand", text: "8TONGOLF", x: M, y: 43, w: Math.round(bw * 10) / 10, align: "left", maxW: 0, img: true });
+      else { put("8TONGOLF", M, 54, "900 38px " + SANS, "#FEFDE1", "left", 0, "mast-brand"); bw = c.measureText("8TONGOLF").width; }
+      c.fillStyle = "rgba(254,253,225,.6)"; c.beginPath(); c.arc(M + bw + 18, 43, 3.2, 0, Math.PI * 2); c.fill();
+      put("Swing Type Finder", M + bw + 34, 52, "800 25px " + SANS, "#FEFDE1", "left", W - M - (M + bw + 34), "mast-title");
+      c.fillStyle = GOLD; c.fillRect(0, 82, W, 2);
 
       /* 2 · Subbar + gold hairline */
       put("Swing Analysis Special · Result card", M, 112, "800 21px " + SANS, INK, "left", 0, "sub-l");
@@ -4542,15 +4544,14 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
       c.textBaseline = "alphabetic"; ls(0);
 
        
-            /* 1 · Masthead — matte black + white wordmark + crimson 4px / gold 2px double rule (2026-12-26 black set) */
-      c.fillStyle = INK; c.fillRect(0, 0, W, 82);
+            /* 1 · Masthead — crimson red + centered white wordmark only + gold 2px bottom rule (2026-12-26 red banner) */
+      c.fillStyle = RED; c.fillRect(0, 0, W, 82);
       var mastWm = (marks && marks.wm) || WM_WHITE;
       var mastWw = (mastWm && mastWm.naturalWidth > 0 && mastWm.naturalHeight > 0) ? 30 * (mastWm.naturalWidth / mastWm.naturalHeight) : 0;
       var bw = wmDraw(c, mastWm, (W - mastWw) / 2, 41, 30);
       if (bw > 0) { trace.push({ tag: "mast-brand", text: "8TONGOLF", x: Math.round((W - bw) / 2), y: 41, w: Math.round(bw * 10) / 10, align: "center", maxW: 0, img: true }); }
       else { put("8TONGOLF", W / 2, 54, "900 38px " + SANS, "#FFFFFF", "center", 0, "mast-brand"); }
-      c.fillStyle = RED; c.fillRect(0, 82, W, 4);
-      c.fillStyle = GOLD; c.fillRect(0, 86, W, 2);
+      c.fillStyle = GOLD; c.fillRect(0, 82, W, 2);
 
        
       put("Swing Analysis Special · Result card", M, 112, "800 21px " + SANS, INK, "left", 0, "sub-l");
@@ -4656,6 +4657,15 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
           window.__resultSealInfo = { kind: d.kind, drawn: false, reason: "no-seal-img" };
           window.__resultSealTagInfo = { kind: d.kind, drawn: false, reason: "no-seal-img" };
         }
+        /* 2026-12-26 pure 6/6 — 100% gauge (1:1 parity with web rid-bar · pure-one sky / pure-two gold) */
+        var pgW = 300, pgH = 10, pgX = M, pgY = mkCy + mkR + 14;
+        c.fillStyle = CREAM; rr(pgX, pgY, pgW, pgH, 5); c.fill();
+        c.save(); rr(pgX, pgY, pgW, pgH, 5); c.clip();
+        c.fillStyle = d.kind === "pure-two" ? GOLD : SKY; c.fillRect(pgX, pgY, pgW, pgH);
+        c.restore();
+        c.strokeStyle = INK; c.lineWidth = 1.6; rr(pgX, pgY, pgW, pgH, 5); c.stroke();
+        put("One Plane " + d.o, pgX, pgY + 28, "800 16px " + SANS, QUIET, "left", 120, "ratio-l");
+        put("Two Plane " + d.t, pgX + pgW, pgY + 28, "800 16px " + SANS, QUIET, "right", 120, "ratio-r");
       }
 
       var figBottom = drawSpotFigure(FIGX, FIGY, FIGW, FIGH, CAPH, d, marks);
@@ -5014,16 +5024,15 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
       c.textBaseline = "alphabetic"; ls(0);
 
        
-            /* 1 · Ribbon — matte black + white wordmark + crimson 4px / gold 2px double rule (2026-12-26 black set) */
-      c.fillStyle = INK; c.fillRect(0, 0, W, 82);
+            /* 1 · Ribbon — crimson red + left '8TONGOLF · Personal Fix Card' + gold 2px bottom rule (2026-12-26 red banner) */
+      c.fillStyle = RED; c.fillRect(0, 0, W, 82);
       var mastWm = (marks && marks.wm) || WM_WHITE;
-      var mastWw = (mastWm && mastWm.naturalWidth > 0 && mastWm.naturalHeight > 0) ? 30 * (mastWm.naturalWidth / mastWm.naturalHeight) : 0;
-      var bw = wmDraw(c, mastWm, (W - mastWw) / 2, 41, 30);
-      if (bw > 0) { trace.push({ tag: "mast-brand", text: "8TONGOLF", x: Math.round((W - bw) / 2), y: 41, w: Math.round(bw * 10) / 10, align: "center", maxW: 0, img: true }); }
-      else { put("8TONGOLF", W / 2, 54, "900 38px " + SANS, "#FFFFFF", "center", 0, "mast-brand"); }
-      ls(1); put("CARD 02 / 02", W - M, 51, "italic 800 26px " + DISP, "#FEFDE1", "right", 0, "mast-card"); ls(0);
-      c.fillStyle = RED; c.fillRect(0, 82, W, 4);
-      c.fillStyle = GOLD; c.fillRect(0, 86, W, 2);
+      var bw = wmDraw(c, mastWm, M, 43, 30);
+      if (bw > 0) { trace.push({ tag: "mast-brand", text: "8TONGOLF", x: M, y: 43, w: Math.round(bw * 10) / 10, align: "left", maxW: 0, img: true }); }
+      else { put("8TONGOLF", M, 54, "900 38px " + SANS, "#FEFDE1", "left", 0, "mast-brand"); bw = c.measureText("8TONGOLF").width; }
+      c.fillStyle = "rgba(254,253,225,.6)"; c.beginPath(); c.arc(M + bw + 18, 43, 3.2, 0, Math.PI * 2); c.fill();
+      put("Personal Fix Card", M + bw + 34, 52, "800 25px " + SANS, "#FEFDE1", "left", W - M - (M + bw + 34), "mast-title");
+      c.fillStyle = GOLD; c.fillRect(0, 82, W, 2);
 
        
       put(identity + " · One Plane " + d.o + " · Two Plane " + d.t, M, 112, "800 21px " + SANS, INK, "left", 0, "sub-l");
@@ -5860,14 +5869,14 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
       c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
       c.textBaseline = "alphabetic"; ls(0);
 
-      /* Top mast — matte black + white wordmark + crimson 4px / gold 2px double rule */
-      c.fillStyle = INK; c.fillRect(0, 0, W, 82);
-      var mw = (WM_WHITE && WM_WHITE.naturalWidth > 0) ? 30 * (WM_WHITE.naturalWidth / WM_WHITE.naturalHeight) : 0;
-      var bw = wmDraw(c, WM_WHITE, (W - mw) / 2, 41, 30);
-      if (bw > 0) trace.push({ tag: "mast-brand", text: "8TONGOLF", x: Math.round((W - bw) / 2), y: 41, w: Math.round(bw * 10) / 10, align: "center", maxW: 0, img: true });
-      else put("8TONGOLF", W / 2, 54, "900 38px " + SANS, "#FFFFFF", "center", 0, "mast-brand");
-      c.fillStyle = RED; c.fillRect(0, 82, W, 4);
-      c.fillStyle = GOLD; c.fillRect(0, 86, W, 2);
+      /* Top mast — crimson red + left '8TONGOLF · Swing Type Finder' + gold 2px bottom rule (2026-12-26 red banner) */
+      c.fillStyle = RED; c.fillRect(0, 0, W, 82);
+      var bw = wmDraw(c, WM_WHITE, M, 43, 30);
+      if (bw > 0) trace.push({ tag: "mast-brand", text: "8TONGOLF", x: M, y: 43, w: Math.round(bw * 10) / 10, align: "left", maxW: 0, img: true });
+      else { put("8TONGOLF", M, 54, "900 38px " + SANS, "#FEFDE1", "left", 0, "mast-brand"); bw = c.measureText("8TONGOLF").width; }
+      c.fillStyle = "rgba(254,253,225,.6)"; c.beginPath(); c.arc(M + bw + 18, 43, 3.2, 0, Math.PI * 2); c.fill();
+      put("Swing Type Finder", M + bw + 34, 52, "800 25px " + SANS, "#FEFDE1", "left", W - M - (M + bw + 34), "mast-title");
+      c.fillStyle = GOLD; c.fillRect(0, 82, W, 2);
 
       /* RESULT pill */
       ls(2.5); c.font = "900 21px " + SANS;
@@ -6178,14 +6187,14 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
     c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
     c.textBaseline = "alphabetic"; ls(0);
 
-    /* Top mast — matte black + white wordmark + crimson 4px / gold 2px double rule */
-    c.fillStyle = INK; c.fillRect(0, 0, W, 82);
-    var mw = (WM_WHITE && WM_WHITE.naturalWidth > 0) ? 30 * (WM_WHITE.naturalWidth / WM_WHITE.naturalHeight) : 0;
-    var bw = wmDraw(c, WM_WHITE, (W - mw) / 2, 41, 30);
-    if (bw > 0) trace.push({ tag: "mast-brand", text: "8TONGOLF", x: Math.round((W - bw) / 2), y: 41, w: Math.round(bw * 10) / 10, align: "center", maxW: 0, img: true });
-    else put("8TONGOLF", W / 2, 54, "900 38px " + SANS, "#FFFFFF", "center", 0, "mast-brand");
-    c.fillStyle = RED; c.fillRect(0, 82, W, 4);
-    c.fillStyle = GOLD; c.fillRect(0, 86, W, 2);
+    /* Top mast — crimson red + left '8TONGOLF · Swing Type Finder' + gold 2px bottom rule (2026-12-26 red banner) */
+    c.fillStyle = RED; c.fillRect(0, 0, W, 82);
+    var bw = wmDraw(c, WM_WHITE, M, 43, 30);
+    if (bw > 0) trace.push({ tag: "mast-brand", text: "8TONGOLF", x: M, y: 43, w: Math.round(bw * 10) / 10, align: "left", maxW: 0, img: true });
+    else { put("8TONGOLF", M, 54, "900 38px " + SANS, "#FEFDE1", "left", 0, "mast-brand"); bw = c.measureText("8TONGOLF").width; }
+    c.fillStyle = "rgba(254,253,225,.6)"; c.beginPath(); c.arc(M + bw + 18, 43, 3.2, 0, Math.PI * 2); c.fill();
+    put("Swing Type Finder", M + bw + 34, 52, "800 25px " + SANS, "#FEFDE1", "left", W - M - (M + bw + 34), "mast-title");
+    c.fillStyle = GOLD; c.fillRect(0, 82, W, 2);
 
     ls(4); put("8TONGOLF  ·  SWING TEXTBOOK VOL. 01", W / 2, 190, "900 26px " + SANS, INK, "center", CW, "top-brand"); ls(0);
     put("MY SWING TYPE", W / 2, 282, "italic 700 34px " + DISP, RED, "center", CW, "kicker");
