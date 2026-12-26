@@ -1652,6 +1652,29 @@ html.dark .save-jump .sj-main b{color:#FEFDE1 !important}
 html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear-gradient(to bottom,#8F1216 0 4px,#D4A72C 4px 6px,transparent 6px) !important}
 
 @media (max-width:959.98px){ .site-foot{margin-left:-16px !important;margin-right:-16px !important} }
+
+/* ══ 2026-12-26 final — one-line matte black banner (wordmark left · EN/KR pill right) + crimson 4px / gold 2px double rule; yellow subtitle/meta/util-bar removed ══ */
+.mast{background-color:#14171A !important;background-image:linear-gradient(to bottom,#8F1216 0 4px,#D4A72C 4px 6px) !important;background-repeat:no-repeat !important;background-size:100% 6px !important;background-position:bottom !important;border-top:0 !important;border-bottom:0 !important}
+.ribbon{background:#14171A !important;border-bottom:0 !important;min-height:52px !important;padding:0 12px !important;align-items:center !important;justify-content:flex-start !important;gap:8px}
+.ribbon .rb1{display:inline-flex;align-items:center;height:auto !important;flex:0 0 auto}
+.ribbon .rb1::after{display:none !important;content:none !important}
+.ribbon .rb1 .rb-wm{display:block;height:19px !important;width:auto !important;object-fit:contain;object-position:left center}
+.ribbon .rb2,.ribbon .vol,.mast-sub{display:none !important}
+.mast-sub::after{display:none !important}
+.util-bar{display:none !important}
+.ribbon .ribbon-lang{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:34px;padding:0 14px;border:1px solid rgba(212,167,44,.85);border-radius:999px;background:rgba(255,255,255,.04);color:#FEFDE1 !important;font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.08em;line-height:1;text-decoration:none;white-space:nowrap}
+.ribbon .ribbon-lang:active{transform:scale(.97);background:rgba(212,167,44,.28)}
+#resHero .res-hero-c .seal-img{width:72px !important;height:72px !important}
+#resHero .res-hero-c .seal-tag{font-size:10px !important;padding:2px 9px !important}
+#resHero .res-hero-r .spot-pl{left:9px !important;bottom:6px !important}
+#resHero .res-hero-r .spot-pl.r{right:9px !important}
+@media (min-width:960px){
+  .ribbon{min-height:66px !important;padding:0 var(--px) !important}
+  .ribbon .rb1 .rb-wm{height:clamp(19px,1.5vw,28px) !important}
+  .ribbon .ribbon-lang{min-width:56px;min-height:38px;font-size:13px;padding:0 18px}
+  #resHero .res-hero-c .seal-img{width:clamp(72px,7.4vw,128px) !important;height:clamp(72px,7.4vw,128px) !important}
+  #resHero .res-hero-c .seal-tag{font-size:clamp(10px,.8vw,16px) !important;padding:2px 11px !important}
+}
 </style>
 <style id="en-card01-mobile-fit-20261226">
 /* 2026-12-26 EN ≤959px: real webfont (Inter · Playfair Display) metrics — long English strings wrap instead of clipping in the 3-col result hero */
@@ -1667,12 +1690,11 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
 <div class="app" id="app">
 
   <header class="mast">
-    <div class="ribbon"><span class="rb1"><img class="rb-wm" src="../assets/logo_wordmark_white.png" width="2400" height="243" alt="8TONGOLF"></span><span class="rb2">Swing Type Finder</span><span class="vol">VOL. 01</span></div>
+    <div class="ribbon"><span class="rb1"><img class="rb-wm" src="../assets/logo_wordmark_white.png" width="2400" height="243" alt="8TONGOLF"></span><a class="util-btn en-link ribbon-lang" id="krSwitch" href="https://check.8tongolf.com/" hreflang="ko" lang="ko" aria-label="Korean version">KR</a></div>
     <div class="mast-sub"><span>SWING ANALYSIS SPECIAL</span><span class="ms-r">SWING FUNDAMENTALS · VOL. 01</span></div>
     <div class="util-bar" id="utilBar">
       <span class="offline-badge on" id="offlineBadge" role="status" aria-live="polite">● Online</span>
       <span class="util-sp" aria-hidden="true"></span>
-      <a class="util-btn en-link" id="krSwitch" href="https://check.8tongolf.com/" hreflang="ko" lang="ko" aria-label="Korean version">KR</a>
       <button type="button" class="util-btn" id="textSizeToggle" aria-pressed="false" aria-label="Text size normal / large">Text</button>
       <button type="button" class="util-btn" id="darkToggle" aria-pressed="false" aria-label="Night mode">🌙 Night</button>
       <button type="button" class="util-btn" id="pwaBtn" aria-label="Add to Home Screen guide">📲 Home</button>
@@ -1831,7 +1853,7 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
         <a class="sb-kakao" href="mailto:hello@8tongolf.com?subject=%5B8TONGOLF%5D%201%3A1%20Swing%20Check%20Inquiry&body=Hello%2C%20I%20just%20took%20the%20swing%20check." target="_blank" rel="noopener">✉️ Email 1:1 lesson inquiry</a>
       </div>
       
-      <div class="res-eyebrow"><span class="res-kicker">RESULT · YOUR SWING TYPE</span><span class="res-cardno" aria-hidden="true">CARD 01 / 02</span></div>
+      <div class="res-eyebrow"><span class="res-kicker">RESULT · YOUR SWING TYPE</span></div>
       <div class="res-hero" id="resHero">
         <div class="res-hero-l">
           <h2 class="res-title" id="resTitle">Your Swing Type</h2>
@@ -3010,7 +3032,7 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
         + '<div class="rid-nums"><span>One Plane ' + d.o + '</span><span>Two Plane ' + d.t + '</span></div>';
       var pureLegend = '<div class="rid-legend">Left: One Plane · Right: Two Plane</div>';
       idBox.innerHTML = '<div class="rid-row"><img class="rid-mark" src="../assets/mark_' + (dkSide === "one" ? "oneplane" : "twoplane") + '.png" alt="" width="44" height="44" decoding="async"><span class="rid-chip">' + esc(resultPhotoIdentity(d)) + '</span></div>'
-        + (d.kind === "mixed" ? mixGauge : pureLegend);
+        + (d.kind === "mixed" ? mixGauge : "");
       idBox.hidden = false;
     }
      
@@ -3502,105 +3524,272 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
     try { c.drawImage(wm, x, cy - h / 2, w, h); return w; } catch (e) { return 0; }
   }
 
+  /* ── Save my result card · 1080×1080 PNG (2026-12-26 black set: matte black mast/footer + crimson 4px/gold 2px double rule + QR) ── */
   function drawResultCard(d) {
-    var W = 1080, H = 1080, M = 64;
+    var W = 1080, H = 1080, M = 60;
     var cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     var c = cv.getContext("2d");
     if (!c) throw new Error("canvas 2d unavailable");
-    var INK = "#14171A", RED = "#8F1216", YEL = "#89CADC", SKY = "#89CADC", CRM = "#FEFDE1",
-        QUIET = "#5A5E62", WHITE = "#FFFFFF", GOLD_TINT = "#FEFDE1";
-    var SANS = "'Inter', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
-    var SERIF = "'Playfair Display', 'Nanum Myeongjo', serif";
-    var DISP = "'Playfair Display', Georgia, serif";
-    var i;
-
-    c.fillStyle = WHITE; c.fillRect(0, 0, W, H);
-    c.textBaseline = "alphabetic";
-
-     
-    c.fillStyle = RED; c.fillRect(0, 0, W, 92);
-    c.fillStyle = WHITE; c.textAlign = "left"; c.font = "900 46px " + SANS;
-    if (!wmDraw(c, WM_WHITE, M, 47, 36)) c.fillText("8TONGOLF", M, 62);
-    c.textAlign = "right"; c.font = "italic 700 30px " + DISP;
-    c.fillText("ONE PLANE vs. TWO PLANE", W - M, 60);
-    c.fillStyle = INK; c.fillRect(0, 92, W, 6);
-
-     
-    c.textAlign = "left"; c.fillStyle = INK; c.font = "800 26px " + SANS;
-    c.fillText("Swing Type Finder · 6-step self check", M, 136);
-    c.textAlign = "right"; c.fillStyle = RED; c.font = "italic 700 26px " + DISP;
-    c.fillText("VOL. 01", W - M, 136);
-    c.fillStyle = INK; c.fillRect(M, 150, W - M * 2, 2);
-
-    /* RESULT kicker */
-    var kick = "RESULT · YOUR SWING TYPE";
-    c.font = "900 26px " + SANS; c.textAlign = "left";
-    var kw = c.measureText(kick).width + 28;
-    c.fillStyle = RED; c.fillRect(M, 172, kw, 46);
-    c.fillStyle = WHITE; c.fillText(kick, M + 14, 205);
-
-     
-    var titleText = d.kind === "pure-one" ? "Pure One Plane" : (d.kind === "pure-two" ? "Pure Two Plane" : "Mixed");
-    var ts = fitFontSize(c, titleText, "700", 112, SERIF, W - M * 2);
-    c.fillStyle = INK; c.textAlign = "left"; c.font = "700 " + ts + "px " + SERIF;
-    c.fillText(titleText, M, 344);
-    var scoreText = "One Plane " + d.o + " · Two Plane " + d.t + (d.kind === "mixed" ? "" : "  ·  6/6");
-    c.fillStyle = QUIET; c.font = "800 40px " + SANS;
-    c.fillText(scoreText, M + 2, 404);
-
-     
-    var by = 430, bh = 132, bw = (W - M * 2 - 20) / 2;
-    function scoreBox(x, bg, label, n, fg) {
-      c.fillStyle = bg; c.fillRect(x, by, bw, bh);
-      c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(x + 1.5, by + 1.5, bw - 3, bh - 3);
-      c.fillStyle = fg; c.textAlign = "left"; c.font = "900 32px " + SANS;
-      c.fillText(label, x + 22, by + 50);
-      c.textAlign = "right"; c.font = "900 92px " + DISP;
-      c.fillText(String(n), x + bw - 24, by + 108);
+    var PAPER = "#FAF8F4", WHITE = "#FFFFFF", INK = "#14171A", RED = "#8F1216",
+        QUIET = "#4A4F55", LINE = "#DCD6C8", SKY = "#89CADC", CREAM = "#FEFDE1",
+        CREAM_LINE = "#DDD8A8", GOLD = "#D4A72C", GOLD_TXT = "#E3BD5B", SOFT_LINE = "#E9E3D6";
+    var SANS = "'Inter', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif", SERIF = "'Playfair Display', 'Nanum Myeongjo', serif", DISP = "'Playfair Display', Georgia, serif";
+    var CW = W - M * 2;
+    var i, ri;
+    var isMixed = d.kind === "mixed";
+    var tier = resultTier(d);
+    var FOOT_H = 172, FOOT_TOP = H - FOOT_H, LIMIT = FOOT_TOP - 14;
+    var trace = [];
+    function ls(px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
+    function rr(x, y, w, h, r) { rrect(c, x, y, w, h, r); }
+    function wrap(text, maxW) {
+      var out = [], cur = "", i, wi;
+      var words = String(text).split(" ");
+      for (wi = 0; wi < words.length; wi++) {
+        var wd = words[wi];
+        var test = cur ? (cur + " " + wd) : wd;
+        if (c.measureText(test).width <= maxW) { cur = test; continue; }
+        if (cur) { out.push(cur); cur = ""; }
+        if (c.measureText(wd).width > maxW) {
+          var ch = "";
+          for (i = 0; i < wd.length; i++) {
+            var nxt = ch + wd.charAt(i);
+            if (c.measureText(nxt).width > maxW && ch) { out.push(ch); ch = wd.charAt(i); }
+            else ch = nxt;
+          }
+          cur = ch;
+        } else cur = wd;
+      }
+      if (cur) out.push(cur);
+      return out;
     }
-    scoreBox(M, SKY, "One Plane", d.o, INK);
-    scoreBox(M + bw + 20, CRM, "Two Plane", d.t, INK);
+    function put(txt, x, y, font, color, align, maxW, tag) {
+      c.font = font; c.fillStyle = color; c.textAlign = align || "left";
+      var w = c.measureText(txt).width;
+      c.fillText(txt, x, y);
+      trace.push({ tag: tag || "", text: String(txt), x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, w: Math.round(w * 10) / 10, align: align || "left", maxW: maxW || 0 });
+      return w;
+    }
+    function wrapRuns(runs, maxW) {
+      var tokens = [];
+      runs.forEach(function (rn) {
+        var parts = String(rn.t).split(/(\s+)/).filter(function (s) { return s.length; });
+        parts.forEach(function (pt) { tokens.push({ t: pt, font: rn.font, color: rn.color }); });
+      });
+      var lines = [], line = [], lw = 0;
+      function pushLine() { if (line.length) { lines.push({ toks: line, w: lw }); line = []; lw = 0; } }
+      tokens.forEach(function (tk) {
+        c.font = tk.font;
+        var w = c.measureText(tk.t).width;
+        var isSpace = /^\s+$/.test(tk.t);
+        if (!isSpace && lw > 0 && lw + w > maxW) pushLine();
+        if (isSpace && lw === 0) return;
+        line.push({ t: tk.t, font: tk.font, color: tk.color, w: w });
+        lw += w;
+      });
+      pushLine();
+      return lines;
+    }
+    function paint(k, xg) {
+      trace = [];
+      var sf = k;
+      c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
+      c.textBaseline = "alphabetic"; ls(0);
 
-     
-    c.fillStyle = INK; c.textAlign = "left"; c.font = "900 28px " + SANS;
-    c.fillText("My 6 steps", M, 612);
-    c.textAlign = "right"; c.fillStyle = QUIET; c.font = "700 22px " + SANS;
-    c.fillText("One Plane · Two Plane by step", W - M, 612);
-    c.fillStyle = INK; c.fillRect(M, 624, W - M * 2, 4);
+      /* 1 · Masthead — matte black + white wordmark + crimson 4px / gold 2px double rule */
+      c.fillStyle = INK; c.fillRect(0, 0, W, 82);
+      var mw = (WM_WHITE && WM_WHITE.naturalWidth > 0) ? 30 * (WM_WHITE.naturalWidth / WM_WHITE.naturalHeight) : 0;
+      var bw = wmDraw(c, WM_WHITE, (W - mw) / 2, 41, 30);
+      if (bw > 0) trace.push({ tag: "mast-brand", text: "8TONGOLF", x: Math.round((W - bw) / 2), y: 41, w: Math.round(bw * 10) / 10, align: "center", maxW: 0, img: true });
+      else put("8TONGOLF", W / 2, 54, "900 38px " + SANS, "#FFFFFF", "center", 0, "mast-brand");
+      c.fillStyle = RED; c.fillRect(0, 82, W, 4);
+      c.fillStyle = GOLD; c.fillRect(0, 86, W, 2);
 
-    var cy = 634, ch = 43, cg = 7;
-    for (i = 0; i < 6; i++) {
-      var y = cy + i * (ch + cg);
-      var isOne = state[i] === "one";
-      var valKo = isOne ? "One Plane" : "Two Plane";
-      c.fillStyle = isOne ? SKY : CRM; c.fillRect(M, y, W - M * 2, ch);
-      c.strokeStyle = INK; c.lineWidth = 2.5; c.strokeRect(M + 1.25, y + 1.25, W - M * 2 - 2.5, ch - 2.5);
-      c.fillStyle = INK; c.fillRect(M, y, 64, ch);
-      c.fillStyle = GOLD_TINT; c.textAlign = "center"; c.font = "900 24px " + DISP;
-      c.fillText(pad2(i + 1), M + 32, y + 30);
-      c.textAlign = "left"; c.fillStyle = INK;
-      var line = STEPS[i].name + " : " + valKo;
-      var lfs = fitFontSize(c, line, "800", 26, SANS, W - M * 2 - 64 - 24);
-      c.font = "800 " + lfs + "px " + SANS;
-      c.fillText(line, M + 82, y + 30);
+      /* 2 · Subbar + gold hairline */
+      put("Swing Analysis Special · Result card", M, 112, "800 21px " + SANS, INK, "left", 0, "sub-l");
+      c.fillStyle = GOLD; c.fillRect(M, 121, CW, 3);
+      c.fillStyle = "rgba(20,23,26,.16)"; c.fillRect(0, 124, W, 1);
+
+      /* 3 · RESULT pill */
+      ls(2); c.font = "900 19px " + SANS;
+      var pillTxt = "RESULT · YOUR SWING TYPE";
+      var pillW = c.measureText(pillTxt).width + 34;
+      c.fillStyle = RED; rr(M, 134, pillW, 34, 4); c.fill();
+      put(pillTxt, M + 17, 157, "900 19px " + SANS, "#FFFFFF", "left", pillW - 20, "pill"); ls(0);
+
+      /* 4 · Hero — title + score + meta + 3-tier lock badge */
+      var titleKo = d.kind === "pure-one" ? "Pure One Plane" : (d.kind === "pure-two" ? "Pure Two Plane" : "Mixed");
+      var scoreTxt = isMixed ? ("(One Plane " + d.o + " · Two Plane " + d.t + ")") : "(6/6)";
+      var enTitle = d.kind === "pure-one" ? "ONE PLANE SWING" : (d.kind === "pure-two" ? "TWO PLANE SWING" : "MIXED SWING");
+      var ts = 92, ss = 38, tw0 = 0, sw0 = 0;
+      while (ts > 44) {
+        c.font = "900 " + ts + "px " + SERIF; tw0 = c.measureText(titleKo).width;
+        c.font = "900 " + ss + "px " + SANS; sw0 = c.measureText(scoreTxt).width;
+        if (tw0 + 12 + sw0 <= CW) break;
+        ts -= 4; ss = Math.max(24, Math.round(ts * 0.44));
+      }
+      put(titleKo, M, 250, "900 " + ts + "px " + SERIF, INK, "left", CW, "hero-title");
+      put(scoreTxt, M + tw0 + 12, 250, "900 " + ss + "px " + SANS, INK, "left", CW - tw0 - 12, "hero-score");
+      ls(1); var mfs = 19; var mTxt = enTitle + " · One Plane " + d.o + " · Two Plane " + d.t; c.font = "800 " + mfs + "px " + SANS;
+      while (mfs > 12 && c.measureText(mTxt).width > CW) { mfs -= 1; c.font = "800 " + mfs + "px " + SANS; }
+      put(mTxt, M, 279, "800 " + mfs + "px " + SANS, QUIET, "left", CW, "hero-meta"); ls(0);
+
+      ls(1); var bfs = 20; c.font = "900 " + bfs + "px " + SANS;
+      while (bfs > 13 && c.measureText(tier.badge).width + 44 > CW) { bfs -= 1; c.font = "900 " + bfs + "px " + SANS; }
+      var badgeW = Math.min(CW, c.measureText(tier.badge).width + 44), badgeY = 292, badgeH = 38;
+      var bg = c.createLinearGradient(M, 0, M + badgeW, 0);
+      if (tier.key === "danger") { bg.addColorStop(0, "#C4161C"); bg.addColorStop(0.55, "#9E0B0F"); bg.addColorStop(1, "#7C0609"); }
+      else if (tier.key === "warn") { bg.addColorStop(0, "#FFD98A"); bg.addColorStop(0.5, "#E8A21C"); bg.addColorStop(1, "#C4830A"); }
+      else { bg.addColorStop(0, "#F3DC92"); bg.addColorStop(0.52, "#D9AE38"); bg.addColorStop(1, "#BE8F1B"); }
+      c.fillStyle = bg; rr(M, badgeY, badgeW, badgeH, badgeH / 2); c.fill();
+      c.strokeStyle = tier.key === "danger" ? "#5E0508" : (tier.key === "warn" ? "#A36A00" : "#B08517"); c.lineWidth = 2; rr(M, badgeY, badgeW, badgeH, badgeH / 2); c.stroke();
+      put(tier.badge, M + 22, badgeY + 26.5, "900 " + bfs + "px " + SANS, tier.key === "danger" ? "#FFFFFF" : "#1A1408", "left", badgeW - 16, "tier-badge"); ls(0);
+      put(tier.line, M, badgeY + badgeH + 24, "900 21px " + SANS, tier.key === "danger" ? "#9E0B0F" : (tier.key === "warn" ? "#9A5A00" : INK), "left", CW, "tier-line");
+
+      /* 5 · Divider */
+      var divY = 376;
+      c.fillStyle = INK; c.fillRect(M, divY, CW, 3);
+
+      /* 6 · 01~06 stamp tiles */
+      var stHeadY = divY + 26 + Math.round(xg * 0.5);
+      put("My 6 steps · STAMP 01~06", M, stHeadY, "900 20px " + SANS, INK, "left", 0, "stamp-h");
+      put(isMixed ? "Red border = mixed step" : "Number · color = the condition you chose", W - M, stHeadY, "700 17px " + SANS, QUIET, "right", 0, "stamp-sub");
+      var stY = stHeadY + 12, stH = 96, stGap = 8, stW = (CW - stGap * 5) / 6;
+      var mixSet = {};
+      if (isMixed) d.minority.forEach(function (ix) { mixSet[ix] = 1; });
+      for (i = 0; i < 6; i++) {
+        var sx = M + i * (stW + stGap), isOne = state[i] === "one", isMix = !!mixSet[i];
+        c.fillStyle = isOne ? SKY : CREAM;
+        rr(sx, stY, stW, stH, 10); c.fill();
+        var bLw = isMix ? 4 : 1.6;
+        c.strokeStyle = isMix ? RED : (isOne ? "rgba(20,23,26,.30)" : CREAM_LINE);
+        c.lineWidth = bLw;
+        rr(sx + bLw / 2, stY + bLw / 2, stW - bLw, stH - bLw, 9); c.stroke();
+        put(pad2(i + 1), sx + 12, stY + 27, "900 19px " + DISP, INK, "left", 0, "stamp-num");
+        var bcx = sx + stW - 20, bcy = stY + 20;
+        c.beginPath(); c.arc(bcx, bcy, 10, 0, Math.PI * 2); c.fillStyle = RED; c.fill();
+        if (isMix) {
+          c.fillStyle = "#FFFFFF"; c.font = "900 15px " + SANS; c.textAlign = "center";
+          c.fillText("!", bcx, bcy + 5);
+          trace.push({ tag: "stamp-bang", text: "!", x: bcx, y: bcy + 5, w: 8, align: "center", maxW: 0 });
+        } else {
+          c.beginPath(); c.moveTo(bcx - 4.6, bcy + 0.4); c.lineTo(bcx - 1.4, bcy + 3.8); c.lineTo(bcx + 4.8, bcy - 3.2);
+          c.strokeStyle = "#FFFFFF"; c.lineWidth = 2.4; c.lineCap = "round"; c.lineJoin = "round"; c.stroke();
+        }
+        put(isOne ? "One" : "Two", sx + stW / 2, stY + 67, "900 33px " + SANS, INK, "center", stW - 12, "stamp-val");
+        put(SHORT_LABELS[i], sx + stW / 2, stY + 87, "800 16px " + SANS, INK, "center", stW - 10, "stamp-lab");
+      }
+      var stampsBottom = stY + stH;
+
+      /* 7 · 10-SECOND SUMMARY card */
+      var rows = resultPhotoSummary(d);
+      var sumTop = stampsBottom + 16 + xg, padX = 20;
+      var chipW = 162, chipH = 30;
+      var valX = M + padX + chipW + 14, valMaxW = CW - padX * 2 - chipW - 14;
+      var valFs = Math.round(21 * sf), valLH = Math.round(27 * sf);
+      var valFont = "800 " + valFs + "px " + SANS;
+      var rowPad = Math.round(7 * sf), sumHeadH = Math.round(40 * sf);
+      c.font = valFont;
+      var wrapped = rows.map(function (r) { return wrap(r.v, valMaxW); });
+      var rowHs = wrapped.map(function (ln) { return Math.max(chipH, ln.length * valLH) + rowPad * 2; });
+      var rowsH = 0; for (ri = 0; ri < rowHs.length; ri++) rowsH += rowHs[ri];
+      var sumH = sumHeadH + rowsH + 6;
+
+      c.fillStyle = WHITE; rr(M, sumTop, CW, sumH, 14); c.fill();
+      c.strokeStyle = LINE; c.lineWidth = 1.6; rr(M + 0.8, sumTop + 0.8, CW - 1.6, sumH - 1.6, 14); c.stroke();
+      c.save(); rr(M, sumTop, CW, sumH, 14); c.clip();
+      c.fillStyle = RED; c.fillRect(M, sumTop, CW, 6);
+      c.restore();
+      ls(1.2); put("10-SECOND SUMMARY", M + padX, sumTop + Math.round(31 * sf), "900 " + Math.round(19 * sf) + "px " + SANS, RED, "left", CW - padX * 2, "sum-h"); ls(0);
+
+      var ry = sumTop + sumHeadH;
+      for (ri = 0; ri < rows.length; ri++) {
+        var rh = rowHs[ri];
+        if (ri > 0) { c.fillStyle = SOFT_LINE; c.fillRect(M + padX, ry, CW - padX * 2, 1.2); }
+        var chipY = ry + (rh - chipH) / 2;
+        c.fillStyle = CREAM; rr(M + padX, chipY, chipW, chipH, 4); c.fill();
+        c.strokeStyle = CREAM_LINE; c.lineWidth = 1.5; rr(M + padX + 0.75, chipY + 0.75, chipW - 1.5, chipH - 1.5, 4); c.stroke();
+        put(rows[ri].k, M + padX + chipW / 2, chipY + 20.5, "900 16px " + SANS, INK, "center", chipW - 12, "sum-k");
+        var linesArr = wrapped[ri];
+        var blockH = linesArr.length * valLH;
+        var blockTop = ry + (rh - blockH) / 2;
+        for (var li = 0; li < linesArr.length; li++) put(linesArr[li], valX, blockTop + Math.round(valFs * 0.94) + li * valLH, valFont, INK, "left", valMaxW, "sum-v");
+        ry += rh;
+      }
+      var sumBottom = sumTop + sumH;
+
+      /* 8 · Practice separation rule box (cream + gold left bar) */
+      var remTop = sumBottom + 16 + Math.round(xg * 0.6), pPadX = 20, remPadX = 14, remPadY = Math.round(9 * sf);
+      var remFs = Math.round(17.5 * sf), remLH = Math.round(22 * sf);
+      var ruleBold = "900 " + remFs + "px " + SANS, ruleReg = "700 " + remFs + "px " + SANS;
+      var ruleTail = PRACTICE_RULE.replace("Practice rule: ", "");
+      var ruleRuns = [
+        { t: "Practice rule: ", font: ruleBold, color: RED },
+        { t: ruleTail, font: ruleReg, color: INK }
+      ];
+      var remW = CW - pPadX * 2 - remPadX * 2 - 8;
+      var remLines = wrapRuns(ruleRuns, remW);
+      var remH = remPadY * 2 + remLines.length * remLH;
+      c.fillStyle = CREAM; rr(M + pPadX, remTop, CW - pPadX * 2, remH, 8); c.fill();
+      c.strokeStyle = CREAM_LINE; c.lineWidth = 1.6; rr(M + pPadX + 0.8, remTop + 0.8, CW - pPadX * 2 - 1.6, remH - 1.6, 8); c.stroke();
+      c.fillStyle = GOLD; rr(M + pPadX, remTop + 8, 5, remH - 16, 2.5); c.fill();
+      for (var rli = 0; rli < remLines.length; rli++) {
+        var ln = remLines[rli];
+        var lx = M + pPadX + remPadX + 8;
+        var ly = remTop + remPadY + Math.round(remFs * 0.95) + 2 + rli * remLH;
+        var lineTxt = "";
+        for (var ti = 0; ti < ln.toks.length; ti++) {
+          var tk = ln.toks[ti];
+          c.font = tk.font; c.fillStyle = tk.color; c.textAlign = "left";
+          c.fillText(tk.t, lx, ly);
+          lx += tk.w; lineTxt += tk.t;
+        }
+        trace.push({ tag: "rule", text: lineTxt, x: M + pPadX + remPadX + 8, y: ly, w: Math.round(ln.w * 10) / 10, align: "left", maxW: remW + 2 });
+      }
+      return remTop + remH;
     }
 
-     
-    c.fillStyle = INK; c.fillRect(0, 946, W, 134);
-    c.textAlign = "left";
-    var lead = "8-second self check → ";
-    var url = "check.8tongolf.com/en/";
-    var bfs = 28;
-    c.font = "900 " + bfs + "px " + SANS;
-    while (bfs > 18 && c.measureText(lead).width + c.measureText(url).width > W - M * 2 - 2) {
-      bfs -= 1; c.font = "900 " + bfs + "px " + SANS;
+    var bottom0 = paint(1, 0);
+    var k = 1;
+    while (bottom0 > LIMIT && k > 0.70) {
+      k = Math.round((k - 0.03) * 100) / 100;
+      bottom0 = paint(k, 0);
     }
-    c.fillStyle = YEL; c.fillText(lead, M, 1008);
-    var lw = c.measureText(lead).width;
-    c.fillStyle = WHITE; c.fillText(url, M + lw, 1008);
-    c.fillStyle = "#C9C6BF"; c.font = "700 25px " + SANS;
-    c.fillText("Shared with everyone · Coach Yuntaek Kim · 8TONGOLF (@8tongolf)", M, 1052);
+    var slack = LIMIT - bottom0;
+    var xg = Math.max(0, Math.min(34, slack / 4));
+    var bottom = paint(k, xg);
+
+    /* 9 · Footer — matte black + crimson 4px / gold 2px double rule + white wordmark + QR */
+    c.fillStyle = INK; c.fillRect(0, FOOT_TOP, W, FOOT_H);
+    c.fillStyle = RED; c.fillRect(0, FOOT_TOP, W, 4);
+    c.fillStyle = GOLD; c.fillRect(0, FOOT_TOP + 4, W, 2);
+
+    var qm = QR_MATRICES.share;
+    var qn = qm.length, qmod = 3, qpad = 8;
+    var qbox = qn * qmod + qpad * 2;
+    var qx = W - M - qbox, qy = FOOT_TOP + 16;
+    c.fillStyle = WHITE; rr(qx, qy, qbox, qbox, 8); c.fill();
+    c.fillStyle = "#14171A";
+    for (var qyy = 0; qyy < qn; qyy++) {
+      var qrow = qm[qyy];
+      for (var qxx = 0; qxx < qn; qxx++) {
+        if (qrow.charAt(qxx) === "1") c.fillRect(qx + qpad + qxx * qmod, qy + qpad + qyy * qmod, qmod, qmod);
+      }
+    }
+    put("8-sec check", qx + qbox / 2, FOOT_TOP + 154, "800 15px " + SANS, GOLD_TXT, "center", qbox + 24, "foot-qr-cap");
+
+    var leftMaxW = qx - M - 22;
+    var fwm = wmDraw(c, WM_WHITE, M, FOOT_TOP + 46, 42);
+    if (fwm > 0) {
+      trace.push({ tag: "foot-brand", text: "8TONGOLF", x: M, y: FOOT_TOP + 46, w: Math.round(fwm * 10) / 10, align: "left", maxW: 0, img: true });
+      put("Coach Yuntaek Kim · @8tongolf", M, FOOT_TOP + 102, "700 22px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
+    } else {
+      put("8TONGOLF · Coach Yuntaek Kim · @8tongolf", M, FOOT_TOP + 92, "700 22px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
+    }
+    put("ONE PLANE SWING SPECIALIST", M, FOOT_TOP + 140, "800 13px " + SANS, GOLD, "left", leftMaxW, "foot-tag");
+
+    window.__resultCard1080Info = { w: W, h: H, kind: d.kind, o: d.o, t: d.t, k: k, xg: xg, bottom: bottom, limit: LIMIT, footerTop: FOOT_TOP, trace: trace };
     return cv;
   }
 
@@ -3700,7 +3889,7 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
    
   var PRACTICE_PLANE = {
     one: { title: "One Plane Swinger", main: "in-to-in body rotation drill · keep a ball between the arms and turn the body", sub: "" },
-    two: { title: "Two Plane Swinger", main: "Throw toward 1 o’clock with your back turned · two-plane practice (take lessons from one side only)", sub: "" }
+    two: { title: "Two Plane Swinger", main: "Throw toward 1 o’clock with your back turned · two-plane practice", sub: "" }
   };
   var PRACTICE_LABEL = { ok: "✔ My practice (O)", bad: "✖ Their practice (X) · tangles" };
   var PRACTICE_COPY = {
@@ -4322,7 +4511,7 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
       var capTxt = isM ? MIXED_COLLIDE : "Same swing, opposite conditions · the bright side is my swing";
       var cfs = 16;
       c.font = "900 " + cfs + "px " + SANS;
-      while (cfs > 11 && c.measureText(capTxt).width > w - 18) { cfs -= 1; c.font = "900 " + cfs + "px " + SANS; }
+      while (cfs > 10 && c.measureText(capTxt).width > w - 14) { cfs -= 1; c.font = "900 " + cfs + "px " + SANS; }
       put(capTxt, x + w / 2, y + h + 19, "900 " + cfs + "px " + SANS, "#FFFFFF", "center", w - 12, "spot-cap");
 
       c.restore();
@@ -4343,13 +4532,15 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
       c.textBaseline = "alphabetic"; ls(0);
 
        
-      c.fillStyle = RED; c.fillRect(0, 0, W, 82);
-      var bw = wmDraw(c, (marks && marks.wm) || WM_WHITE, M, 43, 30);
-      if (bw > 0) { trace.push({ tag: "mast-brand", text: "8TONGOLF", x: M, y: 43, w: Math.round(bw * 10) / 10, align: "left", maxW: 0, img: true }); }
-      else { put("8TONGOLF", M, 54, "900 38px " + SANS, CREAM, "left", 0, "mast-brand"); bw = c.measureText("8TONGOLF").width; }
-      c.fillStyle = "rgba(254,253,225,.6)"; c.beginPath(); c.arc(M + bw + 18, 43, 3.2, 0, Math.PI * 2); c.fill();
-      put("Swing Type Finder", M + bw + 34, 52, "800 25px " + SANS, CREAM, "left", 0, "mast-title");
-      c.fillStyle = INK; c.fillRect(0, 82, W, 6);
+            /* 1 · Masthead — matte black + white wordmark + crimson 4px / gold 2px double rule (2026-12-26 black set) */
+      c.fillStyle = INK; c.fillRect(0, 0, W, 82);
+      var mastWm = (marks && marks.wm) || WM_WHITE;
+      var mastWw = (mastWm && mastWm.naturalWidth > 0 && mastWm.naturalHeight > 0) ? 30 * (mastWm.naturalWidth / mastWm.naturalHeight) : 0;
+      var bw = wmDraw(c, mastWm, (W - mastWw) / 2, 41, 30);
+      if (bw > 0) { trace.push({ tag: "mast-brand", text: "8TONGOLF", x: Math.round((W - bw) / 2), y: 41, w: Math.round(bw * 10) / 10, align: "center", maxW: 0, img: true }); }
+      else { put("8TONGOLF", W / 2, 54, "900 38px " + SANS, "#FFFFFF", "center", 0, "mast-brand"); }
+      c.fillStyle = RED; c.fillRect(0, 82, W, 4);
+      c.fillStyle = GOLD; c.fillRect(0, 86, W, 2);
 
        
       put("Swing Analysis Special · Result card", M, 112, "800 21px " + SANS, INK, "left", 0, "sub-l");
@@ -4362,7 +4553,6 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
       var pillW = c.measureText(pillTxt).width + 34;
       c.fillStyle = RED; rr(M, 134, pillW, 34, 4); c.fill();
       put(pillTxt, M + 17, 157, "900 19px " + SANS, "#FFFFFF", "left", pillW - 20, "pill"); ls(0);
-      ls(1); put("CARD 01 / 02", W - M, 157, "italic 800 24px " + DISP, RED, "right", 0, "card-no"); ls(0);
 
        
       var dkPureSeal = (d.kind === "pure-one" || d.kind === "pure-two");
@@ -4381,7 +4571,7 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
         ts -= 4; ss = Math.max(24, Math.round(ts * 0.44));
       }
       put(titleKo, M, 278, "900 " + ts + "px " + SERIF, INK, "left", leftW, "hero-title");
-      put(scoreTxt, M + tw0 + 12, 278, "900 " + ss + "px " + SANS, INK, "left", leftW - tw0 - 12, "hero-score");
+      var dkScoreX = Math.min(tw0 + 12, Math.max(0, leftW - sw0 - 4)); put(scoreTxt, M + dkScoreX, 278, "900 " + ss + "px " + SANS, INK, "left", leftW - dkScoreX, "hero-score");
 
       ls(1); var dkMfs = 19; var dkMTxt = enTitle + " · One Plane " + d.o + " · Two Plane " + d.t; c.font = "800 " + dkMfs + "px " + SANS;
       while (dkMfs > 12 && c.measureText(dkMTxt).width > leftW) { dkMfs -= 1; c.font = "800 " + dkMfs + "px " + SANS; }
@@ -4431,10 +4621,7 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
         window.__resultSealInfo = { kind: d.kind, drawn: false, reason: "mixed" };  
         window.__resultSealTagInfo = { kind: d.kind, drawn: false, reason: "mixed" };  
       } else {
-        var dkLfs = 17, dkLTxt = "Left: One Plane · Right: Two Plane"; c.font = "800 " + dkLfs + "px " + SANS;
-        while (dkLfs > 11 && c.measureText(dkLTxt).width > leftW) { dkLfs -= 1; c.font = "800 " + dkLfs + "px " + SANS; }
-        put(dkLTxt, M, mkCy + mkR + 28, "800 " + dkLfs + "px " + SANS, QUIET, "left", leftW, "hero-legend");
-         
+                 
         var sealImg = (d.kind === "pure-one" || d.kind === "pure-two") && marks ? marks.seal : null;
         if (sealImg && sealImg.complete && sealImg.naturalWidth > 0) {
           try { c.drawImage(sealImg, dkSealX, dkSealY, dkSealSize, dkSealSize); window.__resultSealInfo = { kind: d.kind, drawn: true, x: dkSealX, y: dkSealY, w: dkSealSize, h: dkSealSize }; } catch (e) { window.__resultSealInfo = { kind: d.kind, drawn: false, error: String(e) }; }
@@ -4683,8 +4870,8 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
 
      
     c.fillStyle = INK; c.fillRect(0, FOOT_TOP, W, FOOT_H);
-    c.fillStyle = RED; c.fillRect(0, FOOT_TOP, W, 5);
-    c.fillStyle = GOLD; c.fillRect(0, FOOT_TOP + 5, W, 2);
+    c.fillStyle = RED; c.fillRect(0, FOOT_TOP, W, 4);
+    c.fillStyle = GOLD; c.fillRect(0, FOOT_TOP + 4, W, 2);
 
     var qm = QR_MATRICES.share;
     var qn = qm.length, qmod = 3, qpad = 8;
@@ -4817,14 +5004,16 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
       c.textBaseline = "alphabetic"; ls(0);
 
        
-      c.fillStyle = RED; c.fillRect(0, 0, W, 82);
-      var bw = wmDraw(c, (marks && marks.wm) || WM_WHITE, M, 43, 30);
-      if (bw > 0) { trace.push({ tag: "mast-brand", text: "8TONGOLF", x: M, y: 43, w: Math.round(bw * 10) / 10, align: "left", maxW: 0, img: true }); }
-      else { put("8TONGOLF", M, 54, "900 38px " + SANS, CREAM, "left", 0, "mast-brand"); bw = c.measureText("8TONGOLF").width; }
-      c.fillStyle = "rgba(254,253,225,.6)"; c.beginPath(); c.arc(M + bw + 18, 43, 3.2, 0, Math.PI * 2); c.fill();
-      put("My Fix Guide Card", M + bw + 34, 52, "800 25px " + SANS, CREAM, "left", 0, "mast-title");
-      ls(1); put("CARD 02 / 02", W - M, 52, "italic 800 28px " + DISP, CREAM, "right", 0, "mast-card"); ls(0);
-      c.fillStyle = INK; c.fillRect(0, 82, W, 6);
+            /* 1 · Ribbon — matte black + white wordmark + crimson 4px / gold 2px double rule (2026-12-26 black set) */
+      c.fillStyle = INK; c.fillRect(0, 0, W, 82);
+      var mastWm = (marks && marks.wm) || WM_WHITE;
+      var mastWw = (mastWm && mastWm.naturalWidth > 0 && mastWm.naturalHeight > 0) ? 30 * (mastWm.naturalWidth / mastWm.naturalHeight) : 0;
+      var bw = wmDraw(c, mastWm, (W - mastWw) / 2, 41, 30);
+      if (bw > 0) { trace.push({ tag: "mast-brand", text: "8TONGOLF", x: Math.round((W - bw) / 2), y: 41, w: Math.round(bw * 10) / 10, align: "center", maxW: 0, img: true }); }
+      else { put("8TONGOLF", W / 2, 54, "900 38px " + SANS, "#FFFFFF", "center", 0, "mast-brand"); }
+      ls(1); put("CARD 02 / 02", W - M, 51, "italic 800 26px " + DISP, "#FEFDE1", "right", 0, "mast-card"); ls(0);
+      c.fillStyle = RED; c.fillRect(0, 82, W, 4);
+      c.fillStyle = GOLD; c.fillRect(0, 86, W, 2);
 
        
       put(identity + " · One Plane " + d.o + " · Two Plane " + d.t, M, 112, "800 21px " + SANS, INK, "left", 0, "sub-l");
@@ -4897,7 +5086,10 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
         gb4.addColorStop(0, "#F3DC92"); gb4.addColorStop(0.52, "#D9AE38"); gb4.addColorStop(1, "#BE8F1B");
         c.fillStyle = gb4; rr(M + 14, bnY + 11, wq, 32, 5); c.fill();
         put(q1, M + 29, bnY + 33, "900 " + bFs2 + "px " + SANS, "#1A1408", "left", wq - 20, "dir-cur");
-        put("No mixed steps · do not mix the other side’s (" + othPl + ") practice", M + 14 + wq + 16, bnY + 33, "800 20px " + SANS, QUIET, "left", CW - 28 - wq - 16, "dir-note");
+        var dnoteTxt = "No mixed steps · do not mix the other side’s (" + othPl + ") practice";
+        var dnoteFs = 20, dnoteMaxW = CW - 28 - wq - 16; c.font = "800 " + dnoteFs + "px " + SANS;
+        while (dnoteFs > 12 && c.measureText(dnoteTxt).width > dnoteMaxW) { dnoteFs -= 1; c.font = "800 " + dnoteFs + "px " + SANS; }
+        put(dnoteTxt, M + 14 + wq + 16, bnY + 33, "800 " + dnoteFs + "px " + SANS, QUIET, "left", dnoteMaxW, "dir-note");
       }
 
        
@@ -5110,12 +5302,14 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
           put(pad2(ps.n), M + 29, py + 30 + pOff, "900 19px " + DISP, "#FFFFFF", "center", 30, "c2-num");
           var nameFs = 21;
           c.font = "900 " + nameFs + "px " + SANS;
-          while (nameFs > 15 && c.measureText(ps.name).width > P_NAME_W) { nameFs -= 1; c.font = "900 " + nameFs + "px " + SANS; }
+          while (nameFs > 11 && c.measureText(ps.name).width > P_NAME_W) { nameFs -= 1; c.font = "900 " + nameFs + "px " + SANS; }
           put(ps.name, P_NAME_X, py + 31 + pOff, "900 " + nameFs + "px " + SANS, INK, "left", P_NAME_W, "c2-name");
           var ptxt = PLANE[side];
           c.fillStyle = side === "one" ? SKY : CREAM; rr(P_BADGE_X, py + 10, P_BADGE_W, 24, 4); c.fill();
           c.strokeStyle = side === "one" ? "rgba(20,23,26,.45)" : CREAM_LINE; c.lineWidth = 1.4; rr(P_BADGE_X + 0.7, py + 10.7, P_BADGE_W - 1.4, 22.6, 4); c.stroke();
-          put(ptxt, P_BADGE_X + P_BADGE_W / 2, py + 27, "900 15px " + SANS, INK, "center", P_BADGE_W - 8, "c2-plane");
+          var pbadgeFs = 15; c.font = "900 " + pbadgeFs + "px " + SANS;
+          while (pbadgeFs > 10 && c.measureText(ptxt).width > P_BADGE_W - 12) { pbadgeFs -= 1; c.font = "900 " + pbadgeFs + "px " + SANS; }
+          put(ptxt, P_BADGE_X + P_BADGE_W / 2, py + 27, "900 " + pbadgeFs + "px " + SANS, INK, "center", P_BADGE_W - 10, "c2-plane");
           for (var bi2 = 0; bi2 < bl.length; bi2++) put(bl[bi2], P_TEXT_X, py + 30 + pOff + bi2 * pLH, "700 " + pFs2 + "px " + SANS, INK, "left", P_TEXT_W, "c2-brief");
           for (var ai2 = 0; ai2 < avl2.length; ai2++) put(avl2[ai2], P_TEXT_X, py + 30 + pOff + brH + 3 + Math.round(avFs2 * 0.95) + ai2 * avLH2, "700 " + avFs2 + "px " + SANS, "#6A4B00", "left", P_TEXT_W, "c2-avoid");
           py += rh + 8 + xg;
@@ -5215,8 +5409,8 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
 
      
     c.fillStyle = INK; c.fillRect(0, FOOT_TOP, W, FOOT_H);
-    c.fillStyle = RED; c.fillRect(0, FOOT_TOP, W, 5);
-    c.fillStyle = GOLD; c.fillRect(0, FOOT_TOP + 5, W, 2);
+    c.fillStyle = RED; c.fillRect(0, FOOT_TOP, W, 4);
+    c.fillStyle = GOLD; c.fillRect(0, FOOT_TOP + 4, W, 2);
 
     var qm = QR_MATRICES.share;
     var qn = qm.length, qmod = 3, qpad = 8;
@@ -5557,35 +5751,39 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
   }
 
    
+  /* 3) Instagram story 1080×1920 PNG card · 2026-12-26 black set (matte black mast/footer + crimson 4px/gold 2px double rule + QR) */
   function drawStoryCard(d) {
     var W = 1080, H = 1920, M = 60;
     var cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     var c = cv.getContext("2d");
     if (!c) throw new Error("canvas 2d unavailable");
-    var PAPER = "#FAF6EC", WHITE = "#FFFFFF", RED = "#8F1216", SKY = "#89CADC", CRM = "#FEFDE1",
-        CRM_LINE = "#DDD8A8", LINE = "#DCD6C8", INK = "#14171A", QUIET = "#4A4F55", MUTE = "#6B6F76",
-        GOLD = "#D4A72C", FOOT = "#14171A", FOOT_SUB = "#B7BEC5", FOOT_CREAM = "#FEFDE1";
-    var SANS = "'Inter', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
-    var SERIF = "'Playfair Display', 'Nanum Myeongjo', serif";
-    var DISP = "'Playfair Display', Georgia, serif";
+    var PAPER = "#FAF8F4", WHITE = "#FFFFFF", INK = "#14171A", RED = "#8F1216",
+        QUIET = "#4A4F55", LINE = "#DCD6C8", SKY = "#89CADC", CREAM = "#FEFDE1",
+        CREAM_LINE = "#DDD8A8", GOLD = "#D4A72C", GOLD_TXT = "#E3BD5B", SOFT_LINE = "#E9E3D6",
+        GREEN = "#1B6B33", GREEN_TXT = "#17632F", GREEN_BG = "#F6F9E9", XRED = "#B8141A", XTXT = "#8C4744", XBG = "#F0EDE9", XLINE = "#C8C0B6";
+    var SANS = "'Inter', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif", SERIF = "'Playfair Display', 'Nanum Myeongjo', serif", DISP = "'Playfair Display', Georgia, serif";
+    var CW = W - M * 2;
     var i;
-
-    function ls(px) { try { c.letterSpacing = px; } catch (e) {} }
+    var isMixed = d.kind === "mixed";
+    var tier = resultTier(d);
+    var trace = [];
+    var FOOT_H = 232;
+    function ls(px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
     function rr(x, y, w, h, r) { rrect(c, x, y, w, h, r); }
     function wrap(text, maxW) {
-      var out = [], cur = "";
+      var out = [], cur = "", i, wi;
       var words = String(text).split(" ");
-      for (var wi = 0; wi < words.length; wi++) {
+      for (wi = 0; wi < words.length; wi++) {
         var wd = words[wi];
         var test = cur ? (cur + " " + wd) : wd;
         if (c.measureText(test).width <= maxW) { cur = test; continue; }
         if (cur) { out.push(cur); cur = ""; }
         if (c.measureText(wd).width > maxW) {
           var ch = "";
-          for (var ci = 0; ci < wd.length; ci++) {
-            var nxt = ch + wd.charAt(ci);
-            if (c.measureText(nxt).width > maxW && ch) { out.push(ch); ch = wd.charAt(ci); }
+          for (i = 0; i < wd.length; i++) {
+            var nxt = ch + wd.charAt(i);
+            if (c.measureText(nxt).width > maxW && ch) { out.push(ch); ch = wd.charAt(i); }
             else ch = nxt;
           }
           cur = ch;
@@ -5594,150 +5792,150 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
       if (cur) out.push(cur);
       return out;
     }
+    function put(txt, x, y, font, color, align, maxW, tag) {
+      c.font = font; c.fillStyle = color; c.textAlign = align || "left";
+      var w = c.measureText(txt).width;
+      c.fillText(txt, x, y);
+      trace.push({ tag: tag || "", text: String(txt), x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, w: Math.round(w * 10) / 10, align: align || "left", maxW: maxW || 0 });
+      return w;
+    }
+    function wrapRuns(runs, maxW) {
+      var tokens = [];
+      runs.forEach(function (rn) {
+        var parts = String(rn.t).split(/(\s+)/).filter(function (s) { return s.length; });
+        parts.forEach(function (pt) { tokens.push({ t: pt, font: rn.font, color: rn.color }); });
+      });
+      var lines = [], line = [], lw = 0;
+      function pushLine() { if (line.length) { lines.push({ toks: line, w: lw }); line = []; lw = 0; } }
+      tokens.forEach(function (tk) {
+        c.font = tk.font;
+        var w = c.measureText(tk.t).width;
+        var isSpace = /^\s+$/.test(tk.t);
+        if (!isSpace && lw > 0 && lw + w > maxW) pushLine();
+        if (isSpace && lw === 0) return;
+        line.push({ t: tk.t, font: tk.font, color: tk.color, w: w });
+        lw += w;
+      });
+      pushLine();
+      return lines;
+    }
+    function checkDot(cx, cy, r, bg, fg) {
+      c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fillStyle = bg; c.fill();
+      c.beginPath(); c.moveTo(cx - r * 0.46, cy + r * 0.04); c.lineTo(cx - r * 0.1, cy + r * 0.42); c.lineTo(cx + r * 0.5, cy - r * 0.36);
+      c.strokeStyle = fg; c.lineWidth = Math.max(2, r * 0.3); c.lineCap = "round"; c.lineJoin = "round"; c.stroke();
+    }
+    function xDot(cx, cy, r, bg, fg) {
+      c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fillStyle = bg; c.fill();
+      c.strokeStyle = fg; c.lineWidth = Math.max(2, r * 0.32); c.lineCap = "round";
+      c.beginPath(); c.moveTo(cx - r * 0.36, cy - r * 0.36); c.lineTo(cx + r * 0.36, cy + r * 0.36); c.stroke();
+      c.beginPath(); c.moveTo(cx + r * 0.36, cy - r * 0.36); c.lineTo(cx - r * 0.36, cy + r * 0.36); c.stroke();
+    }
+    function tierBadge(x, y, h, fs) {
+      ls(1); c.font = "900 " + fs + "px " + SANS;
+      var txt = tier.badge;
+      while (fs > 13 && c.measureText(txt).width + 54 > CW) { fs -= 1; c.font = "900 " + fs + "px " + SANS; }
+      var w = Math.min(CW, c.measureText(txt).width + 54);
+      var bg = c.createLinearGradient(x, 0, x + w, 0);
+      if (tier.key === "danger") { bg.addColorStop(0, "#C4161C"); bg.addColorStop(0.55, "#9E0B0F"); bg.addColorStop(1, "#7C0609"); }
+      else if (tier.key === "warn") { bg.addColorStop(0, "#FFD98A"); bg.addColorStop(0.5, "#E8A21C"); bg.addColorStop(1, "#C4830A"); }
+      else { bg.addColorStop(0, "#F3DC92"); bg.addColorStop(0.52, "#D9AE38"); bg.addColorStop(1, "#BE8F1B"); }
+      c.fillStyle = bg; rr(x, y, w, h, h / 2); c.fill();
+      c.strokeStyle = tier.key === "danger" ? "#5E0508" : (tier.key === "warn" ? "#A36A00" : "#B08517"); c.lineWidth = 2; rr(x, y, w, h, h / 2); c.stroke();
+      put(txt, x + 27, y + Math.round(h * 0.68), "900 " + fs + "px " + SANS, tier.key === "danger" ? "#FFFFFF" : "#1A1408", "left", w - 18, "tier-badge"); ls(0);
+      return w;
+    }
 
-     
     function paint(xg) {
-       
+      trace = [];
       c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
-      c.textBaseline = "alphabetic";
+      c.textBaseline = "alphabetic"; ls(0);
 
-       
-      c.fillStyle = RED; c.fillRect(0, 0, W, 88);
-      c.textAlign = "left"; c.fillStyle = FOOT_CREAM; c.font = "900 29px " + SANS; ls("0.5px");
-      var brandW = wmDraw(c, WM_WHITE, M, 44, 30);
-      if (brandW <= 0) { c.fillText("8TONGOLF", M, 55); brandW = c.measureText("8TONGOLF").width; }
-      c.fillStyle = "rgba(254,253,225,0.55)"; c.fillRect(M + brandW + 16, 34, 2, 24);
-      c.fillStyle = FOOT_CREAM; c.font = "800 24px " + SANS; ls("0px");
-      c.fillText("Swing Type Finder", M + brandW + 34, 54);
-      c.textAlign = "right"; c.font = "italic 800 28px " + DISP; ls("1px");
-      c.fillText("VOL. 01", W - M, 54);
-      ls("0px");
+      /* Top mast — matte black + white wordmark + crimson 4px / gold 2px double rule */
+      c.fillStyle = INK; c.fillRect(0, 0, W, 82);
+      var mw = (WM_WHITE && WM_WHITE.naturalWidth > 0) ? 30 * (WM_WHITE.naturalWidth / WM_WHITE.naturalHeight) : 0;
+      var bw = wmDraw(c, WM_WHITE, (W - mw) / 2, 41, 30);
+      if (bw > 0) trace.push({ tag: "mast-brand", text: "8TONGOLF", x: Math.round((W - bw) / 2), y: 41, w: Math.round(bw * 10) / 10, align: "center", maxW: 0, img: true });
+      else put("8TONGOLF", W / 2, 54, "900 38px " + SANS, "#FFFFFF", "center", 0, "mast-brand");
+      c.fillStyle = RED; c.fillRect(0, 82, W, 4);
+      c.fillStyle = GOLD; c.fillRect(0, 86, W, 2);
 
-       
-      c.strokeStyle = LINE; c.lineWidth = 1.5;
-      c.strokeRect(22, 106, W - 44, H - 128);
-
-       
+      /* RESULT pill */
+      ls(2.5); c.font = "900 21px " + SANS;
       var pillTxt = "RESULT · YOUR SWING TYPE";
-      ls("2.5px"); c.font = "900 21px " + SANS;
-      var pillW = c.measureText(pillTxt).width + 48, py = 132, ph = 42;
-      c.fillStyle = RED; rr(M, py, pillW, ph, 6); c.fill();
-      c.fillStyle = WHITE; c.textAlign = "left";
-      c.fillText(pillTxt, M + 24, py + 29);
-      ls("0px");
+      var pillW = c.measureText(pillTxt).width + 48, py = 124, ph = 42;
+      c.fillStyle = RED; rr(M, py, pillW, ph, 4); c.fill();
+      put(pillTxt, M + 24, py + 29, "900 21px " + SANS, "#FFFFFF", "left", pillW - 24, "pill");
+      ls(0);
 
-      var titleText = d.kind === "pure-one" ? "Pure One Plane swing" : (d.kind === "pure-two" ? "Pure Two Plane swing" : "Mixed swing");
-      var ts = fitFontSize(c, titleText, "900", 104, SERIF, W - M * 2);
+      /* Title */
+      var titleText = d.kind === "pure-one" ? "Pure One Plane Swing" : (d.kind === "pure-two" ? "Pure Two Plane Swing" : "Mixed Swing");
+      var ts = fitFontSize(c, titleText, "900", 104, SERIF, CW);
       c.font = "900 " + ts + "px " + SERIF;
       var tm = c.measureText(titleText);
       var tAsc = tm.actualBoundingBoxAscent || ts * 0.82, tDesc = tm.actualBoundingBoxDescent || ts * 0.16;
-      var titleTop = py + ph + 26;
+      var titleTop = py + ph + 24;
       var titleBase = titleTop + tAsc;
-      c.fillStyle = INK; c.textAlign = "left";
-      c.fillText(titleText, M - 2, titleBase);
+      put(titleText, M - 2, titleBase, "900 " + ts + "px " + SERIF, INK, "left", CW + 4, "hero-title");
       var titleBottom = titleBase + tDesc;
 
       var enTitle = d.kind === "pure-one" ? "ONE PLANE SWING" : (d.kind === "pure-two" ? "TWO PLANE SWING" : "MIXED SWING");
       var metaTxt = enTitle + "  ·  One Plane " + d.o + " · Two Plane " + d.t;
-      c.fillStyle = QUIET; c.font = "800 23px " + SANS; ls("1px");
-      var metaBase = titleBottom + 42;
-      c.fillText(metaTxt, M, metaBase);
-      ls("0px");
+      ls(1); var mfs = 23; c.font = "800 " + mfs + "px " + SANS;
+      while (mfs > 14 && c.measureText(metaTxt).width > CW) { mfs -= 1; c.font = "800 " + mfs + "px " + SANS; }
+      var metaBase = titleBottom + 40;
+      put(metaTxt, M, metaBase, "800 " + mfs + "px " + SANS, QUIET, "left", CW, "hero-meta"); ls(0);
 
-      var capText = d.kind === "mixed" ? ("◆ Mixed · One Plane " + d.o + " · Two Plane " + d.t) : "★ Perfect match · 6/6";
-      ls("1px"); c.font = "900 25px " + SANS;
-      var capW = c.measureText(capText).width + 58, capY = metaBase + 22, capH = 52;
-      var cg = c.createLinearGradient(M, 0, M + capW, 0);
-      cg.addColorStop(0, "#F3DC92"); cg.addColorStop(0.52, "#D9AE38"); cg.addColorStop(1, "#BE8F1B");
-      c.fillStyle = cg; rr(M, capY, capW, capH, capH / 2); c.fill();
-      c.strokeStyle = "#B08517"; c.lineWidth = 2; rr(M, capY, capW, capH, capH / 2); c.stroke();
-      c.fillStyle = "#1A1408"; c.textAlign = "left";
-      c.fillText(capText, M + 29, capY + 35);
-      ls("0px");
-      var cursor = capY + capH;
+      var badgeY = metaBase + 18, badgeH = 46;
+      tierBadge(M, badgeY, badgeH, 23);
+      var cursor = badgeY + badgeH;
 
-       
-      var conclusion, avoid, keyTxt;
-      if (d.kind === "pure-one") {
-        conclusion = "Pure One Plane 6/6 · all 6 steps follow the One Plane condition led by the body turn";
-        avoid = "Only Step 04 Downswing mixed with Two Plane (hip slide) → stuck · hook";
-        keyTxt = "Power comes from turning the body · the club wraps in-to-in around your left side";
-      } else if (d.kind === "pure-two") {
-        conclusion = "Pure Two Plane 6/6 · all 6 steps follow the Two Plane condition with the arms dropping first";
-        avoid = "Only Step 04 Downswing mixed with One Plane (turn in place) → slice · fat · thin";
-        keyTxt = "Power comes as the left foot plants and the arms drop · the right arm passes over the left and throws toward 1 o’clock";
-      } else {
-        var mNames = d.minority.map(function (ix) { return stepLabel(ix); }).join(" · ");
-        var minPl = PLANE[d.majority === "one" ? "two" : "one"];
-        var majPl = PLANE[d.majority];
-        var misses = [];
-        d.minority.forEach(function (ix) {
-          STEPS[ix].misses[state[ix]].forEach(function (m) {
-            m.split(" · ").forEach(function (t) { t = t.trim(); if (t && misses.indexOf(t) === -1) misses.push(t); });
-          });
-        });
-        conclusion = "Mixed (One Plane " + d.o + " · Two Plane " + d.t + ") · only " + mNames + " (" + minPl + ") → compensation moves · stray ball flight · stuck swing";
-        avoid = mNames + " " + minPl + " + rest " + majPl + " → " + misses.join(" · ");
-        keyTxt = mixedKeyText(d);
-      }
-
-      var cardX = M, cardW = W - M * 2, cardTop = cursor + 28 + xg, padX = 28;
-      var rows = [["Verdict", conclusion], ["Avoid combo", avoid], ["Key takeaway", keyTxt]];
-      c.font = "900 20px " + SANS;
-      var chipWMax = 0, chipWs = [];
-      for (i = 0; i < rows.length; i++) {
-        var cw0 = c.measureText(rows[i][0]).width + 28;
-        chipWs.push(cw0); if (cw0 > chipWMax) chipWMax = cw0;
-      }
-      var valX = cardX + padX + chipWMax + 18;
-      var valMaxW = cardX + cardW - padX - valX;
-      c.font = "900 25px " + SANS;
-      var valLineH = 36, rowPad = 13, chipH = 42;
+      /* 10-SECOND SUMMARY · white card + crimson top bar */
+      var rows = resultPhotoSummary(d);
+      var cardX = M, cardW = CW, cardTop = cursor + 24 + xg, padX = 24;
+      var chipW = 162, chipH = 32;
+      var valX = cardX + padX + chipW + 16, valMaxW = cardX + cardW - padX - valX;
+      c.font = "800 22px " + SANS;
+      var valLineH = 29, rowPad = 9;
       var wrapped = [];
-      for (i = 0; i < rows.length; i++) wrapped.push(wrap(rows[i][1], valMaxW));
+      for (i = 0; i < rows.length; i++) wrapped.push(wrap(rows[i].v, valMaxW));
       var rowsH = 0, rowHs = [];
       for (i = 0; i < wrapped.length; i++) {
         var rh0 = Math.max(chipH, wrapped[i].length * valLineH) + rowPad * 2;
         rowHs.push(rh0); rowsH += rh0;
       }
-      var headH = 8 + 22 + 22 + 14;
-      var cardH = headH + rowsH + 8;
+      var headH = 44;
+      var cardH = headH + rowsH + 6;
 
-      c.fillStyle = WHITE; rr(cardX, cardTop, cardW, cardH, 16); c.fill();
-      c.strokeStyle = LINE; c.lineWidth = 1.5; rr(cardX, cardTop, cardW, cardH, 16); c.stroke();
-      c.save(); rr(cardX, cardTop, cardW, cardH, 16); c.clip();
-      c.fillStyle = RED; c.fillRect(cardX, cardTop, cardW, 8);
+      c.fillStyle = WHITE; rr(cardX, cardTop, cardW, cardH, 14); c.fill();
+      c.strokeStyle = LINE; c.lineWidth = 1.6; rr(cardX + 0.8, cardTop + 0.8, cardW - 1.6, cardH - 1.6, 14); c.stroke();
+      c.save(); rr(cardX, cardTop, cardW, cardH, 14); c.clip();
+      c.fillStyle = RED; c.fillRect(cardX, cardTop, cardW, 6);
       c.restore();
 
-      c.textAlign = "left"; c.fillStyle = RED; c.font = "900 21px " + SANS; ls("1.5px");
-      c.fillText("10-SECOND SUMMARY", cardX + padX, cardTop + 8 + 22 + 20);
-      ls("0px");
+      ls(1.2); put("10-SECOND SUMMARY", cardX + padX, cardTop + 32, "900 19px " + SANS, RED, "left", cardW - padX * 2, "sum-h"); ls(0);
 
       var rowTop = cardTop + headH;
       for (i = 0; i < rows.length; i++) {
-        if (i > 0) { c.fillStyle = "#E9E3D6"; c.fillRect(cardX + padX, rowTop, cardW - padX * 2, 1.2); }
-        var chipW = chipWs[i], chipY = rowTop + (rowHs[i] - chipH) / 2;
-        c.fillStyle = CRM; rr(cardX + padX, chipY, chipW, chipH, 4); c.fill();
-        c.strokeStyle = CRM_LINE; c.lineWidth = 1.5; rr(cardX + padX, chipY, chipW, chipH, 4); c.stroke();
-        c.fillStyle = INK; c.font = "900 20px " + SANS; c.textAlign = "center";
-        c.fillText(rows[i][0], cardX + padX + chipW / 2, chipY + 28);
-        c.fillStyle = INK; c.font = "900 25px " + SANS; c.textAlign = "left";
+        if (i > 0) { c.fillStyle = SOFT_LINE; c.fillRect(cardX + padX, rowTop, cardW - padX * 2, 1.2); }
+        var chipY = rowTop + (rowHs[i] - chipH) / 2;
+        c.fillStyle = CREAM; rr(cardX + padX, chipY, chipW, chipH, 4); c.fill();
+        c.strokeStyle = CREAM_LINE; c.lineWidth = 1.5; rr(cardX + padX + 0.75, chipY + 0.75, chipW - 1.5, chipH - 1.5, 4); c.stroke();
+        put(rows[i].k, cardX + padX + chipW / 2, chipY + 21.5, "900 16px " + SANS, INK, "center", chipW - 10, "sum-k");
         var linesArr = wrapped[i];
         var blockH = linesArr.length * valLineH;
         var blockTop = rowTop + (rowHs[i] - blockH) / 2;
-        for (var li = 0; li < linesArr.length; li++) c.fillText(linesArr[li], valX, blockTop + 27 + li * valLineH);
+        for (var li = 0; li < linesArr.length; li++) put(linesArr[li], valX, blockTop + 24 + li * valLineH, "800 22px " + SANS, INK, "left", valMaxW, "sum-v");
         rowTop += rowHs[i];
       }
       cursor = cardTop + cardH;
 
-       
-      var pairY = cursor + 26 + xg, pairH = 108, pairGap = 20, pairW = (cardW - pairGap) / 2;
+      /* Score pair */
+      var pairY = cursor + 18 + xg, pairH = 108, pairGap = 20, pairW = (cardW - pairGap) / 2;
       function scoreBox(x, bg, border, label, n) {
         c.fillStyle = bg; rr(x, pairY, pairW, pairH, 12); c.fill();
-        c.strokeStyle = border; c.lineWidth = 2; rr(x, pairY, pairW, pairH, 12); c.stroke();
-        c.fillStyle = INK; c.textAlign = "left"; c.font = "900 31px " + SANS;
-        c.fillText(label, x + 28, pairY + pairH / 2 + 11);
-        var nf = 94;
+        c.strokeStyle = border; c.lineWidth = 1.6; rr(x + 0.8, pairY + 0.8, pairW - 1.6, pairH - 1.6, 12); c.stroke();
+        put(label, x + 28, pairY + pairH / 2 + 11, "900 31px " + SANS, INK, "left", pairW - 130, "pair-l");
+        var nf = 90;
         c.font = "900 " + nf + "px " + DISP;
         var nm = c.measureText(String(n));
         var na = nm.actualBoundingBoxAscent || nf * 0.72, nd = nm.actualBoundingBoxDescent || nf * 0.02;
@@ -5746,31 +5944,43 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
           nm = c.measureText(String(n)); na = nm.actualBoundingBoxAscent || nf * 0.72; nd = nm.actualBoundingBoxDescent || nf * 0.02;
         }
         var cy = pairY + pairH / 2;
-        c.textAlign = "right"; c.fillStyle = INK;
-        c.fillText(String(n), x + pairW - 30, cy + (na - nd) / 2);
+        put(String(n), x + pairW - 30, cy + (na - nd) / 2, "900 " + nf + "px " + DISP, INK, "right", 120, "pair-n");
       }
-      scoreBox(cardX, SKY, "rgba(20,23,26,0.22)", "One Plane", d.o);
-      scoreBox(cardX + pairW + pairGap, CRM, CRM_LINE, "Two Plane", d.t);
+      scoreBox(cardX, SKY, "rgba(20,23,26,.30)", "One Plane", d.o);
+      scoreBox(cardX + pairW + pairGap, CREAM, CREAM_LINE, "Two Plane", d.t);
 
-       
-      var stY = pairY + pairH + 14 + xg, stH = 128, stGap = 8, stW = (cardW - stGap * 5) / 6;
+      /* 6-step stamp tiles (same spec as CARD 01) */
+      var stHeadY = pairY + pairH + 22 + xg;
+      put("My 6 steps · STAMP 01~06", M, stHeadY, "900 20px " + SANS, INK, "left", 0, "stamp-h");
+      put(isMixed ? "Red border = mixed step" : "Number · color = the condition you chose", W - M, stHeadY, "700 17px " + SANS, QUIET, "right", 0, "stamp-sub");
+      var stY = stHeadY + 12, stH = 104, stGap = 8, stW = (CW - stGap * 5) / 6;
+      var mixSet = {};
+      if (isMixed) d.minority.forEach(function (ix) { mixSet[ix] = 1; });
       for (i = 0; i < 6; i++) {
-        var sx = cardX + i * (stW + stGap);
-        var isOne = state[i] === "one";
-        c.fillStyle = isOne ? SKY : CRM; rr(sx, stY, stW, stH, 12); c.fill();
-        c.strokeStyle = isOne ? "rgba(20,23,26,0.22)" : CRM_LINE; c.lineWidth = 2; rr(sx, stY, stW, stH, 12); c.stroke();
-        c.textAlign = "center"; c.fillStyle = INK;
-        c.font = "900 30px " + DISP;
-        c.fillText(String(i + 1), sx + stW / 2, stY + 44);
-        c.font = "900 22px " + SANS;
-        c.fillText(isOne ? "One" : "Two", sx + stW / 2, stY + 76);
-        c.font = "900 19px " + SANS; ls("-0.5px");
-        c.fillText(SHORT_LABELS[i], sx + stW / 2, stY + 106);
-        ls("0px");
+        var sx = M + i * (stW + stGap), isOne = state[i] === "one", isMix = !!mixSet[i];
+        c.fillStyle = isOne ? SKY : CREAM;
+        rr(sx, stY, stW, stH, 10); c.fill();
+        var bLw = isMix ? 4 : 1.6;
+        c.strokeStyle = isMix ? RED : (isOne ? "rgba(20,23,26,.30)" : CREAM_LINE);
+        c.lineWidth = bLw;
+        rr(sx + bLw / 2, stY + bLw / 2, stW - bLw, stH - bLw, 9); c.stroke();
+        put(pad2(i + 1), sx + 12, stY + 29, "900 19px " + DISP, INK, "left", 0, "stamp-num");
+        var bcx = sx + stW - 20, bcy = stY + 21;
+        c.beginPath(); c.arc(bcx, bcy, 10, 0, Math.PI * 2); c.fillStyle = RED; c.fill();
+        if (isMix) {
+          c.fillStyle = "#FFFFFF"; c.font = "900 15px " + SANS; c.textAlign = "center";
+          c.fillText("!", bcx, bcy + 5);
+          trace.push({ tag: "stamp-bang", text: "!", x: bcx, y: bcy + 5, w: 8, align: "center", maxW: 0 });
+        } else {
+          c.beginPath(); c.moveTo(bcx - 4.6, bcy + 0.4); c.lineTo(bcx - 1.4, bcy + 3.8); c.lineTo(bcx + 4.8, bcy - 3.2);
+          c.strokeStyle = "#FFFFFF"; c.lineWidth = 2.4; c.lineCap = "round"; c.lineJoin = "round"; c.stroke();
+        }
+        put(isOne ? "One" : "Two", sx + stW / 2, stY + 73, "900 34px " + SANS, INK, "center", stW - 12, "stamp-val");
+        put(SHORT_LABELS[i], sx + stW / 2, stY + 93, "800 16px " + SANS, INK, "center", stW - 10, "stamp-lab");
       }
       cursor = stY + stH;
 
-       
+      /* Editorial summary paragraph */
       var para;
       if (d.kind === "pure-one") para = "Power comes from the body turn. The key is ‘turn the body through’, and the club wraps around your left side in-to-in. All 6 steps follow the One Plane conditions.";
       else if (d.kind === "pure-two") para = "Power comes from planting the left foot and letting the arms drop. The condition is ‘lift the arms high’, and the right arm crosses over the left to throw the club. All 6 steps follow the Two Plane conditions.";
@@ -5779,161 +5989,275 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
         var minNamesP = d.minority.map(function (ix) { return stepLabel(ix); }).join(" · ");
         para = "The other " + (6 - d.minority.length) + " steps follow the " + majP + " standard, while only " + minNamesP + " follows the " + minP + " standard. It is not a ranking: mix the standards and compensation moves appear, the ball flight wobbles, and the swing feels tangled.";
       }
-      var paraY = cursor + 26 + xg;
-      c.textAlign = "left"; c.fillStyle = INK; c.font = "600 26px " + SANS;
-      var paraLines = wrap(para, cardW);
+      var paraY = cursor + 24 + xg;
+      c.font = "600 26px " + SANS;
+      var paraLines = wrap(para, CW);
       var paraLH = 44;
-      for (i = 0; i < paraLines.length; i++) c.fillText(paraLines[i], M, paraY + 26 + i * paraLH);
+      for (i = 0; i < paraLines.length; i++) put(paraLines[i], M, paraY + 26 + i * paraLH, "600 26px " + SANS, INK, "left", CW, "para");
       var paraBottom = paraY + paraLines.length * paraLH + 2;
 
-       
-      var pcX = M, pcW = cardW, pcTop = paraBottom + 20 + xg;
-      var isPure = d.kind !== "mixed";
-      var accent = d.kind === "pure-one" ? SKY : (d.kind === "pure-two" ? GOLD : RED);
-      var pcChip = isPure ? "Pass points" : "Caution points";
-      var pcHead = d.kind === "pure-one" ? "One Plane type aligned in one direction" : (d.kind === "pure-two" ? "Two Plane type aligned in one direction" : "Align the mixed steps first");
-      var pcLead, pcHint;
-      if (d.kind === "pure-one") {
-        pcLead = "All 6 steps follow the One Plane direction. The club wraps around your left side in-to-in, and the body turn leads from address to finish.";
-        pcHint = "Even one step on the opposite condition brings misses with it. Check once more whether any step felt uncertain.";
-      } else if (d.kind === "pure-two") {
-        pcLead = "All 6 steps follow the Two Plane direction. The arms rise in front of the body; the left foot plants, the arms drop first and the right arm passes over the left to finish.";
-        pcHint = "Even one step on the opposite condition brings misses with it. Check once more whether any step felt uncertain.";
-      } else {
-        var mNames2 = d.minority.map(function (ix) { return stepLabel(ix); }).join(" · ");
-        var mMajorPl = PLANE[d.majority], mMinorPl = PLANE[d.majority === "one" ? "two" : "one"];
-        pcLead = "Right now only " + mNames2 + " is mixed with " + mMinorPl + ". The other " + (6 - d.minority.length) + " steps follow the " + mMajorPl + " standard.";
-        pcHint = "Take out only the mixed step and repeat it 10 times at half speed to set the standard.";
-      }
-      var pcPadX = 34, pcInnerW = pcW - pcPadX - 28;
-      c.font = "900 21px " + SANS;
-      var pcChipW = c.measureText(pcChip).width + 26, pcChipH = 40;
-      c.font = "800 26px " + SANS;
-      var leadLines = wrap(pcLead, pcInnerW), leadLH = 42;
-      c.font = "600 22px " + SANS;
-      var hintLines = wrap(pcHint, pcInnerW), hintLH = 35;
-      var pcH = 22 + pcChipH + 16 + leadLines.length * leadLH + 10 + hintLines.length * hintLH + 22;
+      /* 02 My practice vs Their practice (same spec as CARD 01) */
+      var practice = resultPhotoPractice(d);
+      var pTop = paraBottom + 18 + xg, pPadX = 20;
+      var headH2 = 40;
+      var panelsTop = pTop + 6 + headH2 + 8;
+      var panelGap = 12;
+      var panelW = (CW - pPadX * 2 - panelGap) / 2;
+      var oX = M + pPadX, xX = oX + panelW + panelGap;
+      var pPadX2 = 14, pPadY = 9;
+      var lblFs = 20, bodyFs = 20, bodyLH = 25;
+      c.font = "800 " + bodyFs + "px " + SANS;
+      var oLines = wrap(practice.ok, panelW - pPadX2 * 2 - 6);
+      var xLines = wrap(practice.bad, panelW - pPadX2 * 2 - 6);
+      var nb = Math.max(oLines.length, xLines.length);
+      var lblH = 26;
+      var hasPSub = !!(practice.okSub || practice.badSub);
+      var subFs = 14, subLH = subFs * 1.25 + 4;
+      var panelH = pPadY + lblH + nb * bodyLH + (hasPSub ? subLH : 0) + pPadY;
+      var remFs = 17.5, remLH = 22;
+      var remPadX = 14, remPadY = 9;
+      var ruleBold = "900 " + remFs + "px " + SANS, ruleReg = "700 " + remFs + "px " + SANS;
+      var ruleTail = PRACTICE_RULE.replace("Practice rule: ", "");
+      var ruleRuns = [
+        { t: "Practice rule: ", font: ruleBold, color: RED },
+        { t: ruleTail, font: ruleReg, color: INK }
+      ];
+      var remW = CW - pPadX * 2 - remPadX * 2 - 8;
+      var remLines = wrapRuns(ruleRuns, remW);
+      var remH = remPadY * 2 + remLines.length * remLH;
+      var pBlockH = 6 + headH2 + 8 + panelH + 8 + remH + 10;
 
-      c.fillStyle = WHITE; rr(pcX, pcTop, pcW, pcH, 16); c.fill();
-      c.strokeStyle = LINE; c.lineWidth = 1.5; rr(pcX, pcTop, pcW, pcH, 16); c.stroke();
-      c.save(); rr(pcX, pcTop, pcW, pcH, 16); c.clip();
-      c.fillStyle = accent; c.fillRect(pcX, pcTop, 7, pcH);
+      c.fillStyle = WHITE; rr(M, pTop, CW, pBlockH, 14); c.fill();
+      c.strokeStyle = LINE; c.lineWidth = 1.6; rr(M + 0.8, pTop + 0.8, CW - 1.6, pBlockH - 1.6, 14); c.stroke();
+      c.save(); rr(M, pTop, CW, pBlockH, 14); c.clip();
+      c.fillStyle = GOLD; c.fillRect(M, pTop, CW, 6);
       c.restore();
 
-      var pcY0 = pcTop + 22;
-      c.fillStyle = WHITE; rr(pcX + pcPadX, pcY0, pcChipW, pcChipH, 4); c.fill();
-      c.strokeStyle = "rgba(20,23,26,0.55)"; c.lineWidth = 1.5; rr(pcX + pcPadX, pcY0, pcChipW, pcChipH, 4); c.stroke();
-      c.fillStyle = INK; c.font = "900 21px " + SANS; c.textAlign = "center";
-      c.fillText(pcChip, pcX + pcPadX + pcChipW / 2, pcY0 + 27);
-      var pcHeadMax = pcW - pcPadX - 28 - (pcChipW + 16);
-      var pcHeadFs = fitFontSize(c, pcHead, "800", 26, SANS, pcHeadMax);
-      c.textAlign = "left"; c.font = "800 " + pcHeadFs + "px " + SANS;
-      c.fillText(pcHead, pcX + pcPadX + pcChipW + 16, pcY0 + 27);
+      put("02", M + pPadX, pTop + 6 + headH2 - 12, "900 24px " + DISP, RED, "left", 0, "pr-h-num");
+      put("My practice vs Their practice", M + pPadX + 36, pTop + 6 + headH2 - 13, "900 23px " + SANS, INK, "left", CW - pPadX * 2 - 36 - 140, "pr-h");
+      c.font = "900 17px " + SANS;
+      var chipT = "Do not mix";
+      var chipW2 = c.measureText(chipT).width + 26, chipH2 = 28;
+      var chipX = M + CW - pPadX - chipW2, chipY = pTop + 6 + (headH2 - chipH2) / 2 + 1;
+      c.fillStyle = RED; rr(chipX, chipY, chipW2, chipH2, 5); c.fill();
+      put(chipT, chipX + chipW2 / 2, chipY + chipH2 * 0.72, "900 17px " + SANS, "#FFFFFF", "center", chipW2 - 10, "pr-chip");
+      c.fillStyle = SOFT_LINE; c.fillRect(M + pPadX, pTop + 6 + headH2, CW - pPadX * 2, 1.2);
 
-      var pcTextX = pcX + pcPadX, pcTextY = pcY0 + pcChipH + 16;
-      c.font = "800 26px " + SANS; c.fillStyle = INK;
-      for (i = 0; i < leadLines.length; i++) c.fillText(leadLines[i], pcTextX, pcTextY + 26 + i * leadLH);
-      var hintTop = pcTextY + leadLines.length * leadLH + 10;
-      c.font = "600 22px " + SANS; c.fillStyle = QUIET;
-      for (i = 0; i < hintLines.length; i++) c.fillText(hintLines[i], pcTextX, hintTop + 22 + i * hintLH);
+      function panel(px, isOk, title, title2, lines, subTxt) {
+        var bg = isOk ? GREEN_BG : XBG, br = isOk ? GOLD : XLINE, lc = isOk ? GREEN_TXT : XTXT, tc = isOk ? INK : "#6E6963";
+        c.fillStyle = bg; rr(px, panelsTop, panelW, panelH, 10); c.fill();
+        c.strokeStyle = br; c.lineWidth = isOk ? 2.4 : 2;
+        rr(px + (isOk ? 1.2 : 1), panelsTop + (isOk ? 1.2 : 1), panelW - (isOk ? 2.4 : 2), panelH - (isOk ? 2.4 : 2), 10); c.stroke();
+        c.fillStyle = isOk ? GREEN : XRED; rr(px, panelsTop + 10, 5, panelH - 20, 2.5); c.fill();
+        var cx0 = px + pPadX2 + 4, cy0 = panelsTop + pPadY + lblH - 7;
+        if (isOk) checkDot(cx0 + 10, cy0 - 6, 9.5, GREEN, "#FFFFFF");
+        else xDot(cx0 + 10, cy0 - 6, 9.5, XRED, "#FFFFFF");
+        var lf = "900 " + lblFs + "px " + SANS;
+        put(title, cx0 + 26, cy0, lf, lc, "left", 0, "pr-panel-l");
+        if (title2) {
+          c.font = lf;
+          var w1 = c.measureText(title).width;
+          var t2fs = 14.5, t2maxW = panelW - (cx0 - px) - 26 - w1 - 16;
+          c.font = "800 " + t2fs + "px " + SANS;
+          var w2 = c.measureText(title2).width;
+          while (t2fs > 10 && w2 > t2maxW) { t2fs -= 1; c.font = "800 " + t2fs + "px " + SANS; w2 = c.measureText(title2).width; }
+          put(title2, cx0 + 26 + w1 + 8, cy0, "800 " + t2fs + "px " + SANS, isOk ? GREEN : XRED, "left", t2maxW, "pr-panel-s");
+        }
+        var bf = "800 " + bodyFs + "px " + SANS;
+        var bY0 = panelsTop + pPadY + lblH + Math.round(bodyFs * 0.92);
+        for (var li2 = 0; li2 < lines.length; li2++) {
+          put(lines[li2], px + pPadX2 + 6, bY0 + li2 * bodyLH, bf, tc, "left", panelW - pPadX2 * 2 - 6, "pr-panel-b");
+        }
+        if (subTxt) put(subTxt, px + pPadX2 + 6, panelsTop + pPadY + lblH + nb * bodyLH + Math.round(subFs * 0.9) + 1, "700 " + subFs + "px " + SANS, isOk ? "#5E7A46" : "#8A7A6E", "left", panelW - pPadX2 * 2 - 6, "pr-panel-sub");
+      }
+      panel(oX, true, practice.okTitle, PRACTICE_LABEL.ok, oLines, practice.okSub);
+      panel(xX, false, practice.badTitle, PRACTICE_LABEL.bad, xLines, practice.badSub);
 
-      return pcTop + pcH;
+      var vsCx = oX + panelW + panelGap / 2, vsCy = panelsTop + panelH / 2;
+      c.beginPath(); c.arc(vsCx, vsCy, 17, 0, Math.PI * 2); c.fillStyle = INK; c.fill();
+      c.strokeStyle = GOLD; c.lineWidth = 2.5; c.stroke();
+      put("VS", vsCx, vsCy + 5.5, "italic 900 15px " + DISP, CREAM, "center", 30, "pr-vs");
+
+      var remTop = panelsTop + panelH + 8;
+      c.fillStyle = CREAM; rr(M + pPadX, remTop, CW - pPadX * 2, remH, 8); c.fill();
+      c.strokeStyle = CREAM_LINE; c.lineWidth = 1.6; rr(M + pPadX + 0.8, remTop + 0.8, CW - pPadX * 2 - 1.6, remH - 1.6, 8); c.stroke();
+      c.fillStyle = GOLD; rr(M + pPadX, remTop + 8, 5, remH - 16, 2.5); c.fill();
+      for (var rli = 0; rli < remLines.length; rli++) {
+        var ln = remLines[rli];
+        var lx = M + pPadX + remPadX + 8;
+        var ly = remTop + remPadY + Math.round(remFs * 0.95) + 2 + rli * remLH;
+        var lineTxt = "";
+        for (var ti = 0; ti < ln.toks.length; ti++) {
+          var tk = ln.toks[ti];
+          c.font = tk.font; c.fillStyle = tk.color; c.textAlign = "left";
+          c.fillText(tk.t, lx, ly);
+          lx += tk.w; lineTxt += tk.t;
+        }
+        trace.push({ tag: "rule", text: lineTxt, x: M + pPadX + remPadX + 8, y: ly, w: Math.round(ln.w * 10) / 10, align: "left", maxW: remW + 2 });
+      }
+      return remTop + remH + 10;
     }
 
-     
-    var footH = 262;
     var bottom0 = paint(0);
-    var xg = Math.max(0, Math.min(48, (H - footH - 26 - bottom0) / 5));
+    var xg = Math.max(0, Math.min(64, (H - FOOT_H - 30 - bottom0) / 6));
     var bottom = paint(xg);
 
-     
-    var footTop = Math.max(bottom + 24, H - footH);
-    c.fillStyle = FOOT; c.fillRect(0, footTop, W, H - footTop);
-    c.fillStyle = RED; c.fillRect(0, footTop, W, 5);
+    /* Footer — matte black + crimson 4px / gold 2px double rule + white wordmark + QR */
+    var footTop = H - FOOT_H;
+    c.fillStyle = INK; c.fillRect(0, footTop, W, FOOT_H);
+    c.fillStyle = RED; c.fillRect(0, footTop, W, 4);
+    c.fillStyle = GOLD; c.fillRect(0, footTop + 4, W, 2);
 
     var qm = QR_MATRICES.share;
-    var qn = qm.length, mod = 5, pad = 4 * mod;
-    var inner = qn * mod, box = inner + pad * 2;
-    var qx = W - M - box, qy = footTop + Math.max(10, (H - footTop - box) / 2);
-    c.fillStyle = WHITE; rr(qx, qy, box, box, 14); c.fill();
+    var qn = qm.length, qmod = 4, qpad = 16;
+    var qbox = qn * qmod + qpad * 2;
+    var qx = W - M - qbox, qy = footTop + 24;
+    c.fillStyle = WHITE; rr(qx, qy, qbox, qbox, 10); c.fill();
     c.fillStyle = "#14171A";
     for (var qyy = 0; qyy < qn; qyy++) {
       var qrow = qm[qyy];
       for (var qxx = 0; qxx < qn; qxx++) {
-        if (qrow.charAt(qxx) === "1") c.fillRect(qx + pad + qxx * mod, qy + pad + qyy * mod, mod, mod);
+        if (qrow.charAt(qxx) === "1") c.fillRect(qx + qpad + qxx * qmod, qy + qpad + qyy * qmod, qmod, qmod);
       }
     }
+    put("8-sec check", qx + qbox / 2, qy + qbox + 28, "800 16px " + SANS, GOLD_TXT, "center", qbox + 30, "foot-qr-cap");
 
-    c.textAlign = "left";
-    c.fillStyle = FOOT_CREAM; c.font = "italic 900 54px " + DISP;
-    c.fillText("@8tongolf", M, footTop + 88);
-    c.fillStyle = "#E3BD5B"; c.font = "800 27px " + SANS;
-    c.fillText("8-second self check", M, footTop + 134);
-    c.fillStyle = "#F1EEE6"; c.font = "700 22px " + SANS;
-    c.fillText("check.8tongolf.com/en/", M, footTop + 174);
-    c.fillStyle = FOOT_SUB; c.font = "700 21px " + SANS;
-    c.fillText("Concept & analysis: Coach Yuntaek Kim · 8TONGOLF", M, footTop + 210);
+    var leftMaxW = qx - M - 28;
+    var fwm = wmDraw(c, WM_WHITE, M, footTop + 46, 42);
+    if (fwm > 0) {
+      trace.push({ tag: "foot-brand", text: "8TONGOLF", x: M, y: footTop + 46, w: Math.round(fwm * 10) / 10, align: "left", maxW: 0, img: true });
+      put("Coach Yuntaek Kim · @8tongolf", M, footTop + 92, "700 22px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
+    } else {
+      put("8TONGOLF · Coach Yuntaek Kim · @8tongolf", M, footTop + 88, "700 22px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
+    }
+    ls(2); put("ONE PLANE SWING SPECIALIST", M, footTop + 126, "800 13px " + SANS, GOLD, "left", leftMaxW, "foot-tag"); ls(0);
+    put("check.8tongolf.com/en/", M, footTop + 172, "800 26px " + SANS, "#FEFDE1", "left", leftMaxW, "foot-url");
 
-    c.textBaseline = "alphabetic";
+    window.__storyCardInfo = { w: W, h: H, kind: d.kind, o: d.o, t: d.t, xg: xg, bottom: bottom, footTop: footTop, trace: trace };
     return cv;
   }
 
    
+  /* 11) Range 1-page summary · vertical PNG phone wallpaper (1080×1920) · 2026-12-26 black set */
   function drawWallCard(d) {
-    var W = 1080, H = 1920;
+    var W = 1080, H = 1920, M = 60;
     var cv = document.createElement("canvas");
     cv.width = W; cv.height = H;
     var c = cv.getContext("2d");
     if (!c) throw new Error("canvas 2d unavailable");
-    var INK = "#14171A", RED = "#8F1216", SKY = "#89CADC", CRM = "#FEFDE1", QUIET = "#5A5E62", PAPER = "#FAF8F4", WHITE = "#FFFFFF";
-    var SANS = "'Inter', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
-    var SERIF = "'Playfair Display', 'Nanum Myeongjo', serif";
-    var DISP = "'Playfair Display', Georgia, serif";
+    var PAPER = "#FAF8F4", WHITE = "#FFFFFF", INK = "#14171A", RED = "#8F1216",
+        QUIET = "#4A4F55", LINE = "#DCD6C8", SKY = "#89CADC", CREAM = "#FEFDE1",
+        CREAM_LINE = "#DDD8A8", GOLD = "#D4A72C", GOLD_TXT = "#E3BD5B", SOFT_LINE = "#E9E3D6";
+    var SANS = "'Inter', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif", SERIF = "'Playfair Display', 'Nanum Myeongjo', serif", DISP = "'Playfair Display', Georgia, serif";
+    var CW = W - M * 2;
     var i;
+    var isMixed = d.kind === "mixed";
+    var tier = resultTier(d);
+    var trace = [];
+    var FOOT_H = 172, FOOT_TOP = H - FOOT_H;
+    function ls(px) { try { c.letterSpacing = px + "px"; } catch (e) {} }
+    function rr(x, y, w, h, r) { rrect(c, x, y, w, h, r); }
+    function put(txt, x, y, font, color, align, maxW, tag) {
+      c.font = font; c.fillStyle = color; c.textAlign = align || "left";
+      var w = c.measureText(txt).width;
+      c.fillText(txt, x, y);
+      trace.push({ tag: tag || "", text: String(txt), x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, w: Math.round(w * 10) / 10, align: align || "left", maxW: maxW || 0 });
+      return w;
+    }
 
     c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
-    c.strokeStyle = INK; c.lineWidth = 5; c.strokeRect(36, 36, W - 72, H - 72);
-    c.strokeStyle = "#D4A72C"; c.lineWidth = 2; c.strokeRect(50, 50, W - 100, H - 100);
+    c.textBaseline = "alphabetic"; ls(0);
 
-    c.textAlign = "center"; c.fillStyle = INK; c.font = "900 28px " + SANS;
-    c.fillText("8TONGOLF  ·  SWING TEXTBOOK VOL. 01", W / 2, 150);
-    c.fillStyle = RED; c.font = "italic 700 34px " + DISP;
-    c.fillText("MY SWING TYPE", W / 2, 320);
+    /* Top mast — matte black + white wordmark + crimson 4px / gold 2px double rule */
+    c.fillStyle = INK; c.fillRect(0, 0, W, 82);
+    var mw = (WM_WHITE && WM_WHITE.naturalWidth > 0) ? 30 * (WM_WHITE.naturalWidth / WM_WHITE.naturalHeight) : 0;
+    var bw = wmDraw(c, WM_WHITE, (W - mw) / 2, 41, 30);
+    if (bw > 0) trace.push({ tag: "mast-brand", text: "8TONGOLF", x: Math.round((W - bw) / 2), y: 41, w: Math.round(bw * 10) / 10, align: "center", maxW: 0, img: true });
+    else put("8TONGOLF", W / 2, 54, "900 38px " + SANS, "#FFFFFF", "center", 0, "mast-brand");
+    c.fillStyle = RED; c.fillRect(0, 82, W, 4);
+    c.fillStyle = GOLD; c.fillRect(0, 86, W, 2);
+
+    ls(4); put("8TONGOLF  ·  SWING TEXTBOOK VOL. 01", W / 2, 190, "900 26px " + SANS, INK, "center", CW, "top-brand"); ls(0);
+    put("MY SWING TYPE", W / 2, 282, "italic 700 34px " + DISP, RED, "center", CW, "kicker");
 
     var l1 = d.kind === "mixed" ? "Mixed" : "Pure";
     var l2 = d.kind === "pure-one" ? "One Plane" : (d.kind === "pure-two" ? "Two Plane" : ("One Plane " + d.o + " · Two Plane " + d.t));
-    c.fillStyle = INK; c.font = "600 76px " + SERIF;
-    c.fillText(l1, W / 2, 450);
-    var fs2 = fitFontSize(c, l2, "700", 148, SERIF, W - 240);
-    c.font = "700 " + fs2 + "px " + SERIF;
-    c.fillText(l2, W / 2, 624);
-    c.fillStyle = RED; c.font = "900 34px " + SANS;
-    c.fillText(d.kind === "mixed" ? "Check the mixed section of the 6 steps first" : "Perfect match · 6/6", W / 2, 706);
+    put(l1, W / 2, 392, "600 58px " + SERIF, "rgba(20,23,26,.82)", "center", CW, "l1");
+    var fs2 = fitFontSize(c, l2, "700", 132, SERIF, CW - 40);
+    put(l2, W / 2, 566, "700 " + fs2 + "px " + SERIF, INK, "center", CW, "l2");
 
-     
-    var cw = 660, cx = (W - cw) / 2, cy = 784, chh = 94, cg = 14;
+    /* 3-tier lock badge (centered) */
+    ls(1); var bfs = 24; c.font = "900 " + bfs + "px " + SANS;
+    while (bfs > 14 && c.measureText(tier.badge).width + 56 > CW) { bfs -= 1; c.font = "900 " + bfs + "px " + SANS; }
+    var badgeW = Math.min(CW, c.measureText(tier.badge).width + 56), badgeH = 48, badgeY = 604, badgeX = Math.round((W - badgeW) / 2);
+    var bg = c.createLinearGradient(badgeX, 0, badgeX + badgeW, 0);
+    if (tier.key === "danger") { bg.addColorStop(0, "#C4161C"); bg.addColorStop(0.55, "#9E0B0F"); bg.addColorStop(1, "#7C0609"); }
+    else if (tier.key === "warn") { bg.addColorStop(0, "#FFD98A"); bg.addColorStop(0.5, "#E8A21C"); bg.addColorStop(1, "#C4830A"); }
+    else { bg.addColorStop(0, "#F3DC92"); bg.addColorStop(0.52, "#D9AE38"); bg.addColorStop(1, "#BE8F1B"); }
+    c.fillStyle = bg; rr(badgeX, badgeY, badgeW, badgeH, badgeH / 2); c.fill();
+    c.strokeStyle = tier.key === "danger" ? "#5E0508" : (tier.key === "warn" ? "#A36A00" : "#B08517"); c.lineWidth = 2; rr(badgeX, badgeY, badgeW, badgeH, badgeH / 2); c.stroke();
+    put(tier.badge, badgeX + 28, badgeY + Math.round(badgeH * 0.68), "900 " + bfs + "px " + SANS, tier.key === "danger" ? "#FFFFFF" : "#1A1408", "left", badgeW - 18, "tier-badge"); ls(0);
+    var tlFs = 26; c.font = "900 " + tlFs + "px " + SANS;
+    while (tlFs > 15 && c.measureText(tier.line).width > CW - 20) { tlFs -= 1; c.font = "900 " + tlFs + "px " + SANS; }
+    put(tier.line, W / 2, badgeY + badgeH + 34, "900 " + tlFs + "px " + SANS, tier.key === "danger" ? "#9E0B0F" : (tier.key === "warn" ? "#9A5A00" : INK), "center", CW, "tier-line");
+
+    /* 6-step tiles */
+    var cw = 840, cx = (W - cw) / 2, cy = 700, chh = 118, cg = 14;
+    var mixSet = {};
+    if (isMixed) d.minority.forEach(function (ix) { mixSet[ix] = 1; });
     for (i = 0; i < 6; i++) {
       var y = cy + i * (chh + cg);
-      var isOne = state[i] === "one";
-      c.fillStyle = isOne ? SKY : CRM; c.fillRect(cx, y, cw, chh);
-      c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(cx + 1.5, y + 1.5, cw - 3, chh - 3);
-      c.fillStyle = INK; c.fillRect(cx, y, 76, chh);
-      c.fillStyle = CRM; c.textAlign = "center"; c.font = "900 30px " + DISP;
-      c.fillText(pad2(i + 1), cx + 38, y + 58);
-      c.textAlign = "left"; c.fillStyle = INK; c.font = "900 42px " + SANS;
-      c.fillText(SHORT_LABELS[i], cx + 104, y + 60);
-      c.textAlign = "right"; c.fillStyle = INK; c.font = "900 38px " + SANS;
-      c.fillText(isOne ? "One Plane" : "Two Plane", cx + cw - 28, y + 60);
+      var isOne = state[i] === "one", isMix = !!mixSet[i];
+      c.fillStyle = isOne ? SKY : CREAM; rr(cx, y, cw, chh, 14); c.fill();
+      var bLw = isMix ? 4 : 1.6;
+      c.strokeStyle = isMix ? RED : (isOne ? "rgba(20,23,26,.30)" : CREAM_LINE);
+      c.lineWidth = bLw; rr(cx + bLw / 2, y + bLw / 2, cw - bLw, chh - bLw, 13); c.stroke();
+      put(pad2(i + 1), cx + 26, y + 38, "900 26px " + DISP, INK, "left", 0, "row-num");
+      put(SHORT_LABELS[i], cx + 90, y + 76, "900 46px " + SANS, INK, "left", cw - 260, "row-label");
+      put(isOne ? "One Plane" : "Two Plane", cx + cw - 30, y + 74, "900 40px " + SANS, INK, "right", 230, "row-val");
+      var bcx = cx + cw - 30, bcy = y + 28;
+      c.beginPath(); c.arc(bcx, bcy, 12, 0, Math.PI * 2); c.fillStyle = RED; c.fill();
+      if (isMix) { c.fillStyle = "#FFFFFF"; c.font = "900 17px " + SANS; c.textAlign = "center"; c.fillText("!", bcx, bcy + 6); }
+      else {
+        c.beginPath(); c.moveTo(bcx - 5.4, bcy + 0.6); c.lineTo(bcx - 1.6, bcy + 4.4); c.lineTo(bcx + 5.6, bcy - 3.6);
+        c.strokeStyle = "#FFFFFF"; c.lineWidth = 2.6; c.lineCap = "round"; c.lineJoin = "round"; c.stroke();
+      }
     }
 
-    c.textAlign = "center"; c.fillStyle = INK; c.font = "italic 900 84px " + DISP;
-    c.fillText("@8tongolf", W / 2, 1600);
-    c.fillStyle = INK; c.font = "900 30px " + SANS;
-    c.fillText("8TONGOLF · Coach Yuntaek Kim", W / 2, 1656);
-    c.fillStyle = QUIET; c.font = "700 26px " + SANS;
-    c.fillText("1-page summary for the range · watch with front and down-the-line video", W / 2, 1728);
-    c.fillStyle = RED; c.font = "800 26px " + SANS;
-    c.fillText("check.8tongolf.com/en/", W / 2, 1774);
+    /* Hint + URL */
+    var hFs = 26; c.font = "700 " + hFs + "px " + SANS;
+    while (hFs > 16 && c.measureText("1-page summary for the range · watch with front and down-the-line video").width > CW + 40) { hFs -= 1; c.font = "700 " + hFs + "px " + SANS; }
+    put("1-page summary for the range · watch with front and down-the-line video", W / 2, 1552, "700 " + hFs + "px " + SANS, QUIET, "center", CW + 40, "hint");
+    put("8-sec self-check · check.8tongolf.com/en/", W / 2, 1612, "900 28px " + SANS, RED, "center", CW, "url-line");
+
+    /* Footer — matte black + crimson 4px / gold 2px double rule + white wordmark + QR */
+    c.fillStyle = INK; c.fillRect(0, FOOT_TOP, W, FOOT_H);
+    c.fillStyle = RED; c.fillRect(0, FOOT_TOP, W, 4);
+    c.fillStyle = GOLD; c.fillRect(0, FOOT_TOP + 4, W, 2);
+    var qm = QR_MATRICES.share;
+    var qn = qm.length, qmod = 3, qpad = 8;
+    var qbox = qn * qmod + qpad * 2;
+    var qx = W - M - qbox, qy = FOOT_TOP + 16;
+    c.fillStyle = WHITE; rr(qx, qy, qbox, qbox, 8); c.fill();
+    c.fillStyle = "#14171A";
+    for (var qyy = 0; qyy < qn; qyy++) {
+      var qrow = qm[qyy];
+      for (var qxx = 0; qxx < qn; qxx++) {
+        if (qrow.charAt(qxx) === "1") c.fillRect(qx + qpad + qxx * qmod, qy + qpad + qyy * qmod, qmod, qmod);
+      }
+    }
+    put("8-sec check", qx + qbox / 2, FOOT_TOP + 154, "800 15px " + SANS, GOLD_TXT, "center", qbox + 24, "foot-qr-cap");
+    var leftMaxW = qx - M - 22;
+    var fwm = wmDraw(c, WM_WHITE, M, FOOT_TOP + 46, 42);
+    if (fwm > 0) {
+      trace.push({ tag: "foot-brand", text: "8TONGOLF", x: M, y: FOOT_TOP + 46, w: Math.round(fwm * 10) / 10, align: "left", maxW: 0, img: true });
+      put("Coach Yuntaek Kim · @8tongolf", M, FOOT_TOP + 102, "700 22px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
+    } else {
+      put("8TONGOLF · Coach Yuntaek Kim · @8tongolf", M, FOOT_TOP + 92, "700 22px " + SANS, "#B9C0C7", "left", leftMaxW, "foot-credit");
+    }
+    put("ONE PLANE SWING SPECIALIST", M, FOOT_TOP + 140, "800 13px " + SANS, GOLD, "left", leftMaxW, "foot-tag");
+
+    window.__wallCardInfo = { w: W, h: H, kind: d.kind, o: d.o, t: d.t, trace: trace };
     return cv;
   }
 
