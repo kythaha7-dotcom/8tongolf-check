@@ -7896,7 +7896,7 @@ html.dark .site-foot{background-color:#0A0B0D !important;background-image:linear
     var recCoach = el.getAttribute('data-rec-coach');
     if(recCoach) ev('rec_video_click', { page: 'en', type: el.getAttribute('data-rec-type') || '', coach: recCoach, ep: el.getAttribute('data-rec-ep') || '' });
     if(href.indexOf('8tongolf-swing-guide-4p.pdf') > -1 || href.indexOf('8tongolf-bio/pdf.html') > -1) ev('pdf_download', { page: 'en', loc: el.getAttribute('data-loc') || 'top' });
-    else if(href.indexOf('open.kakao.com') > -1) ev('lesson_kakao', { page: 'en' });
+    else if(href.indexOf('pf.kakao.com') > -1) ev('lesson_kakao', { page: 'en' });
     else if(href.indexOf('youtube.com') > -1) ev('youtube', { page: 'en' });
     else if(href.indexOf('instagram.com') > -1) ev('social_instagram', { page: 'en' });
   }, {passive:true});
